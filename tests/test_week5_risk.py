@@ -140,3 +140,38 @@ def test_position_limits_are_in_code():
     # _size never asks for more than the seat's remaining room.
     assert t._size("NFLX", 100.0, 1_000_000.0, SEAT_POSITION_CAP) == 0
     assert t._size("NFLX", 100.0, 1_000_000.0, SEAT_POSITION_CAP - 5) <= 5
+
+
+def test_a_reject_does_not_become_a_reject_loop(armed):
+    """ErrorMsg carries no symbol, so a reject must clear what is in flight.
+
+    Without this the reaction guarantee re-sends the same order every tick and
+    one bad symbol burns through the reject budget in seconds.
+    """
+    t, market, pf = armed
+    t._inflight["NFLX"] = ["buy", 1, t.now()]
+    t._unanswered.append((t._venue_tick - REACT_AFTER_TICKS, {"NFLX"}))
+
+    t.on_reject("SSR_RESTRICTED")
+
+    assert t._inflight == {}, "a rejected order must not hold the in-flight slot"
+    assert "NFLX" in t._blocked
+    assert all("NFLX" not in syms for _, syms in t._unanswered), \
+        "the rejected symbol must leave the reaction queue"
+
+
+def test_reject_budget_stops_new_entries(armed):
+    from team.trader import REJECT_BUDGET
+
+    t, market, pf = armed
+    for _ in range(REJECT_BUDGET):
+        t.on_reject("INSUFFICIENT_CASH")
+    assert t._rejects >= REJECT_BUDGET
+
+    t.on_event("CALENDAR_EVENT", "Earnings: AMD moving +9%",
+               {"pct": 0.09, "ramp_ticks": 15, "overshoot": 1.3,
+                "affected": ["AMD"], "tick": 500})
+    for _ in range(5):
+        sig = t.on_tick(market, pf)
+        assert sig is None or sig.side == "sell", \
+            f"past the reject budget only exits are allowed, got {sig}"

@@ -87,6 +87,7 @@ IPO_CASH_BUFFER = 0.95        # subscribe with at most 95% of cash: an indicatio
 VENUE_POSITION_LIMIT = int(os.environ.get("VENUE_POSITION_LIMIT", "800"))  # season/week05.json position_limit
 HALT_EVENTS = ("TRADING_HALT", "MARKET_HALT")        # TRADING_HALT names one symbol; MARKET_HALT is market-wide
 RESUME_EVENTS = ("TRADING_RESUMED", "MARKET_RESUMED")
+REJECT_BUDGET = 5              # course rule is "fewer than 10 rejected orders": stop well short
 DERISK_ON_MARGIN_CALL = True   # MARGIN_CALL → stop opening plans; the venue liquidates at MAINTENANCE_MARGIN
 
 # ⑤⑥ Books and survival
@@ -118,6 +119,8 @@ class MyTrader(ShockSwitchTrader):
         self._halted: set[str] = set()                        # ⑦ symbols the venue has halted (orders would be rejected)
         self._market_halt = False                             # ⑦ market-wide halt: every symbol is closed
         self._margin_called = False                           # ⑦ MARGIN_CALL seen → stop opening new plans
+        self._blocked: set[str] = set()                       # ⑦ symbols whose last order was rejected
+        self._rejects = 0                                     # ⑦ our own count, for the reject budget
 
     # ------------------------------------------------------------------
     # Exchange events
@@ -178,6 +181,20 @@ class MyTrader(ShockSwitchTrader):
             return
         super().on_event(event, message, data)
 
+    def on_reject(self, code: str) -> None:
+        """A reject came back. ErrorMsg carries no symbol, so the best we know
+        is what we just sent: clear it. Without this the reaction guarantee
+        re-sends on the next tick and one bad symbol becomes a reject loop —
+        the fastest way to fail the "fewer than 10 rejected orders" rule."""
+        self._rejects += 1
+        for sym in list(self._inflight):
+            self._unanswered = [(t, syms) for t, syms in self._unanswered if sym not in syms]
+            self._blocked.add(sym)
+        self._inflight.clear()          # don't wait out INFLIGHT_TTL_S on a dead order
+        if self._rejects >= REJECT_BUDGET:
+            logging.error("REJECT BUDGET %d reached [%s] — exits only from here",
+                          REJECT_BUDGET, code)
+
     def _on_halt(self, event: str, data: dict) -> None:
         """A halted symbol accepts no orders. Remember which, and stay out."""
         if event == "MARKET_HALT":
@@ -201,6 +218,7 @@ class MyTrader(ShockSwitchTrader):
         else:
             syms = {data["symbol"]} if data.get("symbol") else set()
         self._halted -= syms
+        self._blocked -= syms           # the halt was the reason, not the symbol
         if syms:
             self._unanswered.append((self._venue_tick - REACT_AFTER_TICKS, set(syms)))
             logging.warning("%s %s — resuming activity", event, ",".join(sorted(syms)))
@@ -263,7 +281,9 @@ class MyTrader(ShockSwitchTrader):
             return None, 0.0            # ⑦ halted: an order here is a guaranteed reject
         # ⑦ A margin call acts like the parent's drawdown kill switch: existing
         # plans keep winding down, no new risk goes on.
-        return super()._step(plan, market, portfolio, nw, halted or self._margin_called)
+        return super()._step(plan, market, portfolio, nw,
+                             halted or self._margin_called
+                             or self._rejects >= REJECT_BUDGET)
 
     def _size(self, sym: str, px: float, nw: float, pos: int) -> int:
         """The parent's size, capped so the seat never exceeds its share of the team limit."""
@@ -282,6 +302,8 @@ class MyTrader(ShockSwitchTrader):
                     continue
                 if self._market_halt or sym in self._halted:
                     continue            # ⑦ still halted — wait for the resume
+                if sym in self._blocked or self._rejects >= REJECT_BUDGET:
+                    continue            # ⑦ this symbol already cost us a reject
                 ref = market.best_bid(sym) or self._mids.get(sym)
                 if ref and portfolio.can_buy(sym, 1, ref):
                     return Signal(symbol=sym, side="buy", quantity=1,
@@ -488,6 +510,7 @@ class _Bot(_AdaptedTraderBot):
             elif isinstance(msg, ErrorMsg):
                 self.rejects += 1
                 logging.warning("REJECT #%d [%s] %s", self.rejects, msg.code, msg.message)
+                self._owner.on_reject(msg.code)
             elif isinstance(msg, Leaderboard):
                 self._on_leaderboard(msg)
 
