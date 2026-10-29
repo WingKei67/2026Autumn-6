@@ -83,6 +83,12 @@ AUCTION_EVENTS = ("SESSION_PREOPEN", "SESSION_PRECLOSE")   # auctions accept lim
 # ④ IPO
 IPO_CASH_BUFFER = 0.95        # subscribe with at most 95% of cash: an indication above cash is a reject
 
+# ⑦ Week 5: circuit breakers, stops and forced liquidation are live
+VENUE_POSITION_LIMIT = int(os.environ.get("VENUE_POSITION_LIMIT", "800"))  # season/week05.json position_limit
+HALT_EVENTS = ("TRADING_HALT", "MARKET_HALT")        # TRADING_HALT names one symbol; MARKET_HALT is market-wide
+RESUME_EVENTS = ("TRADING_RESUMED", "MARKET_RESUMED")
+DERISK_ON_MARGIN_CALL = True   # MARGIN_CALL → stop opening plans; the venue liquidates at MAINTENANCE_MARGIN
+
 # ⑤⑥ Books and survival
 BACKOFF_MIN_S, BACKOFF_MAX_S = 1.0, 30.0   # reconnect waits 1 s, 2 s, 4 s … up to 30 s, times a random jitter
 STABLE_S = 30.0                             # a connection that lived 30 s was healthy: restart the backoff at 1 s
@@ -109,6 +115,9 @@ class MyTrader(ShockSwitchTrader):
         self._inflight: dict[str, list] = {}                  # orders in flight: symbol → [side, unfilled qty, sent at]
         self._refs: dict[str, float] = {}                     # symbol → the exchange's fair price ref_price (for SHOCK)
         self._portfolio = None                                # set by _Bot: on_ipo gets no portfolio argument
+        self._halted: set[str] = set()                        # ⑦ symbols the venue has halted (orders would be rejected)
+        self._market_halt = False                             # ⑦ market-wide halt: every symbol is closed
+        self._margin_called = False                           # ⑦ MARGIN_CALL seen → stop opening new plans
 
     # ------------------------------------------------------------------
     # Exchange events
@@ -147,6 +156,19 @@ class MyTrader(ShockSwitchTrader):
             self._venue_tick = int(data["tick"])
         if event in ("CALENDAR_EVENT", "SHOCK") and data.get("affected"):
             self._unanswered.append((self._venue_tick, set(data["affected"])))
+        # ⑦ Halts: an order on a halted symbol is rejected, so stop sending them.
+        if event in HALT_EVENTS:
+            self._on_halt(event, data)
+            return
+        if event in RESUME_EVENTS:
+            self._on_resume(event, data)
+            return
+        if event == "MARGIN_CALL" and DERISK_ON_MARGIN_CALL:
+            self._margin_called = True
+            logging.warning("MARGIN_CALL: margin_ratio=%s call=%s — no new plans until it clears",
+                            data.get("margin_ratio"), data.get("call_ratio"))
+        elif event == "LIQUIDATION":
+            logging.error("LIQUIDATED by the venue: net_worth=%s", data.get("net_worth"))
         # Remember the latest ramp shape; SHOCK needs it
         if event == "CALENDAR_EVENT":
             self.ramp_ticks = int(data.get("ramp_ticks") or self.ramp_ticks)
@@ -155,6 +177,33 @@ class MyTrader(ShockSwitchTrader):
             self._on_shock(data)   # we translate SHOCK ourselves; the parent never sees it
             return
         super().on_event(event, message, data)
+
+    def _on_halt(self, event: str, data: dict) -> None:
+        """A halted symbol accepts no orders. Remember which, and stay out."""
+        if event == "MARKET_HALT":
+            self._market_halt = True
+            logging.warning("MARKET_HALT level=%s (%s) — holding all orders",
+                            data.get("level"), data.get("reason"))
+            return
+        sym = data.get("symbol")
+        if sym:
+            self._halted.add(sym)
+            logging.warning("TRADING_HALT %s (%s) — holding orders on it", sym, data.get("reason"))
+
+    def _on_resume(self, event: str, data: dict) -> None:
+        """Trading is back. Re-arm the reaction guarantee so activity resumes
+        on the symbol we were holding orders on (course rule: activity must
+        resume after TRADING_RESUMED). Back-dating the tick makes _react fire
+        on the next tick instead of waiting REACT_AFTER_TICKS again."""
+        if event == "MARKET_RESUMED":
+            self._market_halt = False
+            syms = set(data.get("symbols") or ()) or set(self._halted)
+        else:
+            syms = {data["symbol"]} if data.get("symbol") else set()
+        self._halted -= syms
+        if syms:
+            self._unanswered.append((self._venue_tick - REACT_AFTER_TICKS, set(syms)))
+            logging.warning("%s %s — resuming activity", event, ",".join(sorted(syms)))
 
     def _on_shock(self, data: dict) -> None:
         """Turn a SHOCK (target prices, no pct) into one CALENDAR_EVENT per symbol,
@@ -210,7 +259,11 @@ class MyTrader(ShockSwitchTrader):
         bot = getattr(self, "_bot", None)
         if bot is not None and plan.symbol in bot._entry_from_board:
             return None, 0.0
-        return super()._step(plan, market, portfolio, nw, halted)
+        if self._market_halt or plan.symbol in self._halted:
+            return None, 0.0            # ⑦ halted: an order here is a guaranteed reject
+        # ⑦ A margin call acts like the parent's drawdown kill switch: existing
+        # plans keep winding down, no new risk goes on.
+        return super()._step(plan, market, portfolio, nw, halted or self._margin_called)
 
     def _size(self, sym: str, px: float, nw: float, pos: int) -> int:
         """The parent's size, capped so the seat never exceeds its share of the team limit."""
@@ -227,6 +280,8 @@ class MyTrader(ShockSwitchTrader):
                 bot = getattr(self, "_bot", None)
                 if bot is not None and sym in bot._entry_from_board:
                     continue
+                if self._market_halt or sym in self._halted:
+                    continue            # ⑦ still halted — wait for the resume
                 ref = market.best_bid(sym) or self._mids.get(sym)
                 if ref and portfolio.can_buy(sym, 1, ref):
                     return Signal(symbol=sym, side="buy", quantity=1,
@@ -730,12 +785,17 @@ class _Bot(_AdaptedTraderBot):
         if signal.symbol in self._owner._inflight:
             return
 
+        # ⑦ Last gate before the wire: halted symbol → no order, no reject.
+        if self._owner._market_halt or signal.symbol in self._owner._halted:
+            return
+
         pos = self.portfolio.positions.get(signal.symbol, 0)
 
         if signal.side == "buy":
             qty = min(
                 signal.quantity,
                 max(0, SEAT_POSITION_CAP - pos),
+                max(0, VENUE_POSITION_LIMIT - pos),   # ⑦ the scenario's own limit, enforced here too
             )
         else:
             # This strategy sells existing long inventory.
