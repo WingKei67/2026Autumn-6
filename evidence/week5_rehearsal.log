@@ -1,0 +1,995 @@
+2026-10-29 13:59:36,122 INFO LOCAL ACCELERATED WEEK 5 REHEARSAL — not a Friday live recording
+2026-10-29 13:59:36,123 INFO server listening on 127.0.0.1:52347
+2026-10-29 13:59:36,123 INFO Connecting to ws://127.0.0.1:52347 (caller-supplied URL)
+2026-10-29 13:59:36,129 INFO connection open
+2026-10-29 13:59:36,130 INFO Connected to ws://127.0.0.1:52347 as 6_rings_trader_4 (trader)
+2026-10-29 13:59:36,130 INFO CONNECT #1 as 6_rings_trader_4
+2026-10-29 13:59:36,130 INFO Joined: 6_rings_trader_4      role=trader    level=1
+2026-10-29 13:59:36,131 INFO RESYNC book from first snapshot (AAPL bid None ask None)
+2026-10-29 13:59:36,131 INFO TICK 0 · rank 1/1 · net_worth 100,000.00 · realized +0.00 · unrealized +0.00
+2026-10-29 13:59:36,131 INFO RESYNC from leaderboard — adopted 1 difference(s):
+    cash: ours 0.00 vs exchange 100,000.00
+2026-10-29 13:59:36,131 INFO BOOKS · net_worth 100,000.00 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    (flat)
+    cash 100,000.00 · realized +0.00 · unrealized +0.00 · fees 0.00 · non-trade cash incl. inferred residuals +0.00
+2026-10-29 13:59:36,131 INFO Session event: FEE_SCHEDULE — Venue fee schedule: taker 15.0 bps, maker rebate 10.0 bps
+2026-10-29 13:59:36,133 INFO Starting shares distributed (per-team divided) to 2 participants
+2026-10-29 13:59:36,134 INFO ━━━  PRE-OPEN  ━━━  opening cross in 12 ticks
+2026-10-29 13:59:36,134 INFO GRANT starting shares: {'MSFT': 20, 'NVDA': 20, 'INTC': 20, 'AAPL': 20, 'GOOGL': 20, 'AMZN': 20, 'AMD': 20, 'META': 20, 'NFLX': 20, 'TSLA': 20}
+2026-10-29 13:59:36,134 INFO Session event: SESSION_PREOPEN — Pre-open: limit orders only — the opening auction crosses in 12 ticks
+2026-10-29 13:59:36,134 INFO Session event: AUCTION_INDICATIVE — Opening cross in 11 ticks
+2026-10-29 13:59:36,136 INFO TICK 1 · rank 1/1 · net_worth 158,030.27 · realized +0.00 · unrealized -9.73
+2026-10-29 13:59:36,146 INFO Session event: AUCTION_INDICATIVE — Opening cross in 10 ticks
+2026-10-29 13:59:36,147 INFO TICK 2 · rank 1/1 · net_worth 158,019.46 · realized +0.00 · unrealized -20.54
+2026-10-29 13:59:36,158 INFO Session event: AUCTION_INDICATIVE — Opening cross in 9 ticks
+2026-10-29 13:59:36,159 INFO TICK 3 · rank 1/1 · net_worth 158,020.00 · realized +0.00 · unrealized -20.00
+2026-10-29 13:59:36,170 INFO Session event: AUCTION_INDICATIVE — Opening cross in 8 ticks
+2026-10-29 13:59:36,171 INFO TICK 4 · rank 1/1 · net_worth 158,021.47 · realized +0.00 · unrealized -18.53
+2026-10-29 13:59:36,181 INFO Session event: AUCTION_INDICATIVE — Opening cross in 7 ticks
+2026-10-29 13:59:36,183 INFO TICK 5 · rank 1/1 · net_worth 158,022.08 · realized +0.00 · unrealized -17.92
+2026-10-29 13:59:36,193 INFO Session event: AUCTION_INDICATIVE — Opening cross in 6 ticks
+2026-10-29 13:59:36,195 INFO TICK 6 · rank 1/1 · net_worth 158,021.64 · realized +0.00 · unrealized -18.36
+2026-10-29 13:59:36,205 INFO Session event: AUCTION_INDICATIVE — Opening cross in 5 ticks
+2026-10-29 13:59:36,206 INFO TICK 7 · rank 1/1 · net_worth 158,027.33 · realized +0.00 · unrealized -12.67
+2026-10-29 13:59:36,217 INFO Session event: AUCTION_INDICATIVE — Opening cross in 4 ticks
+2026-10-29 13:59:36,219 INFO TICK 8 · rank 1/1 · net_worth 158,018.01 · realized +0.00 · unrealized -21.99
+2026-10-29 13:59:36,229 INFO Session event: AUCTION_INDICATIVE — Opening cross in 3 ticks
+2026-10-29 13:59:36,231 INFO TICK 9 · rank 1/1 · net_worth 158,017.14 · realized +0.00 · unrealized -22.86
+2026-10-29 13:59:36,241 INFO Session event: AUCTION_INDICATIVE — Opening cross in 2 ticks
+2026-10-29 13:59:36,243 INFO TICK 10 · rank 1/1 · net_worth 158,013.85 · realized +0.00 · unrealized -26.15
+2026-10-29 13:59:36,253 INFO Session event: AUCTION_INDICATIVE — Opening cross in 1 ticks
+2026-10-29 13:59:36,255 INFO TICK 11 · rank 1/1 · net_worth 158,013.12 · realized +0.00 · unrealized -26.88
+2026-10-29 13:59:36,265 INFO Recording session → /var/folders/ny/p1t9qt816plfxphg3sybzddc0000gn/T/week5-rehearsal-ev6gh84b/recordings/session_20261029_135936.jsonl
+2026-10-29 13:59:36,265 INFO ━━━  SESSION OPEN  ━━━  week 5 (Risk — breakers, stops and liquidation live)
+2026-10-29 13:59:36,265 INFO Session event: CALENDAR — 3 scheduled event(s) this session
+2026-10-29 13:59:36,266 INFO Session event: SESSION_OPEN — Trading session is now OPEN. Bots activate!
+2026-10-29 13:59:36,267 INFO Session event: AUCTION_RESULT — Opening auction complete — continuous trading begins
+2026-10-29 13:59:36,268 INFO TICK 12 · rank 1/1 · net_worth 157,986.60 · realized +0.00 · unrealized -24.66
+2026-10-29 13:59:36,268 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+0.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,281 INFO TICK 13 · rank 1/1 · net_worth 157,986.00 · realized +0.00 · unrealized -25.28
+2026-10-29 13:59:36,281 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+0.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,293 INFO TICK 14 · rank 1/1 · net_worth 157,986.00 · realized +0.00 · unrealized -25.43
+2026-10-29 13:59:36,293 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+0.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,306 INFO TICK 15 · rank 1/1 · net_worth 157,985.00 · realized +0.00 · unrealized -26.58
+2026-10-29 13:59:36,306 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+0.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,318 INFO TICK 16 · rank 1/1 · net_worth 157,984.60 · realized +0.00 · unrealized -27.31
+2026-10-29 13:59:36,318 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+1.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,331 INFO TICK 17 · rank 1/1 · net_worth 157,984.00 · realized +0.00 · unrealized -28.10
+2026-10-29 13:59:36,331 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+1.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,343 INFO TICK 18 · rank 1/1 · net_worth 157,986.00 · realized +0.00 · unrealized -26.34
+2026-10-29 13:59:36,343 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+1.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,356 INFO TICK 19 · rank 1/1 · net_worth 157,985.80 · realized +0.00 · unrealized -26.44
+2026-10-29 13:59:36,356 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+1.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,368 INFO TICK 20 · rank 1/1 · net_worth 157,984.40 · realized +0.00 · unrealized -28.28
+2026-10-29 13:59:36,368 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+1.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,380 INFO TICK 21 · rank 1/1 · net_worth 157,982.40 · realized +0.00 · unrealized -30.56
+2026-10-29 13:59:36,380 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+2.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,392 INFO TICK 22 · rank 1/1 · net_worth 157,983.20 · realized +0.00 · unrealized -30.39
+2026-10-29 13:59:36,392 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+2.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,403 INFO TICK 23 · rank 1/1 · net_worth 157,980.60 · realized +0.00 · unrealized -32.76
+2026-10-29 13:59:36,403 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+2.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,415 INFO TICK 24 · rank 1/1 · net_worth 157,978.60 · realized +0.00 · unrealized -35.37
+2026-10-29 13:59:36,415 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+2.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,427 INFO TICK 25 · rank 1/1 · net_worth 157,975.60 · realized +0.00 · unrealized -38.16
+2026-10-29 13:59:36,427 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+2.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,439 INFO TICK 26 · rank 1/1 · net_worth 157,974.80 · realized +0.00 · unrealized -39.40
+2026-10-29 13:59:36,439 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+3.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,451 INFO TICK 27 · rank 1/1 · net_worth 157,971.60 · realized +0.00 · unrealized -42.59
+2026-10-29 13:59:36,451 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+3.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,463 INFO TICK 28 · rank 1/1 · net_worth 157,968.00 · realized +0.00 · unrealized -46.34
+2026-10-29 13:59:36,463 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+3.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,475 INFO TICK 29 · rank 1/1 · net_worth 157,966.60 · realized +0.00 · unrealized -47.82
+2026-10-29 13:59:36,475 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+3.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,488 INFO TICK 30 · rank 1/1 · net_worth 157,966.40 · realized +0.00 · unrealized -48.42
+2026-10-29 13:59:36,488 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+3.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,501 INFO TICK 31 · rank 1/1 · net_worth 157,964.80 · realized +0.00 · unrealized -50.42
+2026-10-29 13:59:36,502 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+4.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,515 INFO TICK 32 · rank 1/1 · net_worth 157,962.20 · realized +0.00 · unrealized -53.20
+2026-10-29 13:59:36,515 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+4.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,529 INFO TICK 33 · rank 1/1 · net_worth 157,959.60 · realized +0.00 · unrealized -55.80
+2026-10-29 13:59:36,529 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+4.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,541 INFO TICK 34 · rank 1/1 · net_worth 157,959.20 · realized +0.00 · unrealized -56.65
+2026-10-29 13:59:36,541 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+4.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,554 INFO TICK 35 · rank 1/1 · net_worth 157,960.20 · realized +0.00 · unrealized -55.65
+2026-10-29 13:59:36,554 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+4.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,567 INFO TICK 36 · rank 1/1 · net_worth 157,961.20 · realized +0.00 · unrealized -54.64
+2026-10-29 13:59:36,567 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+5.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,582 INFO TICK 37 · rank 1/1 · net_worth 157,963.00 · realized +0.00 · unrealized -53.04
+2026-10-29 13:59:36,582 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+5.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,594 INFO TICK 38 · rank 1/1 · net_worth 157,965.40 · realized +0.00 · unrealized -50.75
+2026-10-29 13:59:36,594 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+5.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,607 INFO TICK 39 · rank 1/1 · net_worth 157,969.20 · realized +0.00 · unrealized -47.49
+2026-10-29 13:59:36,607 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+5.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,619 INFO TICK 40 · rank 1/1 · net_worth 157,972.80 · realized +0.00 · unrealized -44.23
+2026-10-29 13:59:36,619 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+5.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,633 INFO TICK 41 · rank 1/1 · net_worth 157,976.20 · realized +0.00 · unrealized -40.92
+2026-10-29 13:59:36,633 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+6.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,647 INFO TICK 42 · rank 1/1 · net_worth 157,976.40 · realized +0.00 · unrealized -41.06
+2026-10-29 13:59:36,647 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+6.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,662 INFO TICK 43 · rank 1/1 · net_worth 157,977.00 · realized +0.00 · unrealized -40.31
+2026-10-29 13:59:36,662 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+6.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,676 INFO TICK 44 · rank 1/1 · net_worth 157,976.80 · realized +0.00 · unrealized -40.80
+2026-10-29 13:59:36,676 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+6.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,689 INFO TICK 45 · rank 1/1 · net_worth 157,977.20 · realized +0.00 · unrealized -40.49
+2026-10-29 13:59:36,689 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+6.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,702 INFO TICK 46 · rank 1/1 · net_worth 157,978.60 · realized +0.00 · unrealized -39.58
+2026-10-29 13:59:36,702 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+7.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,715 INFO TICK 47 · rank 1/1 · net_worth 157,981.40 · realized +0.00 · unrealized -37.16
+2026-10-29 13:59:36,715 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+7.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,729 INFO TICK 48 · rank 1/1 · net_worth 157,983.40 · realized +0.00 · unrealized -35.05
+2026-10-29 13:59:36,729 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+7.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,742 INFO TICK 49 · rank 1/1 · net_worth 157,984.20 · realized +0.00 · unrealized -34.41
+2026-10-29 13:59:36,742 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+7.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,755 INFO TICK 50 · rank 1/1 · net_worth 157,986.80 · realized +0.00 · unrealized -32.09
+2026-10-29 13:59:36,755 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+7.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,769 INFO TICK 51 · rank 1/1 · net_worth 157,989.00 · realized +0.00 · unrealized -29.95
+2026-10-29 13:59:36,769 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+8.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,782 INFO TICK 52 · rank 1/1 · net_worth 157,989.20 · realized +0.00 · unrealized -30.04
+2026-10-29 13:59:36,782 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+8.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,795 INFO TICK 53 · rank 1/1 · net_worth 157,991.20 · realized +0.00 · unrealized -28.48
+2026-10-29 13:59:36,795 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+8.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,808 INFO TICK 54 · rank 1/1 · net_worth 157,994.00 · realized +0.00 · unrealized -25.77
+2026-10-29 13:59:36,808 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+8.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,822 INFO TICK 55 · rank 1/1 · net_worth 157,996.20 · realized +0.00 · unrealized -23.60
+2026-10-29 13:59:36,822 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+8.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,835 INFO TICK 56 · rank 1/1 · net_worth 157,999.80 · realized +0.00 · unrealized -20.38
+2026-10-29 13:59:36,835 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+9.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,848 INFO TICK 57 · rank 1/1 · net_worth 158,003.40 · realized +0.00 · unrealized -17.14
+2026-10-29 13:59:36,848 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+9.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,861 INFO TICK 58 · rank 1/1 · net_worth 158,006.00 · realized +0.00 · unrealized -14.44
+2026-10-29 13:59:36,861 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+9.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,874 INFO TICK 59 · rank 1/1 · net_worth 158,007.00 · realized +0.00 · unrealized -13.77
+2026-10-29 13:59:36,874 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+9.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,887 INFO TICK 60 · rank 1/1 · net_worth 158,009.00 · realized +0.00 · unrealized -12.02
+2026-10-29 13:59:36,887 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+9.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,900 INFO TICK 61 · rank 1/1 · net_worth 158,009.20 · realized +0.00 · unrealized -11.95
+2026-10-29 13:59:36,900 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+10.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,913 INFO TICK 62 · rank 1/1 · net_worth 158,009.20 · realized +0.00 · unrealized -12.23
+2026-10-29 13:59:36,914 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+10.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,926 INFO TICK 63 · rank 1/1 · net_worth 158,008.00 · realized +0.00 · unrealized -13.59
+2026-10-29 13:59:36,926 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+10.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,939 INFO TICK 64 · rank 1/1 · net_worth 158,004.80 · realized +0.00 · unrealized -16.84
+2026-10-29 13:59:36,939 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+10.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,952 INFO TICK 65 · rank 1/1 · net_worth 158,001.80 · realized +0.00 · unrealized -19.91
+2026-10-29 13:59:36,952 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+10.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,965 INFO TICK 66 · rank 1/1 · net_worth 157,997.80 · realized +0.00 · unrealized -23.97
+2026-10-29 13:59:36,965 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+11.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,978 INFO TICK 67 · rank 1/1 · net_worth 157,994.40 · realized +0.00 · unrealized -27.69
+2026-10-29 13:59:36,978 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+11.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:36,991 INFO TICK 68 · rank 1/1 · net_worth 157,989.80 · realized +0.00 · unrealized -32.45
+2026-10-29 13:59:36,991 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+11.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,004 INFO TICK 69 · rank 1/1 · net_worth 157,985.40 · realized +0.00 · unrealized -37.20
+2026-10-29 13:59:37,004 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+11.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,017 INFO TICK 70 · rank 1/1 · net_worth 157,982.60 · realized +0.00 · unrealized -40.47
+2026-10-29 13:59:37,017 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+11.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,030 INFO TICK 71 · rank 1/1 · net_worth 157,979.20 · realized +0.00 · unrealized -43.61
+2026-10-29 13:59:37,030 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+12.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,043 INFO TICK 72 · rank 1/1 · net_worth 157,976.00 · realized +0.00 · unrealized -47.13
+2026-10-29 13:59:37,043 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+12.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,056 INFO TICK 73 · rank 1/1 · net_worth 157,972.80 · realized +0.00 · unrealized -50.30
+2026-10-29 13:59:37,056 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+12.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,069 INFO TICK 74 · rank 1/1 · net_worth 157,972.40 · realized +0.00 · unrealized -51.22
+2026-10-29 13:59:37,069 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+12.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,082 INFO TICK 75 · rank 1/1 · net_worth 157,971.60 · realized +0.00 · unrealized -52.17
+2026-10-29 13:59:37,082 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+12.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,095 INFO TICK 76 · rank 1/1 · net_worth 157,970.00 · realized +0.00 · unrealized -53.75
+2026-10-29 13:59:37,095 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+13.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,108 INFO TICK 77 · rank 1/1 · net_worth 157,969.60 · realized +0.00 · unrealized -54.92
+2026-10-29 13:59:37,108 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+13.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,121 INFO TICK 78 · rank 1/1 · net_worth 157,968.40 · realized +0.00 · unrealized -56.29
+2026-10-29 13:59:37,121 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+13.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,134 INFO TICK 79 · rank 1/1 · net_worth 157,966.80 · realized +0.00 · unrealized -57.83
+2026-10-29 13:59:37,134 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+13.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,146 INFO TICK 80 · rank 1/1 · net_worth 157,966.00 · realized +0.00 · unrealized -58.89
+2026-10-29 13:59:37,146 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+13.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,159 INFO TICK 81 · rank 1/1 · net_worth 157,965.80 · realized +0.00 · unrealized -59.30
+2026-10-29 13:59:37,159 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+14.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,172 INFO TICK 82 · rank 1/1 · net_worth 157,964.80 · realized +0.00 · unrealized -60.80
+2026-10-29 13:59:37,172 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+14.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,184 INFO TICK 83 · rank 1/1 · net_worth 157,964.00 · realized +0.00 · unrealized -61.31
+2026-10-29 13:59:37,185 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+14.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,197 INFO TICK 84 · rank 1/1 · net_worth 157,965.20 · realized +0.00 · unrealized -60.65
+2026-10-29 13:59:37,197 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+14.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,210 INFO TICK 85 · rank 1/1 · net_worth 157,967.00 · realized +0.00 · unrealized -59.09
+2026-10-29 13:59:37,210 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+14.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,223 INFO TICK 86 · rank 1/1 · net_worth 157,967.60 · realized +0.00 · unrealized -58.60
+2026-10-29 13:59:37,223 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+15.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,235 INFO TICK 87 · rank 1/1 · net_worth 157,968.20 · realized +0.00 · unrealized -58.16
+2026-10-29 13:59:37,235 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+15.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,248 INFO TICK 88 · rank 1/1 · net_worth 157,968.80 · realized +0.00 · unrealized -57.74
+2026-10-29 13:59:37,248 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+15.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,261 INFO TICK 89 · rank 1/1 · net_worth 157,969.60 · realized +0.00 · unrealized -57.11
+2026-10-29 13:59:37,261 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+15.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,274 INFO TICK 90 · rank 1/1 · net_worth 157,970.40 · realized +0.00 · unrealized -56.43
+2026-10-29 13:59:37,274 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+15.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,286 INFO TICK 91 · rank 1/1 · net_worth 157,972.00 · realized +0.00 · unrealized -54.92
+2026-10-29 13:59:37,286 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+16.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,299 INFO TICK 92 · rank 1/1 · net_worth 157,974.00 · realized +0.00 · unrealized -53.32
+2026-10-29 13:59:37,299 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+16.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,311 INFO TICK 93 · rank 1/1 · net_worth 157,975.60 · realized +0.00 · unrealized -51.90
+2026-10-29 13:59:37,311 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+16.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,324 INFO TICK 94 · rank 1/1 · net_worth 157,977.60 · realized +0.00 · unrealized -50.33
+2026-10-29 13:59:37,324 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+16.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,336 INFO TICK 95 · rank 1/1 · net_worth 157,978.60 · realized +0.00 · unrealized -49.18
+2026-10-29 13:59:37,336 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+16.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,348 INFO TICK 96 · rank 1/1 · net_worth 157,980.40 · realized +0.00 · unrealized -47.73
+2026-10-29 13:59:37,348 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+17.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,361 INFO TICK 97 · rank 1/1 · net_worth 157,982.20 · realized +0.00 · unrealized -46.13
+2026-10-29 13:59:37,361 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+17.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,373 INFO TICK 98 · rank 1/1 · net_worth 157,984.00 · realized +0.00 · unrealized -44.43
+2026-10-29 13:59:37,373 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+17.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,385 INFO TICK 99 · rank 1/1 · net_worth 157,984.00 · realized +0.00 · unrealized -44.25
+2026-10-29 13:59:37,385 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+17.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,398 INFO TICK 100 · rank 1/1 · net_worth 157,981.80 · realized +0.00 · unrealized -47.00
+2026-10-29 13:59:37,398 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+17.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,411 INFO TICK 101 · rank 1/1 · net_worth 157,981.60 · realized +0.00 · unrealized -47.48
+2026-10-29 13:59:37,411 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+18.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,423 INFO TICK 102 · rank 1/1 · net_worth 157,983.00 · realized +0.00 · unrealized -46.46
+2026-10-29 13:59:37,423 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+18.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,436 INFO TICK 103 · rank 1/1 · net_worth 157,983.60 · realized +0.00 · unrealized -45.94
+2026-10-29 13:59:37,436 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+18.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,449 INFO TICK 104 · rank 1/1 · net_worth 157,983.20 · realized +0.00 · unrealized -46.16
+2026-10-29 13:59:37,449 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+18.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,461 INFO TICK 105 · rank 1/1 · net_worth 157,983.20 · realized +0.00 · unrealized -46.62
+2026-10-29 13:59:37,461 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+18.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,474 INFO TICK 106 · rank 1/1 · net_worth 157,983.80 · realized +0.00 · unrealized -46.09
+2026-10-29 13:59:37,474 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+19.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,487 INFO TICK 107 · rank 1/1 · net_worth 157,987.60 · realized +0.00 · unrealized -42.66
+2026-10-29 13:59:37,487 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+19.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,500 INFO TICK 108 · rank 1/1 · net_worth 157,990.20 · realized +0.00 · unrealized -40.40
+2026-10-29 13:59:37,500 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+19.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,513 INFO TICK 109 · rank 1/1 · net_worth 157,992.60 · realized +0.00 · unrealized -38.04
+2026-10-29 13:59:37,513 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+19.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,525 INFO TICK 110 · rank 1/1 · net_worth 157,996.40 · realized +0.00 · unrealized -34.56
+2026-10-29 13:59:37,525 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+19.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,538 INFO TICK 111 · rank 1/1 · net_worth 157,999.60 · realized +0.00 · unrealized -31.50
+2026-10-29 13:59:37,538 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+20.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,551 INFO TICK 112 · rank 1/1 · net_worth 158,001.60 · realized +0.00 · unrealized -29.51
+2026-10-29 13:59:37,551 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+20.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,564 INFO TICK 113 · rank 1/1 · net_worth 158,005.00 · realized +0.00 · unrealized -26.35
+2026-10-29 13:59:37,564 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+20.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,577 INFO TICK 114 · rank 1/1 · net_worth 158,008.60 · realized +0.00 · unrealized -23.03
+2026-10-29 13:59:37,577 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+20.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,589 INFO TICK 115 · rank 1/1 · net_worth 158,011.20 · realized +0.00 · unrealized -20.45
+2026-10-29 13:59:37,589 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+20.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,602 INFO TICK 116 · rank 1/1 · net_worth 158,013.80 · realized +0.00 · unrealized -18.19
+2026-10-29 13:59:37,602 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+21.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,615 INFO TICK 117 · rank 1/1 · net_worth 158,017.20 · realized +0.00 · unrealized -15.17
+2026-10-29 13:59:37,615 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+21.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,628 INFO TICK 118 · rank 1/1 · net_worth 158,019.00 · realized +0.00 · unrealized -13.23
+2026-10-29 13:59:37,628 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+21.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,641 INFO TICK 119 · rank 1/1 · net_worth 158,021.40 · realized +0.00 · unrealized -11.58
+2026-10-29 13:59:37,641 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+21.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,653 INFO TICK 120 · rank 1/1 · net_worth 158,023.40 · realized +0.00 · unrealized -9.39
+2026-10-29 13:59:37,654 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+21.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,666 INFO TICK 121 · rank 1/1 · net_worth 158,023.40 · realized +0.00 · unrealized -9.60
+2026-10-29 13:59:37,666 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+22.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,679 INFO TICK 122 · rank 1/1 · net_worth 158,022.00 · realized +0.00 · unrealized -11.02
+2026-10-29 13:59:37,679 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+22.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,692 INFO TICK 123 · rank 1/1 · net_worth 158,021.60 · realized +0.00 · unrealized -11.38
+2026-10-29 13:59:37,692 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+22.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,705 INFO TICK 124 · rank 1/1 · net_worth 158,021.40 · realized +0.00 · unrealized -12.21
+2026-10-29 13:59:37,705 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+22.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,718 INFO TICK 125 · rank 1/1 · net_worth 158,020.40 · realized +0.00 · unrealized -13.38
+2026-10-29 13:59:37,718 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+22.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,731 INFO TICK 126 · rank 1/1 · net_worth 158,021.00 · realized +0.00 · unrealized -13.15
+2026-10-29 13:59:37,731 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+23.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,744 INFO TICK 127 · rank 1/1 · net_worth 158,021.40 · realized +0.00 · unrealized -12.47
+2026-10-29 13:59:37,744 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+23.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,757 INFO TICK 128 · rank 1/1 · net_worth 158,021.80 · realized +0.00 · unrealized -12.57
+2026-10-29 13:59:37,757 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+23.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,770 INFO TICK 129 · rank 1/1 · net_worth 158,022.80 · realized +0.00 · unrealized -11.89
+2026-10-29 13:59:37,770 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+23.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,783 INFO TICK 130 · rank 1/1 · net_worth 158,022.40 · realized +0.00 · unrealized -12.45
+2026-10-29 13:59:37,783 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+23.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,796 INFO TICK 131 · rank 1/1 · net_worth 158,022.00 · realized +0.00 · unrealized -12.52
+2026-10-29 13:59:37,796 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+24.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,809 INFO TICK 132 · rank 1/1 · net_worth 158,023.20 · realized +0.00 · unrealized -11.80
+2026-10-29 13:59:37,809 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+24.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,822 INFO TICK 133 · rank 1/1 · net_worth 158,024.00 · realized +0.00 · unrealized -11.35
+2026-10-29 13:59:37,822 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+24.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,835 INFO TICK 134 · rank 1/1 · net_worth 158,025.00 · realized +0.00 · unrealized -10.63
+2026-10-29 13:59:37,835 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+24.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,848 INFO TICK 135 · rank 1/1 · net_worth 158,026.80 · realized +0.00 · unrealized -9.13
+2026-10-29 13:59:37,848 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+24.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,861 INFO TICK 136 · rank 1/1 · net_worth 158,028.60 · realized +0.00 · unrealized -7.50
+2026-10-29 13:59:37,861 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+25.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,874 INFO TICK 137 · rank 1/1 · net_worth 158,029.60 · realized +0.00 · unrealized -6.37
+2026-10-29 13:59:37,875 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+25.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,887 INFO TICK 138 · rank 1/1 · net_worth 158,029.60 · realized +0.00 · unrealized -6.74
+2026-10-29 13:59:37,887 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+25.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,900 INFO TICK 139 · rank 1/1 · net_worth 158,029.60 · realized +0.00 · unrealized -7.25
+2026-10-29 13:59:37,900 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+25.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,913 INFO TICK 140 · rank 1/1 · net_worth 158,028.20 · realized +0.00 · unrealized -8.86
+2026-10-29 13:59:37,913 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+25.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,926 INFO TICK 141 · rank 1/1 · net_worth 158,025.40 · realized +0.00 · unrealized -11.81
+2026-10-29 13:59:37,926 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+26.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,938 INFO TICK 142 · rank 1/1 · net_worth 158,020.40 · realized +0.00 · unrealized -16.58
+2026-10-29 13:59:37,938 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+26.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,951 INFO TICK 143 · rank 1/1 · net_worth 158,016.00 · realized +0.00 · unrealized -21.47
+2026-10-29 13:59:37,951 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+26.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,964 INFO TICK 144 · rank 1/1 · net_worth 158,013.80 · realized +0.00 · unrealized -24.01
+2026-10-29 13:59:37,964 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+26.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,977 INFO TICK 145 · rank 1/1 · net_worth 158,012.80 · realized +0.00 · unrealized -25.00
+2026-10-29 13:59:37,977 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+26.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:37,989 INFO TICK 146 · rank 1/1 · net_worth 158,010.80 · realized +0.00 · unrealized -26.88
+2026-10-29 13:59:37,989 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+27.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,002 INFO TICK 147 · rank 1/1 · net_worth 158,008.00 · realized +0.00 · unrealized -30.13
+2026-10-29 13:59:38,002 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+27.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,015 INFO TICK 148 · rank 1/1 · net_worth 158,004.00 · realized +0.00 · unrealized -34.12
+2026-10-29 13:59:38,015 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+27.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,028 INFO TICK 149 · rank 1/1 · net_worth 158,003.20 · realized +0.00 · unrealized -35.24
+2026-10-29 13:59:38,028 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+27.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,041 INFO TICK 150 · rank 1/1 · net_worth 158,001.60 · realized +0.00 · unrealized -36.97
+2026-10-29 13:59:38,041 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+27.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,054 INFO TICK 151 · rank 1/1 · net_worth 158,000.00 · realized +0.00 · unrealized -38.88
+2026-10-29 13:59:38,054 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+28.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,067 INFO TICK 152 · rank 1/1 · net_worth 157,997.40 · realized +0.00 · unrealized -41.72
+2026-10-29 13:59:38,067 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+28.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,080 INFO TICK 153 · rank 1/1 · net_worth 157,994.20 · realized +0.00 · unrealized -45.42
+2026-10-29 13:59:38,080 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+28.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,092 INFO TICK 154 · rank 1/1 · net_worth 157,990.00 · realized +0.00 · unrealized -50.12
+2026-10-29 13:59:38,092 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+28.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,106 INFO TICK 155 · rank 1/1 · net_worth 157,985.20 · realized +0.00 · unrealized -54.53
+2026-10-29 13:59:38,106 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+28.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,119 INFO TICK 156 · rank 1/1 · net_worth 157,982.80 · realized +0.00 · unrealized -57.16
+2026-10-29 13:59:38,119 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+29.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,132 INFO TICK 157 · rank 1/1 · net_worth 157,982.00 · realized +0.00 · unrealized -58.25
+2026-10-29 13:59:38,132 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+29.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,145 INFO TICK 158 · rank 1/1 · net_worth 157,981.40 · realized +0.00 · unrealized -58.90
+2026-10-29 13:59:38,145 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+29.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,158 INFO TICK 159 · rank 1/1 · net_worth 157,981.60 · realized +0.00 · unrealized -59.02
+2026-10-29 13:59:38,158 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+29.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,171 INFO TICK 160 · rank 1/1 · net_worth 157,983.60 · realized +0.00 · unrealized -57.35
+2026-10-29 13:59:38,171 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+29.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,183 INFO TICK 161 · rank 1/1 · net_worth 157,985.40 · realized +0.00 · unrealized -55.61
+2026-10-29 13:59:38,184 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+30.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,196 INFO TICK 162 · rank 1/1 · net_worth 157,986.00 · realized +0.00 · unrealized -55.49
+2026-10-29 13:59:38,196 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+30.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,209 INFO TICK 163 · rank 1/1 · net_worth 157,986.60 · realized +0.00 · unrealized -54.71
+2026-10-29 13:59:38,209 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+30.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,222 INFO TICK 164 · rank 1/1 · net_worth 157,987.40 · realized +0.00 · unrealized -54.42
+2026-10-29 13:59:38,222 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+30.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,235 INFO TICK 165 · rank 1/1 · net_worth 157,987.60 · realized +0.00 · unrealized -54.42
+2026-10-29 13:59:38,235 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+30.8000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,247 INFO TICK 166 · rank 1/1 · net_worth 157,989.60 · realized +0.00 · unrealized -52.62
+2026-10-29 13:59:38,248 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+31.0000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,260 INFO TICK 167 · rank 1/1 · net_worth 157,992.00 · realized +0.00 · unrealized -50.27
+2026-10-29 13:59:38,260 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+31.2000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,273 INFO TICK 168 · rank 1/1 · net_worth 157,993.80 · realized +0.00 · unrealized -48.61
+2026-10-29 13:59:38,273 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+31.4000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,286 INFO TICK 169 · rank 1/1 · net_worth 157,995.40 · realized +0.00 · unrealized -47.37
+2026-10-29 13:59:38,286 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+31.6000 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,298 INFO TICK 170 · rank 1/1 · net_worth 157,995.81 · realized +0.00 · unrealized -46.78
+2026-10-29 13:59:38,298 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+31.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,311 INFO TICK 171 · rank 1/1 · net_worth 157,995.81 · realized +0.00 · unrealized -47.24
+2026-10-29 13:59:38,311 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+32.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,324 INFO TICK 172 · rank 1/1 · net_worth 157,995.21 · realized +0.00 · unrealized -47.65
+2026-10-29 13:59:38,324 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+32.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,336 INFO TICK 173 · rank 1/1 · net_worth 157,995.81 · realized +0.00 · unrealized -47.70
+2026-10-29 13:59:38,336 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+32.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,349 INFO TICK 174 · rank 1/1 · net_worth 157,994.21 · realized +0.00 · unrealized -49.38
+2026-10-29 13:59:38,349 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+32.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,362 INFO TICK 175 · rank 1/1 · net_worth 157,993.21 · realized +0.00 · unrealized -50.32
+2026-10-29 13:59:38,362 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+32.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,374 INFO TICK 176 · rank 1/1 · net_worth 157,993.61 · realized +0.00 · unrealized -50.36
+2026-10-29 13:59:38,375 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+33.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,387 INFO TICK 177 · rank 1/1 · net_worth 157,994.21 · realized +0.00 · unrealized -50.20
+2026-10-29 13:59:38,387 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+33.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,400 INFO TICK 178 · rank 1/1 · net_worth 157,994.01 · realized +0.00 · unrealized -50.55
+2026-10-29 13:59:38,400 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+33.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,413 INFO TICK 179 · rank 1/1 · net_worth 157,993.21 · realized +0.00 · unrealized -51.46
+2026-10-29 13:59:38,413 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+33.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,426 INFO TICK 180 · rank 1/1 · net_worth 157,992.01 · realized +0.00 · unrealized -53.02
+2026-10-29 13:59:38,426 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+33.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,439 INFO TICK 181 · rank 1/1 · net_worth 157,990.41 · realized +0.00 · unrealized -54.64
+2026-10-29 13:59:38,439 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+34.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,452 INFO TICK 182 · rank 1/1 · net_worth 157,988.61 · realized +0.00 · unrealized -56.69
+2026-10-29 13:59:38,452 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+34.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,464 INFO TICK 183 · rank 1/1 · net_worth 157,986.81 · realized +0.00 · unrealized -58.66
+2026-10-29 13:59:38,464 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+34.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,477 INFO TICK 184 · rank 1/1 · net_worth 157,986.81 · realized +0.00 · unrealized -58.78
+2026-10-29 13:59:38,477 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+34.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,490 INFO TICK 185 · rank 1/1 · net_worth 157,988.81 · realized +0.00 · unrealized -57.26
+2026-10-29 13:59:38,490 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+34.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,503 INFO TICK 186 · rank 1/1 · net_worth 157,988.61 · realized +0.00 · unrealized -57.46
+2026-10-29 13:59:38,503 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+35.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,516 INFO TICK 187 · rank 1/1 · net_worth 157,987.81 · realized +0.00 · unrealized -58.35
+2026-10-29 13:59:38,517 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+35.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,529 INFO TICK 188 · rank 1/1 · net_worth 157,986.41 · realized +0.00 · unrealized -60.03
+2026-10-29 13:59:38,529 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+35.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,542 INFO TICK 189 · rank 1/1 · net_worth 157,983.61 · realized +0.00 · unrealized -62.84
+2026-10-29 13:59:38,542 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+35.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,555 INFO TICK 190 · rank 1/1 · net_worth 157,980.21 · realized +0.00 · unrealized -66.36
+2026-10-29 13:59:38,555 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+35.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,568 INFO TICK 191 · rank 1/1 · net_worth 157,979.41 · realized +0.00 · unrealized -67.58
+2026-10-29 13:59:38,568 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+36.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,580 INFO Session event: CALENDAR — Upcoming: earnings NFLX @ t300
+2026-10-29 13:59:38,582 INFO TICK 192 · rank 1/1 · net_worth 157,979.01 · realized +0.00 · unrealized -67.91
+2026-10-29 13:59:38,582 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+36.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,595 INFO TICK 193 · rank 1/1 · net_worth 157,980.01 · realized +0.00 · unrealized -67.08
+2026-10-29 13:59:38,595 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+36.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,609 INFO TICK 194 · rank 1/1 · net_worth 157,980.81 · realized +0.00 · unrealized -67.02
+2026-10-29 13:59:38,609 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+36.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,622 INFO TICK 195 · rank 1/1 · net_worth 157,981.21 · realized +0.00 · unrealized -66.93
+2026-10-29 13:59:38,622 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+36.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,635 INFO TICK 196 · rank 1/1 · net_worth 157,981.41 · realized +0.00 · unrealized -66.94
+2026-10-29 13:59:38,635 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+37.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,648 INFO TICK 197 · rank 1/1 · net_worth 157,980.61 · realized +0.00 · unrealized -67.29
+2026-10-29 13:59:38,648 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+37.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,661 INFO TICK 198 · rank 1/1 · net_worth 157,980.61 · realized +0.00 · unrealized -67.69
+2026-10-29 13:59:38,661 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+37.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,674 INFO TICK 199 · rank 1/1 · net_worth 157,979.61 · realized +0.00 · unrealized -68.88
+2026-10-29 13:59:38,674 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+37.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,687 INFO TICK 200 · rank 1/1 · net_worth 157,979.01 · realized +0.00 · unrealized -69.48
+2026-10-29 13:59:38,687 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+37.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,700 INFO TICK 201 · rank 1/1 · net_worth 157,978.61 · realized +0.00 · unrealized -70.47
+2026-10-29 13:59:38,700 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+38.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,713 INFO TICK 202 · rank 1/1 · net_worth 157,976.81 · realized +0.00 · unrealized -72.33
+2026-10-29 13:59:38,713 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+38.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,725 INFO TICK 203 · rank 1/1 · net_worth 157,976.01 · realized +0.00 · unrealized -73.70
+2026-10-29 13:59:38,726 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+38.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,738 INFO TICK 204 · rank 1/1 · net_worth 157,975.61 · realized +0.00 · unrealized -74.09
+2026-10-29 13:59:38,739 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+38.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,751 INFO TICK 205 · rank 1/1 · net_worth 157,976.61 · realized +0.00 · unrealized -73.40
+2026-10-29 13:59:38,752 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+38.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,764 INFO TICK 206 · rank 1/1 · net_worth 157,976.61 · realized +0.00 · unrealized -73.29
+2026-10-29 13:59:38,764 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+39.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,777 INFO TICK 207 · rank 1/1 · net_worth 157,977.61 · realized +0.00 · unrealized -72.47
+2026-10-29 13:59:38,777 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+39.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,790 INFO TICK 208 · rank 1/1 · net_worth 157,977.61 · realized +0.00 · unrealized -72.68
+2026-10-29 13:59:38,790 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+39.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,804 INFO TICK 209 · rank 1/1 · net_worth 157,976.61 · realized +0.00 · unrealized -74.18
+2026-10-29 13:59:38,804 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+39.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,817 INFO TICK 210 · rank 1/1 · net_worth 157,975.21 · realized +0.00 · unrealized -75.37
+2026-10-29 13:59:38,817 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+39.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,830 INFO TICK 211 · rank 1/1 · net_worth 157,975.01 · realized +0.00 · unrealized -76.19
+2026-10-29 13:59:38,830 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+40.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,844 INFO TICK 212 · rank 1/1 · net_worth 157,974.81 · realized +0.00 · unrealized -76.35
+2026-10-29 13:59:38,844 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+40.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,857 INFO TICK 213 · rank 1/1 · net_worth 157,975.81 · realized +0.00 · unrealized -75.73
+2026-10-29 13:59:38,857 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+40.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,870 INFO TICK 214 · rank 1/1 · net_worth 157,978.01 · realized +0.00 · unrealized -73.62
+2026-10-29 13:59:38,870 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+40.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,883 INFO TICK 215 · rank 1/1 · net_worth 157,981.21 · realized +0.00 · unrealized -70.60
+2026-10-29 13:59:38,883 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+40.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,896 INFO TICK 216 · rank 1/1 · net_worth 157,983.41 · realized +0.00 · unrealized -68.45
+2026-10-29 13:59:38,896 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+41.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,909 INFO TICK 217 · rank 1/1 · net_worth 157,986.61 · realized +0.00 · unrealized -65.56
+2026-10-29 13:59:38,909 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+41.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,922 INFO TICK 218 · rank 1/1 · net_worth 157,988.41 · realized +0.00 · unrealized -64.21
+2026-10-29 13:59:38,922 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+41.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,935 INFO TICK 219 · rank 1/1 · net_worth 157,989.61 · realized +0.00 · unrealized -63.16
+2026-10-29 13:59:38,935 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+41.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,948 INFO TICK 220 · rank 1/1 · net_worth 157,989.61 · realized +0.00 · unrealized -63.20
+2026-10-29 13:59:38,948 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+41.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,961 INFO TICK 221 · rank 1/1 · net_worth 157,989.01 · realized +0.00 · unrealized -64.02
+2026-10-29 13:59:38,961 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+42.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,975 INFO TICK 222 · rank 1/1 · net_worth 157,987.81 · realized +0.00 · unrealized -65.58
+2026-10-29 13:59:38,975 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+42.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:38,988 INFO TICK 223 · rank 1/1 · net_worth 157,986.61 · realized +0.00 · unrealized -66.61
+2026-10-29 13:59:38,988 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+42.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,001 INFO TICK 224 · rank 1/1 · net_worth 157,985.81 · realized +0.00 · unrealized -68.05
+2026-10-29 13:59:39,001 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+42.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,014 INFO TICK 225 · rank 1/1 · net_worth 157,984.61 · realized +0.00 · unrealized -69.54
+2026-10-29 13:59:39,014 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+42.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,027 INFO TICK 226 · rank 1/1 · net_worth 157,984.01 · realized +0.00 · unrealized -69.94
+2026-10-29 13:59:39,027 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+43.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,040 INFO TICK 227 · rank 1/1 · net_worth 157,985.41 · realized +0.00 · unrealized -68.99
+2026-10-29 13:59:39,040 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+43.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,053 INFO TICK 228 · rank 1/1 · net_worth 157,988.01 · realized +0.00 · unrealized -66.63
+2026-10-29 13:59:39,053 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+43.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,067 INFO TICK 229 · rank 1/1 · net_worth 157,989.21 · realized +0.00 · unrealized -65.15
+2026-10-29 13:59:39,067 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+43.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,080 INFO TICK 230 · rank 1/1 · net_worth 157,990.41 · realized +0.00 · unrealized -64.23
+2026-10-29 13:59:39,080 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+43.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,093 INFO TICK 231 · rank 1/1 · net_worth 157,990.61 · realized +0.00 · unrealized -64.31
+2026-10-29 13:59:39,093 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+44.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,106 INFO TICK 232 · rank 1/1 · net_worth 157,990.81 · realized +0.00 · unrealized -64.45
+2026-10-29 13:59:39,106 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+44.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,119 INFO TICK 233 · rank 1/1 · net_worth 157,991.21 · realized +0.00 · unrealized -64.16
+2026-10-29 13:59:39,119 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+44.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,132 INFO TICK 234 · rank 1/1 · net_worth 157,993.21 · realized +0.00 · unrealized -62.54
+2026-10-29 13:59:39,132 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+44.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,145 INFO TICK 235 · rank 1/1 · net_worth 157,993.41 · realized +0.00 · unrealized -62.19
+2026-10-29 13:59:39,145 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+44.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,158 INFO TICK 236 · rank 1/1 · net_worth 157,993.01 · realized +0.00 · unrealized -62.96
+2026-10-29 13:59:39,158 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+45.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,171 INFO TICK 237 · rank 1/1 · net_worth 157,990.61 · realized +0.00 · unrealized -65.18
+2026-10-29 13:59:39,171 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+45.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,185 INFO TICK 238 · rank 1/1 · net_worth 157,987.41 · realized +0.00 · unrealized -69.16
+2026-10-29 13:59:39,185 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+45.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,198 INFO TICK 239 · rank 1/1 · net_worth 157,985.01 · realized +0.00 · unrealized -71.60
+2026-10-29 13:59:39,198 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+45.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,211 INFO TICK 240 · rank 1/1 · net_worth 157,982.81 · realized +0.00 · unrealized -73.96
+2026-10-29 13:59:39,211 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+45.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,224 INFO TICK 241 · rank 1/1 · net_worth 157,981.01 · realized +0.00 · unrealized -76.00
+2026-10-29 13:59:39,224 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+46.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,237 INFO TICK 242 · rank 1/1 · net_worth 157,979.81 · realized +0.00 · unrealized -77.36
+2026-10-29 13:59:39,237 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+46.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,250 INFO TICK 243 · rank 1/1 · net_worth 157,977.21 · realized +0.00 · unrealized -80.15
+2026-10-29 13:59:39,250 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+46.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,263 INFO TICK 244 · rank 1/1 · net_worth 157,975.41 · realized +0.00 · unrealized -82.14
+2026-10-29 13:59:39,263 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+46.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,276 INFO TICK 245 · rank 1/1 · net_worth 157,972.81 · realized +0.00 · unrealized -84.90
+2026-10-29 13:59:39,276 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+46.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,289 INFO TICK 246 · rank 1/1 · net_worth 157,972.01 · realized +0.00 · unrealized -86.09
+2026-10-29 13:59:39,289 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+47.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,302 INFO TICK 247 · rank 1/1 · net_worth 157,971.01 · realized +0.00 · unrealized -87.14
+2026-10-29 13:59:39,302 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+47.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,315 INFO TICK 248 · rank 1/1 · net_worth 157,970.61 · realized +0.00 · unrealized -87.83
+2026-10-29 13:59:39,315 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+47.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,328 INFO TICK 249 · rank 1/1 · net_worth 157,971.41 · realized +0.00 · unrealized -87.23
+2026-10-29 13:59:39,328 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+47.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,341 INFO TICK 250 · rank 1/1 · net_worth 157,972.81 · realized +0.00 · unrealized -85.80
+2026-10-29 13:59:39,341 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+47.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,354 INFO TICK 251 · rank 1/1 · net_worth 157,972.21 · realized +0.00 · unrealized -86.47
+2026-10-29 13:59:39,354 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+48.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,367 INFO TICK 252 · rank 1/1 · net_worth 157,973.21 · realized +0.00 · unrealized -86.30
+2026-10-29 13:59:39,367 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+48.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,380 INFO TICK 253 · rank 1/1 · net_worth 157,974.61 · realized +0.00 · unrealized -85.11
+2026-10-29 13:59:39,380 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+48.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,394 INFO TICK 254 · rank 1/1 · net_worth 157,976.61 · realized +0.00 · unrealized -83.20
+2026-10-29 13:59:39,394 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+48.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,407 INFO TICK 255 · rank 1/1 · net_worth 157,977.41 · realized +0.00 · unrealized -82.57
+2026-10-29 13:59:39,407 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+48.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,420 INFO TICK 256 · rank 1/1 · net_worth 157,979.41 · realized +0.00 · unrealized -80.77
+2026-10-29 13:59:39,420 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+49.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,433 INFO TICK 257 · rank 1/1 · net_worth 157,981.01 · realized +0.00 · unrealized -79.43
+2026-10-29 13:59:39,433 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+49.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,446 INFO TICK 258 · rank 1/1 · net_worth 157,982.21 · realized +0.00 · unrealized -78.45
+2026-10-29 13:59:39,447 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+49.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,460 INFO TICK 259 · rank 1/1 · net_worth 157,983.81 · realized +0.00 · unrealized -77.00
+2026-10-29 13:59:39,460 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+49.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,473 INFO TICK 260 · rank 1/1 · net_worth 157,983.61 · realized +0.00 · unrealized -77.33
+2026-10-29 13:59:39,473 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+49.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,486 INFO TICK 261 · rank 1/1 · net_worth 157,984.21 · realized +0.00 · unrealized -76.74
+2026-10-29 13:59:39,486 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+50.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,499 INFO TICK 262 · rank 1/1 · net_worth 157,986.01 · realized +0.00 · unrealized -74.96
+2026-10-29 13:59:39,499 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+50.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,513 INFO TICK 263 · rank 1/1 · net_worth 157,988.81 · realized +0.00 · unrealized -72.69
+2026-10-29 13:59:39,513 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+50.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,526 INFO TICK 264 · rank 1/1 · net_worth 157,993.41 · realized +0.00 · unrealized -68.42
+2026-10-29 13:59:39,526 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+50.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,540 INFO TICK 265 · rank 1/1 · net_worth 157,997.01 · realized +0.00 · unrealized -64.56
+2026-10-29 13:59:39,540 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+50.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,553 INFO TICK 266 · rank 1/1 · net_worth 158,000.41 · realized +0.00 · unrealized -61.80
+2026-10-29 13:59:39,553 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+51.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,566 INFO TICK 267 · rank 1/1 · net_worth 158,000.21 · realized +0.00 · unrealized -61.96
+2026-10-29 13:59:39,566 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+51.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,580 INFO TICK 268 · rank 1/1 · net_worth 158,000.41 · realized +0.00 · unrealized -62.40
+2026-10-29 13:59:39,580 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+51.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,593 INFO TICK 269 · rank 1/1 · net_worth 157,999.61 · realized +0.00 · unrealized -63.03
+2026-10-29 13:59:39,593 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+51.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,606 INFO TICK 270 · rank 1/1 · net_worth 157,999.41 · realized +0.00 · unrealized -63.35
+2026-10-29 13:59:39,606 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+51.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,620 INFO TICK 271 · rank 1/1 · net_worth 158,000.01 · realized +0.00 · unrealized -63.20
+2026-10-29 13:59:39,620 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+52.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,633 INFO TICK 272 · rank 1/1 · net_worth 158,000.21 · realized +0.00 · unrealized -63.18
+2026-10-29 13:59:39,633 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+52.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,646 INFO TICK 273 · rank 1/1 · net_worth 158,000.81 · realized +0.00 · unrealized -62.77
+2026-10-29 13:59:39,646 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+52.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,659 INFO TICK 274 · rank 1/1 · net_worth 157,999.41 · realized +0.00 · unrealized -64.17
+2026-10-29 13:59:39,659 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+52.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,673 INFO TICK 275 · rank 1/1 · net_worth 157,997.81 · realized +0.00 · unrealized -65.73
+2026-10-29 13:59:39,673 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+52.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,686 INFO TICK 276 · rank 1/1 · net_worth 157,998.41 · realized +0.00 · unrealized -66.01
+2026-10-29 13:59:39,686 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+53.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,699 INFO TICK 277 · rank 1/1 · net_worth 157,997.41 · realized +0.00 · unrealized -66.67
+2026-10-29 13:59:39,699 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+53.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,713 INFO TICK 278 · rank 1/1 · net_worth 157,995.01 · realized +0.00 · unrealized -69.56
+2026-10-29 13:59:39,713 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+53.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,726 INFO TICK 279 · rank 1/1 · net_worth 157,992.41 · realized +0.00 · unrealized -72.47
+2026-10-29 13:59:39,726 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+53.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,740 INFO TICK 280 · rank 1/1 · net_worth 157,989.41 · realized +0.00 · unrealized -75.20
+2026-10-29 13:59:39,740 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+53.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,753 INFO TICK 281 · rank 1/1 · net_worth 157,988.21 · realized +0.00 · unrealized -76.74
+2026-10-29 13:59:39,753 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+54.0100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,767 INFO TICK 282 · rank 1/1 · net_worth 157,986.41 · realized +0.00 · unrealized -78.82
+2026-10-29 13:59:39,767 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+54.2100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,782 INFO TICK 283 · rank 1/1 · net_worth 157,985.01 · realized +0.00 · unrealized -80.21
+2026-10-29 13:59:39,782 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+54.4100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,795 INFO TICK 284 · rank 1/1 · net_worth 157,984.21 · realized +0.00 · unrealized -81.67
+2026-10-29 13:59:39,795 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+54.6100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,810 INFO TICK 285 · rank 1/1 · net_worth 157,983.01 · realized +0.00 · unrealized -82.91
+2026-10-29 13:59:39,810 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+54.8100 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,823 INFO TICK 286 · rank 1/1 · net_worth 157,981.42 · realized +0.00 · unrealized -84.58
+2026-10-29 13:59:39,823 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+55.0200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,836 INFO TICK 287 · rank 1/1 · net_worth 157,978.62 · realized +0.00 · unrealized -87.27
+2026-10-29 13:59:39,836 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+55.2200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,850 INFO TICK 288 · rank 1/1 · net_worth 157,978.02 · realized +0.00 · unrealized -88.40
+2026-10-29 13:59:39,850 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+55.4200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,863 INFO TICK 289 · rank 1/1 · net_worth 157,977.62 · realized +0.00 · unrealized -88.97
+2026-10-29 13:59:39,863 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+55.6200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,876 INFO TICK 290 · rank 1/1 · net_worth 157,978.22 · realized +0.00 · unrealized -88.54
+2026-10-29 13:59:39,877 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+55.8200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,890 INFO TICK 291 · rank 1/1 · net_worth 157,979.62 · realized +0.00 · unrealized -87.35
+2026-10-29 13:59:39,890 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+56.0200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,903 INFO TICK 292 · rank 1/1 · net_worth 157,981.82 · realized +0.00 · unrealized -85.68
+2026-10-29 13:59:39,903 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+56.2200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,917 INFO TICK 293 · rank 1/1 · net_worth 157,985.02 · realized +0.00 · unrealized -82.38
+2026-10-29 13:59:39,917 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+56.4200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,931 INFO TICK 294 · rank 1/1 · net_worth 157,988.02 · realized +0.00 · unrealized -80.01
+2026-10-29 13:59:39,931 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+56.6200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,944 INFO TICK 295 · rank 1/1 · net_worth 157,989.82 · realized +0.00 · unrealized -78.20
+2026-10-29 13:59:39,944 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+56.8200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,957 INFO TICK 296 · rank 1/1 · net_worth 157,993.42 · realized +0.00 · unrealized -74.63
+2026-10-29 13:59:39,958 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+57.0200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,971 INFO TICK 297 · rank 1/1 · net_worth 157,995.82 · realized +0.00 · unrealized -72.27
+2026-10-29 13:59:39,971 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+57.2200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,984 INFO TICK 298 · rank 1/1 · net_worth 157,998.82 · realized +0.00 · unrealized -69.51
+2026-10-29 13:59:39,984 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+57.4200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:39,998 INFO TICK 299 · rank 1/1 · net_worth 158,001.42 · realized +0.00 · unrealized -67.15
+2026-10-29 13:59:39,998 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+57.6200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,011 INFO TICK 300 · rank 1/1 · net_worth 158,001.82 · realized +0.00 · unrealized -66.95
+2026-10-29 13:59:40,011 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+57.8200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,024 INFO TICK 301 · rank 1/1 · net_worth 158,002.42 · realized +0.00 · unrealized -66.83
+2026-10-29 13:59:40,024 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+58.0200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,038 INFO TICK 302 · rank 1/1 · net_worth 158,003.02 · realized +0.00 · unrealized -66.39
+2026-10-29 13:59:40,038 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+58.2200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,051 INFO TICK 303 · rank 1/1 · net_worth 158,003.82 · realized +0.00 · unrealized -65.96
+2026-10-29 13:59:40,051 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+58.4200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,065 INFO TICK 304 · rank 1/1 · net_worth 158,003.42 · realized +0.00 · unrealized -66.20
+2026-10-29 13:59:40,065 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+58.6200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,078 INFO TICK 305 · rank 1/1 · net_worth 158,002.82 · realized +0.00 · unrealized -66.89
+2026-10-29 13:59:40,078 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+58.8200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,092 INFO TICK 306 · rank 1/1 · net_worth 158,002.02 · realized +0.00 · unrealized -67.81
+2026-10-29 13:59:40,092 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+59.0200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,105 INFO TICK 307 · rank 1/1 · net_worth 158,001.02 · realized +0.00 · unrealized -69.12
+2026-10-29 13:59:40,105 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+59.2200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,119 INFO TICK 308 · rank 1/1 · net_worth 158,000.02 · realized +0.00 · unrealized -70.40
+2026-10-29 13:59:40,119 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+59.4200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,134 INFO TICK 309 · rank 1/1 · net_worth 157,998.02 · realized +0.00 · unrealized -72.81
+2026-10-29 13:59:40,134 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+59.6200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,147 INFO TICK 310 · rank 1/1 · net_worth 157,997.22 · realized +0.00 · unrealized -73.72
+2026-10-29 13:59:40,147 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+59.8200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,161 INFO TICK 311 · rank 1/1 · net_worth 157,995.62 · realized +0.00 · unrealized -75.55
+2026-10-29 13:59:40,161 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+60.0200 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,171 INFO CALENDAR earnings NFLX -9.03% over 15 ticks
+2026-10-29 13:59:40,173 INFO Session event: CALENDAR_EVENT — Earnings: NFLX moving -9.0%
+2026-10-29 13:59:40,174 INFO Order sent: sell 20 NFLX @ 685.54 (IOC)
+2026-10-29 13:59:40,175 INFO TRADE 8210d322  NFLX     20 @   711.9300  buyer=rehearsal_mm        seller=6_rings_trader_4    fee=14.2386
+2026-10-29 13:59:40,175 INFO ACK 58350b96 sell 20 NFLX @ 685.54
+2026-10-29 13:59:40,175 INFO FILL sell 20 NFLX @ 711.93 (fee 21.36) → NFLX flat · cash 114,277.26 · realized -161.40 · unrealized -33.26 · fees 21.36 · non-trade cash incl. inferred residuals +60.02
+2026-10-29 13:59:40,177 INFO TICK 312 · rank 1/1 · net_worth 157,860.26 · realized -161.40 · unrealized -35.45
+2026-10-29 13:59:40,177 INFO INFERRED_CASH_ADJUSTMENT delta=+0.1979 cumulative_this_run=+60.2179 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,191 INFO TICK 313 · rank 1/1 · net_worth 157,859.49 · realized -161.40 · unrealized -36.48
+2026-10-29 13:59:40,191 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+60.4479 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,204 INFO TICK 314 · rank 1/1 · net_worth 157,858.52 · realized -161.40 · unrealized -37.43
+2026-10-29 13:59:40,204 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+60.6779 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,218 INFO TICK 315 · rank 1/1 · net_worth 157,859.15 · realized -161.40 · unrealized -37.58
+2026-10-29 13:59:40,218 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+60.9079 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,231 INFO TICK 316 · rank 1/1 · net_worth 157,857.77 · realized -161.40 · unrealized -38.53
+2026-10-29 13:59:40,231 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2200 cumulative_this_run=+61.1279 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,243 INFO TICK 317 · rank 1/1 · net_worth 157,857.20 · realized -161.40 · unrealized -39.48
+2026-10-29 13:59:40,243 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+61.3579 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,253 WARNING HALT NFLX — NFLX velocity halt: 5.7% move in 60s (threshold 5.0%) (halt #1)
+2026-10-29 13:59:40,254 INFO Session event: TRADING_HALT — Trading halted on NFLX: NFLX velocity halt: 5.7% move in 60s (threshold 5.0%)
+2026-10-29 13:59:40,255 WARNING TRADING_HALT NFLX (NFLX velocity halt: 5.7% move in 60s (threshold 5.0%)) — holding orders on it
+2026-10-29 13:59:40,256 WARNING HALT NFLX — rehearsal circuit breaker (halt #2)
+2026-10-29 13:59:40,256 INFO TICK 318 · rank 1/1 · net_worth 157,858.03 · realized -161.40 · unrealized -39.19
+2026-10-29 13:59:40,256 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+61.5879 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,256 INFO Session event: TRADING_HALT — Trading halted on NFLX: rehearsal circuit breaker
+2026-10-29 13:59:40,257 WARNING TRADING_HALT NFLX (rehearsal circuit breaker) — holding orders on it
+2026-10-29 13:59:40,269 INFO TICK 319 · rank 1/1 · net_worth 157,858.26 · realized -161.40 · unrealized -39.16
+2026-10-29 13:59:40,269 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+61.8179 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,279 INFO SSR ON  NFLX (down 6.3% from open)
+2026-10-29 13:59:40,280 INFO Session event: SSR_ON — NFLX is now under the short-sale rule — shorts must add liquidity above the bid
+2026-10-29 13:59:40,282 INFO TICK 320 · rank 1/1 · net_worth 157,858.29 · realized -161.40 · unrealized -38.95
+2026-10-29 13:59:40,282 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+62.0479 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,295 INFO TICK 321 · rank 1/1 · net_worth 157,856.92 · realized -161.40 · unrealized -40.63
+2026-10-29 13:59:40,295 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+62.2779 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,307 INFO TICK 322 · rank 1/1 · net_worth 157,855.75 · realized -161.40 · unrealized -42.24
+2026-10-29 13:59:40,307 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+62.5079 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,320 INFO TICK 323 · rank 1/1 · net_worth 157,855.37 · realized -161.40 · unrealized -42.99
+2026-10-29 13:59:40,320 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2200 cumulative_this_run=+62.7279 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,332 INFO TICK 324 · rank 1/1 · net_worth 157,854.20 · realized -161.40 · unrealized -44.07
+2026-10-29 13:59:40,332 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+62.9579 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,345 INFO TICK 325 · rank 1/1 · net_worth 157,853.03 · realized -161.40 · unrealized -45.70
+2026-10-29 13:59:40,345 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+63.1879 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,358 INFO TICK 326 · rank 1/1 · net_worth 157,852.26 · realized -161.40 · unrealized -46.34
+2026-10-29 13:59:40,358 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+63.4179 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,370 INFO TICK 327 · rank 1/1 · net_worth 157,852.09 · realized -161.40 · unrealized -46.72
+2026-10-29 13:59:40,370 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+63.6479 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,383 INFO TICK 328 · rank 1/1 · net_worth 157,851.52 · realized -161.40 · unrealized -47.43
+2026-10-29 13:59:40,383 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+63.8779 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,396 INFO TICK 329 · rank 1/1 · net_worth 157,851.75 · realized -161.40 · unrealized -47.61
+2026-10-29 13:59:40,396 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+64.1079 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,409 INFO TICK 330 · rank 1/1 · net_worth 157,852.17 · realized -161.40 · unrealized -47.75
+2026-10-29 13:59:40,409 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2200 cumulative_this_run=+64.3279 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,422 INFO TICK 331 · rank 1/1 · net_worth 157,851.60 · realized -161.40 · unrealized -48.32
+2026-10-29 13:59:40,422 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+64.5579 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,434 INFO TICK 332 · rank 1/1 · net_worth 157,850.23 · realized -161.40 · unrealized -50.29
+2026-10-29 13:59:40,434 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+64.7879 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,447 INFO TICK 333 · rank 1/1 · net_worth 157,848.06 · realized -161.40 · unrealized -52.41
+2026-10-29 13:59:40,447 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+65.0179 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,460 INFO TICK 334 · rank 1/1 · net_worth 157,845.69 · realized -161.40 · unrealized -55.03
+2026-10-29 13:59:40,460 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+65.2479 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,473 INFO TICK 335 · rank 1/1 · net_worth 157,842.32 · realized -161.40 · unrealized -58.61
+2026-10-29 13:59:40,473 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+65.4779 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,486 INFO TICK 336 · rank 1/1 · net_worth 157,839.15 · realized -161.40 · unrealized -61.76
+2026-10-29 13:59:40,486 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+65.7079 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,499 INFO TICK 337 · rank 1/1 · net_worth 157,835.77 · realized -161.40 · unrealized -65.56
+2026-10-29 13:59:40,499 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2200 cumulative_this_run=+65.9279 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,512 INFO TICK 338 · rank 1/1 · net_worth 157,834.00 · realized -161.40 · unrealized -67.55
+2026-10-29 13:59:40,512 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+66.1579 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,525 INFO TICK 339 · rank 1/1 · net_worth 157,833.23 · realized -161.40 · unrealized -68.47
+2026-10-29 13:59:40,525 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+66.3879 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,538 INFO TICK 340 · rank 1/1 · net_worth 157,833.06 · realized -161.40 · unrealized -68.96
+2026-10-29 13:59:40,538 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+66.6179 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,551 INFO TICK 341 · rank 1/1 · net_worth 157,832.49 · realized -161.40 · unrealized -69.92
+2026-10-29 13:59:40,551 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+66.8479 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,564 INFO TICK 342 · rank 1/1 · net_worth 157,829.72 · realized -161.40 · unrealized -73.01
+2026-10-29 13:59:40,564 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+67.0779 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,576 INFO TICK 343 · rank 1/1 · net_worth 157,828.15 · realized -161.40 · unrealized -74.43
+2026-10-29 13:59:40,576 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+67.3079 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,590 INFO TICK 344 · rank 1/1 · net_worth 157,827.57 · realized -161.40 · unrealized -75.41
+2026-10-29 13:59:40,590 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2200 cumulative_this_run=+67.5279 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,603 INFO TICK 345 · rank 1/1 · net_worth 157,828.00 · realized -161.40 · unrealized -75.44
+2026-10-29 13:59:40,603 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+67.7579 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,616 INFO TICK 346 · rank 1/1 · net_worth 157,828.43 · realized -161.40 · unrealized -75.06
+2026-10-29 13:59:40,616 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+67.9879 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,629 INFO TICK 347 · rank 1/1 · net_worth 157,827.86 · realized -161.40 · unrealized -75.66
+2026-10-29 13:59:40,629 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+68.2179 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,642 INFO TICK 348 · rank 1/1 · net_worth 157,825.89 · realized -161.40 · unrealized -77.98
+2026-10-29 13:59:40,642 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+68.4479 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,656 INFO TICK 349 · rank 1/1 · net_worth 157,825.32 · realized -161.40 · unrealized -79.14
+2026-10-29 13:59:40,656 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+68.6779 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,669 INFO TICK 350 · rank 1/1 · net_worth 157,824.55 · realized -161.40 · unrealized -79.79
+2026-10-29 13:59:40,669 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+68.9079 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,682 INFO TICK 351 · rank 1/1 · net_worth 157,825.57 · realized -161.40 · unrealized -79.06
+2026-10-29 13:59:40,682 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2200 cumulative_this_run=+69.1279 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,695 INFO TICK 352 · rank 1/1 · net_worth 157,827.00 · realized -161.40 · unrealized -77.79
+2026-10-29 13:59:40,695 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+69.3579 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,708 INFO TICK 353 · rank 1/1 · net_worth 157,827.63 · realized -161.40 · unrealized -77.64
+2026-10-29 13:59:40,709 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+69.5879 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,722 INFO TICK 354 · rank 1/1 · net_worth 157,827.66 · realized -161.40 · unrealized -77.68
+2026-10-29 13:59:40,722 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+69.8179 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,735 INFO TICK 355 · rank 1/1 · net_worth 157,827.29 · realized -161.40 · unrealized -78.09
+2026-10-29 13:59:40,735 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+70.0479 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,748 INFO TICK 356 · rank 1/1 · net_worth 157,827.32 · realized -161.40 · unrealized -78.46
+2026-10-29 13:59:40,748 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+70.2779 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,757 INFO RESUME NFLX
+2026-10-29 13:59:40,757 INFO Session event: TRADING_RESUMED — Trading resumed on NFLX
+2026-10-29 13:59:40,757 WARNING TRADING_RESUMED NFLX — resuming activity
+2026-10-29 13:59:40,758 INFO Order sent: buy 1 NFLX @ 670.52 (IOC)
+2026-10-29 13:59:40,758 INFO ACK 68b7e907 buy 1 NFLX @ 670.52
+2026-10-29 13:59:40,762 INFO TICK 357 · rank 1/1 · net_worth 157,827.15 · realized -161.40 · unrealized -78.59
+2026-10-29 13:59:40,762 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2300 cumulative_this_run=+70.5079 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,763 INFO Order sent: buy 20 NFLX @ 657.90 (IOC)
+2026-10-29 13:59:40,764 WARNING HALT NFLX — NFLX velocity halt: 8.7% move in 60s (threshold 5.0%) (halt #3)
+2026-10-29 13:59:40,764 INFO ACK 131bfaf8 buy 20 NFLX @ 657.90
+2026-10-29 13:59:40,764 INFO FILL buy 20 NFLX @ 655.93 (fee 19.68) → NFLX +20 @ 655.93 (mark 655.60, unrealized -6.66) · cash 101,149.47 · realized -161.40 · unrealized -85.24 · fees 41.04 · non-trade cash incl. inferred residuals +70.51
+2026-10-29 13:59:40,764 INFO Session event: TRADING_HALT — Trading halted on NFLX: NFLX velocity halt: 8.7% move in 60s (threshold 5.0%)
+2026-10-29 13:59:40,764 WARNING TRADING_HALT NFLX (NFLX velocity halt: 8.7% move in 60s (threshold 5.0%)) — holding orders on it
+2026-10-29 13:59:40,765 INFO TRADE 7b8fcabc  NFLX     20 @   655.9300  buyer=6_rings_trader_4    seller=rehearsal_mm        fee=13.1186
+2026-10-29 13:59:40,775 INFO TICK 358 · rank 1/1 · net_worth 157,791.22 · realized -161.40 · unrealized -95.35
+2026-10-29 13:59:40,775 INFO INFERRED_CASH_ADJUSTMENT delta=+0.1979 cumulative_this_run=+70.7058 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,788 INFO TICK 359 · rank 1/1 · net_worth 157,787.17 · realized -161.40 · unrealized -99.61
+2026-10-29 13:59:40,788 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+70.9058 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,801 INFO TICK 360 · rank 1/1 · net_worth 157,781.94 · realized -161.40 · unrealized -104.88
+2026-10-29 13:59:40,801 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+71.1058 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,814 INFO TICK 361 · rank 1/1 · net_worth 157,777.61 · realized -161.40 · unrealized -109.39
+2026-10-29 13:59:40,814 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+71.3158 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,828 INFO TICK 362 · rank 1/1 · net_worth 157,773.76 · realized -161.40 · unrealized -113.46
+2026-10-29 13:59:40,828 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+71.5158 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,841 INFO TICK 363 · rank 1/1 · net_worth 157,771.47 · realized -161.40 · unrealized -116.04
+2026-10-29 13:59:40,841 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+71.7158 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,854 INFO TICK 364 · rank 1/1 · net_worth 157,767.77 · realized -161.40 · unrealized -120.15
+2026-10-29 13:59:40,854 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+71.9158 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,867 INFO TICK 365 · rank 1/1 · net_worth 157,766.25 · realized -161.40 · unrealized -121.97
+2026-10-29 13:59:40,867 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+72.1258 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,880 INFO TICK 366 · rank 1/1 · net_worth 157,763.48 · realized -161.40 · unrealized -124.75
+2026-10-29 13:59:40,880 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+72.3258 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,893 INFO TICK 367 · rank 1/1 · net_worth 157,760.81 · realized -161.40 · unrealized -127.45
+2026-10-29 13:59:40,893 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+72.5258 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,907 INFO TICK 368 · rank 1/1 · net_worth 157,758.37 · realized -161.40 · unrealized -130.17
+2026-10-29 13:59:40,907 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+72.7258 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,920 INFO TICK 369 · rank 1/1 · net_worth 157,758.38 · realized -161.40 · unrealized -130.47
+2026-10-29 13:59:40,920 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+72.9358 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,933 INFO TICK 370 · rank 1/1 · net_worth 157,758.37 · realized -161.40 · unrealized -130.43
+2026-10-29 13:59:40,933 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+73.1358 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,946 INFO TICK 371 · rank 1/1 · net_worth 157,757.72 · realized -161.40 · unrealized -131.12
+2026-10-29 13:59:40,946 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+73.3358 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,961 INFO TICK 372 · rank 1/1 · net_worth 157,755.93 · realized -161.40 · unrealized -133.33
+2026-10-29 13:59:40,961 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+73.5358 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,974 INFO TICK 373 · rank 1/1 · net_worth 157,754.10 · realized -161.40 · unrealized -135.05
+2026-10-29 13:59:40,974 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+73.7358 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:40,988 INFO TICK 374 · rank 1/1 · net_worth 157,752.49 · realized -161.40 · unrealized -137.17
+2026-10-29 13:59:40,989 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+73.9458 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,002 INFO TICK 375 · rank 1/1 · net_worth 157,750.30 · realized -161.40 · unrealized -139.68
+2026-10-29 13:59:41,002 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+74.1458 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,016 INFO TICK 376 · rank 1/1 · net_worth 157,750.07 · realized -161.40 · unrealized -140.19
+2026-10-29 13:59:41,016 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+74.3458 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,030 INFO TICK 377 · rank 1/1 · net_worth 157,750.15 · realized -161.40 · unrealized -140.23
+2026-10-29 13:59:41,030 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+74.5458 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,044 INFO TICK 378 · rank 1/1 · net_worth 157,749.16 · realized -161.40 · unrealized -141.23
+2026-10-29 13:59:41,044 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+74.7558 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,057 INFO TICK 379 · rank 1/1 · net_worth 157,746.84 · realized -161.40 · unrealized -143.75
+2026-10-29 13:59:41,057 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+74.9558 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,071 INFO TICK 380 · rank 1/1 · net_worth 157,747.06 · realized -161.40 · unrealized -143.87
+2026-10-29 13:59:41,071 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+75.1558 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,085 INFO TICK 381 · rank 1/1 · net_worth 157,744.37 · realized -161.40 · unrealized -146.54
+2026-10-29 13:59:41,085 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+75.3558 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,099 INFO TICK 382 · rank 1/1 · net_worth 157,742.44 · realized -161.40 · unrealized -148.97
+2026-10-29 13:59:41,099 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+75.5658 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,112 INFO TICK 383 · rank 1/1 · net_worth 157,740.24 · realized -161.40 · unrealized -151.22
+2026-10-29 13:59:41,112 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+75.7658 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,126 INFO TICK 384 · rank 1/1 · net_worth 157,738.54 · realized -161.40 · unrealized -153.16
+2026-10-29 13:59:41,126 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+75.9658 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,140 INFO TICK 385 · rank 1/1 · net_worth 157,736.04 · realized -161.40 · unrealized -156.01
+2026-10-29 13:59:41,140 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+76.1658 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,154 INFO TICK 386 · rank 1/1 · net_worth 157,735.88 · realized -161.40 · unrealized -156.40
+2026-10-29 13:59:41,154 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+76.3658 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,168 INFO TICK 387 · rank 1/1 · net_worth 157,734.35 · realized -161.40 · unrealized -157.81
+2026-10-29 13:59:41,168 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+76.5758 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,182 INFO TICK 388 · rank 1/1 · net_worth 157,733.06 · realized -161.40 · unrealized -159.47
+2026-10-29 13:59:41,182 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+76.7758 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,196 INFO TICK 389 · rank 1/1 · net_worth 157,733.72 · realized -161.40 · unrealized -159.11
+2026-10-29 13:59:41,196 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+76.9758 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,210 INFO TICK 390 · rank 1/1 · net_worth 157,732.74 · realized -161.40 · unrealized -160.17
+2026-10-29 13:59:41,210 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+77.1758 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,223 INFO TICK 391 · rank 1/1 · net_worth 157,733.57 · realized -161.40 · unrealized -159.38
+2026-10-29 13:59:41,223 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+77.3858 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,237 INFO TICK 392 · rank 1/1 · net_worth 157,735.72 · realized -161.40 · unrealized -157.37
+2026-10-29 13:59:41,237 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+77.5858 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,250 INFO TICK 393 · rank 1/1 · net_worth 157,736.69 · realized -161.40 · unrealized -157.12
+2026-10-29 13:59:41,250 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+77.7858 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,264 INFO TICK 394 · rank 1/1 · net_worth 157,738.56 · realized -161.40 · unrealized -155.48
+2026-10-29 13:59:41,264 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+77.9858 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,277 INFO TICK 395 · rank 1/1 · net_worth 157,737.70 · realized -161.40 · unrealized -156.17
+2026-10-29 13:59:41,277 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+78.1958 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,291 INFO TICK 396 · rank 1/1 · net_worth 157,738.36 · realized -161.40 · unrealized -156.01
+2026-10-29 13:59:41,291 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+78.3958 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,305 INFO TICK 397 · rank 1/1 · net_worth 157,736.98 · realized -161.40 · unrealized -157.28
+2026-10-29 13:59:41,305 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+78.5958 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,319 INFO TICK 398 · rank 1/1 · net_worth 157,736.29 · realized -161.40 · unrealized -158.14
+2026-10-29 13:59:41,319 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+78.7958 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,333 INFO TICK 399 · rank 1/1 · net_worth 157,735.29 · realized -161.40 · unrealized -159.39
+2026-10-29 13:59:41,333 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+78.9958 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,346 INFO TICK 400 · rank 1/1 · net_worth 157,734.46 · realized -161.40 · unrealized -160.53
+2026-10-29 13:59:41,346 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+79.2058 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,360 INFO TICK 401 · rank 1/1 · net_worth 157,734.95 · realized -161.40 · unrealized -160.31
+2026-10-29 13:59:41,360 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+79.4058 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,374 INFO TICK 402 · rank 1/1 · net_worth 157,735.90 · realized -161.40 · unrealized -159.60
+2026-10-29 13:59:41,374 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+79.6058 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,388 INFO TICK 403 · rank 1/1 · net_worth 157,734.75 · realized -161.40 · unrealized -161.11
+2026-10-29 13:59:41,388 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+79.8058 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,402 INFO TICK 404 · rank 1/1 · net_worth 157,733.38 · realized -161.40 · unrealized -162.44
+2026-10-29 13:59:41,402 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+80.0158 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,415 INFO TICK 405 · rank 1/1 · net_worth 157,732.42 · realized -161.40 · unrealized -163.35
+2026-10-29 13:59:41,415 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+80.2158 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,429 INFO TICK 406 · rank 1/1 · net_worth 157,731.59 · realized -161.40 · unrealized -164.42
+2026-10-29 13:59:41,429 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+80.4158 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,442 INFO TICK 407 · rank 1/1 · net_worth 157,730.70 · realized -161.40 · unrealized -165.56
+2026-10-29 13:59:41,442 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+80.6158 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,456 INFO TICK 408 · rank 1/1 · net_worth 157,729.23 · realized -161.40 · unrealized -167.36
+2026-10-29 13:59:41,456 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+80.8258 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,469 INFO TICK 409 · rank 1/1 · net_worth 157,729.38 · realized -161.40 · unrealized -167.57
+2026-10-29 13:59:41,470 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+81.0258 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,483 INFO TICK 410 · rank 1/1 · net_worth 157,729.06 · realized -161.40 · unrealized -167.77
+2026-10-29 13:59:41,483 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+81.2258 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,497 INFO TICK 411 · rank 1/1 · net_worth 157,728.98 · realized -161.40 · unrealized -168.47
+2026-10-29 13:59:41,497 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+81.4258 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,511 INFO TICK 412 · rank 1/1 · net_worth 157,727.58 · realized -161.40 · unrealized -169.50
+2026-10-29 13:59:41,511 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+81.6258 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,525 INFO TICK 413 · rank 1/1 · net_worth 157,726.72 · realized -161.40 · unrealized -171.10
+2026-10-29 13:59:41,525 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+81.8358 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,539 INFO TICK 414 · rank 1/1 · net_worth 157,726.67 · realized -161.40 · unrealized -171.33
+2026-10-29 13:59:41,539 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+82.0358 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,553 INFO TICK 415 · rank 1/1 · net_worth 157,727.31 · realized -161.40 · unrealized -170.69
+2026-10-29 13:59:41,553 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+82.2358 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,566 INFO TICK 416 · rank 1/1 · net_worth 157,726.99 · realized -161.40 · unrealized -171.13
+2026-10-29 13:59:41,566 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+82.4358 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,580 INFO TICK 417 · rank 1/1 · net_worth 157,728.51 · realized -161.40 · unrealized -169.58
+2026-10-29 13:59:41,580 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+82.6458 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,594 INFO TICK 418 · rank 1/1 · net_worth 157,728.25 · realized -161.40 · unrealized -170.52
+2026-10-29 13:59:41,594 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+82.8458 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,608 INFO TICK 419 · rank 1/1 · net_worth 157,727.03 · realized -161.40 · unrealized -171.73
+2026-10-29 13:59:41,608 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+83.0458 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,622 INFO TICK 420 · rank 1/1 · net_worth 157,726.40 · realized -161.40 · unrealized -172.38
+2026-10-29 13:59:41,622 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+83.2458 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,635 INFO TICK 421 · rank 1/1 · net_worth 157,724.90 · realized -161.40 · unrealized -174.56
+2026-10-29 13:59:41,635 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+83.4558 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,648 INFO TICK 422 · rank 1/1 · net_worth 157,723.33 · realized -161.40 · unrealized -176.17
+2026-10-29 13:59:41,648 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+83.6558 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,661 INFO TICK 423 · rank 1/1 · net_worth 157,722.35 · realized -161.40 · unrealized -177.16
+2026-10-29 13:59:41,661 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+83.8558 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,675 INFO TICK 424 · rank 1/1 · net_worth 157,719.32 · realized -161.40 · unrealized -180.50
+2026-10-29 13:59:41,675 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+84.0558 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,688 INFO TICK 425 · rank 1/1 · net_worth 157,717.45 · realized -161.40 · unrealized -182.67
+2026-10-29 13:59:41,688 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+84.2558 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,701 INFO TICK 426 · rank 1/1 · net_worth 157,714.57 · realized -161.40 · unrealized -185.49
+2026-10-29 13:59:41,701 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+84.4658 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,714 INFO TICK 427 · rank 1/1 · net_worth 157,714.18 · realized -161.40 · unrealized -186.31
+2026-10-29 13:59:41,715 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+84.6658 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,728 INFO TICK 428 · rank 1/1 · net_worth 157,714.54 · realized -161.40 · unrealized -186.22
+2026-10-29 13:59:41,728 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+84.8658 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,741 INFO TICK 429 · rank 1/1 · net_worth 157,712.02 · realized -161.40 · unrealized -188.58
+2026-10-29 13:59:41,741 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+85.0658 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,754 INFO TICK 430 · rank 1/1 · net_worth 157,711.42 · realized -161.40 · unrealized -189.46
+2026-10-29 13:59:41,754 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+85.2758 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,767 INFO TICK 431 · rank 1/1 · net_worth 157,709.45 · realized -161.40 · unrealized -191.87
+2026-10-29 13:59:41,767 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+85.4758 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,781 INFO TICK 432 · rank 1/1 · net_worth 157,705.96 · realized -161.40 · unrealized -195.45
+2026-10-29 13:59:41,781 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+85.6758 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,794 INFO TICK 433 · rank 1/1 · net_worth 157,703.93 · realized -161.40 · unrealized -197.61
+2026-10-29 13:59:41,794 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+85.8758 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,807 INFO TICK 434 · rank 1/1 · net_worth 157,702.33 · realized -161.40 · unrealized -199.38
+2026-10-29 13:59:41,807 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+86.0858 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,819 INFO TICK 435 · rank 1/1 · net_worth 157,700.16 · realized -161.40 · unrealized -201.83
+2026-10-29 13:59:41,820 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+86.2858 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,833 INFO TICK 436 · rank 1/1 · net_worth 157,698.66 · realized -161.40 · unrealized -203.96
+2026-10-29 13:59:41,833 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+86.4858 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,846 INFO TICK 437 · rank 1/1 · net_worth 157,695.03 · realized -161.40 · unrealized -207.49
+2026-10-29 13:59:41,846 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+86.6858 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,859 INFO TICK 438 · rank 1/1 · net_worth 157,692.39 · realized -161.40 · unrealized -210.47
+2026-10-29 13:59:41,859 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+86.8958 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,872 INFO TICK 439 · rank 1/1 · net_worth 157,690.30 · realized -161.40 · unrealized -212.42
+2026-10-29 13:59:41,872 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+87.0958 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,885 INFO TICK 440 · rank 1/1 · net_worth 157,688.52 · realized -161.40 · unrealized -214.70
+2026-10-29 13:59:41,885 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+87.2958 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,898 INFO TICK 441 · rank 1/1 · net_worth 157,684.16 · realized -161.40 · unrealized -218.98
+2026-10-29 13:59:41,898 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+87.4958 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,911 INFO TICK 442 · rank 1/1 · net_worth 157,683.09 · realized -161.40 · unrealized -220.32
+2026-10-29 13:59:41,912 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+87.6958 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,925 INFO TICK 443 · rank 1/1 · net_worth 157,680.16 · realized -161.40 · unrealized -223.56
+2026-10-29 13:59:41,925 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+87.9058 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,938 INFO TICK 444 · rank 1/1 · net_worth 157,678.79 · realized -161.40 · unrealized -225.31
+2026-10-29 13:59:41,938 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+88.1058 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,951 INFO TICK 445 · rank 1/1 · net_worth 157,678.45 · realized -161.40 · unrealized -225.60
+2026-10-29 13:59:41,951 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+88.3058 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,964 INFO TICK 446 · rank 1/1 · net_worth 157,677.32 · realized -161.40 · unrealized -227.19
+2026-10-29 13:59:41,964 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+88.5058 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,977 INFO TICK 447 · rank 1/1 · net_worth 157,673.74 · realized -161.40 · unrealized -230.96
+2026-10-29 13:59:41,977 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+88.7158 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:41,990 INFO TICK 448 · rank 1/1 · net_worth 157,671.28 · realized -161.40 · unrealized -233.60
+2026-10-29 13:59:41,990 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+88.9158 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:42,003 INFO TICK 449 · rank 1/1 · net_worth 157,667.30 · realized -161.40 · unrealized -237.61
+2026-10-29 13:59:42,003 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+89.1158 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:42,016 INFO TICK 450 · rank 1/1 · net_worth 157,665.04 · realized -161.40 · unrealized -240.38
+2026-10-29 13:59:42,016 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+89.3158 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:42,029 INFO TICK 451 · rank 1/1 · net_worth 157,659.73 · realized -161.40 · unrealized -245.75
+2026-10-29 13:59:42,029 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+89.5258 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:42,042 INFO TICK 452 · rank 1/1 · net_worth 157,657.31 · realized -161.40 · unrealized -248.41
+2026-10-29 13:59:42,042 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+89.7258 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:42,055 INFO TICK 453 · rank 1/1 · net_worth 157,653.97 · realized -161.40 · unrealized -251.77
+2026-10-29 13:59:42,055 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+89.9258 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:42,068 INFO TICK 454 · rank 1/1 · net_worth 157,651.01 · realized -161.40 · unrealized -254.97
+2026-10-29 13:59:42,068 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+90.1258 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:42,081 INFO TICK 455 · rank 1/1 · net_worth 157,650.64 · realized -161.40 · unrealized -255.33
+2026-10-29 13:59:42,081 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+90.3258 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:42,094 INFO TICK 456 · rank 1/1 · net_worth 157,648.89 · realized -161.40 · unrealized -257.14
+2026-10-29 13:59:42,094 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+90.5358 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:42,107 INFO TICK 457 · rank 1/1 · net_worth 157,648.88 · realized -161.40 · unrealized -257.89
+2026-10-29 13:59:42,107 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+90.7358 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:42,120 INFO TICK 458 · rank 1/1 · net_worth 157,649.22 · realized -161.40 · unrealized -257.41
+2026-10-29 13:59:42,120 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+90.9358 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:42,133 INFO TICK 459 · rank 1/1 · net_worth 157,648.28 · realized -161.40 · unrealized -258.62
+2026-10-29 13:59:42,133 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2000 cumulative_this_run=+91.1358 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:42,146 INFO TICK 460 · rank 1/1 · net_worth 157,650.05 · realized -161.40 · unrealized -257.41
+2026-10-29 13:59:42,146 INFO INFERRED_CASH_ADJUSTMENT delta=+0.2100 cumulative_this_run=+91.3458 source=snapshot_residual (not independently verified interest)
+2026-10-29 13:59:42,157 INFO EOD RECON PASS  bought=40 sold=40 market=40  pos_breaks=none  cash_gap=$0.00  → data/reports/eod_20261029_135942_p8765.json
+2026-10-29 13:59:42,157 INFO ━━━  SESSION CLOSED  ━━━  trades=2
+2026-10-29 13:59:42,158 INFO BOOKS at close · net_worth 157,650.05 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +20     220.00     220.83      +16.57
+    AMD        +20     165.00     163.92      -21.65
+    AMZN       +20     195.00     194.67       -6.56
+    GOOGL      +20     175.00     174.51       -9.73
+    INTC       +20      22.00      21.96       -0.72
+    META       +20     580.00     576.58      -68.48
+    MSFT       +20     415.00     414.51       -9.75
+    NFLX       +20     655.93     651.10      -96.66
+    NVDA       +20     130.00     130.52      +10.43
+    TSLA       +20     280.00     276.46      -70.86
+    cash 101,170.31 · realized -161.40 · unrealized -257.41 · fees 41.04 · non-trade cash incl. inferred residuals +91.35
+2026-10-29 13:59:42,158 INFO SESSION SUMMARY connects=1 rejects=0
+2026-10-29 13:59:42,158 INFO Session event: SESSION_CLOSED — Trading session is now CLOSED. Flatten positions.
+2026-10-29 13:59:42,159 INFO TICK 460 · rank 1/1 · net_worth 157,650.05 · realized -161.40 · unrealized -257.41
+2026-10-29 13:59:42,159 INFO CASH_AUDIT inferred_adjustments_this_run=+91.3458 recorded_nontrade_flows=+91.3458 residual_after_adjustments=+0.0000
+2026-10-29 13:59:42,159 INFO RECONCILE at close vs leaderboard — OK: accounting and unrealized P&L match at venue valuation marks (ours -257.41, exchange -257.41)
+2026-10-29 13:59:42,361 INFO Disconnected: 6_rings_trader_4
+2026-10-29 13:59:42,361 INFO server closing
+2026-10-29 13:59:42,361 INFO server closed
