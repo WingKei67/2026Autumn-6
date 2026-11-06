@@ -65,6 +65,26 @@ from shared.messages import (AnyExchangeMessage, BookSnapshot, ErrorMsg, Leaderb
                              PlaceOrder, PortfolioUpdate, SessionEvent, TradeExecution)
 from team.ledger import Ledger
 from week2.week02_alpha_bot import ShockSwitchTrader
+from week2.week02_alpha_bot import _net_worth as _nw
+from dataclasses import dataclass
+
+
+@dataclass
+class Ride:
+    """⑧ One event trade: enter with the announced move, exit back to pos0."""
+
+    symbol: str
+    dir: int                 # +1 long, −1 short
+    pre: float               # last two-sided mid when the news broke
+    pct: float               # announced signed move
+    t0: float                # bot clock when we heard it
+    pos0: int                # position before the event — the exit returns here
+    risk_frac: float         # × net worth for this symbol
+    target: int | None = None
+    state: str = "enter"     # enter → hold → exit → done
+    best: float = float("-inf")
+    halted_seen: bool = False
+    resumed_at: float | None = None
 
 # ① A SHOCK carries no ramp shape (ramp_ticks / overshoot): reuse the last CALENDAR_EVENT's
 DEFAULT_RAMP_TICKS = 15       # before any CALENDAR_EVENT has been seen (exchange default)
@@ -76,7 +96,7 @@ REACT_AFTER_TICKS = 20        # fallback after 20 venue ticks; grading window is
 REACT_BID_DISCOUNT = 0.02     # that order: a 1-share IOC bid 2% under the best bid (won't fill, just "reacts")
 
 # ③ No rejects
-INFLIGHT_TTL_S = 0.3          # the exchange acks, then fills: 0.3 s after sending, the unfilled rest is cancelled
+INFLIGHT_TTL_S = float(os.environ.get("INFLIGHT_TTL_S", "2.5"))   # hosted ACK→fill takes ~2 s (Nov 6 live): 0.3 s re-sent duplicates
 SEAT_POSITION_CAP = int(os.environ.get("SEAT_POSITION_CAP", "150"))   # max shares this seat holds per symbol
 AUCTION_EVENTS = ("SESSION_PREOPEN", "SESSION_PRECLOSE")   # auctions accept limit orders only; we stay out
 
@@ -89,6 +109,33 @@ HALT_EVENTS = ("TRADING_HALT", "MARKET_HALT")        # TRADING_HALT names one sy
 RESUME_EVENTS = ("TRADING_RESUMED", "MARKET_RESUMED")
 REJECT_BUDGET = 5              # course rule is "fewer than 10 rejected orders": stop well short
 DERISK_ON_MARGIN_CALL = True   # MARGIN_CALL → stop opening plans; the venue liquidates at MAINTENANCE_MARGIN
+
+# ⑧ Week 6: the two-sided event rider (shorts are allowed this week).
+#    A CALENDAR_EVENT carries the signed move the instant it fires: go WITH it at once
+#    (long if pct > 0, SHORT if pct < 0) on every affected symbol, then get out on a
+#    take-profit / trailing stop / time stop — or right after a halt resumes.
+#    W6_RIDE=0 falls back to the week-5 long-only ShockSwitchTrader logic.
+W6_RIDE = os.environ.get("W6_RIDE", "1") != "0"
+SHORTS_ALLOWED = os.environ.get("SHORTS_ALLOWED", "1") != "0"
+RIDE_ENTRY_FRAC = 0.5          # pay at most half the announced move to get in
+RIDE_ENTRY_WINDOW_S = 4.0      # entry only in the first ~4 venue ticks: later the book has moved
+RIDE_TP_FRAC = 1.0             # take profit once the exit side reaches the full announced move
+RIDE_TRAIL_FRAC = 0.35         # …or once it gives back 35% of |pct| from the best seen
+RIDE_ARM_TRAIL_S = 8.0         # trailing stop armed after ~half the 15-tick ramp
+RIDE_STOP_FRAC = 0.5           # hard stop: exit side moved half |pct| AGAINST us
+RIDE_TIME_STOP_S = 45.0        # ramp 15 + settle 7: by ~45 s the edge is gone
+RIDE_MIN_HOLD_S = 3.0          # no exit decision in the first 3 s (live: TP fired on a phantom bid)
+RIDE_RESUME_WAIT_S = 3.0       # after a halt resumes, let the book reprice before exiting
+RIDE_MAX_CHUNK = 150           # shares per IOC
+RIDE_RISK_SINGLE = float(os.environ.get("RIDE_RISK_SINGLE", "0.30"))   # × net worth, single-name event
+RIDE_RISK_MARKET = float(os.environ.get("RIDE_RISK_MARKET", "0.60"))   # × net worth, split over all names
+RIDE_MIN_PCT = 0.01            # |pct| below 1%: ~0.8×pct capture does not beat 2 × 30 bps taker
+RIDE_EXIT_SLIP = 0.005         # exits walk 0.5% through the touch (IOC, never rests)
+RIDE_MAX_ORDERS = 15           # orders per loop pass (venue quota: 20/tick, burst 60)
+# IPO: bid LOW. Week 6 only grades that we bid; a bid at the bottom of the range is
+# filled only if the book is undersubscribed, and avoids the winner's curse when it is hot.
+IPO_BID_QTY = int(os.environ.get("IPO_BID_QTY", "50"))
+IPO_BID_AT = os.environ.get("IPO_BID_AT", "lo")     # "lo" | "hi" | a dollar price
 
 # ⑤⑥ Books and survival
 BACKOFF_MIN_S, BACKOFF_MAX_S = 1.0, 30.0   # reconnect waits 1 s, 2 s, 4 s … up to 30 s, times a random jitter
@@ -121,6 +168,155 @@ class MyTrader(ShockSwitchTrader):
         self._margin_called = False                           # ⑦ MARGIN_CALL seen → stop opening new plans
         self._blocked: set[str] = set()                       # ⑦ symbols whose last order was rejected
         self._rejects = 0                                     # ⑦ our own count, for the reject budget
+        self.rides: dict[str, Ride] = {}                      # ⑧ symbol → the event ride running on it
+        self.rides_done: list[Ride] = []
+        self._ssr: set[str] = set()                           # ⑧ symbols under the short-sale rule
+        self._last_pf = None                                  # ⑧ latest portfolio seen by on_tick
+
+    # ------------------------------------------------------------------
+    # ⑧ Week 6 event rider
+    # ------------------------------------------------------------------
+
+    def _start_rides(self, pct: float, affected, market_wide: bool) -> None:
+        """One Ride per affected symbol, in the direction of the announced move."""
+        if abs(pct) < RIDE_MIN_PCT:
+            logging.info("RIDE skip: |pct| %.2f%% below %.0f%%", pct * 100, RIDE_MIN_PCT * 100)
+            return
+        if self._margin_called or self._rejects >= REJECT_BUDGET:
+            logging.warning("RIDE skip: margin call / reject budget — no new risk")
+            return
+        syms = [s for s in affected if self._mids.get(s)]
+        if not syms:
+            return
+        pf = self._last_pf or self._portfolio
+        frac = RIDE_RISK_MARKET / len(syms) if market_wide else RIDE_RISK_SINGLE
+        for sym in syms:
+            pos = int(pf.positions.get(sym, 0)) if pf else 0
+            old = self.rides.get(sym)
+            pos0 = old.pos0 if old else pos            # newer news supersedes; keep the original anchor
+            self.rides[sym] = Ride(sym, 1 if pct > 0 else -1, self._mids[sym], pct,
+                                   self.now(), pos0, frac)
+            logging.info("RIDE %s %s pct %+.2f%% pre %.2f pos0 %+d", sym,
+                         "LONG" if pct > 0 else "SHORT", pct * 100, self._mids[sym], pos0)
+
+    def _ride_target(self, r: "Ride", pf, nw: float) -> int:
+        shares = int(r.risk_frac * nw / r.pre) if r.pre > 0 else 0
+        shares = min(shares, SEAT_POSITION_CAP, VENUE_POSITION_LIMIT)
+        if r.dir < 0 and not SHORTS_ALLOWED:
+            shares = 0
+        return r.dir * shares
+
+    def _ride_step(self, r: "Ride", market, pf, nw: float):
+        sym = r.symbol
+        if self._market_halt or sym in self._halted:
+            r.halted_seen = True
+            r.resumed_at = None
+            return None
+        bot = getattr(self, "_bot", None)
+        if bot is not None and sym in bot._entry_from_board:
+            return None
+        bid, ask = market.best_bid(sym), market.best_ask(sym)
+        pos = int(pf.positions.get(sym, 0))
+        age = self.now() - r.t0
+        a = abs(r.pct)
+
+        if r.state == "enter":
+            if r.target is None:
+                r.target = self._ride_target(r, pf, nw)
+            need = r.target - pos
+            limit = r.pre * (1 + r.dir * RIDE_ENTRY_FRAC * a)
+            touch = ask if r.dir > 0 else bid
+            beyond = touch is not None and (touch > limit if r.dir > 0 else touch < limit)
+            if need * r.dir <= 0 or age > RIDE_ENTRY_WINDOW_S or beyond or sym in self._blocked:
+                r.state = "hold"
+            else:
+                qty = min(abs(need), RIDE_MAX_CHUNK)
+                if r.dir > 0:
+                    qty = min(qty, int(pf.cash / (limit * 1.004)) if limit > 0 else 0)
+                    side = "buy"
+                else:
+                    if sym in self._ssr or not SHORTS_ALLOWED:
+                        qty = min(qty, max(pos, 0))     # SSR: may still sell what we own
+                    side = "sell"
+                if qty > 0:
+                    return Signal(symbol=sym, side=side, quantity=qty, price=round(limit, 2))
+                return None
+
+        if r.state == "hold":
+            if pos == r.pos0:
+                r.state = "done"
+                return None
+            ex = bid if r.dir > 0 else ask
+            if age < RIDE_MIN_HOLD_S and not r.halted_seen:
+                return None                             # entry fills still arriving; ignore phantom quotes
+            if r.halted_seen:
+                # The ramp ran during the halt. Right at the resume the book still holds
+                # stale pre-halt quotes (live test: 22.7 vs 23.3 one second later) — give
+                # it RIDE_RESUME_WAIT_S to reprice unless the take-profit is already there.
+                if r.resumed_at is None:
+                    r.resumed_at = self.now()
+                move = r.dir * (ex / r.pre - 1) if ex else float("-inf")
+                if self.now() - r.resumed_at < RIDE_RESUME_WAIT_S and move < RIDE_TP_FRAC * a:
+                    return None
+                r.state = "exit"
+                logging.info("RIDE %s exit (after halt): move %+.2f%%", sym, move * 100)
+            else:
+                if not ex:
+                    return None
+                move = r.dir * (ex / r.pre - 1)
+                r.best = max(r.best, move)
+                why = ("take-profit" if move >= RIDE_TP_FRAC * a else
+                       "stop" if move <= -RIDE_STOP_FRAC * a else
+                       "trail" if age >= RIDE_ARM_TRAIL_S and r.best > 0
+                       and r.best - move >= RIDE_TRAIL_FRAC * a else
+                       "time" if age >= RIDE_TIME_STOP_S else None)
+                if why is None:
+                    return None
+                r.state = "exit"
+                logging.info("RIDE %s exit (%s): move %+.2f%% best %+.2f%%",
+                             sym, why, move * 100, r.best * 100)
+
+        if r.state == "exit":
+            need = r.pos0 - pos
+            if need == 0:
+                r.state = "done"
+                return None
+            qty = min(abs(need), RIDE_MAX_CHUNK)
+            if need > 0:
+                if not ask:
+                    return None
+                px = ask * (1 + RIDE_EXIT_SLIP)
+                qty = min(qty, int(pf.cash / (px * 1.004)))
+                return Signal(symbol=sym, side="buy", quantity=qty, price=round(px, 2)) if qty > 0 else None
+            if not bid:
+                return None
+            return Signal(symbol=sym, side="sell", quantity=qty, price=round(bid * (1 - RIDE_EXIT_SLIP), 2))
+        return None
+
+    def signals(self, market, portfolio) -> list:
+        """Every order this pass: one per riding symbol, else the old one-signal logic."""
+        bot = getattr(self, "_bot", None)
+        if bot is not None and (bot._resync or bot._first_book):
+            return []
+        self._last_pf = portfolio
+        base = self.on_tick(market, portfolio)          # updates mids, in-flight, parent plans
+        if not self.rides:
+            return [base] if base else []
+        nw = _nw(portfolio, market)
+        out = []
+        for sym, r in list(self.rides.items()):
+            if sym in self._inflight:
+                continue
+            sig = self._ride_step(r, market, portfolio, nw)
+            if r.state == "done":
+                self.rides_done.append(self.rides.pop(sym))
+            if sig is not None:
+                out.append(sig)
+            if len(out) >= RIDE_MAX_ORDERS:
+                break
+        if base and base.symbol not in self.rides and all(s.symbol != base.symbol for s in out):
+            out.append(base)
+        return out
 
     # ------------------------------------------------------------------
     # Exchange events
@@ -140,16 +336,21 @@ class MyTrader(ShockSwitchTrader):
         """
         pf = self._portfolio
         pos = int(pf.positions.get(symbol, 0)) if pf else 0
+        px = hi
+        if W6_RIDE:
+            px = lo if IPO_BID_AT == "lo" else hi if IPO_BID_AT == "hi" else float(IPO_BID_AT)
+            px = min(max(px, lo), hi)
+            shares = min(shares, IPO_BID_QTY)
         qty = min(SEAT_POSITION_CAP - max(pos, 0), shares)    # room left under the cap, at most the deal size
-        if pf and hi > 0:
-            qty = min(qty, int(pf.cash * IPO_CASH_BUFFER // hi))   # shares our cash can pay for
+        if pf and px > 0:
+            qty = min(qty, int(pf.cash * IPO_CASH_BUFFER // px))   # shares our cash can pay for
         if qty <= 0:
             logging.info("IPO %s: no room under the %d-share seat cap — passing",
                          symbol, SEAT_POSITION_CAP)
             return None
         logging.info("IPO %s: indicating %d up to $%.2f (range $%.2f–%.2f, %d offered)",
-                     symbol, qty, hi, lo, hi, shares)
-        return qty, hi
+                     symbol, qty, px, lo, hi, shares)
+        return qty, px
 
     def on_event(self, event: str, message: str, data: dict) -> None:
         """Market news arrives here (CALENDAR_EVENT, SHOCK, DIVIDEND, IPO_* …).
@@ -176,6 +377,14 @@ class MyTrader(ShockSwitchTrader):
         if event == "CALENDAR_EVENT":
             self.ramp_ticks = int(data.get("ramp_ticks") or self.ramp_ticks)
             self.overshoot = float(data.get("overshoot") or self.overshoot)
+        if event == "SSR_ON" and data.get("symbol"):
+            self._ssr.add(data["symbol"])
+        elif event == "SSR_OFF" and data.get("symbol"):
+            self._ssr.discard(data["symbol"])
+        if W6_RIDE and event == "CALENDAR_EVENT" and data.get("pct") is not None:
+            self._start_rides(float(data["pct"]), data.get("affected") or [],
+                              bool(data.get("market_wide")))
+            return                 # ⑧ the rider owns calendar events; the parent never sees them
         if event == "SHOCK":
             self._on_shock(data)   # we translate SHOCK ourselves; the parent never sees it
             return
@@ -239,6 +448,9 @@ class MyTrader(ShockSwitchTrader):
                 continue    # unseen symbol / no target / a plan already running → skip
             pct = float(target) / pre - 1.0
             if abs(pct) > MAX_SHOCK_PCT:
+                continue
+            if W6_RIDE:
+                self._start_rides(pct, [sym], False)
                 continue
             super().on_event("CALENDAR_EVENT", "", {
                 "pct": pct, "ramp_ticks": self.ramp_ticks,
@@ -820,8 +1032,13 @@ class _Bot(_AdaptedTraderBot):
                 max(0, SEAT_POSITION_CAP - pos),
                 max(0, VENUE_POSITION_LIMIT - pos),   # ⑦ the scenario's own limit, enforced here too
             )
+        elif W6_RIDE and SHORTS_ALLOWED and signal.symbol not in self._owner._ssr:
+            # ⑧ Shorts allowed: never below −SEAT_POSITION_CAP (nor the venue limit).
+            qty = min(signal.quantity,
+                      max(0, pos + SEAT_POSITION_CAP),
+                      max(0, pos + VENUE_POSITION_LIMIT))
         else:
-            # This strategy sells existing long inventory.
+            # Long-only (or SSR): sell existing long inventory only.
             qty = min(signal.quantity, max(0, pos))
 
         if qty <= 0:
@@ -844,8 +1061,33 @@ class _Bot(_AdaptedTraderBot):
             quantity=qty,
         ))
 
+    async def trading_loop(self) -> None:
+        """⑧ Every TICK_INTERVAL: all orders the strategy wants this pass, not just one."""
+        while True:
+            await asyncio.sleep(_config.TICK_INTERVAL_SEC)
+            if not self._session_open:
+                continue
+            await self._flush_signals()
+
+    async def _flush_signals(self) -> None:
+        try:
+            sigs = self._owner.signals(self.market, self.portfolio)
+        except Exception:
+            logging.exception("Strategy raised an exception — skipping pass")
+            return
+        for sig in sigs:
+            await self._place_order(sig)
+
     async def _on_session_event(self, msg) -> None:
         """Auction gate, IPO/dividend bookkeeping, close-of-session reconcile."""
+        await self._on_session_event_inner(msg)
+        # ⑧ Fast path: the touch is swept within 1–2 ticks of the news — send now,
+        # do not wait for the next loop pass.
+        if (W6_RIDE and msg.event in ("CALENDAR_EVENT", "SHOCK") and self._session_open
+                and not self.auction):
+            await self._flush_signals()
+
+    async def _on_session_event_inner(self, msg) -> None:
         d = msg.data or {}
         if msg.event in AUCTION_EVENTS:
             self.auction = True
