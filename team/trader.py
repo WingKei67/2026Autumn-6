@@ -47,7 +47,9 @@ Backtest on a recorded class session:
 from __future__ import annotations
 
 import asyncio
+import collections
 import contextlib
+import json
 import logging
 import os
 import pathlib
@@ -85,6 +87,7 @@ class Ride:
     best: float = float("-inf")
     halted_seen: bool = False
     resumed_at: float | None = None
+    done_at: float | None = None
 
 # ① A SHOCK carries no ramp shape (ramp_ticks / overshoot): reuse the last CALENDAR_EVENT's
 DEFAULT_RAMP_TICKS = 15       # before any CALENDAR_EVENT has been seen (exchange default)
@@ -96,7 +99,15 @@ REACT_AFTER_TICKS = 20        # fallback after 20 venue ticks; grading window is
 REACT_BID_DISCOUNT = 0.02     # that order: a 1-share IOC bid 2% under the best bid (won't fill, just "reacts")
 
 # ③ No rejects
-INFLIGHT_TTL_S = float(os.environ.get("INFLIGHT_TTL_S", "2.5"))   # hosted ACK→fill takes ~2 s (Nov 6 live): 0.3 s re-sent duplicates
+# In flight = sent and not yet answered. The venue answers every order with exactly
+# one OrderAck or one ErrorMsg, and an IOC's fills follow its ACK in the same handler,
+# so an order is over ACK_GRACE_S after its ACK. INFLIGHT_TTL_S is only the fallback
+# for an answer that never comes (Nov 6 live: ACKs took 2–6 s at event time).
+INFLIGHT_TTL_S = float(os.environ.get("INFLIGHT_TTL_S", "8.0"))
+ACK_GRACE_S = 0.3
+EXIT_CAP = 0.01                # an exit never pays more than 1% through the venue mark (stale far quotes)
+ORDER_RATE_MAX = int(os.environ.get("ORDER_RATE_MAX", "12"))   # orders per rolling second (venue: 20/tick)
+RATE_LIMIT_COOLDOWN_S = 1.5    # a RATE_LIMITED reject → send nothing for this long
 SEAT_POSITION_CAP = int(os.environ.get("SEAT_POSITION_CAP", "150"))   # max shares this seat holds per symbol
 AUCTION_EVENTS = ("SESSION_PREOPEN", "SESSION_PRECLOSE")   # auctions accept limit orders only; we stay out
 
@@ -129,9 +140,15 @@ RIDE_RESUME_WAIT_S = 3.0       # after a halt resumes, let the book reprice befo
 RIDE_MAX_CHUNK = 150           # shares per IOC
 RIDE_RISK_SINGLE = float(os.environ.get("RIDE_RISK_SINGLE", "0.30"))   # × net worth, single-name event
 RIDE_RISK_MARKET = float(os.environ.get("RIDE_RISK_MARKET", "0.60"))   # × net worth, split over all names
-RIDE_MIN_PCT = 0.01            # |pct| below 1%: ~0.8×pct capture does not beat 2 × 30 bps taker
+RIDE_MIN_PCT = 0.01            # floor; the live filter below also scales with the published taker fee
+RIDE_CAPTURE = 0.6             # Nov 6 live: we kept ~half the move at best → assume 60%
+RIDE_FEE_MULT = 2.5            # trade only if RIDE_CAPTURE × |pct| > 2.5 × taker (round trip + margin)
+PHANTOM_TOL = 0.005            # an exit-side quote >0.5% better than the venue mark is stale/phantom
+SSR_TRIGGER_PCT = float(os.environ.get("SSR_TRIGGER_PCT", "0.06"))   # season/week06.json config
+SSR_MARGIN = 0.005             # treat a symbol as SSR 0.5% before the venue's trigger
 RIDE_EXIT_SLIP = 0.005         # exits walk 0.5% through the touch (IOC, never rests)
 RIDE_MAX_ORDERS = 15           # orders per loop pass (venue quota: 20/tick, burst 60)
+RIDE_LATE_FILL_S = 90.0        # a fill landing after a ride ended re-opens it to flatten the orphan
 # IPO: bid LOW. Week 6 only grades that we bid; a bid at the bottom of the range is
 # filled only if the book is undersubscribed, and avoids the winner's curse when it is hot.
 IPO_BID_QTY = int(os.environ.get("IPO_BID_QTY", "50"))
@@ -172,6 +189,57 @@ class MyTrader(ShockSwitchTrader):
         self.rides_done: list[Ride] = []
         self._ssr: set[str] = set()                           # ⑧ symbols under the short-sale rule
         self._last_pf = None                                  # ⑧ latest portfolio seen by on_tick
+        # ⑨ Session state that must survive a restart (team/state/<seat>.session.json):
+        # the venue never re-sends SSR_ON / TRADING_HALT to a bot that reconnects.
+        self._opens: dict[str, float] = {}                    # symbol → venue mark at the session open
+        self._halt_until: dict[str, float] = {}               # symbol → epoch when its halt auto-resumes
+        self._ssr_pct = SSR_TRIGGER_PCT
+        self._micro: dict[str, float] = {}                    # symbol → venue microprice (BookSnapshot)
+        self._cooldown_until = 0.0                            # RATE_LIMITED → pause all sends until then
+        self._seq = 0                                         # order sequence number (ties ACKs to orders)
+        self._ttl = INFLIGHT_TTL_S                            # no-answer timeout; _Bot widens it to 3 × p90 latency
+        self._state_dirty = False
+
+    # ------------------------------------------------------------------
+    # ⑨ Restart-proof session state
+    # ------------------------------------------------------------------
+
+    def is_ssr(self, sym: str) -> bool:
+        """SSR_ON seen, or the mark is (nearly) SSR_TRIGGER_PCT under the session open."""
+        if sym in self._ssr:
+            return True
+        o, ref = self._opens.get(sym), self._refs.get(sym)
+        return bool(o and ref and ref <= o * (1 - self._ssr_pct + SSR_MARGIN))
+
+    def session_state(self) -> dict:
+        return {"opens": self._opens, "ssr": sorted(self._ssr),
+                "halt_until": self._halt_until, "ssr_pct": self._ssr_pct,
+                "market_halt": self._market_halt, "saved": time.time()}
+
+    def load_session_state(self, d: dict) -> None:
+        now = time.time()
+        self._opens = {k: float(v) for k, v in (d.get("opens") or {}).items()}
+        self._ssr = set(d.get("ssr") or ())
+        self._ssr_pct = float(d.get("ssr_pct") or self._ssr_pct)
+        self._halt_until = {k: float(v) for k, v in (d.get("halt_until") or {}).items() if float(v) > now}
+        self._halted = set(self._halt_until)
+        if self._ssr or self._halted:
+            logging.info("SESSION STATE restored: ssr=%s halted=%s", sorted(self._ssr), sorted(self._halted))
+
+    def on_real_open(self) -> None:
+        """A new trading day: the venue clears SSR and re-bases every symbol."""
+        self._ssr.clear()
+        self._halt_until.clear()
+        self._opens = {}            # filled from the first BookSnapshot per symbol after the open
+        self._state_dirty = True
+
+    def _expire_halts(self) -> None:
+        """A halt whose resume time passed while we were away (no TRADING_RESUMED seen)."""
+        now = self.now()
+        for sym in [s for s, t in self._halt_until.items() if t + 5 < now]:
+            self._halt_until.pop(sym)
+            if sym in self._halted:
+                self._on_resume("TRADING_RESUMED", {"symbol": sym})
 
     # ------------------------------------------------------------------
     # ⑧ Week 6 event rider
@@ -179,8 +247,10 @@ class MyTrader(ShockSwitchTrader):
 
     def _start_rides(self, pct: float, affected, market_wide: bool) -> None:
         """One Ride per affected symbol, in the direction of the announced move."""
-        if abs(pct) < RIDE_MIN_PCT:
-            logging.info("RIDE skip: |pct| %.2f%% below %.0f%%", pct * 100, RIDE_MIN_PCT * 100)
+        floor = max(RIDE_MIN_PCT, RIDE_FEE_MULT * self.taker / RIDE_CAPTURE)
+        if abs(pct) < floor:
+            logging.info("RIDE skip: |pct| %.2f%% below %.2f%% (taker %.1f bps)",
+                         pct * 100, floor * 100, self.taker * 1e4)
             return
         if self._margin_called or self._rejects >= REJECT_BUDGET:
             logging.warning("RIDE skip: margin call / reject budget — no new risk")
@@ -235,7 +305,7 @@ class MyTrader(ShockSwitchTrader):
                     qty = min(qty, int(pf.cash / (limit * 1.004)) if limit > 0 else 0)
                     side = "buy"
                 else:
-                    if sym in self._ssr or not SHORTS_ALLOWED:
+                    if self.is_ssr(sym) or not SHORTS_ALLOWED:
                         qty = min(qty, max(pos, 0))     # SSR: may still sell what we own
                     side = "sell"
                 if qty > 0:
@@ -246,7 +316,7 @@ class MyTrader(ShockSwitchTrader):
             if pos == r.pos0:
                 r.state = "done"
                 return None
-            ex = bid if r.dir > 0 else ask
+            ex = self._exit_mark(sym, r.dir, bid, ask)
             if age < RIDE_MIN_HOLD_S and not r.halted_seen:
                 return None                             # entry fills still arriving; ignore phantom quotes
             if r.halted_seen:
@@ -282,33 +352,79 @@ class MyTrader(ShockSwitchTrader):
                 r.state = "done"
                 return None
             qty = min(abs(need), RIDE_MAX_CHUNK)
+            # Cap base: during a ramp the venue mark LEADS the book by 2–3% (tapes), so a
+            # cap on the mark alone strands the exit; the last two-sided mid alone can sit
+            # next to a stale far quote. Use the more permissive of the two.
+            ref = self._micro.get(sym) or self._refs.get(sym)
+            mid = self._mids.get(sym)
             if need > 0:
                 if not ask:
                     return None
                 px = ask * (1 + RIDE_EXIT_SLIP)
+                base = max(x for x in (ref, mid) if x) if (ref or mid) else None
+                if base:
+                    px = min(px, base * (1 + EXIT_CAP))  # never chase a stale far ask
                 qty = min(qty, int(pf.cash / (px * 1.004)))
                 return Signal(symbol=sym, side="buy", quantity=qty, price=round(px, 2)) if qty > 0 else None
             if not bid:
                 return None
-            return Signal(symbol=sym, side="sell", quantity=qty, price=round(bid * (1 - RIDE_EXIT_SLIP), 2))
+            px = bid * (1 - RIDE_EXIT_SLIP)
+            base = min(x for x in (ref, mid) if x) if (ref or mid) else None
+            if base:
+                px = max(px, base * (1 - EXIT_CAP))
+            return Signal(symbol=sym, side="sell", quantity=qty, price=round(px, 2))
         return None
+
+    def _exit_mark(self, sym: str, d: int, bid, ask):
+        """The price we would exit at, never better than the venue mark allows.
+
+        Nov 6 live: MSFT showed a bid +6% and AMZN an ask −3.65% that nobody filled —
+        stale/phantom touches fired the take-profit. Selling (long exit) we take the
+        lower of bid and mark×(1+tol); buying back (short exit) the higher of ask and
+        mark×(1−tol). Conservative: it can only delay an exit, never invent profit."""
+        touch = bid if d > 0 else ask
+        ref = self._micro.get(sym) or self._refs.get(sym)
+        if not touch or not ref:
+            return touch
+        return min(touch, ref * (1 + PHANTOM_TOL)) if d > 0 else max(touch, ref * (1 - PHANTOM_TOL))
+
+    def _revive_late_fills(self, pf) -> None:
+        """A fill that arrives after its ride ended (answer slower than the in-flight
+        timeout) leaves an orphan position: re-open the ride in 'exit' to flatten it.
+        Backtest at 4 s latency: 9 orphan shorts were left open for the rest of the day."""
+        now = self.now()
+        for r in reversed(self.rides_done[-30:]):
+            if (r.done_at is None or now - r.done_at > RIDE_LATE_FILL_S
+                    or r.symbol in self.rides or r.symbol in self._inflight):
+                continue
+            if int(pf.positions.get(r.symbol, 0)) != r.pos0:
+                r.state, r.done_at = "exit", None
+                self.rides_done.remove(r)
+                self.rides[r.symbol] = r
+                logging.warning("RIDE %s late fill: position %+d vs pos0 %+d — flattening",
+                                r.symbol, int(pf.positions.get(r.symbol, 0)), r.pos0)
 
     def signals(self, market, portfolio) -> list:
         """Every order this pass: one per riding symbol, else the old one-signal logic."""
         bot = getattr(self, "_bot", None)
         if bot is not None and (bot._resync or bot._first_book):
             return []
+        self._expire_halts()
+        if self.now() < self._cooldown_until:
+            return []                                   # RATE_LIMITED: let the venue's bucket refill
         self._last_pf = portfolio
         base = self.on_tick(market, portfolio)          # updates mids, in-flight, parent plans
         if not self.rides:
             return [base] if base else []
         nw = _nw(portfolio, market)
         out = []
+        self._revive_late_fills(portfolio)
         for sym, r in list(self.rides.items()):
             if sym in self._inflight:
                 continue
             sig = self._ride_step(r, market, portfolio, nw)
             if r.state == "done":
+                r.done_at = self.now()
                 self.rides_done.append(self.rides.pop(sym))
             if sig is not None:
                 out.append(sig)
@@ -379,8 +495,16 @@ class MyTrader(ShockSwitchTrader):
             self.overshoot = float(data.get("overshoot") or self.overshoot)
         if event == "SSR_ON" and data.get("symbol"):
             self._ssr.add(data["symbol"])
+            self._state_dirty = True
         elif event == "SSR_OFF" and data.get("symbol"):
             self._ssr.discard(data["symbol"])
+            self._state_dirty = True
+        elif event == "IPO_LISTED" and data.get("symbol"):
+            # A listing re-bases the SSR baseline at the offer (server: session_open = offer)
+            offer = data.get("offer_price")
+            if offer:
+                self._opens[data["symbol"]] = float(offer)
+                self._state_dirty = True
         if W6_RIDE and event == "CALENDAR_EVENT" and data.get("pct") is not None:
             self._start_rides(float(data["pct"]), data.get("affected") or [],
                               bool(data.get("market_wide")))
@@ -390,16 +514,28 @@ class MyTrader(ShockSwitchTrader):
             return
         super().on_event(event, message, data)
 
-    def on_reject(self, code: str) -> None:
-        """A reject came back. ErrorMsg carries no symbol, so the best we know
-        is what we just sent: clear it. Without this the reaction guarantee
-        re-sends on the next tick and one bad symbol becomes a reject loop —
-        the fastest way to fail the "fewer than 10 rejected orders" rule."""
+    def on_reject(self, code: str, symbol: str | None = None) -> None:
+        """A reject came back for `symbol` (matched by _Bot from its FIFO of
+        unanswered orders; None = could not tell).
+
+        Only that symbol is blocked from new entries — Nov 6 live, blocking every
+        in-flight symbol on one TSLA reject killed 10 of 12 econ-print entries.
+        Without a block the reaction guarantee re-sends next tick and one bad
+        symbol becomes a reject loop (course rule: fewer than 10 rejects)."""
         self._rejects += 1
-        for sym in list(self._inflight):
-            self._unanswered = [(t, syms) for t, syms in self._unanswered if sym not in syms]
-            self._blocked.add(sym)
-        self._inflight.clear()          # don't wait out INFLIGHT_TTL_S on a dead order
+        syms = [symbol] if symbol else list(self._inflight)
+        if code == "RATE_LIMITED":
+            # Not the symbol's fault: pause everything, block nothing.
+            self._cooldown_until = self.now() + RATE_LIMIT_COOLDOWN_S
+        else:
+            for sym in syms:
+                self._unanswered = [(t, s) for t, s in self._unanswered if sym not in s]
+                self._blocked.add(sym)
+                if code == "SSR_RESTRICTED":
+                    self._ssr.add(sym)
+                    self._state_dirty = True
+        for sym in syms:
+            self._inflight.pop(sym, None)   # don't wait out INFLIGHT_TTL_S on a dead order
         if self._rejects >= REJECT_BUDGET:
             logging.error("REJECT BUDGET %d reached [%s] — exits only from here",
                           REJECT_BUDGET, code)
@@ -414,6 +550,9 @@ class MyTrader(ShockSwitchTrader):
         sym = data.get("symbol")
         if sym:
             self._halted.add(sym)
+            until = data.get("resume_at") or (self.now() + float(data.get("duration") or 300))
+            self._halt_until[sym] = float(until)
+            self._state_dirty = True
             logging.warning("TRADING_HALT %s (%s) — holding orders on it", sym, data.get("reason"))
 
     def _on_resume(self, event: str, data: dict) -> None:
@@ -427,6 +566,9 @@ class MyTrader(ShockSwitchTrader):
         else:
             syms = {data["symbol"]} if data.get("symbol") else set()
         self._halted -= syms
+        for s in syms:
+            self._halt_until.pop(s, None)
+        self._state_dirty = True
         self._blocked -= syms           # the halt was the reason, not the symbol
         if syms:
             self._unanswered.append((self._venue_tick - REACT_AFTER_TICKS, set(syms)))
@@ -469,8 +611,11 @@ class MyTrader(ShockSwitchTrader):
         ):
             return None
         now = self.now()
-        # 1. Forget orders in flight for longer than INFLIGHT_TTL_S: the IOC's unfilled rest is long cancelled
-        self._inflight = {s: f for s, f in self._inflight.items() if now - f[2] < INFLIGHT_TTL_S}
+        # 1. An order is over ACK_GRACE_S after its ACK (its IOC fills follow the ACK at once);
+        #    with no answer at all, give up after INFLIGHT_TTL_S
+        self._inflight = {s: f for s, f in self._inflight.items()
+                          if (now - f[3] < ACK_GRACE_S if f[3] is not None
+                              else now - f[2] < self._ttl)}
         # 2. Correct the parent's count: in the derisk (sell-down) phase it uses core_sent as
         #    "shares sent to sell", but an IOC may not fill, so count only what actually sold
         #    plus what is still in flight
@@ -527,8 +672,17 @@ class MyTrader(ShockSwitchTrader):
     # ------------------------------------------------------------------
 
     def on_sent(self, sig: Signal) -> None:
-        """The order really went out → mark it in flight."""
-        self._inflight[sig.symbol] = [sig.side, sig.quantity, self.now()]
+        """The order really went out → mark it in flight: [side, unfilled, sent at, acked at]."""
+        self._seq += 1
+        self._inflight[sig.symbol] = [sig.side, sig.quantity, self.now(), None, self._seq]
+
+    def on_ack(self, symbol: str, seq: int | None = None) -> None:
+        """The venue accepted (and, for an IOC, already matched) order `seq` on `symbol`.
+        An ACK for an OLDER order (one we gave up on) must not end the current one —
+        backtest at 4 s latency: that re-sent the same exit three times."""
+        f = self._inflight.get(symbol)
+        if f and f[3] is None and (seq is None or f[4] == seq):
+            f[3] = self.now()
 
     def on_fill(self, side: str, symbol: str, quantity: int, price: float) -> None:
         """One of our orders traded (one order may fill in several pieces)."""
@@ -595,14 +749,17 @@ class _RefMarket(MarketData):
     so wrapping update_book once in __init__ is lost the moment we connect.
     """
 
-    def __init__(self, refs: dict[str, float]) -> None:
+    def __init__(self, refs: dict[str, float], micro: dict[str, float] | None = None) -> None:
         super().__init__()
         self._refs = refs
+        self._micro = micro if micro is not None else {}
 
     def update_book(self, snapshot: BookSnapshot) -> None:
         super().update_book(snapshot)
         if snapshot.ref_price:
             self._refs[snapshot.symbol] = snapshot.ref_price
+        if snapshot.microprice:
+            self._micro[snapshot.symbol] = snapshot.microprice   # ⑨ the venue's own depth-weighted mid
 
 
 class _Bot(_AdaptedTraderBot):
@@ -629,6 +786,57 @@ class _Bot(_AdaptedTraderBot):
         self._entry_from_board: set[str] = set()   # symbols whose entry the next leaderboard row sets
         self._t0 = time.monotonic()
         self._dropped = False
+        # ⑨ Every order gets exactly one answer (OrderAck or ErrorMsg), in send order:
+        # this FIFO tells which symbol a reject belongs to, and how slow the venue is.
+        self._unacked: collections.deque = collections.deque()   # (symbol, side, sent monotonic)
+        self._sent_times: collections.deque = collections.deque()   # sends in the last second (rate limit)
+        self._ack_lat: collections.deque = collections.deque(maxlen=200)   # seconds, send → answer
+        self._event_t: float | None = None   # monotonic time of the last CALENDAR_EVENT / SHOCK
+        self._session_path = STATE_DIR / f"{_config.TEAM_ID}.session.json"
+        self._opens_until = 0.0              # capture open marks until then (after a real open)
+        self._load_session()
+
+    # ── ⑨ Restart-proof session state + latency stats ───────────────────
+
+    def _load_session(self) -> None:
+        try:
+            d = json.loads(self._session_path.read_text())
+        except (OSError, ValueError):
+            return
+        if time.time() - float(d.get("saved", 0)) > 4 * 3600:
+            return                       # yesterday's state: the venue has re-opened since
+        self._owner.load_session_state(d)
+
+    def _save_session(self) -> None:
+        if not self._owner._state_dirty:
+            return
+        self._owner._state_dirty = False
+        try:
+            STATE_DIR.mkdir(exist_ok=True)
+            self._session_path.write_text(json.dumps(self._owner.session_state()))
+        except OSError:
+            logging.exception("could not save session state")
+
+    def _answered(self, symbol: str | None) -> tuple[str | None, int | None]:
+        """Pop the oldest unanswered order (for `symbol` if given) → (symbol, seq)."""
+        for i, (sym, seq, t) in enumerate(self._unacked):
+            if symbol is None or sym == symbol:
+                del self._unacked[i]
+                self._ack_lat.append(time.monotonic() - t)
+                if len(self._ack_lat) >= 5:            # no-answer timeout tracks the venue
+                    xs = sorted(self._ack_lat)
+                    p90 = xs[int(0.9 * (len(xs) - 1))]
+                    self._owner._ttl = min(30.0, max(INFLIGHT_TTL_S, 3 * p90))
+                return sym, seq
+        return None, None
+
+    def latency_line(self) -> str:
+        if not self._ack_lat:
+            return "ack latency: no samples"
+        xs = sorted(self._ack_lat)
+        p = lambda q: xs[min(len(xs) - 1, int(q * len(xs)))]
+        return (f"ack latency p50 {p(0.5) * 1e3:.0f} ms · p90 {p(0.9) * 1e3:.0f} ms · "
+                f"max {xs[-1] * 1e3:.0f} ms (n={len(xs)}) · unanswered {len(self._unacked)}")
 
     # ── Connection: exponential backoff + jitter ─────────────────────────
 
@@ -642,8 +850,9 @@ class _Bot(_AdaptedTraderBot):
                 self._connects += 1
                 logging.info("CONNECT #%d as %s", self._connects, _config.TEAM_ID)
                 self._session_open = False                      # the exchange re-sends SESSION_OPEN to late joiners
-                self.market = _RefMarket(self._owner._refs)     # the old book is stale: rebuild from new snapshots
+                self.market = _RefMarket(self._owner._refs, self._owner._micro)   # stale book: rebuild
                 self._owner.on_reconnect()
+                self._unacked.clear()                           # answers for the old socket never come
                 self._resync = self._first_book = True
                 tasks = [asyncio.create_task(self.trading_loop()),
                          asyncio.create_task(self._housekeeping())]
@@ -699,6 +908,10 @@ class _Bot(_AdaptedTraderBot):
                 continue
             if isinstance(msg, BookSnapshot):
                 self.market.update_book(msg)
+                if (msg.ref_price and time.monotonic() < self._opens_until
+                        and msg.symbol not in self._owner._opens):
+                    self._owner._opens[msg.symbol] = msg.ref_price   # first mark after the open
+                    self._owner._state_dirty = True
                 if self._first_book:
                     self._first_book = False
                     logging.info("RESYNC book from first snapshot (%s bid %s ask %s)",
@@ -717,12 +930,20 @@ class _Bot(_AdaptedTraderBot):
                     (tick, symbols) for tick, symbols in self._owner._unanswered
                     if msg.symbol not in symbols
                 ]
-                logging.info("ACK %s %s %d %s @ %.2f", msg.order_id[:8],
-                             msg.side, msg.quantity, msg.symbol, msg.price)
+                _, seq = self._answered(msg.symbol)
+                self._owner.on_ack(msg.symbol, seq)
+                logging.info("ACK %s %s %d %s @ %.2f (%.0f ms)", msg.order_id[:8],
+                             msg.side, msg.quantity, msg.symbol, msg.price,
+                             (self._ack_lat[-1] if self._ack_lat else 0) * 1e3)
             elif isinstance(msg, ErrorMsg):
+                if msg.code == "STP_CANCEL":   # about a resting order, not an answer to a send
+                    logging.warning("STP_CANCEL %s", msg.message)
+                    continue
+                sym, _ = self._answered(None)  # the oldest unanswered order is the one rejected
                 self.rejects += 1
-                logging.warning("REJECT #%d [%s] %s", self.rejects, msg.code, msg.message)
-                self._owner.on_reject(msg.code)
+                logging.warning("REJECT #%d [%s] %s (order on %s)", self.rejects, msg.code,
+                                msg.message, sym or "?")
+                self._owner.on_reject(msg.code, sym)
             elif isinstance(msg, Leaderboard):
                 self._on_leaderboard(msg)
 
@@ -999,6 +1220,8 @@ class _Bot(_AdaptedTraderBot):
                     self.ledger.seed_missing_entries(self._owner._refs)
                     self._log_books()
                     self.ledger.save(self._state_path)
+                logging.info("LAT %s", self.latency_line())
+            self._save_session()
             if DROP_AFTER_S and not self._dropped and now - self._t0 >= DROP_AFTER_S:
                 self._dropped = True
                 logging.warning("INDUCED DROP after %.0fs — closing the socket", DROP_AFTER_S)
@@ -1032,7 +1255,7 @@ class _Bot(_AdaptedTraderBot):
                 max(0, SEAT_POSITION_CAP - pos),
                 max(0, VENUE_POSITION_LIMIT - pos),   # ⑦ the scenario's own limit, enforced here too
             )
-        elif W6_RIDE and SHORTS_ALLOWED and signal.symbol not in self._owner._ssr:
+        elif W6_RIDE and SHORTS_ALLOWED and not self._owner.is_ssr(signal.symbol):
             # ⑧ Shorts allowed: never below −SEAT_POSITION_CAP (nor the venue limit).
             qty = min(signal.quantity,
                       max(0, pos + SEAT_POSITION_CAP),
@@ -1044,8 +1267,18 @@ class _Bot(_AdaptedTraderBot):
         if qty <= 0:
             return
 
+        # ⑨ Client-side rate limit: stay under the venue's per-tick quota instead of
+        # finding it with a RATE_LIMITED reject (Nov 6 live: reject #2).
+        mono = time.monotonic()
+        while self._sent_times and mono - self._sent_times[0] > 1.0:
+            self._sent_times.popleft()
+        if len(self._sent_times) >= ORDER_RATE_MAX:
+            return                                  # next loop pass will retry
+        self._sent_times.append(mono)
+
         signal = signal.model_copy(update={"quantity": qty})
         self._owner.on_sent(signal)
+        self._unacked.append((signal.symbol, self._owner._seq, mono))
 
         logging.info(
             "Order sent: %s %d %s @ %.2f (IOC)",
@@ -1077,6 +1310,11 @@ class _Bot(_AdaptedTraderBot):
             return
         for sig in sigs:
             await self._place_order(sig)
+        if sigs and self._event_t is not None:
+            logging.info("LAT event→send %.1f ms (%d orders)",
+                         (time.monotonic() - self._event_t) * 1e3, len(sigs))
+            self._event_t = None
+        self._save_session()
 
     async def _on_session_event(self, msg) -> None:
         """Auction gate, IPO/dividend bookkeeping, close-of-session reconcile."""
@@ -1089,6 +1327,16 @@ class _Bot(_AdaptedTraderBot):
 
     async def _on_session_event_inner(self, msg) -> None:
         d = msg.data or {}
+        if msg.event in ("CALENDAR_EVENT", "SHOCK"):
+            self._event_t = time.monotonic()
+        if msg.event == "SESSION_OPEN":
+            cfg = ((d.get("scenario") or {}).get("config") or {})
+            if cfg.get("SSR_TRIGGER_PCT"):
+                self._owner._ssr_pct = float(cfg["SSR_TRIGGER_PCT"])
+            if not d.get("late_join"):
+                self._owner.on_real_open()       # ⑨ new day: SSR cleared, baselines re-set
+                self._opens_until = time.monotonic() + 10.0
+                logging.info("SESSION_OPEN (real): SSR cleared, capturing open marks")
         if msg.event in AUCTION_EVENTS:
             self.auction = True
         elif msg.event in ("SESSION_OPEN", "SESSION_CLOSED"):
