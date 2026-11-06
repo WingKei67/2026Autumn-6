@@ -12,7 +12,7 @@ Strategy (from week02_alpha_bot.py): a CALENDAR_EVENT announces the move
 A leg trades only if its designed edge beats EDGE_OVER_COST x round-trip fees,
 and a position we opened is sold only above entry + fees (stops excepted).
 Shorts only inside a fade (FADE_SHORT): the derisk sells the core plus up to
-_short_size() shares more, and the plan's trough buy / restore buys every one
+_short_size() shares more (half a long entry's size, all shorts <= 25 % of net worth), and the plan's trough buy / restore buys every one
 back (a restore runs at most ~2 ramps after the event, so no short outlives its
 plan). Every other sell never exceeds holdings. Quiet-time dip buys are off (they
 lost their fees live on Oct 23); one 1-share heartbeat round trip after the
@@ -98,7 +98,7 @@ from shared.messages import (
     TradeExecution,
 )
 from trader import config
-from trader.trader import _print_startup
+from trader.trader import _console, _print_startup
 
 from arena import Signal, Trader
 from arena.trader import _AdaptedTraderBot
@@ -110,6 +110,8 @@ logger = logging.getLogger(__name__)
 IPO_SYMBOLS_KNOWN = ("ORCA",)   # IPO'd before this week; a new deal (Week 6: VLTA) joins from its events
 IPO_RISK_FRACTION = 0.10        # at most this share of net worth in one deal, at the top of the range
 IPO_DEFAULT_QTY = 100           # before the first tick has told us our cash and net worth
+IPO_MAX_QTY = 50                # Nov 6: a small indication at the BOTTOM of the range — meets the
+                                # bid requirement, and the exit (+0.8 % take) cannot earn the pop anyway
 
 # ── Event machinery (teacher's parameters) ──────────────────────────────────
 VENUE_TICK_SEC = 1.0
@@ -182,7 +184,9 @@ class Week6Trader(Trader):
                                       # (Oct 29 replay: AMD -8.3 % +$424; weeks 2-4 have no breakers -> unchanged)
     MIN_EVENT_PCT = 0.0        # ignore events smaller than this |pct|
     FADE_SHORT = True          # fade: also sell short beyond the core, covered by the plan's buybacks
-    SHORT_GROSS = 0.5          # all fade shorts together: at most this fraction of net worth
+    SHORT_GROSS = 0.25         # all fade shorts together: at most this fraction of net worth
+    SHORT_SCALE = 0.5          # a fade short is this fraction of a long entry's size
+                               # (replay wk 3-5: full size +$5,089 / max DD $1,235; half +$4,165 / $616)
 
     def __init__(self) -> None:
         super().__init__()
@@ -226,10 +230,13 @@ class Week6Trader(Trader):
                data: dict) -> tuple[int, float] | None:
         """An indication for EVERY deal (Week 6: VLTA — the course requires a bid).
 
-        Price: the top of the range. An indication below the clearing price is
-        allocated nothing, and the venue's deals pop +12 % on average (a
-        quarter break issue), so we want to be in the book at any offer.
+        Price: the bottom of the range. We are allocated only if the deal
+        prices there (an indication below the clearing price gets nothing),
+        so the bid meets the requirement at little risk: the post-listing
+        exit takes +0.8 % or stops at -1.5 %, so the average +12 % pop is not
+        ours to earn, while a quarter of deals break issue.
         Size: the smallest of
+          - IPO_MAX_QTY,
           - the seat cap left after what we hold (an allocation counts toward
             the position limit, and the venue never trims it to fit), and
             what the seat's $150k / 1000-share gross budgets leave,
@@ -242,7 +249,7 @@ class Week6Trader(Trader):
         if not symbol or not (hi > 0) or hi < lo:
             return None
         self._ipo_symbols.add(symbol)
-        px = round(float(hi), 2)
+        px = round(float(lo if lo > 0 else hi), 2)
         room = min(self.position_cap() - max(0, int(self._last_pos.get(symbol, 0))),
                    self.room(px))
         if self._last_nw and self._last_cash is not None:
@@ -250,7 +257,7 @@ class Week6Trader(Trader):
             by_cash = int(max(0.0, self._last_cash - CASH_FLOOR) / px)
         else:
             by_risk = by_cash = IPO_DEFAULT_QTY
-        qty = min(room, by_risk, by_cash, int(shares) if shares else room)
+        qty = min(IPO_MAX_QTY, room, by_risk, by_cash, int(shares) if shares else room)
         if qty <= 0:
             logger.warning("IPO %s: no room for an indication (cap room %d, risk %d, cash %d)",
                            symbol, room, by_risk, by_cash)
@@ -833,8 +840,9 @@ class Week6Trader(Trader):
         by_gross = int(max(0.0, self.SHORT_GROSS * nw - open_short) / px)
         by_risk = int(RISK_FRACTION * nw / px)
         by_seat = self.room(px) + max(pos, 0)              # selling the core frees its budget
-        return max(0, min(MAX_SHARES, self.position_cap() - max(-pos, 0), by_risk, by_gross,
+        full = max(0, min(MAX_SHARES, self.position_cap() - max(-pos, 0), by_risk, by_gross,
                           by_seat))
+        return int(full * self.SHORT_SCALE)
 
     def _exit(self, p, bid, pos):
         qty = min(p.held, max(pos, 0), MAX_CHUNK)
@@ -958,6 +966,7 @@ class W6Bot(_AdaptedTraderBot):
         self._resync = True          # next exchange snapshot: adopt its books
         self._closing = False        # next leaderboard row after the close: reconcile
         self._last_row: dict | None = None
+        self._lb_tick = 0
         self._ipo_offer: dict[str, float] = {}
         self._ipo_bid_syms: set[str] = set()       # deals we sent an indication for
         self._ipo_pending: dict[str, int] = {}     # allocation seen before its IPO_PRICED: qty
@@ -1114,6 +1123,7 @@ class W6Bot(_AdaptedTraderBot):
                 return
 
     def _on_portfolio(self, msg: PortfolioUpdate) -> None:
+        _console.print(self.portfolio_line(msg))
         state = {"cash": msg.cash, "positions": dict(msg.positions),
                  "realized_pnl": msg.realized_pnl,
                  "fees": msg.total_fees_paid - msg.total_rebates_earned}
@@ -1121,6 +1131,15 @@ class W6Bot(_AdaptedTraderBot):
             self._sync("PortfolioUpdate", state)
         else:
             self._book_non_trade(state["positions"])
+
+    def portfolio_line(self, msg: PortfolioUpdate) -> str:
+        """The SDK's leaderboard line, printed for every PortfolioUpdate too
+        (the leaderboard only comes every ~25 s): the exchange's own numbers."""
+        rank = (self._last_row or {}).get("rank", "?")
+        fees = msg.total_fees_paid - msg.total_rebates_earned
+        return (f"[cyan]Tick {self._lb_tick}[/cyan]  rank=#{rank}  "
+                f"net_worth=${msg.net_worth:,.2f}  realized_pnl={msg.realized_pnl:+,.2f}  "
+                f"unrealized_pnl={msg.unrealized_pnl:+,.2f}  cash=${msg.cash:,.2f}  fees={fees:,.2f}")
 
     @staticmethod
     def row_state(row: dict) -> dict:
@@ -1139,6 +1158,7 @@ class W6Bot(_AdaptedTraderBot):
         if row is None:
             return
         self._last_row = row
+        self._lb_tick = msg.tick
         state = self.row_state(row)
         if self._resync:
             self._sync("leaderboard", state)

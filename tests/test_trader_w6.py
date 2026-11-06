@@ -64,16 +64,16 @@ def run_ticks(trader, market, pf, n):
 
 # ── strategy ────────────────────────────────────────────────────────────────
 
-def test_ipo_bids_every_deal_at_the_top_of_the_range_within_the_caps():
+def test_ipo_bids_every_deal_small_at_the_bottom_of_the_range_within_the_caps():
     t, m = w6.Week6Trader(), Market()
     t.position_limit = 1000                                     # week 6: seat cap 1000 / 4 = 250
-    assert t.on_ipo("VLTA", 36.0, 40.0, 5000, {}) == (100, 40.0)   # before any tick: the default size
+    assert t.on_ipo("VLTA", 36.0, 40.0, 5000, {}) == (50, 36.0)    # before any tick: IPO_MAX_QTY
     t.on_tick(m, Portfolio(cash=150_000.0))                     # net worth 200k (the fake adds 50k)
-    assert t.on_ipo("VLTA", 36.0, 40.0, 5000, {}) == (250, 40.0)   # the seat cap binds
-    assert t.on_ipo("VLTA", 360.0, 400.0, 5000, {}) == (50, 400.0)  # 10 % of net worth binds
-    assert t.on_ipo("VLTA", 36.0, 40.0, 60, {}) == (60, 40.0)       # the deal size binds
-    t.on_tick(m, Portfolio(cash=3_000.0))
-    assert t.on_ipo("VLTA", 36.0, 40.0, 5000, {}) == (50, 40.0)     # cash above the floor binds
+    assert t.on_ipo("VLTA", 36.0, 40.0, 5000, {}) == (50, 36.0)    # IPO_MAX_QTY binds
+    assert t.on_ipo("VLTA", 3600.0, 4000.0, 5000, {}) == (5, 3600.0)  # 10 % of net worth binds
+    assert t.on_ipo("VLTA", 36.0, 40.0, 20, {}) == (20, 36.0)       # the deal size binds
+    t.on_tick(m, Portfolio(cash=1_720.0))
+    assert t.on_ipo("VLTA", 36.0, 40.0, 5000, {}) == (20, 36.0)     # cash above the floor binds
     t.on_tick(m, Portfolio(cash=150_000.0, positions={"VLTA": 250}))
     assert t.on_ipo("VLTA", 36.0, 40.0, 5000, {}) is None           # already at the cap
     assert t.on_ipo("VLTA", 40.0, 36.0, 5000, {}) is None           # a malformed range
@@ -597,7 +597,7 @@ def test_ipo_open_sends_the_indication_and_tapes_it(bot, tmp_path):
         "symbol": "VLTA", "name": "Volta", "shares": 5000, "offer_range": [36.0, 40.0],
         "window": [150, 420], "list_tick": 520, "state": "open", "offer_price": None})))
     (sub,) = [m for m in bot.sent if isinstance(m, IPOSubscribe)]
-    assert (sub.symbol, sub.quantity, sub.max_price) == ("VLTA", 250, 40.0)
+    assert (sub.symbol, sub.quantity, sub.max_price) == ("VLTA", 50, 36.0)
 
     sent = []
 
@@ -652,7 +652,7 @@ def test_fade_sells_short_beyond_the_core_and_buys_every_share_back():
             assert sig.side == "sell"
             _apply(t, pf, sig, m)
             low = min(low, pf.positions["AAPL"])
-    assert low == -100 == -t.plans["AAPL"].short_qty            # core 8 + short 100, capped
+    assert low == -50 == -t.plans["AAPL"].short_qty             # core 8 + short 50 (half of 100)
     _quote(m, 92.0)                                             # the overshoot trough
     for _ in range(600):
         sig = t.on_tick(m, pf)
@@ -684,10 +684,10 @@ def test_no_fade_short_when_switched_off_or_the_kill_switch_is_on():
 def test_all_fade_shorts_together_stay_within_the_gross_budget():
     t, m, pf = w6.Week6Trader(), Market(), Portfolio()          # net worth 200k at ~100
     t.on_tick(m, pf)
-    assert t._short_size(100.0, 200_000.0, 0) == 100
-    t.plans["MSFT"] = w6.Plan("MSFT", "fade", 100.0, -0.03, 1.3, 0.0, 15.0, short_qty=990)
-    t._mids["MSFT"] = 100.0                                     # $99k of the $100k budget is used
-    assert t._short_size(100.0, 200_000.0, 0) == 10
+    assert t._short_size(100.0, 200_000.0, 0) == 50             # half of a 100-share entry
+    t.plans["MSFT"] = w6.Plan("MSFT", "fade", 100.0, -0.03, 1.3, 0.0, 15.0, short_qty=490)
+    t._mids["MSFT"] = 100.0                                     # $49k of the $50k budget is used
+    assert t._short_size(100.0, 200_000.0, 0) == 5
 
 
 def test_sells_go_below_zero_only_while_a_fade_plan_derisks(bot):
@@ -760,4 +760,15 @@ def test_strategy_sizes_inside_both_seat_budgets():
     pf.positions["MSFT"] = 960
     t.on_tick(m, pf)
     assert t._size(10.0, 1e7, 0) == 40                          # 40 shares left
-    assert t._short_size(10.0, 1e7, 8) == 48                    # selling the core frees 8
+    assert t._short_size(10.0, 1e7, 8) == 24                    # selling the core frees 8; half of 48
+
+
+
+def test_every_portfolio_update_prints_the_exchanges_numbers(bot, capsys):
+    bot._last_row, bot._lb_tick = {"rank": 3}, 7
+    bot._on_portfolio(PortfolioUpdate(team_id="me", cash=1_000.0, positions={"AAPL": 10},
+                                      realized_pnl=-9.0, unrealized_pnl=5.0, net_worth=2_000.0,
+                                      total_fees_paid=1.5, total_rebates_earned=0.5))
+    out = capsys.readouterr().out
+    assert "Tick 7" in out and "rank=#3" in out and "net_worth=$2,000.00" in out
+    assert "realized_pnl=-9.00" in out and "fees=1.00" in out
