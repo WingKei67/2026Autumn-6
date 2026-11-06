@@ -66,15 +66,15 @@ def run_ticks(trader, market, pf, n):
 
 def test_ipo_bids_every_deal_at_the_top_of_the_range_within_the_caps():
     t, m = w6.Week6Trader(), Market()
-    t.position_limit = 1000                                     # week 6: seat cap 150
+    t.position_limit = 1000                                     # week 6: seat cap 1000 / 4 = 250
     assert t.on_ipo("VLTA", 36.0, 40.0, 5000, {}) == (100, 40.0)   # before any tick: the default size
     t.on_tick(m, Portfolio(cash=150_000.0))                     # net worth 200k (the fake adds 50k)
-    assert t.on_ipo("VLTA", 36.0, 40.0, 5000, {}) == (150, 40.0)   # the seat cap binds
+    assert t.on_ipo("VLTA", 36.0, 40.0, 5000, {}) == (250, 40.0)   # the seat cap binds
     assert t.on_ipo("VLTA", 360.0, 400.0, 5000, {}) == (50, 400.0)  # 10 % of net worth binds
     assert t.on_ipo("VLTA", 36.0, 40.0, 60, {}) == (60, 40.0)       # the deal size binds
     t.on_tick(m, Portfolio(cash=3_000.0))
     assert t.on_ipo("VLTA", 36.0, 40.0, 5000, {}) == (50, 40.0)     # cash above the floor binds
-    t.on_tick(m, Portfolio(cash=150_000.0, positions={"VLTA": 150}))
+    t.on_tick(m, Portfolio(cash=150_000.0, positions={"VLTA": 250}))
     assert t.on_ipo("VLTA", 36.0, 40.0, 5000, {}) is None           # already at the cap
     assert t.on_ipo("VLTA", 40.0, 36.0, 5000, {}) is None           # a malformed range
 
@@ -368,7 +368,7 @@ def test_halt_rejects_do_not_count_and_mark_the_symbol(bot):
 
 def test_buys_are_capped_at_our_seats_share_of_the_team_limit(bot):
     assert bot._owner.position_cap() == 100                     # before SESSION_OPEN: 400 / 4
-    for limit, cap in ((600, 150), (800, 150), (400, 100)):     # min(150, limit / 4 seats)
+    for limit, cap in ((600, 150), (800, 200), (400, 100)):     # limit / 4 seats
         asyncio.run(bot._on_session_event(SessionEvent(
             event="SESSION_OPEN", message="", data={"scenario": {"position_limit": limit}})))
         assert bot._owner.position_cap() == cap
@@ -376,8 +376,9 @@ def test_buys_are_capped_at_our_seats_share_of_the_team_limit(bot):
         event="SESSION_OPEN", message="", data={"scenario": {"position_limit": 800}})))
     bot.portfolio.cash, bot.portfolio.positions = 1e7, {"AAPL": 130}
     asyncio.run(bot._place_order(w6.Signal(symbol="AAPL", side="buy", quantity=100, price=100.0)))
-    assert bot.sent[-1].quantity == 20
-    bot.portfolio.positions = {"AAPL": 150}
+    assert bot.sent[-1].quantity == 70
+    bot._pending.clear()
+    bot.portfolio.positions = {"AAPL": 200}
     asyncio.run(bot._place_order(w6.Signal(symbol="AAPL", side="buy", quantity=5, price=100.0)))
     assert len(bot.sent) == 1                                   # at the cap: nothing
 
@@ -510,7 +511,7 @@ def test_breaker_scenario_skips_the_pre_halt_derisk_on_a_big_drop():
 def test_session_open_reads_the_breaker_flag(bot):
     asyncio.run(bot._on_session_event(SessionEvent(event="SESSION_OPEN", message="", data={
         "scenario": {"position_limit": 1000, "flags": {"circuit_breakers": True}}})))
-    assert bot._owner.breakers_on and bot._owner.position_cap() == 150
+    assert bot._owner.breakers_on and bot._owner.position_cap() == 250
 
 
 def test_a_short_position_is_reported_once(caplog):
@@ -596,7 +597,7 @@ def test_ipo_open_sends_the_indication_and_tapes_it(bot, tmp_path):
         "symbol": "VLTA", "name": "Volta", "shares": 5000, "offer_range": [36.0, 40.0],
         "window": [150, 420], "list_tick": 520, "state": "open", "offer_price": None})))
     (sub,) = [m for m in bot.sent if isinstance(m, IPOSubscribe)]
-    assert (sub.symbol, sub.quantity, sub.max_price) == ("VLTA", 150, 40.0)
+    assert (sub.symbol, sub.quantity, sub.max_price) == ("VLTA", 250, 40.0)
 
     sent = []
 
@@ -622,3 +623,141 @@ def test_an_allocation_that_lands_before_ipo_priced_is_booked_at_the_offer(bot):
         "symbol": "VLTA", "offer_price": 36.0})))
     assert bot.ledger.positions["VLTA"] == 100 and bot.ledger.avg_entry["VLTA"] == 36.0
     assert bot.ledger.cash == pytest.approx(96_400.0)
+
+
+# ── fade short (Nov 6: shorting is allowed; the plan covers what it sells) ───
+
+def _apply(t, pf, sig, m):
+    px = m.bid if sig.side == "sell" else m.ask
+    d = sig.quantity if sig.side == "buy" else -sig.quantity
+    pf.positions[sig.symbol] = pf.positions.get(sig.symbol, 0) + d
+    pf.cash -= d * px
+    t.on_fill(sig.side, sig.symbol, sig.quantity, px)
+
+
+def _quote(m, bid):
+    m.bid, m.ask = bid, bid + 0.02
+    m._books = {s: {"bids": [[m.bid, 50]], "asks": [[m.ask, 50]]} for s in m._symbols}
+
+
+def test_fade_sells_short_beyond_the_core_and_buys_every_share_back():
+    t, m, pf = w6.Week6Trader(), Market(), Portfolio(positions={"AAPL": 8})
+    t.on_tick(m, pf)
+    t.on_event("CALENDAR_EVENT", "", {"pct": -0.06, "ramp_ticks": 15,
+                                       "overshoot": 1.3, "affected": ["AAPL"]})
+    low = 8
+    for _ in range(60):                                         # the derisk window (< ramp / 2)
+        sig = t.on_tick(m, pf)
+        if sig is not None:
+            assert sig.side == "sell"
+            _apply(t, pf, sig, m)
+            low = min(low, pf.positions["AAPL"])
+    assert low == -100 == -t.plans["AAPL"].short_qty            # core 8 + short 100, capped
+    _quote(m, 92.0)                                             # the overshoot trough
+    for _ in range(600):
+        sig = t.on_tick(m, pf)
+        if sig is not None:
+            _apply(t, pf, sig, m)
+        if "AAPL" not in t.plans:
+            break
+    assert pf.positions["AAPL"] >= 8                            # the short and the core are back
+
+
+def test_no_fade_short_when_switched_off_or_the_kill_switch_is_on():
+    for off in ("knob", "halted"):
+        t, m, pf = w6.Week6Trader(), Market(), Portfolio(positions={"AAPL": 8})
+        if off == "knob":
+            t.FADE_SHORT = False
+        t.on_tick(m, pf)
+        if off == "halted":
+            pf.cash -= 0.04 * t._start_nw
+            t.on_tick(m, pf)
+        t.on_event("CALENDAR_EVENT", "", {"pct": -0.06, "ramp_ticks": 15,
+                                           "overshoot": 1.3, "affected": ["AAPL"]})
+        for _ in range(60):
+            sig = t.on_tick(m, pf)
+            if sig is not None:
+                _apply(t, pf, sig, m)
+        assert pf.positions["AAPL"] >= 0, off
+
+
+def test_all_fade_shorts_together_stay_within_the_gross_budget():
+    t, m, pf = w6.Week6Trader(), Market(), Portfolio()          # net worth 200k at ~100
+    t.on_tick(m, pf)
+    assert t._short_size(100.0, 200_000.0, 0) == 100
+    t.plans["MSFT"] = w6.Plan("MSFT", "fade", 100.0, -0.03, 1.3, 0.0, 15.0, short_qty=990)
+    t._mids["MSFT"] = 100.0                                     # $99k of the $100k budget is used
+    assert t._short_size(100.0, 200_000.0, 0) == 10
+
+
+def test_sells_go_below_zero_only_while_a_fade_plan_derisks(bot):
+    bot.portfolio.positions = {"AAPL": 8}
+    sell = w6.Signal(symbol="AAPL", side="sell", quantity=100, price=99.0)
+    asyncio.run(bot._place_order(sell))
+    assert bot.sent[-1].quantity == 8                           # no plan: long-only
+    bot._pending.clear()
+    p = w6.Plan("AAPL", "fade", 100.0, -0.06, 1.3, 0.0, 15.0, state="derisk", short_qty=30)
+    bot._owner.plans["AAPL"] = p
+    asyncio.run(bot._place_order(sell))
+    assert bot.sent[-1].quantity == 38                          # core 8 + short 30
+    bot._pending.clear()
+    p.state = "wait"
+    asyncio.run(bot._place_order(sell))
+    assert bot.sent[-1].quantity == 8                           # derisk over: long-only again
+
+
+def test_ssr_reject_stops_shorting_and_does_not_count(bot):
+    p = w6.Plan("AAPL", "fade", 100.0, -0.06, 1.3, 0.0, 15.0, state="derisk",
+                short_qty=100, core0=8, core_sold=20)
+    bot._owner.plans["AAPL"] = p
+    bot._last_symbol = "AAPL"
+    bot._on_reject(ErrorMsg(code="SSR_RESTRICTED", message="AAPL is under the short-sale rule"))
+    assert bot.rejects == 0
+    assert p.short_qty == 12                                    # what was already sold short: bought back
+    assert bot._owner.short_room("AAPL") == 0
+
+
+def test_a_planned_fade_short_is_not_reported(caplog):
+    t, m, pf = w6.Week6Trader(), Market(), Portfolio(positions={"AAPL": -30})
+    t.plans["AAPL"] = w6.Plan("AAPL", "fade", 100.0, -0.06, 1.3, 0.0, 15.0, state="wait",
+                              short_qty=40, core0=8)
+    with caplog.at_level("ERROR"):
+        t._check_long_only(pf)
+        pf.positions["AAPL"] = -50                              # beyond the plan: an oversell
+        t._check_long_only(pf)
+    assert [r.getMessage().split(" outside")[0] for r in caplog.records] == ["SHORT AAPL -50"]
+
+
+# ── seat limits (course rule): $150k and 1000 shares, all symbols, long + short ──
+
+def test_orders_stay_within_the_seats_1000_share_budget(bot):
+    bot._owner.position_limit = 1e9                             # the venue's per-symbol cap out of the way
+    bot.portfolio.cash = 1e7
+    bot.portfolio.positions = {"AAPL": 400, "MSFT": -350, "NVDA": 200}   # 950 shares gross
+    assert bot.cap_order("buy", "INTC", 100, 20.0) == 50
+    assert bot.cap_order("buy", "MSFT", 400, 20.0) == 350 + 50  # covering the short is free
+    assert bot.cap_order("sell", "AAPL", 500, 20.0) == 400      # long-only outside a plan
+
+
+def test_orders_stay_within_the_seats_150k_budget(bot):
+    bot._owner.position_limit = 1e9
+    bot.portfolio.cash = 1e7
+    bot._owner._mids.update({"AAPL": 200.0, "MSFT": 400.0})
+    bot.portfolio.positions = {"AAPL": 300, "MSFT": -200}       # $60k + $80k = $140k gross
+    assert bot.cap_order("buy", "NVDA", 100, 500.0) == 20       # $10k left at $500
+    assert bot.cap_order("buy", "MSFT", 300, 400.0) == 200 + 25  # cover free, then $10k more
+    asyncio.run(bot._place_order(w6.Signal(symbol="NVDA", side="buy", quantity=20, price=500.0)))
+    assert bot.cap_order("buy", "INTC", 10, 20.0) == 0          # the order in flight used the rest
+
+
+def test_strategy_sizes_inside_both_seat_budgets():
+    t, m, pf = w6.Week6Trader(), Market(), Portfolio(positions={"MSFT": 900})
+    t.position_limit = 1e9
+    t._mids["MSFT"] = 100.0
+    t.on_tick(m, pf)                                            # 900 shares, $90k gross
+    assert t._size(100.0, 1e7, 0) == 100                        # MAX_SHARES per event
+    assert t._size(1000.0, 1e7, 0) == 60                        # $60k left at $1000
+    pf.positions["MSFT"] = 960
+    t.on_tick(m, pf)
+    assert t._size(10.0, 1e7, 0) == 40                          # 40 shares left
+    assert t._short_size(10.0, 1e7, 8) == 48                    # selling the core frees 8

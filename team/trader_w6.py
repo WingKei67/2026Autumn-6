@@ -11,22 +11,29 @@ Strategy (from week02_alpha_bot.py): a CALENDAR_EVENT announces the move
                    ramp is done, sell the rebound, restore the core inventory
 A leg trades only if its designed edge beats EDGE_OVER_COST x round-trip fees,
 and a position we opened is sold only above entry + fees (stops excepted).
-Long-only: a sell never exceeds holdings. Quiet-time dip buys are off (they
+Shorts only inside a fade (FADE_SHORT): the derisk sells the core plus up to
+_short_size() shares more, and the plan's trough buy / restore buys every one
+back (a restore runs at most ~2 ramps after the event, so no short outlives its
+plan). Every other sell never exceeds holdings. Quiet-time dip buys are off (they
 lost their fees live on Oct 23); one 1-share heartbeat round trip after the
 open, crossing both ways (an IOC resting at the bid can never fill).
 Week 5 risk (breakers, liquidation): a symbol under TRADING_HALT / MARKET_HALT
 gets no orders and its event plan's clock is paused until TRADING_RESUMED /
 MARKET_RESUMED (or the announced duration runs out); halt rejects do not count
 toward MAX_REJECTS. After a resume we send a 1-share probe round trip on the
-symbol (once its event plan is done), so the tape shows activity resuming. Hard limits in W6Bot._place_order: a buy never takes the
-position past our seat's share of the TEAM limit, min(SEAT_MAX_SHARES,
-position_limit / TEAM_SEATS) — the venue counts all four seats together — and never
-spends below CASH_FLOOR (no margin loan, so no margin call or liquidation).
+symbol (once its event plan is done), so the tape shows activity resuming. Hard limits in W6Bot._place_order: every
+seat (the course's two seat limits, granted core included, long and short
+both counted) holds at most SEAT_GROSS_USD = $150k of gross exposure
+(|shares| x mark summed over all symbols) and at most SEAT_GROSS_SHARES = 1000
+shares (|shares| summed over all symbols); a position never past our seat's share of the venue's TEAM
+share limit, position_limit / TEAM_SEATS (the venue counts all four seats
+together); and a buy never spends below CASH_FLOOR (no margin loan, so no
+margin call or liquidation).
 Week 6 (the Oct 29 post-mortem): on a breaker scenario a fade of >= 5 % skips
 the pre-halt derisk (the velocity halt fires before the derisk floor) and only
 buys the trough after the resume; live plans are saved every second and
 reloaded after a restart; a watchdog reconnects when the exchange goes quiet;
-a negative position on this long-only bot is reported; the startup log names
+a negative position outside a fade plan is reported; the startup log names
 the exact code that is running.
 Kill switch: on the strategy's P&L against just holding the opening book, not
 on net worth, so a market-wide move in the granted inventory cannot trip it;
@@ -108,7 +115,8 @@ IPO_DEFAULT_QTY = 100           # before the first tick has told us our cash and
 VENUE_TICK_SEC = 1.0
 VENUE_POSITION_CAP = 400       # until SESSION_OPEN tells us the scenario's position_limit
 TEAM_SEATS = int(os.environ.get("TEAM_SEATS", "4"))                 # the limit is per team: split it
-SEAT_MAX_SHARES = int(os.environ.get("SEAT_MAX_SHARES", "150"))     # and never more than this per seat
+SEAT_GROSS_USD = float(os.environ.get("SEAT_GROSS_USD", "150000"))   # course rule: <= $150k per seat, |shares| x mark
+SEAT_GROSS_SHARES = int(os.environ.get("SEAT_GROSS_SHARES", "1000"))  # course rule: <= 1000 shares per seat, all symbols, long + short
 CASH_FLOOR = 1_000.0           # a buy never spends cash below this: no margin loan, ever
 HALT_RETRY_SEC = 10.0          # a halt we only learned from a reject: retry after this
 BREAKER_PCT = 0.05             # the venue's velocity halt: a 5 % move in 60 s halts the symbol
@@ -158,6 +166,7 @@ class Plan:
     held: int = 0
     entry_px: float = 0.0
     core0: int = -1
+    short_qty: int = 0        # fade: shares the derisk may sell beyond the core (bought back like it)
     core_sent: int = 0
     core_sold: int = 0
     core_back: int = 0
@@ -172,6 +181,8 @@ class Week6Trader(Trader):
     SKIP_DERISK_ABOVE = BREAKER_PCT   # fade on a breaker scenario: |pct| >= this -> no pre-halt derisk
                                       # (Oct 29 replay: AMD -8.3 % +$424; weeks 2-4 have no breakers -> unchanged)
     MIN_EVENT_PCT = 0.0        # ignore events smaller than this |pct|
+    FADE_SHORT = True          # fade: also sell short beyond the core, covered by the plan's buybacks
+    SHORT_GROSS = 0.5          # all fade shorts together: at most this fraction of net worth
 
     def __init__(self) -> None:
         super().__init__()
@@ -191,6 +202,7 @@ class Week6Trader(Trader):
         self._probe: dict[str, int] = {}             # symbol -> probe attempts left
         self.breakers_on = False                     # SESSION_OPEN scenario flag circuit_breakers
         self._short_alerted: set[str] = set()
+        self._no_short: set[str] = set()             # SSR / no borrow this block: no new shorts
         self.taker = DEFAULT_TAKER
         self._last_order: dict[str, int] = {}
         self._entry: dict[str, tuple[float, int]] = {}
@@ -219,7 +231,8 @@ class Week6Trader(Trader):
         quarter break issue), so we want to be in the book at any offer.
         Size: the smallest of
           - the seat cap left after what we hold (an allocation counts toward
-            the position limit, and the venue never trims it to fit),
+            the position limit, and the venue never trims it to fit), and
+            what the seat's $150k / 1000-share gross budgets leave,
           - IPO_RISK_FRACTION of net worth at the top price,
           - cash above CASH_FLOOR at the top price (the venue rejects an
             indication the cash cannot back),
@@ -230,7 +243,8 @@ class Week6Trader(Trader):
             return None
         self._ipo_symbols.add(symbol)
         px = round(float(hi), 2)
-        room = self.position_cap() - max(0, int(self._last_pos.get(symbol, 0)))
+        room = min(self.position_cap() - max(0, int(self._last_pos.get(symbol, 0))),
+                   self.room(px))
         if self._last_nw and self._last_cash is not None:
             by_risk = int(IPO_RISK_FRACTION * self._last_nw / px)
             by_cash = int(max(0.0, self._last_cash - CASH_FLOOR) / px)
@@ -265,6 +279,7 @@ class Week6Trader(Trader):
         self._market_halt_until = None
         self.margin_called = False
         self._probe.clear()
+        self._no_short.clear()
         self._n = 0
         logger.info("RESET for new session block")
 
@@ -472,16 +487,37 @@ class Week6Trader(Trader):
         return self._quiet(market, portfolio)
 
     def _check_long_only(self, portfolio) -> None:
-        """This bot never means to be short. A negative position is an oversell
-        (Oct 29: NFLX -68) or someone else trading this seat: say so, once.
-        cap_order() already refuses every sell while the position is <= 0."""
+        """The only short this bot means is a fade plan's (up to its short_qty).
+        Any other negative position is an oversell (Oct 29: NFLX -68) or someone
+        else trading this seat: say so, once."""
         for sym, q in portfolio.positions.items():
-            if q < 0 and sym not in self._short_alerted:
+            p = self.plans.get(sym)
+            planned = p is not None and q >= -p.short_qty
+            if q < 0 and not planned and sym not in self._short_alerted:
                 self._short_alerted.add(sym)
-                logger.error("SHORT %s %+d on a long-only bot — sells blocked; check for an oversell "
+                logger.error("SHORT %s %+d outside a fade plan — sells blocked; check for an oversell "
                              "or a second process on this seat", sym, q)
             elif q >= 0:
                 self._short_alerted.discard(sym)
+
+    def short_room(self, symbol: str) -> int:
+        """How far below zero a sell may take `symbol` right now: the fade
+        plan's short_qty while it is derisking, else 0 (long-only)."""
+        p = self.plans.get(symbol)
+        if p is None or p.state != "derisk" or symbol in self._no_short:
+            return 0
+        return p.short_qty
+
+    def no_short(self, symbol: str | None, why: str) -> None:
+        """The venue refused a short (SSR, no borrow): sell only the core from
+        here on, and buy back whatever was already sold short."""
+        if not symbol:
+            return
+        self._no_short.add(symbol)
+        p = self.plans.get(symbol)
+        if p is not None and p.state == "derisk":
+            p.short_qty = max(0, p.core_sold - p.core0)
+        logger.warning("NO SHORT %s for this block (%s)", symbol, why)
 
     # ── plan state: survives a restart ────────────────────────────────────
     def state_dict(self, wall_now: float) -> dict:
@@ -684,11 +720,18 @@ class Week6Trader(Trader):
         # fade
         if p.core0 < 0:
             p.core0 = max(0, pos)
+            if (p.state == "derisk" and self.FADE_SHORT and not halted
+                    and sym not in self._no_short):
+                p.short_qty = self._short_size(bid or mid, nw, pos)
+                if p.short_qty:
+                    logger.info("FADE SHORT %s: derisk sells core %d + short %d", sym,
+                                p.core0, p.short_qty)
         if p.state == "derisk":
-            left = p.core0 - p.core_sent
+            left = p.core0 + p.short_qty - p.core_sent
             floor_px = p.pre * (1 + self.DERISK_AT * p.pct)
             qty = min(left, MAX_CHUNK, _depth(market, sym, "bids", floor_px)) if bid else 0
-            qty = min(qty, pos)
+            room = 0 if sym in self._no_short else p.short_qty
+            qty = min(qty, pos + room)
             if halted:                                # no new risk: keep the core we still hold
                 p.state = "wait"
                 return None, 0.0
@@ -747,13 +790,51 @@ class Week6Trader(Trader):
 
     # ── helpers ────────────────────────────────────────────────────────────
     def position_cap(self) -> int:
-        """Hard per-symbol cap for this seat: an even share of the team's
-        limit (the venue sums every seat of the team), at most SEAT_MAX_SHARES."""
-        return min(SEAT_MAX_SHARES, self.position_limit // max(1, TEAM_SEATS))
+        """Hard per-symbol share cap for this seat: an even share of the venue's
+        team limit (the venue sums every seat of the team)."""
+        return self.position_limit // max(1, TEAM_SEATS)
+
+    @staticmethod
+    def gross(positions: dict) -> int:
+        """Gross shares: |position| summed over every symbol, long and short."""
+        return sum(abs(int(q)) for q in positions.values())
+
+    def gross_room(self) -> int:
+        """Shares of new exposure the seat's SEAT_GROSS_SHARES budget still allows."""
+        return max(0, SEAT_GROSS_SHARES - self.gross(self._last_pos))
+
+    def mark(self, symbol: str) -> float:
+        return self._mids.get(symbol) or self._ipo_px.get(symbol) or 0.0
+
+    def gross_usd(self, positions: dict) -> float:
+        """Gross exposure in dollars: |shares| x mark over every symbol."""
+        return sum(abs(int(q)) * self.mark(s) for s, q in positions.items() if q)
+
+    def room(self, px: float) -> int:
+        """New shares at px both seat budgets still allow (shares and dollars)."""
+        usd = max(0.0, SEAT_GROSS_USD - self.gross_usd(self._last_pos))
+        return min(self.gross_room(), int(usd / px)) if px > 0 else 0
 
     def _size(self, px, nw, pos):
-        by_risk = int(RISK_FRACTION * nw / px) if px > 0 else 0
-        return max(0, min(MAX_SHARES, self.position_cap() - max(pos, 0), by_risk))
+        if not px > 0:
+            return 0
+        by_risk = int(RISK_FRACTION * nw / px)
+        return max(0, min(MAX_SHARES, self.position_cap() - max(pos, 0), by_risk,
+                          self.room(px)))
+
+    def _short_size(self, px, nw, pos):
+        """Shares to sell short in a fade, beyond the core: the same risk budget
+        as a long entry, the position never below -position_cap(), and all
+        open fade shorts together within SHORT_GROSS of net worth (a
+        market-wide event fades every symbol at once)."""
+        if not px > 0:
+            return 0
+        open_short = sum(p.short_qty * self._mids.get(s, 0.0) for s, p in self.plans.items())
+        by_gross = int(max(0.0, self.SHORT_GROSS * nw - open_short) / px)
+        by_risk = int(RISK_FRACTION * nw / px)
+        by_seat = self.room(px) + max(pos, 0)              # selling the core frees its budget
+        return max(0, min(MAX_SHARES, self.position_cap() - max(-pos, 0), by_risk, by_gross,
+                          by_seat))
 
     def _exit(self, p, bid, pos):
         qty = min(p.held, max(pos, 0), MAX_CHUNK)
@@ -800,6 +881,7 @@ STABLE_S = 30.0                            # a connection that lived 30 s resets
 MAX_REJECTS = 8                            # non-halt rejects in REJECT_WINDOW_S: pause sending
 REJECT_WINDOW_S = 60.0
 HALT_REJECTS = ("SYMBOL_HALTED", "MARKET_HALTED")
+SHORT_REJECTS = ("SSR_RESTRICTED", "BORROW_UNAVAILABLE")   # the venue's short-sale brakes
 STATE_SAVE_S = 1.0     # write the live plans to disk this often (wall clock: an edge)
 PLAN_RESUME_MAX_S = 600.0   # a state file older than this is a previous session's: ignored
 WATCHDOG_S = 5.0
@@ -870,7 +952,7 @@ class W6Bot(_AdaptedTraderBot):
         self.rejects = 0
         self._recent_rejects: deque[float] = deque()   # wall times of non-halt rejects
         self._last_symbol: str | None = None          # symbol of the last order sent
-        self._pending: dict[tuple[str, str], list[list]] = {}   # (symbol, side) -> [[sent_at, qty_left]]
+        self._pending: dict[tuple[str, str], list[list]] = {}   # (symbol, side) -> [[sent_at, qty_left, price]]
         self.connects = 0
         self.auction = False
         self._resync = True          # next exchange snapshot: adopt its books
@@ -1188,6 +1270,11 @@ class W6Bot(_AdaptedTraderBot):
             self._owner.halt(sym, float(m.group(1)) if m else None)
             logger.warning("REJECT [%s] %s — waiting for the resume", msg.code, msg.message)
             return
+        if msg.code in SHORT_REJECTS:
+            # the venue's short brakes, not a fault of ours: stop shorting the symbol
+            self._owner.no_short(self._last_symbol, msg.code)
+            logger.warning("REJECT [%s] %s", msg.code, msg.message)
+            return
         self.rejects += 1
         self._recent_rejects.append(time.monotonic())
         logger.warning("REJECT #%d [%s] %s", self.rejects, msg.code, msg.message)
@@ -1216,19 +1303,42 @@ class W6Bot(_AdaptedTraderBot):
                 break
 
     def cap_order(self, side: str, symbol: str, qty: int, price: float) -> int:
-        """The hard limits, whatever the strategy asked for: long-only sells,
-        position <= position_cap(), and buys paid from cash above CASH_FLOOR
-        (no margin loan, so nothing for a margin call to liquidate). Orders
-        still in flight count as done, so a slow fill can't oversell (Oct 29:
-        6 NFLX sells in 3 s on a stale position left us short 68)."""
+        """The hard limits, whatever the strategy asked for: sells never below
+        -short_room() (0 unless a fade plan is derisking: long-only otherwise),
+        position <= position_cap(), gross <= SEAT_GROSS_USD and <= SEAT_GROSS_SHARES (only
+        the part of an order that grows |position| uses the budget), and buys
+        paid from cash above CASH_FLOOR (no margin loan, so nothing for a
+        margin call to liquidate). Orders still in flight count as done, so a
+        slow fill can't oversell (Oct 29: 6 NFLX sells in 3 s on a stale
+        position left us short 68)."""
         pos = int(self.portfolio.positions.get(symbol, 0))
+        qty = min(qty, self._gross_cap(side, symbol, pos, price))
         if side == "sell":
-            return max(0, min(qty, pos - self.pending(symbol, "sell")))
+            room = min(self._owner.short_room(symbol), self._owner.position_cap())
+            return max(0, min(qty, pos + room - self.pending(symbol, "sell")))
         pos = max(0, pos)
         qty = min(qty, self._owner.position_cap() - pos - self.pending(symbol, "buy"))
         per_share = price * (1 + self._owner.taker + 0.001)
         spendable = self.portfolio.cash - CASH_FLOOR
         return max(0, min(qty, int(spendable // per_share) if per_share > 0 else 0))
+
+    def _gross_cap(self, side: str, symbol: str, pos: int, price: float) -> int:
+        """Most shares this order may have under the seat's gross budget: the
+        shares that shrink |position| are free, the rest use the budget.
+        Every order still in flight counts as growing exposure (conservative)."""
+        if not price > 0:
+            return 0
+        owner = self._owner
+        mark = lambda s: price if s == symbol else owner.mark(s)
+        shares = owner.gross(self.portfolio.positions)
+        usd = sum(abs(int(q)) * mark(s) for s, q in self.portfolio.positions.items() if q)
+        for s, sd in list(self._pending):
+            self.pending(s, sd)                                # drops the expired / filled
+            for e in self._pending[(s, sd)]:
+                shares += e[1]
+                usd += e[1] * (e[2] if len(e) > 2 else mark(s))
+        shrink = max(0, (-pos if side == "buy" else pos) - self.pending(symbol, side))
+        return shrink + max(0, min(SEAT_GROSS_SHARES - shares, int((SEAT_GROSS_USD - usd) / price)))
 
     async def _place_order(self, signal: Signal) -> None:
         """IOC limit order (nothing rests), never during an auction or a halt,
@@ -1243,7 +1353,7 @@ class W6Bot(_AdaptedTraderBot):
         if signal.side == "buy" and self._owner.margin_called:
             return
         self._last_symbol = signal.symbol
-        self._pending.setdefault((signal.symbol, signal.side), []).append([time.monotonic(), qty])
+        self._pending.setdefault((signal.symbol, signal.side), []).append([time.monotonic(), qty, signal.price])
         order = PlaceOrder(team_id=config.TEAM_ID, symbol=signal.symbol,
                            side=signal.side, order_type="ioc",
                            price=signal.price, quantity=qty)
@@ -1266,8 +1376,9 @@ class W6Bot(_AdaptedTraderBot):
                 self._owner.position_limit = int(limit)
             if "flags" in scen:
                 self._owner.breakers_on = bool((scen.get("flags") or {}).get("circuit_breakers"))
-            logger.info("POSITION LIMIT %d per symbol (we cap at %d) · circuit breakers %s",
-                        self._owner.position_limit, self._owner.position_cap(),
+            logger.info("POSITION LIMIT %d per symbol (we cap at %d) · gross cap $%,.0f / %d shares · "
+                        "circuit breakers %s",
+                        self._owner.position_limit, self._owner.position_cap(), SEAT_GROSS_USD, SEAT_GROSS_SHARES,
                         "ON" if self._owner.breakers_on else "off")
         elif msg.event == "LIQUIDATION":
             logger.error("LIQUIDATION event: %s", msg.message)
