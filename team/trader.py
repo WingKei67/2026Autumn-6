@@ -88,6 +88,9 @@ class Ride:
     halted_seen: bool = False
     resumed_at: float | None = None
     done_at: float | None = None
+    kind: str = "event"      # "event" (CALENDAR_EVENT/SHOCK) | "flash" (week-7 FLASH fade)
+    hold_s: float = 0.0      # flash: how long the jump takes to walk back
+    fade: bool = True        # flash: False = fees eat the edge → one compliance order only
 
 # ① A SHOCK carries no ramp shape (ramp_ticks / overshoot): reuse the last CALENDAR_EVENT's
 DEFAULT_RAMP_TICKS = 15       # before any CALENDAR_EVENT has been seen (exchange default)
@@ -148,7 +151,24 @@ SSR_TRIGGER_PCT = float(os.environ.get("SSR_TRIGGER_PCT", "0.06"))   # season/we
 SSR_MARGIN = 0.005             # treat a symbol as SSR 0.5% before the venue's trigger
 RIDE_EXIT_SLIP = 0.005         # exits walk 0.5% through the touch (IOC, never rests)
 RIDE_MAX_ORDERS = 15           # orders per loop pass (venue quota: 20/tick, burst 60)
-RIDE_LATE_FILL_S = 90.0        # a fill landing after a ride ended re-opens it to flatten the orphan
+RIDE_LATE_FILL_S = 90.0
+# ⑩ Week 7 FLASH: an unannounced 1.5–2.5% jump on one venue that walks back within
+#    revert_ticks (~2 s). Course rule: an order on that symbol within 5 s for ≥ 1/4 of
+#    flashes. We FADE it (sell a jump up, buy a jump down, back to pos0 after the revert)
+#    when the edge beats the fees; otherwise one 1-share IOC far from the touch (never
+#    fills, no fee, no cancel fee) so every flash is still answered.
+FLASH_ON = os.environ.get("FLASH_ON", "1") != "0"
+FLASH_QTY = int(os.environ.get("FLASH_QTY", "100"))
+FLASH_ENTRY_FRAC = 0.5         # fade only while at least half the jump is still in the book
+FLASH_CAPTURE = 0.75           # expected share of |pct| we keep
+FLASH_EDGE_MIN = 0.002         # …must beat 2 × taker + 20 bps
+FLASH_PRE_LOOKBACK_S = 1.0     # "pre-flash" mid = the mid ~1 s before the FLASH event
+FLASH_MAX_HOLD_S = 8.0
+FLASH_PING_DISCOUNT = 0.03     # compliance order: 1 share 3% through the market (LULD band is 8%)
+# Client-side token bucket in front of the venue quota (week 7: 8 orders+cancels/tick,
+# burst ×3). Quota rejects must stay under 5% of our messages.
+ORDER_BUCKET_RATE = float(os.environ.get("ORDER_BUCKET_RATE", "6"))    # tokens per second
+ORDER_BUCKET_CAP = float(os.environ.get("ORDER_BUCKET_CAP", "14"))     # burst        # a fill landing after a ride ended re-opens it to flatten the orphan
 # IPO: bid LOW. Week 6 only grades that we bid; a bid at the bottom of the range is
 # filled only if the book is undersubscribed, and avoids the winner's curse when it is hot.
 IPO_BID_QTY = int(os.environ.get("IPO_BID_QTY", "50"))
@@ -197,6 +217,9 @@ class MyTrader(ShockSwitchTrader):
         self._micro: dict[str, float] = {}                    # symbol → venue microprice (BookSnapshot)
         self._cooldown_until = 0.0                            # RATE_LIMITED → pause all sends until then
         self._seq = 0                                         # order sequence number (ties ACKs to orders)
+        self._mid_hist: dict[str, collections.deque] = {}     # ⑩ symbol → (t, mid), last ~4 s (O(1) append)
+        self.flash_stats = {"seen": 0, "answered": 0, "faded": 0}
+        self._flash_pings: list[Ride] = []                    # ⑩ flash answers on a symbol a ride owns
         self._ttl = INFLIGHT_TTL_S                            # no-answer timeout; _Bot widens it to 3 × p90 latency
         self._state_dirty = False
 
@@ -269,6 +292,92 @@ class MyTrader(ShockSwitchTrader):
             logging.info("RIDE %s %s pct %+.2f%% pre %.2f pos0 %+d", sym,
                          "LONG" if pct > 0 else "SHORT", pct * 100, self._mids[sym], pos0)
 
+    # ------------------------------------------------------------------
+    # ⑩ Week 7 flashes
+    # ------------------------------------------------------------------
+
+    def _pre_mid(self, sym: str) -> float | None:
+        """The mid ~FLASH_PRE_LOOKBACK_S before now (bounded scan of a ≤40-entry deque)."""
+        h = self._mid_hist.get(sym)
+        if not h:
+            return self._mids.get(sym)
+        cut = self.now() - FLASH_PRE_LOOKBACK_S
+        for t, m in reversed(h):
+            if t <= cut:
+                return m
+        return h[0][1]
+
+    def _start_flash(self, data: dict) -> None:
+        sym, pct = data.get("symbol"), data.get("pct")
+        if not sym or pct is None:
+            return
+        self.flash_stats["seen"] += 1
+        pct = float(pct)
+        pre = self._pre_mid(sym)
+        if not pre:
+            logging.warning("FLASH %s %+.2f%%: never saw this book — cannot answer", sym, pct * 100)
+            return
+        edge = FLASH_CAPTURE * abs(pct) - 2 * self.taker
+        fade = (FLASH_ON and edge > FLASH_EDGE_MIN and sym not in self.rides
+                and not self._margin_called and self._rejects < REJECT_BUDGET
+                and sym not in self._blocked)
+        pf = self._last_pf or self._portfolio
+        pos = int(pf.positions.get(sym, 0)) if pf else 0
+        hold = max(1.5, float(data.get("revert_ticks") or 2) * 1.0 + 0.5)
+        if sym in self.rides and self.rides[sym].kind == "event":
+            fade = False                     # an event trade owns this symbol: just answer
+        r = Ride(sym, -1 if pct > 0 else 1, pre, pct, self.now(), pos, 0.0,
+                 kind="flash", hold_s=hold, fade=fade)
+        if not fade and sym in self.rides:
+            self._flash_pings.append(r)      # answer without disturbing the running ride
+        else:
+            self.rides[sym] = r
+        logging.info("FLASH %s %+.2f%% pre %.2f → %s (edge %+.2f%% after 2×%.1f bps)",
+                     sym, pct * 100, pre, "FADE" if fade else "answer only",
+                     edge * 100, self.taker * 1e4)
+
+    def _ping(self, r: "Ride", market):
+        """One 1-share IOC that cannot fill: it answers the flash and costs nothing."""
+        bid, ask = market.best_bid(r.symbol), market.best_ask(r.symbol)
+        ref = bid or self._mids.get(r.symbol) or r.pre
+        if not ref:
+            return None
+        return Signal(symbol=r.symbol, side="buy", quantity=1,
+                      price=round(ref * (1 - FLASH_PING_DISCOUNT), 2))
+
+    def _flash_step(self, r: "Ride", market, pf):
+        """enter (one IOC) → hold (until the jump has walked back) → exit (shared code)."""
+        sym, age = r.symbol, self.now() - r.t0
+        pos = int(pf.positions.get(sym, 0))
+        if r.state == "enter":
+            r.state = "hold"
+            self.flash_stats["answered"] += 1
+            if not r.fade:
+                r.state = "done"
+                return self._ping(r, market)
+            limit = r.pre * (1 + FLASH_ENTRY_FRAC * r.pct)   # sell ≥ / buy ≤ half the jump
+            side = "sell" if r.pct > 0 else "buy"
+            qty = min(FLASH_QTY, SEAT_POSITION_CAP)
+            if side == "sell" and (self.is_ssr(sym) or not SHORTS_ALLOWED):
+                qty = min(qty, max(pos, 0))
+            if side == "buy":
+                qty = min(qty, int(pf.cash / (limit * 1.004)) if limit > 0 else 0)
+            if qty <= 0:
+                r.state = "done"
+                return self._ping(r, market)
+            self.flash_stats["faded"] += 1
+            return Signal(symbol=sym, side=side, quantity=qty, price=round(limit, 2))
+        if r.state == "hold":
+            if pos == r.pos0 and sym not in self._inflight and age >= 1.0:
+                r.state = "done"             # the fade IOC did not fill: nothing to undo
+                return None
+            if pos == r.pos0:
+                return None
+            if age >= r.hold_s or age >= FLASH_MAX_HOLD_S:
+                r.state = "exit"
+                logging.info("FLASH %s exit after %.1fs (pos %+d → %+d)", sym, age, pos, r.pos0)
+        return None                          # exit is handled by _ride_step's shared block
+
     def _ride_target(self, r: "Ride", pf, nw: float) -> int:
         shares = int(r.risk_frac * nw / r.pre) if r.pre > 0 else 0
         shares = min(shares, SEAT_POSITION_CAP, VENUE_POSITION_LIMIT)
@@ -289,6 +398,11 @@ class MyTrader(ShockSwitchTrader):
         pos = int(pf.positions.get(sym, 0))
         age = self.now() - r.t0
         a = abs(r.pct)
+
+        if r.kind == "flash" and r.state in ("enter", "hold"):
+            sig = self._flash_step(r, market, pf)
+            if r.state != "exit":
+                return sig
 
         if r.state == "enter":
             if r.target is None:
@@ -414,8 +528,22 @@ class MyTrader(ShockSwitchTrader):
             return []                                   # RATE_LIMITED: let the venue's bucket refill
         self._last_pf = portfolio
         base = self.on_tick(market, portfolio)          # updates mids, in-flight, parent plans
+        now = self.now()
+        for sym, m in self._mids.items():               # ⑩ O(symbols): ~4 s of mids for FLASH "pre"
+            h = self._mid_hist.get(sym)
+            if h is None:
+                h = self._mid_hist[sym] = collections.deque(maxlen=40)
+            if not h or h[-1][1] != m or now - h[-1][0] > 0.5:
+                h.append((now, m))
+        pings = []
+        while self._flash_pings:
+            r = self._flash_pings.pop()
+            self.flash_stats["answered"] += 1
+            sig = self._ping(r, market)
+            if sig:
+                pings.append(sig)
         if not self.rides:
-            return [base] if base else []
+            return pings + ([base] if base else [])
         nw = _nw(portfolio, market)
         out = []
         self._revive_late_fills(portfolio)
@@ -432,7 +560,7 @@ class MyTrader(ShockSwitchTrader):
                 break
         if base and base.symbol not in self.rides and all(s.symbol != base.symbol for s in out):
             out.append(base)
-        return out
+        return pings + out
 
     # ------------------------------------------------------------------
     # Exchange events
@@ -505,6 +633,9 @@ class MyTrader(ShockSwitchTrader):
             if offer:
                 self._opens[data["symbol"]] = float(offer)
                 self._state_dirty = True
+        if event == "FLASH":
+            self._start_flash(data)
+            return
         if W6_RIDE and event == "CALENDAR_EVENT" and data.get("pct") is not None:
             self._start_rides(float(data["pct"]), data.get("affected") or [],
                               bool(data.get("market_wide")))
@@ -761,6 +892,12 @@ class _RefMarket(MarketData):
         if snapshot.microprice:
             self._micro[snapshot.symbol] = snapshot.microprice   # ⑨ the venue's own depth-weighted mid
 
+    def update_trade(self, execution: TradeExecution) -> None:
+        """⑩ O(1): the SDK re-slices a 500-element list on every print once full."""
+        if not isinstance(self._recent_trades, collections.deque):
+            self._recent_trades = collections.deque(self._recent_trades, maxlen=500)
+        self._recent_trades.append(execution)
+
 
 class _Bot(_AdaptedTraderBot):
     """The stock plumbing, changed where it would cause a reject or lose state."""
@@ -789,7 +926,8 @@ class _Bot(_AdaptedTraderBot):
         # ⑨ Every order gets exactly one answer (OrderAck or ErrorMsg), in send order:
         # this FIFO tells which symbol a reject belongs to, and how slow the venue is.
         self._unacked: collections.deque = collections.deque()   # (symbol, side, sent monotonic)
-        self._sent_times: collections.deque = collections.deque()   # sends in the last second (rate limit)
+        self._tokens, self._tok_t = ORDER_BUCKET_CAP, time.monotonic()   # ⑩ client-side quota bucket
+        self.sent = self.throttled = 0
         self._ack_lat: collections.deque = collections.deque(maxlen=200)   # seconds, send → answer
         self._event_t: float | None = None   # monotonic time of the last CALENDAR_EVENT / SHOCK
         self._session_path = STATE_DIR / f"{_config.TEAM_ID}.session.json"
@@ -835,8 +973,11 @@ class _Bot(_AdaptedTraderBot):
             return "ack latency: no samples"
         xs = sorted(self._ack_lat)
         p = lambda q: xs[min(len(xs) - 1, int(q * len(xs)))]
+        fs = self._owner.flash_stats
         return (f"ack latency p50 {p(0.5) * 1e3:.0f} ms · p90 {p(0.9) * 1e3:.0f} ms · "
-                f"max {xs[-1] * 1e3:.0f} ms (n={len(xs)}) · unanswered {len(self._unacked)}")
+                f"max {xs[-1] * 1e3:.0f} ms (n={len(xs)}) · unanswered {len(self._unacked)} · "
+                f"sent {self.sent} · rejects {self.rejects} · held back {self.throttled} · "
+                f"flashes seen {fs['seen']} answered {fs['answered']} faded {fs['faded']}")
 
     # ── Connection: exponential backoff + jitter ─────────────────────────
 
@@ -1270,11 +1411,13 @@ class _Bot(_AdaptedTraderBot):
         # ⑨ Client-side rate limit: stay under the venue's per-tick quota instead of
         # finding it with a RATE_LIMITED reject (Nov 6 live: reject #2).
         mono = time.monotonic()
-        while self._sent_times and mono - self._sent_times[0] > 1.0:
-            self._sent_times.popleft()
-        if len(self._sent_times) >= ORDER_RATE_MAX:
+        self._tokens = min(ORDER_BUCKET_CAP, self._tokens + (mono - self._tok_t) * ORDER_BUCKET_RATE)
+        self._tok_t = mono
+        if self._tokens < 1.0:
+            self.throttled += 1
             return                                  # next loop pass will retry
-        self._sent_times.append(mono)
+        self._tokens -= 1.0
+        self.sent += 1
 
         signal = signal.model_copy(update={"quantity": qty})
         self._owner.on_sent(signal)
@@ -1321,13 +1464,13 @@ class _Bot(_AdaptedTraderBot):
         await self._on_session_event_inner(msg)
         # ⑧ Fast path: the touch is swept within 1–2 ticks of the news — send now,
         # do not wait for the next loop pass.
-        if (W6_RIDE and msg.event in ("CALENDAR_EVENT", "SHOCK") and self._session_open
+        if (W6_RIDE and msg.event in ("CALENDAR_EVENT", "SHOCK", "FLASH") and self._session_open
                 and not self.auction):
             await self._flush_signals()
 
     async def _on_session_event_inner(self, msg) -> None:
         d = msg.data or {}
-        if msg.event in ("CALENDAR_EVENT", "SHOCK"):
+        if msg.event in ("CALENDAR_EVENT", "SHOCK", "FLASH"):
             self._event_t = time.monotonic()
         if msg.event == "SESSION_OPEN":
             cfg = ((d.get("scenario") or {}).get("config") or {})
