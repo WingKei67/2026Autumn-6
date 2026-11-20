@@ -226,7 +226,7 @@ class Week7Trader(Trader):
                                       # (Oct 29 replay: AMD -8.3 % +$424; weeks 2-4 have no breakers -> unchanged)
     MIN_EVENT_PCT = 0.0        # ignore events smaller than this |pct|
     FADE_SHORT = True          # fade: also sell short beyond the core, covered by the plan's buybacks
-    FLAT_CORE = True           # w7: hold cash, not the granted stock, through the block (the score)
+    FLAT_CORE = os.environ.get("FLAT_CORE", "0") == "1"   # off: the house venue charges 200 bp taker (Nov 13); FLAT_CORE=1 sells the granted stock into cash
     EDGE_OVER_COST = EDGE_OVER_COST
     EDGE_BUFFER = EDGE_BUFFER
     SHORT_GROSS = 0.25         # all fade shorts together: at most this fraction of net worth

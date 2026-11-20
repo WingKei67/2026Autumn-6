@@ -151,6 +151,10 @@ CASH_RESERVE = 0.5
 COOLDOWN_SEC = 3.0       # per-symbol gap between quiet-time orders
 EXIT_GAP_SEC = 15.0      # quiet-time exits: a resting sell may still be open
 ENTRY_GAP_SEC = 30.0     # quiet dip-buys: a resting buy may still be open
+COVER_AFTER_SEC = 60.0   # a short no plan owns (Oct 29's NFLX -63): start buying it back after the open settles
+COVER_BY_SEC = 900.0     # ... and be flat before t950's market-wide event (direction unknown)
+COVER_CHUNK = 20
+COVER_MAX_SPREAD = 0.002  # before COVER_BY_SEC, buy only when the spread is this tight
 EVENT_GAP_SEC = 0.6      # per-symbol gap between event-plan orders (stops piling up)
 
 
@@ -207,6 +211,7 @@ class Week6Trader(Trader):
         self.breakers_on = False                     # SESSION_OPEN scenario flag circuit_breakers
         self._short_alerted: set[str] = set()
         self._no_short: set[str] = set()             # SSR / no borrow this block: no new shorts
+        self._covering: set[str] = set()             # unplanned shorts being bought back
         self.taker = DEFAULT_TAKER
         self._last_order: dict[str, int] = {}
         self._entry: dict[str, tuple[float, int]] = {}
@@ -287,6 +292,7 @@ class Week6Trader(Trader):
         self.margin_called = False
         self._probe.clear()
         self._no_short.clear()
+        self._covering.clear()
         self._n = 0
         logger.info("RESET for new session block")
 
@@ -409,8 +415,8 @@ class Week6Trader(Trader):
         oldq = self._entry_qty.get(symbol, 0)
         if side == "buy" and symbol in self._heartbeat:
             self._probe.pop(symbol, None)             # the probe filled: activity resumed
-        if symbol in self.plans:
-            pass
+        if symbol in self.plans or (side == "buy" and symbol in self._covering):
+            pass                                      # a cover buys back a short: no quiet-exit entry
         elif side == "buy":
             old, _ = self._entry.get(symbol, (price, self.now()))
             newq = oldq + quantity
@@ -623,6 +629,28 @@ class Week6Trader(Trader):
                 if portfolio.can_sell(sym, sell):
                     self._last_exit[sym] = self.now()
                     return self._out(sym, "sell", sell, bid)
+
+        # Unplanned shorts (Oct 29's NFLX -63): buy back in small chunks once the
+        # open has settled, at a tight spread; by COVER_BY_SEC at any spread.
+        for sym, qty in list(portfolio.positions.items()):
+            if qty >= 0:
+                self._covering.discard(sym)
+                continue
+            if (sym in self.plans or self.now() < COVER_AFTER_SEC or not self.tradeable(sym)
+                    or not self._ready(sym)):
+                continue
+            bid, ask = market.best_bid(sym), market.best_ask(sym)
+            if not (_ok(bid) and _ok(ask)):
+                continue
+            late = self.now() >= COVER_BY_SEC
+            if not late and (ask - bid) / bid > COVER_MAX_SPREAD:
+                continue
+            n = min(-int(qty), COVER_CHUNK)
+            if portfolio.can_buy(sym, n, ask):
+                self._covering.add(sym)
+                logger.info("COVER %s: buying back %d of %+d%s", sym, n, qty,
+                            " (deadline: any spread)" if late else "")
+                return self._out(sym, "buy", n, ask * (1.003 if late else 1.0))
 
         # Post-resume probe: 1 share at the ask, sold by the heartbeat exit above.
         # Waits for the symbol's event plan to finish (its fills are the plan's).

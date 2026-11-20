@@ -1,0 +1,551 @@
+
+╔══════════════════════════════════════════════╗
+║       AlgoArena — Trader Bot                 ║
+╠══════════════════════════════════════════════╣
+║  Team:     6_rings_trader_3                  ║
+║  Exchange: wss://feed.algoarena-st.duckdns.org║
+║  Cash:     set at connect  Tick: 0.5s        ║
+╚══════════════════════════════════════════════╝
+
+16:00:10  INFO      Connecting to wss://feed.algoarena-st.duckdns.org (EXCHANGE_URL from .env — set EXCHANGE_HOST=localhost for local play)
+16:00:10  INFO      Connected to wss://feed.algoarena-st.duckdns.org as 6_rings_trader_3 (trader)
+Tick 1406632  rank=#?  net_worth=$173,637.94  realized_pnl=-908.35
+16:00:10  INFO      Portfolio synchronised from leaderboard
+16:00:10  INFO      Session event: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+Session: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+16:00:10  INFO      Session event: SESSION_OPEN — Session already open — you joined mid-session.
+▶  Session open — trading begins
+Tick 1406632  rank=#?  net_worth=$173,638.02  realized_pnl=-908.35
+Tick 1406635  rank=#?  net_worth=$173,638.78  realized_pnl=-908.35
+16:00:15  INFO      SELL SIGNAL INTC qty=1 reason=take profit DD=0.00%
+16:00:15  INFO      SENT IOC SELL 1 INTC @ 22.6400
+16:00:15  INFO      ACK INTC sell qty=1
+16:00:15  INFO      Fill: sold   1 INTC @ 22.6400 (fee=0.0340)
+16:00:15  INFO      FILLED SELL 1 INTC @ 22.6400
+Tick 1406637  rank=#?  net_worth=$173,641.42  realized_pnl=-909.48
+Tick 1406639  rank=#?  net_worth=$173,642.07  realized_pnl=-909.48
+Tick 1406642  rank=#?  net_worth=$173,643.04  realized_pnl=-909.48
+Tick 1406644  rank=#?  net_worth=$173,643.90  realized_pnl=-909.48
+Tick 1406646  rank=#?  net_worth=$173,641.55  realized_pnl=-909.48
+Tick 1406649  rank=#?  net_worth=$173,643.23  realized_pnl=-909.48
+Tick 1406651  rank=#?  net_worth=$173,645.24  realized_pnl=-909.48
+Tick 1406653  rank=#?  net_worth=$173,645.89  realized_pnl=-909.48
+Tick 1406656  rank=#?  net_worth=$173,646.86  realized_pnl=-909.48
+Tick 1406658  rank=#?  net_worth=$173,647.48  realized_pnl=-909.48
+Tick 1406660  rank=#?  net_worth=$173,644.68  realized_pnl=-909.48
+Tick 1406662  rank=#?  net_worth=$173,645.54  realized_pnl=-909.48
+Tick 1406665  rank=#?  net_worth=$173,646.52  realized_pnl=-909.48
+Tick 1406667  rank=#?  net_worth=$173,649.09  realized_pnl=-909.48
+Tick 1406669  rank=#?  net_worth=$173,650.02  realized_pnl=-909.48
+Tick 1406671  rank=#?  net_worth=$173,650.67  realized_pnl=-909.48
+Tick 1406674  rank=#?  net_worth=$173,652.12  realized_pnl=-909.48
+Tick 1406676  rank=#?  net_worth=$173,655.17  realized_pnl=-909.48
+Tick 1406678  rank=#?  net_worth=$173,655.82  realized_pnl=-909.48
+Tick 1406681  rank=#?  net_worth=$173,657.57  realized_pnl=-909.48
+Tick 1406683  rank=#?  net_worth=$173,664.06  realized_pnl=-909.48
+Tick 1406686  rank=#?  net_worth=$173,664.26  realized_pnl=-909.48
+Tick 1406688  rank=#?  net_worth=$173,667.63  realized_pnl=-909.48
+Tick 1406690  rank=#?  net_worth=$173,668.20  realized_pnl=-909.48
+Tick 1406692  rank=#?  net_worth=$173,671.25  realized_pnl=-909.48
+Tick 1406694  rank=#?  net_worth=$173,670.50  realized_pnl=-909.48
+Tick 1406696  rank=#?  net_worth=$173,671.15  realized_pnl=-909.48
+Tick 1406698  rank=#?  net_worth=$173,671.80  realized_pnl=-909.48
+Tick 1406700  rank=#?  net_worth=$173,672.10  realized_pnl=-909.48
+Tick 1406702  rank=#?  net_worth=$173,674.27  realized_pnl=-909.48
+16:01:36  INFO      BUY SIGNAL INTC qty=5 trend=2.437% target=23
+16:01:36  INFO      SENT IOC BUY 5 INTC @ 24.9400
+16:01:36  ERROR     Exchange error [PRICE_BAND]: INTC buy at 24.94 is outside the LULD band [20.36, 24.89] around the mark 22.63 — rejected (errors 1/5)
+16:01:37  INFO      Process socket uptime 99.83% (venue grading is authoritative)
+16:01:37  WARNING   Exchange closed the connection — reconnecting in 3s
+16:01:40  INFO      Connected to wss://feed.algoarena-st.duckdns.org as 6_rings_trader_3 (trader)
+Tick 1406706  rank=#?  net_worth=$173,675.41  realized_pnl=-909.48
+16:01:40  INFO      Portfolio synchronised from leaderboard
+16:01:40  INFO      Session event: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+Session: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+16:01:40  INFO      Session event: SESSION_OPEN — Session already open — you joined mid-session.
+▶  Session open — trading begins
+Tick 1406706  rank=#?  net_worth=$173,675.41  realized_pnl=-909.48
+16:01:42  INFO      BUY SIGNAL INTC qty=5 trend=3.366% target=20
+16:01:42  INFO      SENT IOC BUY 5 INTC @ 25.2200
+16:01:42  ERROR     Exchange error [PRICE_BAND]: INTC buy at 25.22 is outside the LULD band [20.53, 25.09] around the mark 22.81 — rejected (errors 2/5)
+16:01:42  INFO      Process socket uptime 96.28% (venue grading is authoritative)
+16:01:42  WARNING   Exchange closed the connection — reconnecting in 3s
+16:01:45  INFO      Connected to wss://feed.algoarena-st.duckdns.org as 6_rings_trader_3 (trader)
+Tick 1406711  rank=#?  net_worth=$173,676.23  realized_pnl=-909.48
+16:01:46  INFO      Portfolio synchronised from leaderboard
+16:01:46  INFO      Session event: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+Session: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+16:01:46  INFO      Session event: SESSION_OPEN — Session already open — you joined mid-session.
+▶  Session open — trading begins
+16:01:47  INFO      BUY SIGNAL INTC qty=5 trend=3.944% target=19
+16:01:47  INFO      SENT IOC BUY 5 INTC @ 25.2700
+16:01:47  INFO      ACK INTC buy qty=5
+Tick 1406713  rank=#?  net_worth=$173,677.09  realized_pnl=-909.48
+Tick 1406715  rank=#?  net_worth=$173,680.21  realized_pnl=-909.48
+Tick 1406717  rank=#?  net_worth=$173,680.86  realized_pnl=-909.48
+Tick 1406719  rank=#?  net_worth=$173,682.47  realized_pnl=-909.48
+Tick 1406722  rank=#?  net_worth=$173,681.98  realized_pnl=-909.48
+16:02:02  WARNING   No reliable IOC completion after 15s; reconnecting
+16:02:02  INFO      Process socket uptime 93.89% (venue grading is authoritative)
+16:02:02  WARNING   Exchange closed the connection — reconnecting in 3s
+16:02:06  INFO      Connected to wss://feed.algoarena-st.duckdns.org as 6_rings_trader_3 (trader)
+Tick 1406728  rank=#?  net_worth=$173,683.11  realized_pnl=-909.48
+16:02:06  INFO      Portfolio synchronised from leaderboard
+16:02:06  INFO      Session event: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+Session: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+16:02:06  INFO      Session event: SESSION_OPEN — Session already open — you joined mid-session.
+▶  Session open — trading begins
+16:02:06  INFO      BUY SIGNAL INTC qty=5 trend=4.537% target=19
+16:02:06  INFO      SENT IOC BUY 5 INTC @ 25.3500
+16:02:06  INFO      ACK INTC buy qty=5
+16:02:06  INFO      Fill: bought 5 INTC @ 25.3500 (fee=0.1901)
+16:02:06  INFO      FILLED BUY 5 INTC @ 25.3500
+Tick 1406729  rank=#?  net_worth=$173,682.40  realized_pnl=-909.48
+Tick 1406731  rank=#?  net_worth=$173,683.05  realized_pnl=-909.48
+16:02:11  INFO      BUY SIGNAL INTC qty=5 trend=5.444% target=19
+16:02:11  INFO      SENT IOC BUY 5 INTC @ 25.3500
+16:02:12  INFO      ACK INTC buy qty=5
+16:02:12  INFO      Fill: bought 2 INTC @ 25.3500 (fee=0.0761)
+16:02:12  INFO      FILLED BUY 2 INTC @ 25.3500
+16:02:12  INFO      Fill: bought 3 INTC @ 25.3500 (fee=0.1141)
+16:02:12  INFO      FILLED BUY 3 INTC @ 25.3500
+Tick 1406733  rank=#?  net_worth=$173,683.02  realized_pnl=-909.48
+Tick 1406735  rank=#?  net_worth=$173,683.67  realized_pnl=-909.48
+16:02:16  INFO      BUY SIGNAL INTC qty=5 trend=5.091% target=19
+16:02:16  INFO      SENT IOC BUY 5 INTC @ 25.3500
+16:02:16  INFO      ACK INTC buy qty=5
+16:02:16  INFO      Fill: bought 3 INTC @ 25.3500 (fee=0.1141)
+16:02:16  INFO      FILLED BUY 3 INTC @ 25.3500
+Tick 1406737  rank=#?  net_worth=$173,683.99  realized_pnl=-909.48
+Tick 1406739  rank=#?  net_worth=$173,684.64  realized_pnl=-909.48
+Tick 1406741  rank=#?  net_worth=$173,685.85  realized_pnl=-909.48
+Tick 1406743  rank=#?  net_worth=$173,687.06  realized_pnl=-909.48
+Tick 1406746  rank=#?  net_worth=$173,687.40  realized_pnl=-909.48
+16:02:31  WARNING   No reliable IOC completion after 15s; reconnecting
+16:02:32  INFO      Process socket uptime 92.42% (venue grading is authoritative)
+16:02:32  WARNING   Exchange closed the connection — reconnecting in 3s
+16:02:35  INFO      Connected to wss://feed.algoarena-st.duckdns.org as 6_rings_trader_3 (trader)
+Tick 1406751  rank=#?  net_worth=$173,689.35  realized_pnl=-909.48
+16:02:36  INFO      Portfolio synchronised from leaderboard
+16:02:36  INFO      Session event: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+Session: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+16:02:36  INFO      Session event: SESSION_OPEN — Session already open — you joined mid-session.
+▶  Session open — trading begins
+Tick 1406752  rank=#?  net_worth=$173,689.68  realized_pnl=-909.48
+Tick 1406754  rank=#?  net_worth=$173,690.40  realized_pnl=-909.48
+Tick 1406756  rank=#?  net_worth=$173,691.77  realized_pnl=-909.48
+Tick 1406758  rank=#?  net_worth=$173,693.26  realized_pnl=-909.48
+Tick 1406761  rank=#?  net_worth=$173,694.23  realized_pnl=-909.48
+Tick 1406763  rank=#?  net_worth=$173,695.81  realized_pnl=-909.48
+Tick 1406765  rank=#?  net_worth=$173,696.46  realized_pnl=-909.48
+Tick 1406767  rank=#?  net_worth=$173,697.11  realized_pnl=-909.48
+Tick 1406769  rank=#?  net_worth=$173,699.04  realized_pnl=-909.48
+Tick 1406771  rank=#?  net_worth=$173,699.41  realized_pnl=-909.48
+Tick 1406774  rank=#?  net_worth=$173,700.38  realized_pnl=-909.48
+Tick 1406776  rank=#?  net_worth=$173,701.03  realized_pnl=-909.48
+Tick 1406778  rank=#?  net_worth=$173,704.40  realized_pnl=-909.48
+Tick 1406780  rank=#?  net_worth=$173,706.17  realized_pnl=-909.48
+Tick 1406782  rank=#?  net_worth=$173,706.74  realized_pnl=-909.48
+Tick 1406784  rank=#?  net_worth=$173,707.39  realized_pnl=-909.48
+Tick 1406786  rank=#?  net_worth=$173,708.04  realized_pnl=-909.48
+Tick 1406788  rank=#?  net_worth=$173,708.78  realized_pnl=-909.48
+Tick 1406791  rank=#?  net_worth=$173,709.75  realized_pnl=-909.48
+Tick 1406793  rank=#?  net_worth=$173,710.40  realized_pnl=-909.48
+Tick 1406795  rank=#?  net_worth=$173,712.17  realized_pnl=-909.48
+Tick 1406798  rank=#?  net_worth=$173,713.14  realized_pnl=-909.48
+Tick 1406802  rank=#?  net_worth=$173,714.44  realized_pnl=-909.48
+Tick 1406804  rank=#?  net_worth=$173,715.15  realized_pnl=-909.48
+Tick 1406806  rank=#?  net_worth=$173,716.00  realized_pnl=-909.48
+Tick 1406808  rank=#?  net_worth=$173,716.09  realized_pnl=-909.48
+Tick 1406810  rank=#?  net_worth=$173,716.74  realized_pnl=-909.48
+Tick 1406812  rank=#?  net_worth=$173,717.36  realized_pnl=-909.48
+Tick 1406814  rank=#?  net_worth=$173,718.00  realized_pnl=-909.48
+Tick 1406816  rank=#?  net_worth=$173,718.65  realized_pnl=-909.48
+Tick 1406818  rank=#?  net_worth=$173,719.30  realized_pnl=-909.48
+Tick 1406820  rank=#?  net_worth=$173,719.95  realized_pnl=-909.48
+Tick 1406823  rank=#?  net_worth=$173,722.76  realized_pnl=-909.48
+Tick 1406825  rank=#?  net_worth=$173,723.41  realized_pnl=-909.48
+Tick 1406827  rank=#?  net_worth=$173,724.06  realized_pnl=-909.48
+Tick 1406829  rank=#?  net_worth=$173,724.65  realized_pnl=-909.48
+Tick 1406831  rank=#?  net_worth=$173,725.46  realized_pnl=-909.48
+Tick 1406833  rank=#?  net_worth=$173,726.11  realized_pnl=-909.48
+Tick 1406836  rank=#?  net_worth=$173,727.92  realized_pnl=-909.48
+Tick 1406838  rank=#?  net_worth=$173,728.51  realized_pnl=-909.48
+Tick 1406840  rank=#?  net_worth=$173,732.28  realized_pnl=-909.48
+Tick 1406842  rank=#?  net_worth=$173,731.60  realized_pnl=-909.48
+Tick 1406844  rank=#?  net_worth=$173,732.03  realized_pnl=-909.48
+Tick 1406846  rank=#?  net_worth=$173,732.35  realized_pnl=-909.48
+Tick 1406848  rank=#?  net_worth=$173,733.00  realized_pnl=-909.48
+Tick 1406850  rank=#?  net_worth=$173,733.65  realized_pnl=-909.48
+Tick 1406852  rank=#?  net_worth=$173,734.30  realized_pnl=-909.48
+Tick 1406855  rank=#?  net_worth=$173,734.71  realized_pnl=-909.48
+Tick 1406857  rank=#?  net_worth=$173,734.96  realized_pnl=-909.48
+Tick 1406860  rank=#?  net_worth=$173,735.93  realized_pnl=-909.48
+Tick 1406862  rank=#?  net_worth=$173,736.58  realized_pnl=-909.48
+Tick 1406864  rank=#?  net_worth=$173,739.39  realized_pnl=-909.48
+Tick 1406866  rank=#?  net_worth=$173,740.04  realized_pnl=-909.48
+Tick 1406868  rank=#?  net_worth=$173,740.69  realized_pnl=-909.48
+Tick 1406871  rank=#?  net_worth=$173,741.66  realized_pnl=-909.48
+Tick 1406873  rank=#?  net_worth=$173,743.44  realized_pnl=-909.48
+Tick 1406875  rank=#?  net_worth=$173,744.09  realized_pnl=-909.48
+Tick 1406877  rank=#?  net_worth=$173,744.74  realized_pnl=-909.48
+Tick 1406879  rank=#?  net_worth=$173,745.39  realized_pnl=-909.48
+Tick 1406883  rank=#?  net_worth=$173,745.36  realized_pnl=-909.48
+Tick 1406885  rank=#?  net_worth=$173,745.91  realized_pnl=-909.48
+Tick 1406887  rank=#?  net_worth=$173,746.56  realized_pnl=-909.48
+Tick 1406889  rank=#?  net_worth=$173,747.21  realized_pnl=-909.48
+Tick 1406891  rank=#?  net_worth=$173,747.86  realized_pnl=-909.48
+16:05:19  INFO      BUY SIGNAL GOOGL qty=2 trend=3.821% target=2
+16:05:19  INFO      SENT IOC BUY 2 GOOGL @ 181.3400
+Tick 1406893  rank=#?  net_worth=$173,748.37  realized_pnl=-909.48
+16:05:20  INFO      ACK GOOGL buy qty=2
+Tick 1406895  rank=#?  net_worth=$173,748.32  realized_pnl=-909.48
+Tick 1406898  rank=#?  net_worth=$173,749.29  realized_pnl=-909.48
+Tick 1406900  rank=#?  net_worth=$173,749.78  realized_pnl=-909.48
+Tick 1406902  rank=#?  net_worth=$173,750.43  realized_pnl=-909.48
+Tick 1406904  rank=#?  net_worth=$173,751.08  realized_pnl=-909.48
+16:05:34  WARNING   No reliable IOC completion after 15s; reconnecting
+Tick 1406906  rank=#?  net_worth=$173,751.81  realized_pnl=-909.48
+16:05:35  INFO      Portfolio synchronised from leaderboard
+16:05:35  INFO      Process socket uptime 95.50% (venue grading is authoritative)
+16:05:35  WARNING   Exchange closed the connection — reconnecting in 3s
+16:05:38  INFO      Connected to wss://feed.algoarena-st.duckdns.org as 6_rings_trader_3 (trader)
+Tick 1406909  rank=#?  net_worth=$173,752.78  realized_pnl=-909.48
+16:05:38  INFO      Portfolio synchronised from leaderboard
+16:05:38  INFO      Session event: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+Session: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+16:05:38  INFO      Session event: SESSION_OPEN — Session already open — you joined mid-session.
+▶  Session open — trading begins
+16:05:38  INFO      BUY SIGNAL GOOGL qty=1 trend=4.155% target=1
+16:05:38  INFO      SENT IOC BUY 1 GOOGL @ 183.2900
+16:05:38  INFO      ACK GOOGL buy qty=1
+16:05:38  INFO      Fill: bought 1 GOOGL @ 183.2900 (fee=0.2749)
+16:05:38  INFO      FILLED BUY 1 GOOGL @ 183.2900
+Tick 1406910  rank=#?  net_worth=$173,749.86  realized_pnl=-909.48
+16:05:40  INFO      SELL SIGNAL GOOGL qty=1 reason=stop loss DD=0.02%
+16:05:40  INFO      SENT IOC SELL 1 GOOGL @ 180.4800
+16:05:40  INFO      ACK GOOGL sell qty=1
+16:05:40  INFO      Fill: sold   1 GOOGL @ 180.4800 (fee=0.2707)
+16:05:40  INFO      FILLED SELL 1 GOOGL @ 180.4800
+Tick 1406912  rank=#?  net_worth=$173,749.97  realized_pnl=-912.29
+Tick 1406914  rank=#?  net_worth=$173,750.62  realized_pnl=-912.29
+16:05:45  INFO      BUY SIGNAL GOOGL qty=1 trend=5.377% target=1
+16:05:45  INFO      SENT IOC BUY 1 GOOGL @ 180.4800
+16:05:45  INFO      ACK GOOGL buy qty=1
+16:05:45  INFO      Fill: bought 1 GOOGL @ 180.4800 (fee=0.2707)
+16:05:45  INFO      FILLED BUY 1 GOOGL @ 180.4800
+Tick 1406916  rank=#?  net_worth=$173,750.74  realized_pnl=-912.29
+Tick 1406918  rank=#?  net_worth=$173,751.38  realized_pnl=-912.29
+16:05:50  INFO      BUY SIGNAL GOOGL qty=1 trend=4.660% target=2
+16:05:50  INFO      SENT IOC BUY 1 GOOGL @ 180.4800
+16:05:50  INFO      ACK GOOGL buy qty=1
+16:05:50  INFO      Fill: bought 1 GOOGL @ 180.3600 (fee=0.2705)
+16:05:50  INFO      FILLED BUY 1 GOOGL @ 180.3600
+16:05:51  INFO      SELL SIGNAL GOOGL qty=2 reason=stop loss DD=0.02%
+16:05:51  INFO      SELL SIGNAL GOOGL qty=2 reason=stop loss DD=0.02%
+16:05:51  INFO      SENT IOC SELL 2 GOOGL @ 175.1600
+Tick 1406920  rank=#?  net_worth=$173,740.82  realized_pnl=-912.29
+16:05:52  INFO      ACK GOOGL sell qty=2
+16:05:52  INFO      Fill: sold   2 GOOGL @ 175.1600 (fee=0.5255)
+16:05:52  INFO      FILLED SELL 2 GOOGL @ 175.1600
+Tick 1406923  rank=#?  net_worth=$173,740.11  realized_pnl=-922.81
+16:05:56  INFO      BUY SIGNAL GOOGL qty=2 trend=1.797% target=2
+16:05:56  INFO      SENT IOC BUY 2 GOOGL @ 175.1800
+Tick 1406925  rank=#?  net_worth=$173,741.00  realized_pnl=-922.81
+16:05:57  INFO      ACK GOOGL buy qty=2
+16:05:57  INFO      Fill: bought 2 GOOGL @ 175.1800 (fee=0.5255)
+16:05:57  INFO      FILLED BUY 2 GOOGL @ 175.1800
+Tick 1406927  rank=#?  net_worth=$173,738.26  realized_pnl=-922.81
+Tick 1406929  rank=#?  net_worth=$173,737.66  realized_pnl=-922.81
+16:06:03  INFO      SELL SIGNAL GOOGL qty=2 reason=stop loss DD=0.03%
+16:06:03  INFO      SENT IOC SELL 2 GOOGL @ 172.4800
+16:06:03  INFO      ACK GOOGL sell qty=2
+16:06:03  INFO      Fill: sold   2 GOOGL @ 172.4800 (fee=0.5174)
+16:06:03  INFO      FILLED SELL 2 GOOGL @ 172.4800
+Tick 1406931  rank=#?  net_worth=$173,735.25  realized_pnl=-928.21
+Tick 1406933  rank=#?  net_worth=$173,734.78  realized_pnl=-928.21
+Tick 1406936  rank=#?  net_worth=$173,735.75  realized_pnl=-928.21
+Tick 1406938  rank=#?  net_worth=$173,736.40  realized_pnl=-928.21
+Tick 1406940  rank=#?  net_worth=$173,735.72  realized_pnl=-928.21
+Tick 1406942  rank=#?  net_worth=$173,736.37  realized_pnl=-928.21
+Tick 1406944  rank=#?  net_worth=$173,737.02  realized_pnl=-928.21
+Tick 1406946  rank=#?  net_worth=$173,737.74  realized_pnl=-928.21
+Tick 1406948  rank=#?  net_worth=$173,738.39  realized_pnl=-928.21
+Tick 1406950  rank=#?  net_worth=$173,739.12  realized_pnl=-928.21
+Tick 1406952  rank=#?  net_worth=$173,739.77  realized_pnl=-928.21
+Tick 1406955  rank=#?  net_worth=$173,740.80  realized_pnl=-928.21
+Tick 1406957  rank=#?  net_worth=$173,741.45  realized_pnl=-928.21
+Tick 1406959  rank=#?  net_worth=$173,742.10  realized_pnl=-928.21
+Tick 1406962  rank=#?  net_worth=$173,741.85  realized_pnl=-928.21
+Tick 1406964  rank=#?  net_worth=$173,742.49  realized_pnl=-928.21
+Tick 1406966  rank=#?  net_worth=$173,741.60  realized_pnl=-928.21
+Tick 1406968  rank=#?  net_worth=$173,742.28  realized_pnl=-928.21
+Tick 1406970  rank=#?  net_worth=$173,742.93  realized_pnl=-928.21
+Tick 1406972  rank=#?  net_worth=$173,743.58  realized_pnl=-928.21
+Tick 1406974  rank=#?  net_worth=$173,744.23  realized_pnl=-928.21
+Tick 1406976  rank=#?  net_worth=$173,744.51  realized_pnl=-928.21
+Tick 1406978  rank=#?  net_worth=$173,745.23  realized_pnl=-928.21
+Tick 1406980  rank=#?  net_worth=$173,745.63  realized_pnl=-928.21
+Tick 1406983  rank=#?  net_worth=$173,749.33  realized_pnl=-928.21
+Tick 1406985  rank=#?  net_worth=$173,752.31  realized_pnl=-928.21
+Tick 1406987  rank=#?  net_worth=$173,753.03  realized_pnl=-928.21
+Tick 1406990  rank=#?  net_worth=$173,754.00  realized_pnl=-928.21
+Tick 1406992  rank=#?  net_worth=$173,756.26  realized_pnl=-928.21
+Tick 1407003  rank=#?  net_worth=$173,760.27  realized_pnl=-928.21
+Tick 1407005  rank=#?  net_worth=$173,760.86  realized_pnl=-928.21
+Tick 1407007  rank=#?  net_worth=$173,761.71  realized_pnl=-928.21
+Tick 1407009  rank=#?  net_worth=$173,762.45  realized_pnl=-928.21
+Tick 1407011  rank=#?  net_worth=$173,763.31  realized_pnl=-928.21
+Tick 1407014  rank=#?  net_worth=$173,764.52  realized_pnl=-928.21
+Tick 1407016  rank=#?  net_worth=$173,765.37  realized_pnl=-928.21
+Tick 1407018  rank=#?  net_worth=$173,765.99  realized_pnl=-928.21
+Tick 1407020  rank=#?  net_worth=$173,766.67  realized_pnl=-928.21
+Tick 1407022  rank=#?  net_worth=$173,767.72  realized_pnl=-928.21
+Tick 1407024  rank=#?  net_worth=$173,768.37  realized_pnl=-928.21
+Tick 1407027  rank=#?  net_worth=$173,769.34  realized_pnl=-928.21
+Tick 1407029  rank=#?  net_worth=$173,771.59  realized_pnl=-928.21
+Tick 1407031  rank=#?  net_worth=$173,772.38  realized_pnl=-928.21
+Tick 1407033  rank=#?  net_worth=$173,773.03  realized_pnl=-928.21
+Tick 1407036  rank=#?  net_worth=$173,774.00  realized_pnl=-928.21
+Tick 1407038  rank=#?  net_worth=$173,774.65  realized_pnl=-928.21
+Tick 1407040  rank=#?  net_worth=$173,775.30  realized_pnl=-928.21
+Tick 1407042  rank=#?  net_worth=$173,775.95  realized_pnl=-928.21
+Tick 1407045  rank=#?  net_worth=$173,776.92  realized_pnl=-928.21
+Tick 1407047  rank=#?  net_worth=$173,777.46  realized_pnl=-928.21
+Tick 1407049  rank=#?  net_worth=$173,778.14  realized_pnl=-928.21
+Tick 1407051  rank=#?  net_worth=$173,778.79  realized_pnl=-928.21
+Tick 1407053  rank=#?  net_worth=$173,779.70  realized_pnl=-928.21
+Tick 1407055  rank=#?  net_worth=$173,781.32  realized_pnl=-928.21
+Tick 1407058  rank=#?  net_worth=$173,782.50  realized_pnl=-928.21
+Tick 1407060  rank=#?  net_worth=$173,782.91  realized_pnl=-928.21
+Tick 1407062  rank=#?  net_worth=$173,783.01  realized_pnl=-928.21
+Tick 1407065  rank=#?  net_worth=$173,783.98  realized_pnl=-928.21
+Tick 1407067  rank=#?  net_worth=$173,785.02  realized_pnl=-928.21
+Tick 1407069  rank=#?  net_worth=$173,785.27  realized_pnl=-928.21
+Tick 1407071  rank=#?  net_worth=$173,785.92  realized_pnl=-928.21
+Tick 1407073  rank=#?  net_worth=$173,787.29  realized_pnl=-928.21
+Tick 1407076  rank=#?  net_worth=$173,788.26  realized_pnl=-928.21
+Tick 1407078  rank=#?  net_worth=$173,788.91  realized_pnl=-928.21
+Tick 1407080  rank=#?  net_worth=$173,789.56  realized_pnl=-928.21
+Tick 1407082  rank=#?  net_worth=$173,790.21  realized_pnl=-928.21
+Tick 1407084  rank=#?  net_worth=$173,790.07  realized_pnl=-928.21
+Tick 1407087  rank=#?  net_worth=$173,791.44  realized_pnl=-928.21
+Tick 1407089  rank=#?  net_worth=$173,794.17  realized_pnl=-928.21
+Tick 1407091  rank=#?  net_worth=$173,794.45  realized_pnl=-928.21
+Tick 1407094  rank=#?  net_worth=$173,797.02  realized_pnl=-928.21
+Tick 1407096  rank=#?  net_worth=$173,797.67  realized_pnl=-928.21
+Tick 1407098  rank=#?  net_worth=$173,798.32  realized_pnl=-928.21
+Tick 1407100  rank=#?  net_worth=$173,798.97  realized_pnl=-928.21
+Tick 1407103  rank=#?  net_worth=$173,799.43  realized_pnl=-928.21
+Tick 1407105  rank=#?  net_worth=$173,799.55  realized_pnl=-928.21
+Tick 1407107  rank=#?  net_worth=$173,800.20  realized_pnl=-928.21
+Tick 1407109  rank=#?  net_worth=$173,800.50  realized_pnl=-928.21
+Tick 1407112  rank=#?  net_worth=$173,801.47  realized_pnl=-928.21
+Tick 1407114  rank=#?  net_worth=$173,803.80  realized_pnl=-928.21
+Tick 1407116  rank=#?  net_worth=$173,805.41  realized_pnl=-928.21
+Tick 1407118  rank=#?  net_worth=$173,807.26  realized_pnl=-928.21
+Tick 1407120  rank=#?  net_worth=$173,808.96  realized_pnl=-928.21
+Tick 1407123  rank=#?  net_worth=$173,809.93  realized_pnl=-928.21
+Tick 1407125  rank=#?  net_worth=$173,810.58  realized_pnl=-928.21
+Tick 1407128  rank=#?  net_worth=$173,811.10  realized_pnl=-928.21
+Tick 1407130  rank=#?  net_worth=$173,810.97  realized_pnl=-928.21
+Tick 1407132  rank=#?  net_worth=$173,811.44  realized_pnl=-928.21
+Tick 1407134  rank=#?  net_worth=$173,812.05  realized_pnl=-928.21
+Tick 1407137  rank=#?  net_worth=$173,813.21  realized_pnl=-928.21
+Tick 1407139  rank=#?  net_worth=$173,813.14  realized_pnl=-928.21
+Tick 1407141  rank=#?  net_worth=$173,814.88  realized_pnl=-928.21
+Tick 1407143  rank=#?  net_worth=$173,815.85  realized_pnl=-928.21
+Tick 1407145  rank=#?  net_worth=$173,816.53  realized_pnl=-928.21
+Tick 1407147  rank=#?  net_worth=$173,818.74  realized_pnl=-928.21
+Tick 1407149  rank=#?  net_worth=$173,819.79  realized_pnl=-928.21
+Tick 1407151  rank=#?  net_worth=$173,820.36  realized_pnl=-928.21
+Tick 1407153  rank=#?  net_worth=$173,820.80  realized_pnl=-928.21
+Tick 1407155  rank=#?  net_worth=$173,821.45  realized_pnl=-928.21
+Tick 1407157  rank=#?  net_worth=$173,822.10  realized_pnl=-928.21
+Tick 1407159  rank=#?  net_worth=$173,822.67  realized_pnl=-928.21
+Tick 1407161  rank=#?  net_worth=$173,823.32  realized_pnl=-928.21
+Tick 1407164  rank=#?  net_worth=$173,825.18  realized_pnl=-928.21
+Tick 1407166  rank=#?  net_worth=$173,825.83  realized_pnl=-928.21
+Tick 1407168  rank=#?  net_worth=$173,827.44  realized_pnl=-928.21
+Tick 1407170  rank=#?  net_worth=$173,828.08  realized_pnl=-928.21
+Tick 1407173  rank=#?  net_worth=$173,829.13  realized_pnl=-928.21
+Tick 1407175  rank=#?  net_worth=$173,829.78  realized_pnl=-928.21
+Tick 1407177  rank=#?  net_worth=$173,830.43  realized_pnl=-928.21
+Tick 1407180  rank=#?  net_worth=$173,831.40  realized_pnl=-928.21
+Tick 1407182  rank=#?  net_worth=$173,828.41  realized_pnl=-928.21
+Tick 1407184  rank=#?  net_worth=$173,831.62  realized_pnl=-928.21
+Tick 1407186  rank=#?  net_worth=$173,832.27  realized_pnl=-928.21
+Tick 1407188  rank=#?  net_worth=$173,832.92  realized_pnl=-928.21
+Tick 1407190  rank=#?  net_worth=$173,833.57  realized_pnl=-928.21
+Tick 1407193  rank=#?  net_worth=$173,834.22  realized_pnl=-928.21
+Tick 1407195  rank=#?  net_worth=$173,834.55  realized_pnl=-928.21
+Tick 1407197  rank=#?  net_worth=$173,835.20  realized_pnl=-928.21
+Tick 1407199  rank=#?  net_worth=$173,836.65  realized_pnl=-928.21
+Tick 1407201  rank=#?  net_worth=$173,837.30  realized_pnl=-928.21
+Tick 1407203  rank=#?  net_worth=$173,837.90  realized_pnl=-928.21
+Tick 1407206  rank=#?  net_worth=$173,838.88  realized_pnl=-928.21
+Tick 1407208  rank=#?  net_worth=$173,839.50  realized_pnl=-928.21
+Tick 1407210  rank=#?  net_worth=$173,840.15  realized_pnl=-928.21
+Tick 1407212  rank=#?  net_worth=$173,840.80  realized_pnl=-928.21
+Tick 1407214  rank=#?  net_worth=$173,841.44  realized_pnl=-928.21
+Tick 1407216  rank=#?  net_worth=$173,842.09  realized_pnl=-928.21
+Tick 1407218  rank=#?  net_worth=$173,842.66  realized_pnl=-928.21
+Tick 1407221  rank=#?  net_worth=$173,843.40  realized_pnl=-928.21
+Tick 1407223  rank=#?  net_worth=$173,844.05  realized_pnl=-928.21
+Tick 1407225  rank=#?  net_worth=$173,847.33  realized_pnl=-928.21
+Tick 1407227  rank=#?  net_worth=$173,847.98  realized_pnl=-928.21
+Tick 1407229  rank=#?  net_worth=$173,848.83  realized_pnl=-928.21
+Tick 1407231  rank=#?  net_worth=$173,808.30  realized_pnl=-928.21
+Tick 1407233  rank=#?  net_worth=$173,808.92  realized_pnl=-928.21
+Tick 1407235  rank=#?  net_worth=$173,807.22  realized_pnl=-928.21
+Tick 1407237  rank=#?  net_worth=$173,807.87  realized_pnl=-928.21
+Tick 1407239  rank=#?  net_worth=$173,808.52  realized_pnl=-928.21
+Tick 1407242  rank=#?  net_worth=$173,809.49  realized_pnl=-928.21
+Tick 1407244  rank=#?  net_worth=$173,809.93  realized_pnl=-928.21
+Tick 1407246  rank=#?  net_worth=$173,810.58  realized_pnl=-928.21
+Tick 1407248  rank=#?  net_worth=$173,811.23  realized_pnl=-928.21
+Tick 1407250  rank=#?  net_worth=$173,811.60  realized_pnl=-928.21
+Tick 1407252  rank=#?  net_worth=$173,812.25  realized_pnl=-928.21
+Tick 1407254  rank=#?  net_worth=$173,813.62  realized_pnl=-928.21
+Tick 1407257  rank=#?  net_worth=$173,814.62  realized_pnl=-928.21
+Tick 1407259  rank=#?  net_worth=$173,815.36  realized_pnl=-928.21
+Tick 1407261  rank=#?  net_worth=$173,816.16  realized_pnl=-928.21
+Tick 1407264  rank=#?  net_worth=$173,817.16  realized_pnl=-928.21
+Tick 1407266  rank=#?  net_worth=$173,817.49  realized_pnl=-928.21
+Tick 1407268  rank=#?  net_worth=$173,818.94  realized_pnl=-928.21
+Tick 1407270  rank=#?  net_worth=$173,819.59  realized_pnl=-928.21
+Tick 1407272  rank=#?  net_worth=$173,819.92  realized_pnl=-928.21
+Tick 1407275  rank=#?  net_worth=$173,820.89  realized_pnl=-928.21
+Tick 1407277  rank=#?  net_worth=$173,821.14  realized_pnl=-928.21
+Tick 1407280  rank=#?  net_worth=$173,822.12  realized_pnl=-928.21
+Tick 1407282  rank=#?  net_worth=$173,822.77  realized_pnl=-928.21
+Tick 1407284  rank=#?  net_worth=$173,823.42  realized_pnl=-928.21
+Tick 1407287  rank=#?  net_worth=$173,824.52  realized_pnl=-928.21
+Tick 1407289  rank=#?  net_worth=$173,825.17  realized_pnl=-928.21
+Tick 1407291  rank=#?  net_worth=$173,826.15  realized_pnl=-928.21
+Tick 1407294  rank=#?  net_worth=$173,827.20  realized_pnl=-928.21
+Tick 1407296  rank=#?  net_worth=$173,827.85  realized_pnl=-928.21
+Tick 1407298  rank=#?  net_worth=$173,828.50  realized_pnl=-928.21
+Tick 1407300  rank=#?  net_worth=$173,829.15  realized_pnl=-928.21
+Tick 1407302  rank=#?  net_worth=$173,829.80  realized_pnl=-928.21
+Tick 1407304  rank=#?  net_worth=$173,830.31  realized_pnl=-928.21
+Tick 1407306  rank=#?  net_worth=$173,830.96  realized_pnl=-928.21
+Tick 1407308  rank=#?  net_worth=$173,831.61  realized_pnl=-928.21
+Tick 1407310  rank=#?  net_worth=$173,832.26  realized_pnl=-928.21
+Tick 1407313  rank=#?  net_worth=$173,833.23  realized_pnl=-928.21
+Tick 1407315  rank=#?  net_worth=$173,833.88  realized_pnl=-928.21
+Tick 1407317  rank=#?  net_worth=$173,832.69  realized_pnl=-928.21
+Tick 1407319  rank=#?  net_worth=$173,832.18  realized_pnl=-928.21
+Tick 1407321  rank=#?  net_worth=$173,832.91  realized_pnl=-928.21
+Tick 1407323  rank=#?  net_worth=$173,832.72  realized_pnl=-928.21
+Tick 1407325  rank=#?  net_worth=$173,833.36  realized_pnl=-928.21
+Tick 1407327  rank=#?  net_worth=$173,834.01  realized_pnl=-928.21
+Tick 1407329  rank=#?  net_worth=$173,834.44  realized_pnl=-928.21
+Tick 1407331  rank=#?  net_worth=$173,835.09  realized_pnl=-928.21
+Tick 1407334  rank=#?  net_worth=$173,836.07  realized_pnl=-928.21
+Tick 1407336  rank=#?  net_worth=$173,837.76  realized_pnl=-928.21
+Tick 1407339  rank=#?  net_worth=$173,838.73  realized_pnl=-928.21
+Tick 1407341  rank=#?  net_worth=$173,839.38  realized_pnl=-928.21
+Tick 1407343  rank=#?  net_worth=$173,840.03  realized_pnl=-928.21
+Tick 1407346  rank=#?  net_worth=$173,841.00  realized_pnl=-928.21
+Tick 1407348  rank=#?  net_worth=$173,840.67  realized_pnl=-928.21
+Tick 1407350  rank=#?  net_worth=$173,842.10  realized_pnl=-928.21
+Tick 1407352  rank=#?  net_worth=$173,842.75  realized_pnl=-928.21
+Tick 1407355  rank=#?  net_worth=$173,843.72  realized_pnl=-928.21
+Tick 1407357  rank=#?  net_worth=$173,843.81  realized_pnl=-928.21
+Tick 1407359  rank=#?  net_worth=$173,844.46  realized_pnl=-928.21
+Tick 1407362  rank=#?  net_worth=$173,845.52  realized_pnl=-928.21
+Tick 1407364  rank=#?  net_worth=$173,846.25  realized_pnl=-928.21
+Tick 1407366  rank=#?  net_worth=$173,846.90  realized_pnl=-928.21
+Tick 1407370  rank=#?  net_worth=$173,848.51  realized_pnl=-928.21
+Tick 1407372  rank=#?  net_worth=$173,850.04  realized_pnl=-928.21
+Tick 1407374  rank=#?  net_worth=$173,852.16  realized_pnl=-928.21
+Tick 1407376  rank=#?  net_worth=$173,854.42  realized_pnl=-928.21
+Tick 1407378  rank=#?  net_worth=$173,855.07  realized_pnl=-928.21
+Tick 1407380  rank=#?  net_worth=$173,855.72  realized_pnl=-928.21
+Tick 1407382  rank=#?  net_worth=$173,856.37  realized_pnl=-928.21
+Tick 1407385  rank=#?  net_worth=$173,857.34  realized_pnl=-928.21
+Tick 1407387  rank=#?  net_worth=$173,862.40  realized_pnl=-928.21
+Tick 1407389  rank=#?  net_worth=$173,857.03  realized_pnl=-928.21
+Tick 1407391  rank=#?  net_worth=$173,857.84  realized_pnl=-928.21
+Tick 1407393  rank=#?  net_worth=$173,858.37  realized_pnl=-928.21
+Tick 1407395  rank=#?  net_worth=$173,858.76  realized_pnl=-928.21
+Tick 1407397  rank=#?  net_worth=$173,859.41  realized_pnl=-928.21
+Tick 1407400  rank=#?  net_worth=$173,860.53  realized_pnl=-928.21
+Tick 1407402  rank=#?  net_worth=$173,861.02  realized_pnl=-928.21
+Tick 1407404  rank=#?  net_worth=$173,861.67  realized_pnl=-928.21
+Tick 1407406  rank=#?  net_worth=$173,861.83  realized_pnl=-928.21
+Tick 1407408  rank=#?  net_worth=$173,863.29  realized_pnl=-928.21
+Tick 1407410  rank=#?  net_worth=$173,863.94  realized_pnl=-928.21
+Tick 1407412  rank=#?  net_worth=$173,865.31  realized_pnl=-928.21
+Tick 1407415  rank=#?  net_worth=$173,866.52  realized_pnl=-928.21
+Tick 1407417  rank=#?  net_worth=$173,867.17  realized_pnl=-928.21
+Tick 1407419  rank=#?  net_worth=$173,867.82  realized_pnl=-928.21
+Tick 1407421  rank=#?  net_worth=$173,870.55  realized_pnl=-928.21
+Tick 1407423  rank=#?  net_worth=$173,873.76  realized_pnl=-928.21
+Tick 1407425  rank=#?  net_worth=$173,874.41  realized_pnl=-928.21
+Tick 1407428  rank=#?  net_worth=$173,876.11  realized_pnl=-928.21
+Tick 1407430  rank=#?  net_worth=$173,876.76  realized_pnl=-928.21
+Tick 1407432  rank=#?  net_worth=$173,876.91  realized_pnl=-928.21
+Tick 1407434  rank=#?  net_worth=$173,877.63  realized_pnl=-928.21
+Tick 1407436  rank=#?  net_worth=$173,878.21  realized_pnl=-928.21
+Tick 1407439  rank=#?  net_worth=$173,878.84  realized_pnl=-928.21
+Tick 1407441  rank=#?  net_worth=$173,879.49  realized_pnl=-928.21
+Tick 1407443  rank=#?  net_worth=$173,877.76  realized_pnl=-928.21
+Tick 1407446  rank=#?  net_worth=$173,877.50  realized_pnl=-928.21
+Tick 1407448  rank=#?  net_worth=$173,879.11  realized_pnl=-928.21
+Tick 1407450  rank=#?  net_worth=$173,876.19  realized_pnl=-928.21
+Tick 1407452  rank=#?  net_worth=$173,874.32  realized_pnl=-928.21
+Tick 1407454  rank=#?  net_worth=$173,874.83  realized_pnl=-928.21
+Tick 1407457  rank=#?  net_worth=$173,870.22  realized_pnl=-928.21
+16:16:09  INFO      SELL SIGNAL MSFT qty=5 reason=stop loss DD=0.01%
+16:16:09  INFO      SENT IOC SELL 5 MSFT @ 413.5300
+16:16:09  INFO      ACK MSFT sell qty=5
+16:16:09  INFO      Fill: sold   5 MSFT @ 413.5300 (fee=3.1015)
+16:16:09  INFO      FILLED SELL 5 MSFT @ 413.5300
+16:16:09  INFO      SELL SIGNAL MSFT qty=2 reason=stop loss DD=0.01%
+16:16:10  INFO      SELL SIGNAL MSFT qty=2 reason=stop loss DD=0.01%
+16:16:10  INFO      SENT IOC SELL 2 MSFT @ 413.5300
+Tick 1407459  rank=#?  net_worth=$173,864.50  realized_pnl=-935.56
+16:16:10  INFO      ACK MSFT sell qty=2
+Tick 1407462  rank=#?  net_worth=$173,865.49  realized_pnl=-935.56
+Tick 1407464  rank=#?  net_worth=$173,866.11  realized_pnl=-935.56
+Tick 1407466  rank=#?  net_worth=$173,866.77  realized_pnl=-935.56
+Tick 1407468  rank=#?  net_worth=$173,867.43  realized_pnl=-935.56
+Tick 1407470  rank=#?  net_worth=$173,868.89  realized_pnl=-935.56
+16:16:25  WARNING   No reliable IOC completion after 15s; reconnecting
+16:16:25  INFO      Process socket uptime 98.18% (venue grading is authoritative)
+16:16:25  WARNING   Exchange closed the connection — reconnecting in 3s
+16:16:28  INFO      Connected to wss://feed.algoarena-st.duckdns.org as 6_rings_trader_3 (trader)
+Tick 1407475  rank=#?  net_worth=$173,869.55  realized_pnl=-935.56
+16:16:29  INFO      Portfolio synchronised from leaderboard
+16:16:29  INFO      Session event: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+Session: FEE_SCHEDULE — Venue fee schedule: taker 30.0 bps, maker rebate 5.0 bps
+16:16:29  INFO      Session event: SESSION_OPEN — Session already open — you joined mid-session.
+▶  Session open — trading begins
+16:16:29  INFO      SELL SIGNAL MSFT qty=2 reason=stop loss DD=0.01%
+16:16:29  INFO      SENT IOC SELL 2 MSFT @ 412.9500
+Tick 1407475  rank=#?  net_worth=$173,869.55  realized_pnl=-935.56
+16:16:30  INFO      ACK MSFT sell qty=2
+16:16:30  INFO      Fill: sold   2 MSFT @ 412.9500 (fee=1.2389)
+16:16:30  INFO      FILLED SELL 2 MSFT @ 412.9500
+Tick 1407477  rank=#?  net_worth=$173,867.73  realized_pnl=-939.66
+Tick 1407479  rank=#?  net_worth=$173,868.39  realized_pnl=-939.66
+Tick 1407481  rank=#?  net_worth=$173,869.06  realized_pnl=-939.66
+Tick 1407483  rank=#?  net_worth=$173,870.60  realized_pnl=-939.66
+Tick 1407486  rank=#?  net_worth=$173,872.15  realized_pnl=-939.66
+Tick 1407488  rank=#?  net_worth=$173,872.87  realized_pnl=-939.66
+Tick 1407490  rank=#?  net_worth=$173,873.53  realized_pnl=-939.66
+Tick 1407492  rank=#?  net_worth=$173,874.19  realized_pnl=-939.66
+Tick 1407495  rank=#?  net_worth=$173,875.18  realized_pnl=-939.66
+Tick 1407497  rank=#?  net_worth=$173,873.84  realized_pnl=-939.66
+Tick 1407499  rank=#?  net_worth=$173,874.51  realized_pnl=-939.66
+Tick 1407501  rank=#?  net_worth=$173,875.17  realized_pnl=-939.66
+Tick 1407504  rank=#?  net_worth=$173,876.56  realized_pnl=-939.66
+Tick 1407506  rank=#?  net_worth=$173,877.22  realized_pnl=-939.66
+Tick 1407509  rank=#?  net_worth=$173,874.85  realized_pnl=-939.66
+Tick 1407511  rank=#?  net_worth=$173,872.55  realized_pnl=-939.66
+Tick 1407513  rank=#?  net_worth=$173,873.33  realized_pnl=-939.66
+Tick 1407515  rank=#?  net_worth=$173,873.99  realized_pnl=-939.66
+Tick 1407517  rank=#?  net_worth=$173,874.73  realized_pnl=-939.66
+Tick 1407519  rank=#?  net_worth=$173,875.40  realized_pnl=-939.66

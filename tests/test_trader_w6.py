@@ -772,3 +772,33 @@ def test_every_portfolio_update_prints_the_exchanges_numbers(bot, capsys):
     out = capsys.readouterr().out
     assert "Tick 7" in out and "rank=#3" in out and "net_worth=$2,000.00" in out
     assert "realized_pnl=-9.00" in out and "fees=1.00" in out
+
+
+def test_an_unplanned_short_is_bought_back_after_the_open_and_before_t950():
+    t, m, pf = w6.Week6Trader(), Market(bid=830.0, ask=830.5, symbols=("NFLX",)), \
+        Portfolio(cash=300_000.0, positions={"NFLX": -63})
+    w6.HEARTBEAT_SEC, old_hb = 1e9, w6.HEARTBEAT_SEC
+    try:
+        assert not run_ticks(t, m, pf, int(w6.COVER_AFTER_SEC / config.TICK_INTERVAL_SEC) - 5)
+        bought = []
+        for _ in range(2000):
+            sig = t.on_tick(m, pf)
+            if sig is not None:
+                assert sig.side == "buy" and sig.quantity <= w6.COVER_CHUNK
+                _apply(t, pf, sig, m)
+                bought.append(sig.quantity)
+        assert pf.positions["NFLX"] == 0 and sum(bought) == 63    # flat, never long
+        assert "NFLX" not in t._entry                              # no quiet exit to sell it again
+    finally:
+        w6.HEARTBEAT_SEC = old_hb
+
+
+def test_a_cover_waits_for_a_tight_spread_until_the_deadline():
+    t, m, pf = w6.Week6Trader(), Market(bid=830.0, ask=835.0, symbols=("NFLX",)), \
+        Portfolio(cash=300_000.0, positions={"NFLX": -63})
+    t._heartbeat_sent = True
+    t._n = int(w6.COVER_AFTER_SEC / config.TICK_INTERVAL_SEC) + 1
+    assert not run_ticks(t, m, pf, 50)                          # 0.6 % wide: wait
+    t._n = int(w6.COVER_BY_SEC / config.TICK_INTERVAL_SEC)
+    sig = t.on_tick(m, pf)
+    assert sig.side == "buy" and sig.price == round(835.0 * 1.003, 2)   # deadline: cross
