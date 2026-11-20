@@ -330,3 +330,98 @@ def test_venue_positions_come_from_our_leaderboard_row():
     bot.portfolio.positions = {}
     assert asyncio.run(bot.send_link(w8.LINKS[0], -0.001, "sell"))
     assert v.ws.sent[-1]["quantity"] == 4
+
+
+def test_no_heartbeat_inside_the_opening_auction():
+    t = w8.Week8Trader()
+    t.taker = 0.04
+    t._n = 1000
+    t.in_auction = True
+    book = Book({"INTC": (30.00, 30.03)})
+    assert t._quiet(book, Pf()) is None and not t._heartbeat_sent
+    t.in_auction = False
+    assert t._quiet(book, Pf()).symbol == "INTC"
+
+
+def test_a_venue_halt_takes_that_venue_out_of_the_route():
+    bot = make_bot(n_venues=2)
+    feed_quotes(bot, "GOOGL", 160.0, 160.3)
+    v0, v1 = bot.venues
+    v0._on_event(SessionEvent(event="TRADING_HALT", message="", data={"symbol": "GOOGL"}))
+    assert asyncio.run(bot.send_link(w8.LINKS[0], 0.001, "buy"))
+    assert not v0.ws.sent and v1.ws.sent                  # 7 bp venue halted: the 8 bp one gets it
+    v0._on_event(SessionEvent(event="TRADING_RESUMED", message="", data={"symbol": "GOOGL"}))
+    bot._last_link.clear()
+    assert asyncio.run(bot.send_link(w8.LINKS[0], 0.001, "buy"))
+    assert v0.ws.sent
+
+
+def test_primary_link_sells_count_what_is_in_flight():
+    bot = make_bot(n_venues=0)
+    feed_quotes(bot, "TSLA", 255.0, 255.6)
+    bot.portfolio.positions = {"TSLA": 8}
+    assert asyncio.run(bot.send_link(w8.LINKS[2], 0.001, "sell"))
+    assert bot._ws.sent[-1]["quantity"] == 5
+    bot._last_link.clear()
+    assert asyncio.run(bot.send_link(w8.LINKS[2], 0.001, "sell"))
+    assert bot._ws.sent[-1]["quantity"] == 3              # 8 held, 5 already in flight
+
+
+# ── event trades on the cheap venue ──────────────────────────────────────────
+def test_event_buy_on_the_cheapest_venue_then_exit_after_the_ramp():
+    bot = make_bot(n_venues=2)
+    for v in bot.venues:
+        v.cash = 37_500.0
+    feed_quotes(bot, "NFLX", 500.0, 500.4)
+    n = asyncio.run(bot.event_trade({"symbol": "NFLX", "affected": ["NFLX"], "pct": 0.06,
+                                     "ramp_ticks": 10, "market_wide": False}))
+    v0 = bot.venues[0]
+    assert n == 1 and len(v0.ws.sent) == 1 and not bot.venues[1].ws.sent
+    o = v0.ws.sent[0]
+    assert (o["side"], o["symbol"]) == ("buy", "NFLX") and o["price"] == pytest.approx(500.4 * 1.003, abs=0.01)
+    assert o["quantity"] == int(5000 / (500.4 * (1 + 0.003 + v0.taker)))
+    me = config.TEAM_ID
+    v0._on_fill(TradeExecution(trade_id="t", symbol="NFLX", price=500.5, quantity=o["quantity"], buyer_id=me,
+                               seller_id="mm", aggressor="buy", fee=1.0, taker_id=me, maker_id="mm"))
+    asyncio.run(v0.close_strays(hold_s=0.0))
+    assert len(v0.ws.sent) == 1                            # still inside the ramp: hold
+    v0.stray["NFLX"]["at"] -= 10 * w8.EVENT_TICK_S + 1
+    v0.books["NFLX"] = (530.0, 530.4)
+    asyncio.run(v0.close_strays(hold_s=0.0))
+    assert v0.ws.sent[-1]["side"] == "sell" and v0.ws.sent[-1]["quantity"] == o["quantity"]
+
+
+def test_event_sell_only_what_the_venue_holds_and_market_wide_caps():
+    bot = make_bot(n_venues=1)
+    v = bot.venues[0]
+    v.cash = 37_500.0
+    syms = ["AAPL", "MSFT", "NVDA", "TSLA", "AMZN", "GOOGL", "META", "NFLX"]
+    for s in syms:
+        feed_quotes(bot, s, 100.0, 100.05)
+    v.positions = {s: 4 for s in syms}
+    v._tokens = 10.0
+    n = asyncio.run(bot.event_trade({"affected": syms, "pct": -0.025, "ramp_ticks": 15, "market_wide": True}))
+    assert n == w8.EVENT_MAX_SYMS
+    assert all(o["side"] == "sell" and o["quantity"] == 4 for o in v.ws.sent)
+
+
+def test_event_too_small_for_the_cost_is_skipped():
+    bot = make_bot(n_venues=1)
+    bot.venues[0].cash = 37_500.0
+    feed_quotes(bot, "AAPL", 100.0, 101.0)                 # 1 % spread
+    assert asyncio.run(bot.event_trade({"symbol": "AAPL", "affected": ["AAPL"], "pct": 0.015})) == 0
+
+
+def test_event_trades_follow_each_venues_own_calendar():
+    bot = make_bot(n_venues=2)
+    for v in bot.venues:
+        v.cash = 37_500.0
+    feed_quotes(bot, "NFLX", 500.0, 500.4)
+    v0, v1 = bot.venues
+    v1._on_event(SessionEvent(event="CALENDAR_EVENT", message="NFLX +6%",
+                              data={"symbol": "NFLX", "affected": ["NFLX"], "pct": 0.06, "ramp_ticks": 10}))
+    (venue, d), = list(bot._event_q)
+    assert venue is v1
+    bot._event_q.clear()
+    assert asyncio.run(bot.event_trade(d, only=v1)) == 1
+    assert v1.ws.sent and not v0.ws.sent                   # v0 is cheaper, but its event has not fired

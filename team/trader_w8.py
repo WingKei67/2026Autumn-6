@@ -130,6 +130,18 @@ VAR_CLIP = 25.0                  # winsorise r^2 at 5 sigma before it updates th
 STALE_S = 3.0                    # a leader snapshot gap longer than this (reconnect) is no move
 STATS_EVERY_S = 60.0
 
+# ── event trades on a cheap venue (live, Nov 20: the 400 bp primary made week 7's
+# event plans skip every event; on a 7 bp venue the announced move is the edge) ──
+EVENT_TRADES = os.environ.get("W8_EVENTS", "1") == "1"
+EVENT_USD = float(os.environ.get("W8_EVENT_USD", "5000"))   # per symbol, single-name event
+EVENT_USD_WIDE = float(os.environ.get("W8_EVENT_USD_WIDE", "4000"))  # per symbol, market-wide
+EVENT_MAX_SYMS = 5               # market-wide: at most this many symbols (the per-tick quota)
+EVENT_TICK_S = float(os.environ.get("W8_TICK_S", "1.4"))   # measured live: t300 fired 419 s after the open
+EVENT_HOLD_RAMPS = 1.0           # exit after this many ramps (the move is in, the overshoot peaks)
+EVENT_MIN_EDGE = 0.003           # half the move must beat round-trip fees + spread by this
+EVENT_ENTRY_SLIP = 0.003
+EVENT_CASH_FLOOR = 2000.0
+
 # ── venues ──────────────────────────────────────────────────────────────────
 DEFAULT_SECONDARY_PORTS = (8767, 8773)   # STT_11, 3-sigma on Nov 20 (fallback if /api/venues fails)
 N_SECONDARY = 2
@@ -278,6 +290,7 @@ class Week8Trader(Week7Trader):
     def __init__(self) -> None:
         super().__init__()
         self.mute_until: dict[str, float] = {}            # symbol (or "*") -> monotonic time
+        self.in_auction = False                           # W8Bot mirrors the primary's auction state
 
     def dear(self) -> bool:
         return self.taker >= DEAR_TAKER
@@ -299,7 +312,9 @@ class Week8Trader(Week7Trader):
     def _quiet(self, market, portfolio):
         if self.dear():
             self._ipo_live.clear()                        # hold the allocation: no 4 % exit
-            if self.now() >= HEARTBEAT_SEC and not self._heartbeat_sent:
+            # Live, Nov 20: the clock starts at SESSION_PREOPEN, so t=20 s fell inside the
+            # 23 s opening auction; the order was dropped and the flag already set.
+            if self.now() >= HEARTBEAT_SEC and not self._heartbeat_sent and not self.in_auction:
                 best = None
                 for sym in market.symbols():
                     bid, ask = market.best_bid(sym), market.best_ask(sym)
@@ -318,6 +333,12 @@ class Week8Trader(Week7Trader):
                     logger.info("HEARTBEAT (w8) 1 %s @ %.2f (bid, IOC: no fill, no fee on a %.0f bp venue)",
                                 sym, bid, 1e4 * self.taker)
                     return self._out(sym, "buy", 1, bid)
+            # week 7's own heartbeat crosses: never on a dear venue
+            sent, self._heartbeat_sent = self._heartbeat_sent, True
+            try:
+                return super()._quiet(market, portfolio)
+            finally:
+                self._heartbeat_sent = sent
         return super()._quiet(market, portfolio)
 
     def on_event(self, event, message, data):
@@ -365,10 +386,12 @@ class VenueClient:
         self.rejects = 0
         self.quota_rejects = 0
         self.no_short: set[str] = set()
+        self.halted: set[str] = set()                     # this venue's own breakers (live, Nov 20)
         self._tokens = VENUE_BURST
         self._tok_t = time.monotonic()
         self._rate = VENUE_RATE_PER_SEC
         self.stray: dict[str, dict] = {}                  # symbol -> {"at", "tries", "last"}
+        self.hold_next: dict[str, float] = {}             # symbol -> hold (s) for the next fill: event trades
         self.tape: Tape | None = None
         self._last_symbol: str | None = None
 
@@ -498,6 +521,19 @@ class VenueClient:
         if msg.event == "SESSION_PREOPEN":
             self.closed = False
             self.no_short.clear()
+        if msg.event == "CALENDAR_EVENT" and EVENT_TRADES and not self.auction:
+            # Live, Nov 20: each venue runs its OWN tick clock — the primary's NFLX t700
+            # fired while this venue's NFLX had not moved. Trade a venue on its own event.
+            self.bot._event_q.append((self, dict(d)))
+            if self.bot._link_evt is not None:
+                self.bot._link_evt.set()
+            logger.info("VENUE %s CALENDAR_EVENT %s", self.name, msg.message)
+        if msg.event == "TRADING_HALT" and d.get("symbol"):
+            self.halted.add(d["symbol"])
+        elif msg.event == "TRADING_RESUMED" and d.get("symbol"):
+            self.halted.discard(d["symbol"])
+        elif msg.event in ("SESSION_PREOPEN", "SESSION_CLOSED"):
+            self.halted.clear()
         if msg.event == "SSR_ON" and d.get("symbol"):
             self.no_short.add(d["symbol"])
         elif msg.event == "SSR_OFF" and d.get("symbol"):
@@ -524,6 +560,9 @@ class VenueClient:
         fee = msg.fee if msg.taker_id == config.TEAM_ID else -msg.maker_rebate
         st = self.stray.setdefault(msg.symbol, {"at": time.monotonic(), "tries": 0, "last": 0.0})
         st["at"] = time.monotonic()                       # hold from the latest fill
+        if msg.symbol in self.hold_next:                  # an event trade: hold through its ramp
+            st["hold"] = self.hold_next.pop(msg.symbol)
+            st["why"] = "event exit"
         logger.warning("FILL[%s] %s %d %s @ %.2f (fee %.2f) -> link position %+d here (venue book %+d)",
                        self.name, side, msg.quantity, msg.symbol, msg.price, fee,
                        self.link_net[msg.symbol], self.positions[msg.symbol])
@@ -555,13 +594,14 @@ class VenueClient:
                 if pos == 0:
                     self.stray.pop(sym, None)
                 continue
-            if now - st["at"] < hold_s or now - st["last"] < 2.0:
+            if now - st["at"] < st.get("hold", hold_s) or now - st["last"] < 2.0 or sym in self.halted:
                 continue
             bid, ask = self.quote(sym)
+            why = st.get("why", "close stray link fill")
             if pos > 0 and _ok(bid):
-                ok = await self.send_ioc(sym, "sell", pos, bid * (1 - LINK_EXIT_SLIP), "close stray link fill")
+                ok = await self.send_ioc(sym, "sell", pos, bid * (1 - LINK_EXIT_SLIP), why)
             elif pos < 0 and _ok(ask):
-                ok = await self.send_ioc(sym, "buy", -pos, ask * (1 + LINK_EXIT_SLIP), "close stray link fill")
+                ok = await self.send_ioc(sym, "buy", -pos, ask * (1 + LINK_EXIT_SLIP), why)
             else:
                 ok = False
             if ok:
@@ -580,6 +620,7 @@ class W8Bot(W7Bot):
         self.detector = LinkDetector(self.links)
         self.venues: list[VenueClient] = [VenueClient(u, self) for u in (venue_urls or [])]
         self._link_q: deque = deque()
+        self._event_q: deque = deque()
         self._link_evt: asyncio.Event | None = None
         self._last_link: dict[str, float] = {}
         self._open_t = time.monotonic()
@@ -616,6 +657,7 @@ class W8Bot(W7Bot):
     async def _on_session_event(self, msg: SessionEvent) -> None:
         was_auction = self.auction
         await super()._on_session_event(msg)
+        self._owner.in_auction = self.auction
         if was_auction and not self.auction:
             self._open_t = time.monotonic()               # the cross is done: warm up from here
         if msg.event == "SESSION_CLOSED":
@@ -628,6 +670,12 @@ class W8Bot(W7Bot):
             with contextlib.suppress(asyncio.TimeoutError):
                 await asyncio.wait_for(self._link_evt.wait(), timeout=0.5)
             self._link_evt.clear()
+            while self._event_q:
+                v, d = self._event_q.popleft()
+                try:
+                    await self.event_trade(d, only=v)
+                except Exception:                        # noqa: BLE001 — never kill the link loop
+                    logger.exception("EVENT trade failed")
             while self._link_q:
                 t, ln, r, side = self._link_q.popleft()
                 if time.monotonic() - t > ln.lag - LINK_DEADLINE_MARGIN_S:
@@ -655,7 +703,7 @@ class W8Bot(W7Bot):
                 out.append(("primary", self.market.best_bid(sym), self.market.best_ask(sym),
                             self._owner.taker, qty))
         for v in self.venues:
-            if not v.ready() or not v.has_token():
+            if not v.ready() or sym in v.halted or not v.has_token():
                 continue
             qty = LINK_QTY
             if side == "sell":
@@ -706,6 +754,8 @@ class W8Bot(W7Bot):
         self._tokens -= 1.0
         self.n_sent += 1
         self._last_symbol = sym
+        # in flight until filled or PENDING_TTL_S: a second sell can't double-count the holding
+        self._pending.setdefault((sym, side), []).append([time.monotonic(), int(qty), px])
         order = PlaceOrder(team_id=config.TEAM_ID, symbol=sym, side=side, order_type="ioc",
                            price=round(px, 2), quantity=int(qty))
         if self.tape:
@@ -713,6 +763,66 @@ class W8Bot(W7Bot):
         await self._send(order)
         logger.info("ORDER[primary] %s %d %s @ %.2f (%s)", side, qty, sym, px, why)
         return True
+
+    async def event_trade(self, d: dict, only: "VenueClient | None" = None) -> int:
+        """The announced move, traded on the cheapest venue that can take it:
+        pct > 0 buys (cash on that venue), pct < 0 sells only what that venue's
+        account holds (no shorts: SSR). Each fill is closed on its venue after
+        EVENT_HOLD_RAMPS ramps (VenueClient.close_strays). Returns orders sent."""
+        try:
+            pct = float(d.get("pct") or 0.0)
+        except (TypeError, ValueError):
+            return 0
+        if not pct:
+            return 0
+        syms = list(d.get("affected") or ([d["symbol"]] if d.get("symbol") else []))
+        wide = bool(d.get("market_wide")) or len(syms) > 1
+        usd = EVENT_USD_WIDE if wide else EVENT_USD
+        ramp_s = max(1, int(d.get("ramp_ticks") or 15)) * EVENT_TICK_S
+        side = "buy" if pct > 0 else "sell"
+        cands = []
+        for sym in syms:
+            if sym in self._owner._ipo_symbols or sym.startswith("ARENA"):
+                continue
+            best = None
+            for v in ([only] if only is not None else self.venues):
+                if not v.ready() or sym in v.halted:
+                    continue
+                bid, ask = v.quote(sym)
+                if not (_ok(bid) and _ok(ask)) or bid >= ask:
+                    continue
+                spread = (ask - bid) / bid
+                if 0.5 * abs(pct) <= 2 * v.taker + spread + EVENT_MIN_EDGE:
+                    continue
+                if side == "buy":
+                    cash = (v.cash if v.cash is not None else 0.0) - EVENT_CASH_FLOOR
+                    qty = int(min(usd, max(0.0, cash)) / (ask * (1 + EVENT_ENTRY_SLIP + v.taker)))
+                    px = ask * (1 + EVENT_ENTRY_SLIP)
+                else:
+                    qty = min(int(usd / bid), max(0, v.positions.get(sym, 0) - max(0, -v.link_net.get(sym, 0))))
+                    px = bid * (1 - EVENT_ENTRY_SLIP)
+                qty = min(qty, self._owner.position_cap())
+                if qty <= 0:
+                    continue
+                cost = 2 * v.taker + spread
+                if best is None or cost < best[0]:
+                    best = (cost, v, qty, px)
+            if best:
+                cands.append((best[0], sym) + best[1:])
+        cands.sort(key=lambda c: c[0])
+        sent = 0
+        for cost, sym, v, qty, px in cands[:EVENT_MAX_SYMS if wide else 1]:
+            v.hold_next[sym] = ramp_s * EVENT_HOLD_RAMPS
+            v._tokens = max(v._tokens, 1.0)               # an event is worth one message over the bucket
+            if await v.send_ioc(sym, side, qty, px,
+                                f"EVENT {pct:+.2%} {'market-wide' if wide else sym} ramp {ramp_s:.0f}s, "
+                                f"cost {cost * 1e4:.0f}bp"):
+                sent += 1
+                v.cash = (v.cash or 0.0) - (qty * px if side == "buy" else 0.0)
+        logger.info("EVENT %+.2f%% %s: %d order(s) of %d candidate(s)", 100 * pct,
+                    ",".join(syms) or "?", sent, len(cands))
+        self.stats["events"] = self.stats.get("events", 0) + sent
+        return sent
 
     def stats_line(self) -> str:
         s = self.stats
