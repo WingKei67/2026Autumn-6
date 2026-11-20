@@ -81,6 +81,7 @@ from shared.messages import (
     BookSnapshot,
     ErrorMsg,
     Handshake,
+    Leaderboard,
     OrderAck,
     PlaceOrder,
     PortfolioUpdate,
@@ -260,14 +261,15 @@ class RefMarket(MarketData):
 # ── the strategy: week 7 plus the link mutes ───────────────────────────────
 IPO_QTY_W8 = int(os.environ.get("W8_IPO_QTY", "10"))   # the bid is graded, not its size
 DEAR_TAKER = 0.01        # a venue charging this much (the primary: 400 bp) gets no avoidable crossing
-HB_MAX_SPREAD = 0.01
+HB_MAX_SPREAD = 0.05     # a sane two-sided book (the heartbeat does not cross)
 
 
 class Week8Trader(Week7Trader):
     """Week 7's strategy on the primary, adjusted for a 400 bp primary venue
     (local run, Nov 20: w7's 1-share heartbeat picked NFLX at $711 and paid
     $56.59 of fees on the round trip):
-      * the heartbeat buys 1 share of the CHEAPEST two-sided symbol;
+      * the heartbeat is 1 share of the cheapest two-sided symbol at the BID
+        (an IOC that takes nothing: an order on the venue at no cost);
       * no post-resume probes (they cross on a 400 bp venue; not graded this week);
       * the LUNA indication is IPO_QTY_W8 shares at the bottom of the range and
         an allocation is held, not sold back across a 400 bp taker fee.
@@ -306,12 +308,16 @@ class Week8Trader(Week7Trader):
                         continue
                     if best is None or ask < best[1]:
                         best = (sym, ask)
-                if best and portfolio.can_buy(best[0], 1, best[1]):
+                if best:
+                    # Hosted, Nov 20: the cheapest two-sided book was AMZN, and a crossing
+                    # 1-share round trip cost $14.20 of fees. The week grades orders on
+                    # the venue, not fills: an IOC at the bid takes nothing and pays nothing.
+                    sym = best[0]
+                    bid = market.best_bid(sym)
                     self._heartbeat_sent = True
-                    self._heartbeat.add(best[0])
-                    logger.info("HEARTBEAT (w8) 1 %s @ %.2f: the cheapest share on a %.0f bp venue",
-                                best[0], best[1], 1e4 * self.taker)
-                    return self._out(best[0], "buy", 1, best[1])
+                    logger.info("HEARTBEAT (w8) 1 %s @ %.2f (bid, IOC: no fill, no fee on a %.0f bp venue)",
+                                sym, bid, 1e4 * self.taker)
+                    return self._out(sym, "buy", 1, bid)
         return super()._quiet(market, portfolio)
 
     def on_event(self, event, message, data):
@@ -459,12 +465,28 @@ class VenueClient:
                 if msg.team_id == me:
                     self.positions = {s: int(q) for s, q in msg.positions.items() if q}
                     self.cash = msg.cash
+            elif isinstance(msg, Leaderboard):
+                self._on_leaderboard(msg)
             elif isinstance(msg, SessionEvent):
                 self._on_event(msg)
             elif isinstance(msg, ErrorMsg):
                 self._on_reject(msg)
             elif isinstance(msg, OrderAck):
                 pass
+
+    def _on_leaderboard(self, msg: Leaderboard) -> None:
+        """Our row carries this venue's books: hosted, Nov 20, a student venue sent
+        it at connect and every ~30 s but no PortfolioUpdate, so without it a
+        sell sized "to inventory" saw none and went out as a short (SSR_RESTRICTED)."""
+        row = next((r for board in (msg.traders, msg.brokers) for r in board
+                    if r.get("team_id") == config.TEAM_ID), None)
+        if row is None:
+            return
+        self.positions = {s: int(q) for s, q in (row.get("positions") or {}).items() if q}
+        try:
+            self.cash = float(row.get("cash"))
+        except (TypeError, ValueError):
+            pass
 
     def _on_event(self, msg: SessionEvent) -> None:
         d = msg.data or {}
@@ -475,6 +497,11 @@ class VenueClient:
             self.closed = False
         if msg.event == "SESSION_PREOPEN":
             self.closed = False
+            self.no_short.clear()
+        if msg.event == "SSR_ON" and d.get("symbol"):
+            self.no_short.add(d["symbol"])
+        elif msg.event == "SSR_OFF" and d.get("symbol"):
+            self.no_short.discard(d["symbol"])
         if msg.event == "SESSION_CLOSED":
             self.closed = True
             self.auction = False
@@ -614,42 +641,55 @@ class W8Bot(W7Bot):
                 logger.info("LINK STATS %s", self.stats_line())
 
     def quotes(self, sym: str, side: str):
-        """(venue, bid, ask, taker) for every venue that can take this order now."""
+        """(venue, bid, ask, taker, qty) for every venue that can take this order
+        now. A sell is sized to what that venue's account holds, so it is never
+        a short (hosted, Nov 20: each student venue grants 4 shares a symbol, and
+        a 5-share sell came back SSR_RESTRICTED); a venue holding none is used
+        for a short sell only while it has not refused one."""
         out = []
         if not self.auction and self._session_open and self._has_token():
-            out.append(("primary", self.market.best_bid(sym), self.market.best_ask(sym),
-                        self._owner.taker))
+            qty = LINK_QTY
+            if side == "sell":
+                qty = min(LINK_QTY, int(self.portfolio.positions.get(sym, 0)) - self.pending(sym, "sell"))
+            if qty > 0:
+                out.append(("primary", self.market.best_bid(sym), self.market.best_ask(sym),
+                            self._owner.taker, qty))
         for v in self.venues:
             if not v.ready() or not v.has_token():
                 continue
-            if side == "sell" and sym in v.no_short and v.positions.get(sym, 0) < LINK_QTY:
-                continue
+            qty = LINK_QTY
+            if side == "sell":
+                held = v.positions.get(sym, 0)
+                if held > 0:
+                    qty = min(LINK_QTY, held)
+                elif sym in v.no_short:
+                    continue
             net = v.link_net.get(sym, 0)
-            if abs(net + (LINK_QTY if side == "buy" else -LINK_QTY)) > LINK_MAX_POS:
+            if abs(net + (qty if side == "buy" else -qty)) > LINK_MAX_POS:
                 continue
             bid, ask = v.quote(sym)
-            out.append((v.name, bid, ask, v.taker))
+            out.append((v.name, bid, ask, v.taker, qty))
         return out
 
     async def send_link(self, ln: Link, r: float, side: str) -> bool:
         sym = ln.follower
         qs = self.quotes(sym, side)
-        venue, all_in = route(side, qs)
+        venue, all_in = route(side, [q[:4] for q in qs])
         if venue is None:
             self.stats["no_venue"] += 1
             logger.info("LINK %s %+.1fbp -> %s %s: no venue can take it", ln.label(), 1e4 * r, side, sym)
             return False
-        bid, ask = next((b, a) for n, b, a, _ in qs if n == venue)
+        bid, ask, qty = next((b, a, q) for n, b, a, _, q in qs if n == venue)
         px = bid if side == "buy" else ask                 # our own side's touch: takes nothing
         why = (f"link {ln.label()} lag {ln.lag} {'same' if ln.sign > 0 else 'opp'}: leader "
                f"{1e4 * r:+.1f}bp; route {venue} all-in {all_in:.2f} vs "
                + ", ".join(f"{n} {((a * (1 + t)) if side == 'buy' else (b * (1 - t))):.2f}"
-                           for n, b, a, t in qs if n != venue and _ok(b) and _ok(a)))
+                           for n, b, a, t, _ in qs if n != venue and _ok(b) and _ok(a)))
         if venue == "primary":
-            ok = await self._send_primary_ioc(sym, side, LINK_QTY, px, why)
+            ok = await self._send_primary_ioc(sym, side, qty, px, why)
         else:
             v = next(v for v in self.venues if v.name == venue)
-            ok = await v.send_ioc(sym, side, LINK_QTY, px, why)
+            ok = await v.send_ioc(sym, side, qty, px, why)
         if ok:
             self.stats["sent"] += 1
             self.stats["by_link"][ln.label()] = self.stats["by_link"].get(ln.label(), 0) + 1

@@ -5,7 +5,7 @@ import json
 import time
 
 import pytest
-from shared.messages import BookSnapshot, ErrorMsg, SessionEvent, TradeExecution
+from shared.messages import BookSnapshot, ErrorMsg, Leaderboard, SessionEvent, TradeExecution
 from trader import config
 
 import team.trader_w8 as w8
@@ -263,13 +263,14 @@ class Pf:
         return True
 
 
-def test_heartbeat_buys_the_cheapest_share_on_a_dear_primary():
+def test_heartbeat_is_a_free_order_on_a_dear_primary():
     t = w8.Week8Trader()
     t.taker = 0.04
     t._n = 1000                                            # past HEARTBEAT_SEC
     book = Book({"NFLX": (710.0, 710.2), "INTC": (30.00, 30.03), "AMD": (180.0, 180.1)})
     sig = t._quiet(book, Pf())
-    assert (sig.symbol, sig.side, sig.quantity) == ("INTC", "buy", 1)
+    assert (sig.symbol, sig.side, sig.quantity, sig.price) == ("INTC", "buy", 1, 30.00)  # at the bid
+    assert "INTC" not in t._heartbeat                      # nothing to sell back
     assert t._quiet(book, Pf()) is None                    # once
 
 
@@ -291,3 +292,41 @@ def test_cheap_primary_keeps_week7_behaviour():
     t.taker = 0.0007
     t.resume("GOOGL")
     assert "GOOGL" in t._probe                             # a cheap venue: probes as in week 7
+
+
+def test_link_sell_is_sized_to_the_venue_inventory_never_a_short():
+    bot = make_bot(n_venues=2)
+    feed_quotes(bot, "AMZN", 200.0, 200.3)
+    bot.portfolio.positions = {}                           # nothing on the primary
+    bot.venues[0].positions = {"AMZN": 4}                  # the hosted grant: 4 a symbol
+    bot.venues[1].positions = {}
+    bot.venues[1].no_short.add("AMZN")
+    assert asyncio.run(bot.send_link(w8.LINKS[1], 0.001, "sell"))
+    o = bot.venues[0].ws.sent[-1]
+    assert (o["side"], o["quantity"]) == ("sell", 4)
+    assert not bot.venues[1].ws.sent and not bot._ws.sent
+
+
+def test_ssr_on_marks_the_symbol_and_preopen_clears_it():
+    bot = make_bot(n_venues=1)
+    v = bot.venues[0]
+    v._on_event(SessionEvent(event="SSR_ON", message="", data={"symbol": "GOOGL"}))
+    assert "GOOGL" in v.no_short
+    v._on_event(SessionEvent(event="SSR_OFF", message="", data={"symbol": "GOOGL"}))
+    assert "GOOGL" not in v.no_short
+    v.no_short.add("NFLX")
+    v._on_event(SessionEvent(event="SESSION_PREOPEN", message="", data={}))
+    assert not v.no_short
+
+
+def test_venue_positions_come_from_our_leaderboard_row():
+    bot = make_bot(n_venues=1)
+    v = bot.venues[0]
+    v._on_leaderboard(Leaderboard(tick=5, exchange_fees=0.0, traders=[
+        {"team_id": "someone", "positions": {"GOOGL": 99}},
+        {"team_id": config.TEAM_ID, "cash": 37500.0, "positions": {"GOOGL": 4, "AMD": 0}}], brokers=[]))
+    assert v.positions == {"GOOGL": 4} and v.cash == 37500.0
+    feed_quotes(bot, "GOOGL", 160.0, 160.3)
+    bot.portfolio.positions = {}
+    assert asyncio.run(bot.send_link(w8.LINKS[0], -0.001, "sell"))
+    assert v.ws.sent[-1]["quantity"] == 4
