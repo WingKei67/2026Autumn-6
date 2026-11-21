@@ -1,31 +1,26 @@
 # RISK.md — Team 6 Rings, Phase 3
 
-**Team:** Yao Zhao, Zhuoyan Ma, Jiacheng Li, Yiran Shao · **Seat:** `6_rings_trader_4` · **Code:** `team/risk.py`, wired into `team/trader.py` (⑪) · **Evidence:** `RISK_EVIDENCE.md`
+**Team:** Yao Zhao, Zhuoyan Ma, Jiacheng Li, Yiran Shao · **Code:** `team/risk.py` (trader, wired into `team/trader.py` ⑪), `team/broker.py` (Jiacheng Li) · **Evidence:** `RISK_EVIDENCE.md` · **Roles in Session 6:** traders 1–4 and `6_rings_broker` (953 fills); no team venue.
 
-**Where the checks run.** `signals()` checks every order before it is emitted, and `_Bot._place_order` checks again before the wire, counting in-flight orders as held. A breaching order is clipped to what fits or never sent. Exposure-reducing orders always pass. Stops run once a second.
-
-**What the stops touch.** Stops and flatten act on the **strategy book** (our own fills) and never on the weekly share grant. Limits count the whole position, as the venue does.
+**Trader.** Every order is checked when `signals()` emits it and again before the wire, with in-flight orders counted as held. No order, exits included, may take position, gross or net past its limit or worsen one already past it; it is clipped to the largest size that passes. Stops and flatten touch only the **strategy book** (our own fills), never the weekly grant.
 
 | Guard | Threshold (NW = start net worth) | Why |
 |---|---|---|
-| Position | min(seat cap 300, limit 1,000); in-flight orders count | Team-wide limit; two unfilled orders must not add past it |
-| Gross / net notional | ≤ 1.4 × NW / ≤ 1.1 × NW | Full strategy size ≈ 1.0 × NW (grant 0.4 + market ride 0.6). At 1.4× gross, equity/gross ≈ 0.7 ≫ the venue's 0.25 margin call |
-| One order · price collar | ≤ $60k · within 7% of the mark | Largest real order: 150 sh × ~$400. LULD band is 8%, so we never take a PRICE_BAND reject |
-| Position stop | 4% adverse move, or −$2,000 → flatten, symbol closed 300 s | Backstop to the ride's own 0.5 × \|move\| stop (1.5–4.5%). $2k ≈ 3% of a 0.30 × NW ride. 300 s = halt length |
-| Session stop | −1% NW → exits only · −2% NW → kill + flatten | Worst live session −$203 (≈ −0.1%); worst backtest tape −$141. Only a broken strategy reaches −1% |
-| Kill: rejects / errors | 3 rejects in 30 s · 3 exceptions in 60 s → halt | Rule is < 10 rejects; Nov 6 had 2 in the whole block, so 3 in 30 s is a loop |
-| Kill: disconnect | outage > 60 s, or 3 drops in 10 min → halt | Live reconnects take 1–2 s. Nov 13 the laptop slept 17 min: stale state |
-| Halt re-entry | nothing for 5 s after a resume; then entries need a spread ≤ 1.5% | 5 s ≈ 3 venue ticks. On Nov 6 the old bot re-entered within the same second as all 7 resumes |
+| Position | min(seat cap, 1,000) | Default 150; Session 6 and stress run used 300 |
+| Gross / net | ≤ 1.4 × NW / ≤ 1.1 × NW | Strategy at full size ≈ 1.0 × NW |
+| Order / collar | ≤ $60k / within 7% of mark | Largest order 150 × $400; LULD band 8% |
+| Position stop | 4% adverse or −$2k → flatten, 300 s out | Backstop to the ride's own stop at half the move |
+| Session stop | −1% exits only; −2% kill + flatten | Worst live session −0.1% |
+| Kill: storms | 3 rejects / 30 s; 3 errors / 60 s | Rule < 10 rejects; Session 6 had 2 |
+| Kill: disconnect | outage > 60 s or 3 drops / 10 min | Reconnects take 1–2 s |
+| Resume | 5 s grace, then 60 s needing a valid book | Old bot re-entered within 1 s |
 
-**Kill switch.**
-- **Auto triggers:** the rows above.
-- **By hand, mid-session:** `python -m team.risk 6_rings_trader_4 halt|flatten|off`. This writes `team/state/<seat>.kill`, which the bot reads every second.
-- **Halt** refuses every order that adds risk; exits pass. **Flatten** also sends IOC exits back to a flat strategy book, at most 3% through the mark.
-- **Latch:** it stays tripped across restarts until `off`.
+A **valid book** is finite, positive, two-sided and uncrossed, with spread ≤ 1.5% and a snapshot under 5 s old.
 
-**On a halt or shock.**
-1. TRADING_HALT, MARKET_HALT, or a SYMBOL_HALTED reject (the venue never re-sends halts after a reconnect) marks the symbol halted. Nothing is sent on it, exits included, so there are no rejects; other symbols trade on.
-2. On resume, hold 5 s, then re-enter only into a sane spread. A halt missed while we were disconnected expires at the venue's resume time.
-3. A SHOCK on many symbols is sized as one market-wide event: the 0.6 × NW budget is split across them.
+**Kill switch.** A human runs `python -m team.risk 6_rings_trader_4 halt|flatten|off`. Each command is read once, on the next loop pass; an `off` written before the current trip is ignored. Halt allows exits only. Flatten also exits until every strategy position is flat, and keeps halted symbols scheduled. The latch, pending exits and halts (market-wide included) survive restarts, and nothing is sent before the venue resync.
 
-**Judgement.** On the week 2, 3, 4 and 6 recordings at four latencies, P&L is identical with and without the risk layer. It intervened only for one 4.2% position stop and 8 post-resume holds, and blocked no entries.
+**On a halt.** Nothing is sent on the symbol, exits included; other symbols trade on. On resume we hold for the grace period, then require a valid book. A halt that ends while we are away expires at its end time.
+
+**Broker.** The spread is max(base, 4 × mean move), capped at 2%. Quotes skew 20 bps against inventory at the 150 cap. Position plus resting quotes stays within the cap and the team limit, and below 70% equity only the reducing side is quoted. Halts cancel quotes until the resume, and the broker sends at most 10 messages/s.
+
+**Session 6 replay** (§5, via `scripts/replay_session.py`; earlier live bot): no liquidation, max position 152 (cap 300), 0 orders into a halt, VLTA bid recorded, 99% connected, 2 rejects. **Impact:** on 4 sessions × 4 latencies, backtest P&L is identical with and without the risk layer (`evidence/risk_backtest_ab.txt`).
