@@ -1,0 +1,66 @@
+# Session evidence — session_week06_20261106_214023_market.jsonl
+scenario: week 6 · Scenario tournament — the whole market at once · position_limit 1000 · seat 6_rings_trader_4 (cap 300) · logs: 6_rings_trader_4_20261106_152703.log, 6_rings_trader_4_20261106_155412.log
+block on the tape: 15:40:23 → 16:30:02
+
+## Connection
+  process alive and connected over the block: 2963s of 2979s = 99% (course rule ≥ 80%)
+  15:27:03 CONNECT #1
+  15:54:13 CONNECT #1
+  gap between logs (process restarted): 15:53:56 → 15:54:12 = 16s
+
+## Halts on the venue and what our seat did
+  t+   17s (15:40:40) HALT    TSLA  TSLA velocity halt: 5.1% move in 60s (threshold 5.0%)
+  t+  300s (15:45:23) RESUMED NFLX  (we trade it) · our fills while halted: 0 · first order after: +0s · first fill after: —
+  t+  300s (15:45:23) RESUMED AMD   (we trade it) · our fills while halted: 0 · first order after: +0s · first fill after: —
+  t+  304s (15:45:27) HALT    INTC  INTC velocity halt: 5.1% move in 60s (threshold 5.0%)
+  t+  317s (15:45:40) RESUMED TSLA  (we trade it) · our fills while halted: 0 · first order after: +0s · first fill after: —
+  t+  357s (15:46:19) HALT    TSLA  TSLA velocity halt: 5.1% move in 60s (threshold 5.0%)
+  t+  605s (15:50:28) RESUMED INTC  (we trade it) · our fills while halted: 0 · first order after: +0s · first fill after: —
+  t+  657s (15:51:20) RESUMED TSLA  (we trade it) · our fills while halted: 0 · first order after: +0s · first fill after: —
+  t+ 1258s (16:01:21) HALT    VLTA  VLTA velocity halt: 5.0% move in 60s (threshold 5.0%)
+  t+ 1266s (16:01:29) HALT    NFLX  NFLX velocity halt: 5.1% move in 60s (threshold 5.0%)
+  t+ 1558s (16:06:21) RESUMED VLTA  (not ours) · our fills while halted: 0 · first order after: +0s · first fill after: —
+  t+ 1566s (16:06:29) RESUMED NFLX  (we trade it) · our fills while halted: 0 · first order after: +0s · first fill after: —
+  orders sent on a symbol the bot knew was halted (live log, in log order): 0
+  resumes followed by an order in the same second: 7 (Nov 6 bot: its reaction order re-entered at the first tick — fixed by the 5 s resume grace in team/risk.py)
+
+## Scheduled events and our first order after each
+  t+  293s (15:45:16) Earnings: INTC moving -5.8%                                  → first order +0s: sell 150 INTC
+  t+  730s (15:52:33) Earnings: MSFT moving +3.1%                                  → first order +0s: buy 140 MSFT
+  t+ 1197s (16:00:20) Econ Print: market-wide moving -2.2%                         → first order +0s: sell 100 AAPL
+
+## SSR and rejects
+  t+  310s (15:45:33) SSR_ON INTC
+  t+  333s (15:45:56) SSR_ON TSLA
+  t+ 1234s (16:00:57) SSR_ON VLTA
+  t+ 1245s (16:01:08) SSR_ON NFLX
+  rejects in our logs: 2
+  t+ 1198s (16:00:21) REJECT [SSR_RESTRICTED] on ?: TSLA is under the short-sale rule (down 6% from open) — shorts must be limit orders priced
+  t+ 1211s (16:00:34) REJECT [RATE_LIMITED] on ?: Message quota exceeded — you may send 20 order/cancel messages per tick. Slow your requoti
+
+## Largest |position| per symbol during the block (live log, exchange-reconciled)
+  AAPL 43  AMD 32  AMZN 67  GOOGL 32  INTC 32  META 32  MSFT 152  NFLX 22  NVDA 32  ORCA 16  TSLA 32
+  max 152 · seat cap 300 · scenario limit 1000 → within
+
+## IPO
+  t+   -0s (15:40:23) IPO_ANNOUNCE: IPO: Volta Grid (VLTA) — 3,500 shares at $30.00–34.00; book opens t150, lists t520
+  t+  172s (15:43:15) IPO_OPEN: VLTA book is OPEN — subscribe with quantity and max price ($30.00–34.00) before t420
+  t+  502s (15:48:45) IPO_PRICED: VLTA priced at $34.00 — 8,282 shares subscribed for 3,500 offered; lists t520
+  t+  627s (15:50:50) IPO_LISTED: VLTA is now trading — offered at $34.00. Where it belongs is yours to discover.
+  t+  172s (15:43:15) (our log) IPO VLTA: indicating 50 up to $30.00 (range $30.00–34.00, 50 offered)
+  t+  172s (15:43:15) (our log) Session event: IPO_SUB_RESULT — indication recorded: 50 VLTA up to $30.00
+
+## Liquidation
+  LIQUIDATION events on the tape: 0 · LIQUIDATED lines in our logs: 0
+  our fills on the tape: 26 · orders sent (logs): 39
+
+## Cross-check through scripts/replay_session.py (speed ×200)
+  TRADING_HALT     file    5 · replay stream    5 ✓
+  TRADING_RESUMED  file    7 · replay stream    7 ✓
+  CALENDAR_EVENT   file    3 · replay stream    3 ✓
+  SSR_ON           file    4 · replay stream    4 ✓
+  IPO_OPEN         file    1 · replay stream    1 ✓
+  IPO_PRICED       file    1 · replay stream    1 ✓
+  IPO_LISTED       file    1 · replay stream    1 ✓
+  our fills        file   26 · replay stream   26 ✓
+  (streamed in 20s)
