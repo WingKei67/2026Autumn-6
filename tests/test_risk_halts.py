@@ -64,7 +64,7 @@ def test_market_wide_halt_blocks_everything_until_resumed(tmp_path):
     t.on_event("MARKET_RESUMED", "resumed", {"level": 1})
     assert r.check_order("AAPL", "buy", 1, 100.0, {}, {"AAPL": 100.0}, 2e5).reason == "RESUME_GRACE"
     clock.advance(6)
-    assert r.check_order("AAPL", "buy", 1, 100.0, {}, {"AAPL": 100.0}, 2e5).qty == 1
+    assert r.check_order("AAPL", "buy", 1, 100.0, {}, {"AAPL": 100.0}, 2e5, 99.95, 100.05).qty == 1
 
 
 def test_a_halt_reject_is_learned_so_it_does_not_repeat(tmp_path):
@@ -79,7 +79,7 @@ def test_a_halt_reject_is_learned_so_it_does_not_repeat(tmp_path):
     clock.advance(301)
     r.evaluate({})                                                # the assumed 300 s halt expires
     clock.advance(6)
-    assert r.check_order("NVDA", "buy", 1, 100.0, {}, {"NVDA": 100.0}, 2e5).qty == 1
+    assert r.check_order("NVDA", "buy", 1, 100.0, {}, {"NVDA": 100.0}, 2e5, 99.95, 100.05).qty == 1
 
 
 def test_the_reaction_order_after_a_resume_waits_for_the_grace(tmp_path):

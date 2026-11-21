@@ -40,7 +40,7 @@ def test_manual_flatten_brings_the_strategy_book_to_flat(tmp_path):
 def test_cli_writes_the_control_file(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(risk_mod, "STATE_DIR", tmp_path)
     assert risk_mod.main(["6_rings_trader_4", "flatten"]) == 0
-    assert (tmp_path / "6_rings_trader_4.kill").read_text().strip() == "flatten"
+    assert (tmp_path / "6_rings_trader_4.kill").read_text().split()[0] == "flatten"
 
 
 def test_reject_storm_trips(tmp_path):
