@@ -256,6 +256,7 @@ class MyTrader(ShockSwitchTrader):
         self._ssr_pct = float(d.get("ssr_pct") or self._ssr_pct)
         self._halt_until = {k: float(v) for k, v in (d.get("halt_until") or {}).items() if float(v) > now}
         self._halted = set(self._halt_until)
+        self._market_halt = bool(d.get("market_halt"))      # ⑪ the venue never re-sends MARKET_HALT
         if self._ssr or self._halted:
             logging.info("SESSION STATE restored: ssr=%s halted=%s", sorted(self._ssr), sorted(self._halted))
 
@@ -269,6 +270,9 @@ class MyTrader(ShockSwitchTrader):
     def _expire_halts(self) -> None:
         """A halt whose resume time passed while we were away (no TRADING_RESUMED seen)."""
         now = self.now()
+        if self._market_halt and not self.risk.halts.market_halt and self.risk.halts.market_resumed_at:
+            self._market_halt = False                    # ⑪ the risk layer saw it expire
+            logging.warning("MARKET_HALT expired while away — resuming")
         for sym in [s for s, t in self._halt_until.items() if t + 5 < now]:
             self._halt_until.pop(sym)
             if sym in self._halted:
@@ -351,7 +355,7 @@ class MyTrader(ShockSwitchTrader):
 
     def _ping(self, r: "Ride", market):
         """One 1-share IOC that cannot fill: it answers the flash and costs nothing."""
-        bid, ask = market.best_bid(r.symbol), market.best_ask(r.symbol)
+        bid = market.best_bid(r.symbol)
         ref = bid or self._mids.get(r.symbol) or r.pre
         if not ref:
             return None
@@ -557,9 +561,12 @@ class MyTrader(ShockSwitchTrader):
             pending = {s: (f[1] if f[0] == "buy" else -f[1]) for s, f in self._inflight.items()}
         marks = dict(self._mids)
         marks.update({k: v for k, v in self._refs.items() if v})
+        bot = getattr(self, "_bot", None)
+        age = bot.book_age(sig.symbol) if bot is not None else None
         d = self.risk.check_order(sig.symbol, sig.side, int(sig.quantity), float(sig.price),
                                   portfolio.positions, marks, _nw(portfolio, market),
-                                  market.best_bid(sig.symbol), market.best_ask(sig.symbol), pending)
+                                  market.best_bid(sig.symbol), market.best_ask(sig.symbol), pending,
+                                  book_age=age)
         if d.reason and d.qty < sig.quantity:
             key, now = (sig.symbol, d.reason), self.now()
             if now - self._risk_logged.get(key, -1e9) >= RISK_LOG_EVERY_S:
@@ -751,7 +758,7 @@ class MyTrader(ShockSwitchTrader):
         """A halted symbol accepts no orders. Remember which, and stay out."""
         if event == "MARKET_HALT":
             self._market_halt = True
-            self.risk.on_halt(None)
+            self.risk.on_halt(None, float(data["duration"]) if data.get("duration") else None)
             logging.warning("MARKET_HALT level=%s (%s) — holding all orders",
                             data.get("level"), data.get("reason"))
             return
@@ -1020,8 +1027,9 @@ class _Bot(_AdaptedTraderBot):
         self._session_path = STATE_DIR / f"{_config.TEAM_ID}.session.json"
         self._opens_until = 0.0              # capture open marks until then (after a real open)
         self._load_session()
-        owner.risk.load()                    # ⑪ a tripped kill switch survives a restart
+        owner.risk.load()                    # ⑪ the latch, pending flatten and halts survive a restart
         self._risk_status_t = 0.0
+        self._book_t: dict[str, float] = {}  # ⑪ symbol → monotonic time of its last snapshot
 
     # ── ⑨ Restart-proof session state + latency stats ───────────────────
 
@@ -1056,6 +1064,11 @@ class _Bot(_AdaptedTraderBot):
                     self._owner._ttl = min(30.0, max(INFLIGHT_TTL_S, 3 * p90))
                 return sym, seq
         return None, None
+
+    def book_age(self, symbol: str) -> float | None:
+        """Seconds since the last snapshot of `symbol` (None before the first one)."""
+        t = self._book_t.get(symbol)
+        return None if t is None else time.monotonic() - t
 
     def latency_line(self) -> str:
         if not self._ack_lat:
@@ -1140,6 +1153,7 @@ class _Bot(_AdaptedTraderBot):
                 continue
             if isinstance(msg, BookSnapshot):
                 self.market.update_book(msg)
+                self._book_t[msg.symbol] = time.monotonic()
                 if (msg.ref_price and time.monotonic() < self._opens_until
                         and msg.symbol not in self._owner._opens):
                     self._owner._opens[msg.symbol] = msg.ref_price   # first mark after the open
@@ -1562,6 +1576,7 @@ class _Bot(_AdaptedTraderBot):
             await self._flush_signals()
 
     async def _flush_signals(self) -> None:
+        self._owner.risk.poll_control()        # ⑪ a human command acts within one loop pass
         try:
             sigs = self._owner.signals(self.market, self.portfolio)
         except Exception:
