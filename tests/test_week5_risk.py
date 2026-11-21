@@ -61,8 +61,12 @@ EVENT = {"pct": 0.10, "ramp_ticks": 15, "overshoot": 1.3,
 
 
 @pytest.fixture
-def armed():
-    """A trader with a live NFLX plan, as after the 17:15 earnings event."""
+def armed(monkeypatch):
+    """A trader with a live NFLX plan, as after the 17:15 earnings event.
+
+    These are the week-5 parent-plan rules; from week 6 the two-sided rider owns
+    CALENDAR_EVENT (W6_RIDE), so switch it off to exercise the week-5 path."""
+    monkeypatch.setattr("team.trader.W6_RIDE", False)
     market = FakeMarket({"NFLX": 100.0, "AMD": 50.0}, {"NFLX": 100.2, "AMD": 50.1})
     pf = FakePortfolio()
     t = MyTrader()

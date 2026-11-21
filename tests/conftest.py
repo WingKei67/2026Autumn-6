@@ -57,3 +57,12 @@ def _no_luld_band(monkeypatch):
     import exchange.config as config
     monkeypatch.setattr(config, "LULD_BAND_PCT", 0.0)
     yield
+
+
+@pytest.fixture(autouse=True)
+def _isolate_risk_state(monkeypatch, tmp_path_factory):
+    """team/risk.py persists the kill switch under team/state/: tests use a temp dir,
+    so a real tripped latch on the developer's machine never leaks into a test."""
+    import team.risk as risk
+    monkeypatch.setattr(risk, "STATE_DIR", tmp_path_factory.mktemp("risk_state"))
+    yield
