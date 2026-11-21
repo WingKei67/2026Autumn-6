@@ -10,9 +10,12 @@ earnings, the VLTA IPO, an econ print) and on top of it we inject, in order:
   3. a HUMAN kill switch mid-session: `flatten` written to the control file while
      rides are open, then `off` ~60 ticks later
   4. a dropped socket (the bot must reconnect without tripping the outage trigger)
+  5. the teacher lifts every circuit breaker (MARKET_RESUMED): a flatten exit that
+     a halt held back must now go out, even though the switch was reset meanwhile
 
 and check: no crash, no reject storm, no runaway position, no order into a halted
-book, the flatten brings the strategy book to flat and blocks new risk until reset.
+book, nothing but exits while the switch is on, and every symbol the flatten took
+over ends flat.
 
     python scripts/run_phase3_stress.py            # ~1 min; log → evidence/phase3_stress.log
 """
@@ -79,10 +82,11 @@ async def run() -> int:
     venue.portfolios[maker] = Portfolio(team_id=maker, role="broker", level=1, cash=50_000_000.0)
     sink = Sink()
 
-    sent: list[tuple] = []          # (tick, symbol, side, qty, bot believed halted, price)
-    marks_log: list[str] = []
-    phase: dict[str, int | None] = {"event": None, "halt": None, "shock": None,
-                                    "flatten": None, "off": None, "drop": None}
+    sent: list[tuple] = []          # (tick, symbol, side, qty, believed halted, price, strategy qty, kill on)
+    phase: dict[str, int | None] = {"event": None, "halt": None, "shock": None, "flatten": None,
+                                    "tripped": None, "off": None, "drop": None, "lift": None,
+                                    "flatten_done": None}
+    flatten_set: set[str] = set()
 
     async with websockets.serve(venue.handle_client, "127.0.0.1", 0) as server:
         port = server.sockets[0].getsockname()[1]
@@ -103,7 +107,7 @@ async def run() -> int:
                 sent.append((venue.tick, msg.symbol, msg.side, msg.quantity,
                              msg.symbol in owner._halted or owner._market_halt
                              or msg.symbol in owner.risk.halts.halted or owner.risk.halts.market_halt,
-                             msg.price))
+                             msg.price, owner.risk.book.qty.get(msg.symbol, 0), owner.risk.kill.tripped))
             await inner_send(msg)
         bot._send = record
 
@@ -168,6 +172,18 @@ async def run() -> int:
                     phase["drop"] = t
                     logging.warning("STRESS: dropping the socket at t%d", t)
                     await bot._ws.close()
+                if phase["flatten"] is not None and phase["tripped"] is None and owner.risk.kill.flatten:
+                    phase["tripped"] = next(int(tk) for tk, w in owner.risk.events if "manual flatten" in w)
+                    flatten_set |= set(owner.risk.pending_exit) | {
+                        w.split()[2].rstrip(":") for _, w in owner.risk.events if w.startswith("EXIT DONE")}
+                if (phase["tripped"] is not None and phase["flatten_done"] is None
+                        and not (owner.risk.pending_exit & flatten_set)):
+                    phase["flatten_done"] = t
+                # 5. the teacher lifts every circuit breaker
+                if phase["drop"] is not None and phase["lift"] is None and t >= phase["drop"] + 30:
+                    phase["lift"] = t
+                    logging.warning("STRESS: teacher lifts all circuit breakers at t%d", t)
+                    await venue.lift_circuit_breakers()
                 await asyncio.sleep(TICK_S)
 
             await venue.close_session(persist=False)
@@ -178,7 +194,11 @@ async def run() -> int:
                        if r["team_id"] == student._config.TEAM_ID)
             r = owner.risk
             into_halt = [s for s in sent if s[4]]
-            flat_win = [s for s in sent if phase["flatten"] and phase["flatten"] + 2 < s[0] < (phase["off"] or 1e12)]
+            before_trip = [s for s in sent if phase["flatten"] and phase["flatten"] <= s[0] < (phase["tripped"] or 1e12)]
+            while_on = [s for s in sent if s[7]]                  # sent while the kill switch was on
+            not_exits = [s for s in while_on if not (s[6] and (s[6] > 0) == (s[2] == "sell") and s[3] <= abs(s[6]))]
+            done = {w.split()[2].rstrip(":") for _, w in r.events if w.startswith("EXIT DONE")}
+            left = sorted(flatten_set - done)
             events = [(int(tk), what) for tk, what in r.events]
             log_text = logfile.read_text()
             blocks = collections.Counter(
@@ -193,18 +213,22 @@ async def run() -> int:
             print(f"  largest |position| per symbol            : {dict(max_pos)}  (cap {cap}) → "
                   f"{'within' if not over else 'EXCEEDED ' + str(over)}")
             print(f"  liquidated                               : {row.get('liquidated')}")
-            print(f"  risk events (tick, what):")
+            print("  risk events (tick, what):")
             for tk, what in events:
                 print(f"     t{tk:<6d} {what}")
-            print(f"  orders while flatten was on              : "
-                  f"{[(s[0], s[2], s[1], s[3]) for s in flat_win]}")
+            print(f"  operator wrote 'flatten' t{phase['flatten']} → switch on t{phase['tripped']}; "
+                  f"orders in between: {len(before_trip)}")
+            print(f"  orders while the switch was on           : {[(s[0], s[2], s[1], s[3], s[6]) for s in while_on]}"
+                  f"  (tick, side, symbol, qty, strategy qty before) → non-exits: {len(not_exits)}")
+            print(f"  flatten took over {sorted(flatten_set)} → all flat at t{phase['flatten_done']}; "
+                  f"never closed: {left or 'none'}")
             print(f"  orders the risk layer held back (by reason): {dict(blocks)}")
             print(f"  strategy book at the end                 : {r.book.qty} · kill tripped: {r.kill.tripped}")
             ok = (not into_halt and not over and not row.get("liquidated") and bot.rejects < 3
                   and any("manual flatten" in w for _, w in events)
-                  and any("reset" in w for _, w in events))
+                  and any("reset" in w for _, w in events) and not not_exits and not left)
             print("\nPASSED" if ok else "\nCHECK FAILED", "— no crash, no reject storm, limits held, "
-                  "no order into a halt, manual flatten + reset observed")
+                  "no order into a halt, only exits while the switch was on, the flatten finished")
             return 0 if ok else 1
         finally:
             task.cancel()

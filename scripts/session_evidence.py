@@ -247,7 +247,7 @@ def main(argv: list[str] | None = None) -> int:
     out.append("")
 
     out.append("## Scheduled events and our first order after each")
-    for ts, msg, aff, tick in tp["events"]:
+    for ts, msg, aff, _tick in tp["events"]:
         syms = set(aff)
         first = next(((t, s, sd, q) for t, s, sd, q in sent if t >= ts - 1 and (s in syms or not syms)), None)
         out.append(f"  {rel(ts)} {msg[:60]:60s} → " +
@@ -255,14 +255,14 @@ def main(argv: list[str] | None = None) -> int:
     out.append("")
 
     out.append("## SSR and rejects")
-    for ts, sym, msg in tp["ssr"]:
+    for ts, sym, _msg in tp["ssr"]:
         out.append(f"  {rel(ts)} SSR_ON {sym}")
     out.append(f"  rejects in our logs: {len(rejects)}")
     for ts, code, msg, sym in rejects:
         out.append(f"  {rel(ts)} REJECT [{code}] on {sym}: {msg}")
     out.append("")
 
-    out.append(f"## Largest |position| per symbol during the block (live log, exchange-reconciled)")
+    out.append("## Largest |position| per symbol during the block (live log, exchange-reconciled)")
     worst = max(max_pos.values(), default=0)
     out.append("  " + "  ".join(f"{s} {q}" for s, q in sorted(max_pos.items())))
     out.append(f"  max {worst} · seat cap {a.seat_cap} · scenario limit {limit} → "

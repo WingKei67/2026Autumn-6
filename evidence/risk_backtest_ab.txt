@@ -1,0 +1,24 @@
+# A/B: the event-rider backtest with and without the risk layer (week6/event_rider_backtest.py)
+# commit 142a8cb + working tree, 2026-11-21 12:18
+
+fee 40 bps · cap 300 · risk layer OFF (pass-through)
+tape                                             lat 0.25s        lat 1s        lat 2s        lat 4s
+session_week02_20261009_204000.jsonl                +1,167          +701          +523          +337
+session_week03_20261016_204000_market.jsonl         +2,466        +1,191        +1,020          +307
+session_week04_20261023_204025_market.jsonl           +187          -141           -56           +94
+session_week06_20261106_214023_market.jsonl           +150          +293            +1            +0
+TOTAL                                               +3,970        +2,045        +1,487          +738
+
+fee 40 bps · cap 300 · risk layer ON
+tape                                             lat 0.25s        lat 1s        lat 2s        lat 4s
+session_week02_20261009_204000.jsonl                +1,167          +701          +523          +337
+session_week03_20261016_204000_market.jsonl         +2,466        +1,191        +1,020          +307
+session_week04_20261023_204025_market.jsonl           +187          -141           -56           +94
+session_week06_20261106_214023_market.jsonl           +150          +293            +1            +0
+TOTAL                                               +3,970        +2,045        +1,487          +738
+
+# risk-layer interventions in the ON run:
+   1   risk @1791579387: POSITION STOP AMD: -7 @ avg 228.94, mark 238.47 (-4.16%, -67) → flatten, no entry for 300s
+   1   risk @1791579402: EXIT DONE AMD: strategy position flat
+   4 RISK BLOCK buy INTC 1 → 0 (RESUME_GRACE)
+   4 RISK BLOCK buy NFLX 1 → 0 (RESUME_GRACE)

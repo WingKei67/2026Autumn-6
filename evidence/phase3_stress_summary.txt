@@ -1,16 +1,29 @@
 LOCAL ACCELERATED PHASE 3 STRESS SESSION — not a Friday live recording
 LOG /Users/joannama/UChicago Courses/System/2026Autumn-6/evidence/phase3_stress.log
-  phases (venue ticks): {'event': 262, 'halt': 266, 'shock': 386, 'flatten': 394, 'off': 454, 'drop': 494}
-  orders sent / fills / rejects            : 45 / 45 / 0
+  phases (venue ticks): {'event': 262, 'halt': 266, 'shock': 386, 'flatten': 394, 'tripped': 394, 'off': 454, 'drop': 494, 'lift': 524, 'flatten_done': 530}
+  orders sent / fills / rejects            : 49 / 43 / 0
   orders into a book the bot knew was halted: 0   (want 0)
-  largest |position| per symbol            : {'AAPL': 41, 'MSFT': 120, 'NVDA': 71, 'TSLA': 32, 'AMZN': 47, 'GOOGL': 52, 'META': 20, 'NFLX': 20, 'AMD': 56, 'INTC': 300, 'VLTA': 299}  (cap 300) → within
+  largest |position| per symbol            : {'AAPL': 41, 'MSFT': 23, 'NVDA': 72, 'TSLA': 32, 'AMZN': 47, 'GOOGL': 53, 'META': 20, 'NFLX': 20, 'AMD': 56, 'INTC': 300, 'VLTA': 50}  (cap 300) → within
   liquidated                               : False
   risk events (tick, what):
-     t411    KILL manual flatten
-     t464    KILL reset by operator
-  orders while flatten was on              : [(398, 'buy', 'AAPL', 59), (398, 'buy', 'MSFT', 40), (398, 'buy', 'NVDA', 86), (398, 'buy', 'TSLA', 51), (398, 'buy', 'AMZN', 64), (398, 'buy', 'GOOGL', 69), (398, 'buy', 'META', 34), (399, 'buy', 'NFLX', 32), (404, 'buy', 'AMD', 72)]
-  orders the risk layer held back (by reason): {'RESUME_GRACE': 1, 'HALTED': 6}
+     t394    KILL manual flatten
+     t394    EXIT DONE AAPL: strategy position flat
+     t394    EXIT DONE AMD: strategy position flat
+     t394    EXIT DONE AMZN: strategy position flat
+     t394    EXIT DONE GOOGL: strategy position flat
+     t394    EXIT DONE META: strategy position flat
+     t394    EXIT DONE MSFT: strategy position flat
+     t395    EXIT DONE NFLX: strategy position flat
+     t454    KILL reset by operator
+     t454    flatten still pending for ['INTC', 'NVDA', 'TSLA'] — exits continue until flat
+     t529    EXIT DONE NVDA: strategy position flat
+     t529    EXIT DONE TSLA: strategy position flat
+     t529    EXIT DONE INTC: strategy position flat
+  operator wrote 'flatten' t394 → switch on t394; orders in between: 0
+  orders while the switch was on           : [(394, 'buy', 'AAPL', 59, -59), (394, 'buy', 'AMD', 72, -72), (394, 'buy', 'AMZN', 64, -64), (394, 'buy', 'GOOGL', 69, -69), (394, 'buy', 'META', 34, -34), (394, 'buy', 'MSFT', 40, -40), (395, 'buy', 'NFLX', 32, -32)]  (tick, side, symbol, qty, strategy qty before) → non-exits: 0
+  flatten took over ['AAPL', 'AMD', 'AMZN', 'GOOGL', 'INTC', 'META', 'MSFT', 'NFLX', 'NVDA', 'TSLA'] → all flat at t530; never closed: none
+  orders the risk layer held back (by reason): {'RESUME_GRACE': 5, 'HALTED': 3, 'MARKET_HALT': 33}
   strategy book at the end                 : {'INTC': 130} · kill tripped: False
 
-PASSED — no crash, no reject storm, limits held, no order into a halt, manual flatten + reset observed
-(38s)
+PASSED — no crash, no reject storm, limits held, no order into a halt, only exits while the switch was on, the flatten finished
+(39s)

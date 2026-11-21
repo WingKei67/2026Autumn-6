@@ -69,11 +69,41 @@ class Fill:
     fee: float
 
 
+class _NoRisk:
+    """--no-risk: a pass-through in place of team.risk.RiskManager (A/B against the risk layer)."""
+
+    events: list = []
+
+    def check_order(self, symbol, side, qty, *a, **k):
+        from team.risk import Decision
+        return Decision(int(qty))
+
+    def forced_exits(self):
+        return {}
+
+    def evaluate(self, *a, **k):
+        return []
+
+    def on_fill(self, *a, **k):
+        pass
+
+    def on_halt(self, *a, **k):
+        pass
+
+    def on_resume(self, *a, **k):
+        pass
+
+    def poll_control(self):
+        return None
+
+
 def run(path: pathlib.Path, latency: float, fee: float, cash: float = 240_000.0,
-        cap: int = 300, tick: float = 0.1, event_latency: float = 0.1):
+        cap: int = 300, tick: float = 0.1, event_latency: float = 0.1, no_risk: bool = False):
     import team.trader as T
     T.SEAT_POSITION_CAP = cap
     bot = T.MyTrader()
+    if no_risk:
+        bot.risk = _NoRisk()
     clock = {"t": 0.0}
     bot.now = lambda: clock["t"]
     bot.taker = fee
@@ -204,15 +234,16 @@ def main(argv=None) -> int:
     ap.add_argument("--fee", type=float, default=0.004, help="taker fee (0.004 = 40 bps)")
     ap.add_argument("--cap", type=int, default=300, help="SEAT_POSITION_CAP")
     ap.add_argument("-v", "--verbose", action="store_true", help="per-ride breakdown")
+    ap.add_argument("--no-risk", action="store_true", help="replace the risk layer with a pass-through")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.WARNING)
-    print(f"fee {a.fee * 1e4:.0f} bps · cap {a.cap}")
+    print(f"fee {a.fee * 1e4:.0f} bps · cap {a.cap} · risk layer {'OFF (pass-through)' if a.no_risk else 'ON'}")
     print(f"{'tape':44s}" + "".join(f"{f'lat {x:g}s':>14s}" for x in a.latency))
     totals = [0.0] * len(a.latency)
     for tape in a.tapes:
         row = []
         for i, lat in enumerate(a.latency):
-            pnl, fills, bot = run(tape, lat, a.fee, cap=a.cap)
+            pnl, fills, bot = run(tape, lat, a.fee, cap=a.cap, no_risk=a.no_risk)
             totals[i] += pnl
             row.append(f"{pnl:+14,.0f}")
             if a.verbose:
