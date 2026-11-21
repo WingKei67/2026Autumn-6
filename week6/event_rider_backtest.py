@@ -178,6 +178,8 @@ def run(path: pathlib.Path, latency: float, fee: float, cash: float = 240_000.0,
         if not is_open or ts < next_tick:
             continue
         next_tick = ts + tick
+        if hasattr(bot, "risk"):
+            bot.risk.evaluate(pf.marks, view.net_worth())   # stops + kill triggers, as live (once a tick)
         while events and events[0][0] <= ts:
             _, m = events.pop(0)
             if m.get("event") not in ("SESSION_OPEN", "SESSION_CLOSED"):
@@ -188,6 +190,9 @@ def run(path: pathlib.Path, latency: float, fee: float, cash: float = 240_000.0,
         for sig in bot.signals(market, view):
             place(sig)
     nw = pf.net_worth()
+    if getattr(bot, "risk", None) and bot.risk.events:
+        for t, what in bot.risk.events:
+            logging.warning("  risk @%.0f: %s", t, what)
     return nw - cash, fills, bot
 
 

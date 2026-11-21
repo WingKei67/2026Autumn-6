@@ -66,6 +66,7 @@ from pydantic import TypeAdapter, ValidationError
 from shared.messages import (AnyExchangeMessage, BookSnapshot, ErrorMsg, Leaderboard, OrderAck,
                              PlaceOrder, PortfolioUpdate, SessionEvent, TradeExecution)
 from team.ledger import Ledger
+from team.risk import Decision, RiskLimits, RiskManager
 from week2.week02_alpha_bot import ShockSwitchTrader
 from week2.week02_alpha_bot import _net_worth as _nw
 from dataclasses import dataclass
@@ -113,6 +114,10 @@ ORDER_RATE_MAX = int(os.environ.get("ORDER_RATE_MAX", "12"))   # orders per roll
 RATE_LIMIT_COOLDOWN_S = 1.5    # a RATE_LIMITED reject → send nothing for this long
 SEAT_POSITION_CAP = int(os.environ.get("SEAT_POSITION_CAP", "150"))   # max shares this seat holds per symbol
 AUCTION_EVENTS = ("SESSION_PREOPEN", "SESSION_PRECLOSE")   # auctions accept limit orders only; we stay out
+
+# ⑪ Phase 3 risk layer (team/risk.py): pre-trade limits, stops, kill switch, halt guard
+STOP_EXIT_CAP = 0.03           # a stop / flatten pays up to 3% through the mark to get out (LULD band 8%)
+RISK_LOG_EVERY_S = 10.0        # one "RISK BLOCK" line per (symbol, reason) per 10 s — no log storm
 
 # ④ IPO
 IPO_CASH_BUFFER = 0.95        # subscribe with at most 95% of cash: an indication above cash is a reject
@@ -222,6 +227,11 @@ class MyTrader(ShockSwitchTrader):
         self._flash_pings: list[Ride] = []                    # ⑩ flash answers on a symbol a ride owns
         self._ttl = INFLIGHT_TTL_S                            # no-answer timeout; _Bot widens it to 3 × p90 latency
         self._state_dirty = False
+        # ⑪ The risk layer. Its clock is the bot's clock, so tests that freeze `now` freeze it too.
+        self.risk = RiskManager(
+            RiskLimits.from_env(max_position=SEAT_POSITION_CAP, venue_limit=VENUE_POSITION_LIMIT),
+            seat=_config.TEAM_ID, clock=lambda: self.now())
+        self._risk_logged: dict[tuple[str, str], float] = {}
 
     # ------------------------------------------------------------------
     # ⑨ Restart-proof session state
@@ -268,8 +278,10 @@ class MyTrader(ShockSwitchTrader):
     # ⑧ Week 6 event rider
     # ------------------------------------------------------------------
 
-    def _start_rides(self, pct: float, affected, market_wide: bool) -> None:
-        """One Ride per affected symbol, in the direction of the announced move."""
+    def _start_rides(self, pct: float, affected, market_wide: bool,
+                     risk_frac: float | None = None) -> None:
+        """One Ride per affected symbol, in the direction of the announced move.
+        risk_frac overrides the per-symbol size (a multi-symbol SHOCK passes its share)."""
         floor = max(RIDE_MIN_PCT, RIDE_FEE_MULT * self.taker / RIDE_CAPTURE)
         if abs(pct) < floor:
             logging.info("RIDE skip: |pct| %.2f%% below %.2f%% (taker %.1f bps)",
@@ -282,7 +294,8 @@ class MyTrader(ShockSwitchTrader):
         if not syms:
             return
         pf = self._last_pf or self._portfolio
-        frac = RIDE_RISK_MARKET / len(syms) if market_wide else RIDE_RISK_SINGLE
+        frac = risk_frac if risk_frac is not None else (
+            RIDE_RISK_MARKET / len(syms) if market_wide else RIDE_RISK_SINGLE)
         for sym in syms:
             pos = int(pf.positions.get(sym, 0)) if pf else 0
             old = self.rides.get(sym)
@@ -519,10 +532,73 @@ class MyTrader(ShockSwitchTrader):
                                 r.symbol, int(pf.positions.get(r.symbol, 0)), r.pos0)
 
     def signals(self, market, portfolio) -> list:
-        """Every order this pass: one per riding symbol, else the old one-signal logic."""
+        """Every order this pass, after the risk layer:
+
+        1. the exits the stops / kill switch want (they own their symbols this pass),
+        2. the strategy's orders, each checked against the pre-trade limits and clipped
+           or dropped HERE — an order that would breach a limit is never emitted."""
         bot = getattr(self, "_bot", None)
         if bot is not None and (bot._resync or bot._first_book):
             return []
+        exits = self._risk_exits(market, portfolio)
+        owned = {s.symbol for s in exits}
+        out = []
+        for sig in self._strategy_signals(market, portfolio):
+            if sig.symbol in owned:
+                continue
+            d = self.risk_check(sig, market, portfolio)
+            if d.qty > 0:
+                out.append(sig if d.qty == sig.quantity else sig.model_copy(update={"quantity": d.qty}))
+        return exits + out
+
+    def risk_check(self, sig: Signal, market, portfolio, pending: dict | None = None) -> Decision:
+        """⑪ One order through RiskManager.check_order, with our view of the book."""
+        if pending is None:
+            pending = {s: (f[1] if f[0] == "buy" else -f[1]) for s, f in self._inflight.items()}
+        marks = dict(self._mids)
+        marks.update({k: v for k, v in self._refs.items() if v})
+        d = self.risk.check_order(sig.symbol, sig.side, int(sig.quantity), float(sig.price),
+                                  portfolio.positions, marks, _nw(portfolio, market),
+                                  market.best_bid(sig.symbol), market.best_ask(sig.symbol), pending)
+        if d.reason and d.qty < sig.quantity:
+            key, now = (sig.symbol, d.reason), self.now()
+            if now - self._risk_logged.get(key, -1e9) >= RISK_LOG_EVERY_S:
+                self._risk_logged[key] = now
+                logging.warning("RISK %s %s %s %d → %d (%s)", "BLOCK" if d.qty == 0 else "CLIP",
+                                sig.side, sig.symbol, sig.quantity, d.qty, d.reason)
+        return d
+
+    def _risk_exits(self, market, portfolio) -> list:
+        """⑪ Orders that bring stopped / flattened strategy positions back to flat.
+        A stop takes the symbol over from any ride on it, so the two never fight."""
+        out = []
+        for sym, d in self.risk.forced_exits().items():
+            if sym in self._inflight:
+                continue
+            r = self.rides.pop(sym, None)
+            if r is not None:
+                r.state, r.done_at = "done", self.now()
+                self.rides_done.append(r)
+                logging.warning("RIDE %s handed to the risk layer (stop / flatten)", sym)
+            ref = self._refs.get(sym) or self._mids.get(sym)
+            touch = market.best_ask(sym) if d > 0 else market.best_bid(sym)
+            base = touch or ref
+            if not base:
+                continue
+            if d > 0:
+                px = base * (1 + RIDE_EXIT_SLIP)
+                px = min(px, ref * (1 + STOP_EXIT_CAP)) if ref else px
+            else:
+                px = base * (1 - RIDE_EXIT_SLIP)
+                px = max(px, ref * (1 - STOP_EXIT_CAP)) if ref else px
+            sig = Signal(symbol=sym, side="buy" if d > 0 else "sell",
+                         quantity=min(abs(d), RIDE_MAX_CHUNK), price=round(px, 2))
+            if self.risk_check(sig, market, portfolio).qty > 0:   # halts still apply
+                out.append(sig)
+        return out
+
+    def _strategy_signals(self, market, portfolio) -> list:
+        """Every order the strategy wants this pass: one per riding symbol, else the old one-signal logic."""
         self._expire_halts()
         if self.now() < self._cooldown_until:
             return []                                   # RATE_LIMITED: let the venue's bucket refill
@@ -675,6 +751,7 @@ class MyTrader(ShockSwitchTrader):
         """A halted symbol accepts no orders. Remember which, and stay out."""
         if event == "MARKET_HALT":
             self._market_halt = True
+            self.risk.on_halt(None)
             logging.warning("MARKET_HALT level=%s (%s) — holding all orders",
                             data.get("level"), data.get("reason"))
             return
@@ -683,6 +760,7 @@ class MyTrader(ShockSwitchTrader):
             self._halted.add(sym)
             until = data.get("resume_at") or (self.now() + float(data.get("duration") or 300))
             self._halt_until[sym] = float(until)
+            self.risk.on_halt(sym, max(0.0, float(until) - self.now()))
             self._state_dirty = True
             logging.warning("TRADING_HALT %s (%s) — holding orders on it", sym, data.get("reason"))
 
@@ -693,9 +771,12 @@ class MyTrader(ShockSwitchTrader):
         on the next tick instead of waiting REACT_AFTER_TICKS again."""
         if event == "MARKET_RESUMED":
             self._market_halt = False
+            self.risk.on_resume(None)
             syms = set(data.get("symbols") or ()) or set(self._halted)
         else:
             syms = {data["symbol"]} if data.get("symbol") else set()
+        for s in syms:
+            self.risk.on_resume(s)       # ⑪ the risk layer holds every order for its resume grace
         self._halted -= syms
         for s in syms:
             self._halt_until.pop(s, None)
@@ -714,7 +795,12 @@ class MyTrader(ShockSwitchTrader):
         and the mid is only a fallback.
         """
         targets = data.get("prices") or {}             # symbol → target price
-        for sym in data.get("affected") or []:
+        affected = data.get("affected") or []
+        # ⑪ A SHOCK on several symbols is a market-wide move: split the market budget
+        # across them. (Phase 3 stress run: sized as N single-name events it asked for
+        # 11 × 0.30 = 3.3× net worth, and only the net-notional limit stopped it.)
+        share = RIDE_RISK_MARKET / len(affected) if len(affected) > 1 else None
+        for sym in affected:
             pre = self._refs.get(sym) or self._mids.get(sym)
             target = targets.get(sym)
             if not pre or not target or sym in self.plans:
@@ -723,7 +809,7 @@ class MyTrader(ShockSwitchTrader):
             if abs(pct) > MAX_SHOCK_PCT:
                 continue
             if W6_RIDE:
-                self._start_rides(pct, [sym], False)
+                self._start_rides(pct, [sym], False, risk_frac=share)
                 continue
             super().on_event("CALENDAR_EVENT", "", {
                 "pct": pct, "ramp_ticks": self.ramp_ticks,
@@ -815,9 +901,10 @@ class MyTrader(ShockSwitchTrader):
         if f and f[3] is None and (seq is None or f[4] == seq):
             f[3] = self.now()
 
-    def on_fill(self, side: str, symbol: str, quantity: int, price: float) -> None:
+    def on_fill(self, side: str, symbol: str, quantity: int, price: float, fee: float = 0.0) -> None:
         """One of our orders traded (one order may fill in several pieces)."""
         super().on_fill(side, symbol, quantity, price)   # the parent updates its plan's share count
+        self.risk.on_fill(side, symbol, quantity, price, fee)   # ⑪ the strategy book behind the stops
         f = self._inflight.get(symbol)
         if f and f[0] == side:
             f[1] -= quantity                 # take the filled part off the in-flight quantity
@@ -933,6 +1020,8 @@ class _Bot(_AdaptedTraderBot):
         self._session_path = STATE_DIR / f"{_config.TEAM_ID}.session.json"
         self._opens_until = 0.0              # capture open marks until then (after a real open)
         self._load_session()
+        owner.risk.load()                    # ⑪ a tripped kill switch survives a restart
+        self._risk_status_t = 0.0
 
     # ── ⑨ Restart-proof session state + latency stats ───────────────────
 
@@ -989,6 +1078,7 @@ class _Bot(_AdaptedTraderBot):
             try:
                 await self.connect()                            # sends the Handshake
                 self._connects += 1
+                self._owner.risk.on_connect()                   # ⑪ a long outage trips the kill switch
                 logging.info("CONNECT #%d as %s", self._connects, _config.TEAM_ID)
                 self._session_open = False                      # the exchange re-sends SESSION_OPEN to late joiners
                 self.market = _RefMarket(self._owner._refs, self._owner._micro)   # stale book: rebuild
@@ -1016,6 +1106,7 @@ class _Bot(_AdaptedTraderBot):
                 if self._ws:
                     with contextlib.suppress(Exception):
                         await self._ws.close()
+            self._owner.risk.on_disconnect()                    # ⑪ counted once per drop, not per retry
             if time.monotonic() - up_since > STABLE_S:
                 delay = BACKOFF_MIN_S                           # that connection was healthy → restart the backoff
             wait = delay * random.uniform(0.5, 1.0)             # jitter: don't reconnect in lockstep with every bot
@@ -1073,6 +1164,7 @@ class _Bot(_AdaptedTraderBot):
                 ]
                 _, seq = self._answered(msg.symbol)
                 self._owner.on_ack(msg.symbol, seq)
+                self._owner.risk.on_answer()
                 logging.info("ACK %s %s %d %s @ %.2f (%.0f ms)", msg.order_id[:8],
                              msg.side, msg.quantity, msg.symbol, msg.price,
                              (self._ack_lat[-1] if self._ack_lat else 0) * 1e3)
@@ -1085,6 +1177,7 @@ class _Bot(_AdaptedTraderBot):
                 logging.warning("REJECT #%d [%s] %s (order on %s)", self.rejects, msg.code,
                                 msg.message, sym or "?")
                 self._owner.on_reject(msg.code, sym)
+                self._owner.risk.on_reject(msg.code, sym)       # ⑪ reject storm → kill switch
             elif isinstance(msg, Leaderboard):
                 self._on_leaderboard(msg)
 
@@ -1101,8 +1194,8 @@ class _Bot(_AdaptedTraderBot):
         side = "buy" if msg.buyer_id == me else "sell"
         # The stock _on_trade only logs (with fee / 2, which is wrong: fee is the
         # full taker fee) and calls on_fill — so call on_fill directly instead
-        self._owner.on_fill(side, msg.symbol, msg.quantity, msg.price)
         fee = msg.fee if msg.taker_id == me else (-msg.maker_rebate if msg.maker_id == me else 0.0)
+        self._owner.on_fill(side, msg.symbol, msg.quantity, msg.price, fee)
         self.ledger.apply_fill(side, msg.symbol, msg.quantity, msg.price, fee)
         d = msg.quantity if side == "buy" else -msg.quantity
         self.portfolio.positions[msg.symbol] = self.portfolio.positions.get(msg.symbol, 0) + d
@@ -1363,10 +1456,26 @@ class _Bot(_AdaptedTraderBot):
                     self.ledger.save(self._state_path)
                 logging.info("LAT %s", self.latency_line())
             self._save_session()
+            self._risk_tick(now)
             if DROP_AFTER_S and not self._dropped and now - self._t0 >= DROP_AFTER_S:
                 self._dropped = True
                 logging.warning("INDUCED DROP after %.0fs — closing the socket", DROP_AFTER_S)
                 await self._ws.close()
+
+    def _risk_tick(self, mono: float) -> None:
+        """⑪ Once a second: stops, automatic kill triggers, the human control file."""
+        risk = self._owner.risk
+        marks = dict(self._owner._mids)
+        marks.update({k: v for k, v in self._owner._refs.items() if v})
+        nw = _nw(self.portfolio, self.market) if self._session_open and not self._resync else None
+        for what in risk.evaluate(marks, nw):
+            logging.warning("RISK %s", what)
+        if mono - self._risk_status_t >= STATUS_EVERY_S:
+            self._risk_status_t = mono
+            logging.info("RISK %s", risk.status_line(marks))
+            risk.save()
+        elif risk.events and risk.events[-1][0] >= risk.now() - 1.5:
+            risk.save()                  # something just fired: persist the latch now
 
     # ── Orders and session events ─────────────────────────────────────────
 
@@ -1405,6 +1514,13 @@ class _Bot(_AdaptedTraderBot):
             # Long-only (or SSR): sell existing long inventory only.
             qty = min(signal.quantity, max(0, pos))
 
+        if qty <= 0:
+            return
+
+        # ⑪ Last pre-trade check, with every order still in flight counted as held
+        if qty != signal.quantity:
+            signal = signal.model_copy(update={"quantity": qty})
+        qty = self._owner.risk_check(signal, self.market, self.portfolio).qty
         if qty <= 0:
             return
 
@@ -1450,6 +1566,7 @@ class _Bot(_AdaptedTraderBot):
             sigs = self._owner.signals(self.market, self.portfolio)
         except Exception:
             logging.exception("Strategy raised an exception — skipping pass")
+            self._owner.risk.on_error()                          # ⑪ error storm → kill switch
             return
         for sig in sigs:
             await self._place_order(sig)
@@ -1478,6 +1595,7 @@ class _Bot(_AdaptedTraderBot):
                 self._owner._ssr_pct = float(cfg["SSR_TRIGGER_PCT"])
             if not d.get("late_join"):
                 self._owner.on_real_open()       # ⑨ new day: SSR cleared, baselines re-set
+                self._owner.risk.start_session(_nw(self.portfolio, self.market), force=True)
                 self._opens_until = time.monotonic() + 10.0
                 logging.info("SESSION_OPEN (real): SSR cleared, capturing open marks")
         if msg.event in AUCTION_EVENTS:
