@@ -1,5 +1,7 @@
 # AlgoArena — Team Repository
 
+> **Phase 3 (Risk & Robustness), Team 6 Rings** — Yao Zhao, Zhuoyan Ma, Jiacheng Li, Yiran Shao: see [`RISK.md`](RISK.md) (one page) and [`RISK_EVIDENCE.md`](RISK_EVIDENCE.md).
+
 Welcome to the arena.
 
 ## What's in this repo

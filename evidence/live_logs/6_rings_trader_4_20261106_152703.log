@@ -1,0 +1,1611 @@
+15:27:03 INFO    Session log → /Users/joannama/UChicago Courses/System/2026Autumn-6/logs/6_rings_trader_4_20261106_152703.log
+15:27:03 INFO    Connecting to wss://feed.algoarena-st.duckdns.org (EXCHANGE_URL from the shell)
+15:27:03 INFO    Connected to wss://feed.algoarena-st.duckdns.org as 6_rings_trader_4 (trader)
+15:27:03 INFO    CONNECT #1 as 6_rings_trader_4
+15:27:04 INFO    RESYNC book from first snapshot (AAPL bid 216.45 ask 216.46)
+15:27:04 INFO    TICK 2441711 · rank 44/55 · net_worth 231,670.61 · realized -2,751.57 · unrealized +1,826.20
+15:27:04 INFO    RESYNC from leaderboard — books already agree
+15:27:04 INFO    BOOKS · net_worth 231,670.61 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.43   +2,615.82
+    AMD        +28     165.00     216.74   +1,448.69
+    AMZN       +28     152.21     156.46     +119.03
+    GOOGL      +28     169.42     182.57     +368.22
+    INTC       +28      23.67      17.06     -185.11
+    META       +28     493.06     631.77   +3,883.92
+    MSFT       +28     347.48     423.39   +2,125.40
+    NFLX       +18     804.07     495.12   -5,561.04
+    NVDA       +28     154.21     154.41       +5.62
+    ORCA       +12      25.55      22.98      -30.90
+    TSLA       +28     340.91     235.07   -2,963.46
+    cash 157,499.58 · realized -2,751.57 · unrealized +1,826.20 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:27:04 INFO    Session event: FEE_SCHEDULE — Venue fee schedule: taker 40.0 bps, maker rebate 0.0 bps
+15:27:04 INFO    Session event: SESSION_OPEN — Session already open — you joined mid-session.
+15:27:23 INFO    TICK 2441730 · rank 44/55 · net_worth 231,666.37 · realized -2,751.57 · unrealized +1,826.97
+15:27:34 INFO    BOOKS · net_worth 231,666.37 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.45   +2,616.38
+    AMD        +28     165.00     216.87   +1,452.25
+    AMZN       +28     152.21     156.50     +120.22
+    GOOGL      +28     169.42     182.51     +366.55
+    INTC       +28      23.67      17.07     -184.80
+    META       +28     493.06     631.90   +3,887.54
+    MSFT       +28     347.48     423.32   +2,123.57
+    NFLX       +18     804.07     494.93   -5,564.54
+    NVDA       +28     154.21     154.46       +6.94
+    ORCA       +12      25.55      22.98      -30.83
+    TSLA       +28     340.91     235.01   -2,965.12
+    cash 157,499.58 · realized -2,751.57 · unrealized +1,828.16 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:27:54 INFO    TICK 2441761 · rank 44/55 · net_worth 231,655.67 · realized -2,751.57 · unrealized +1,824.90
+15:28:04 INFO    BOOKS · net_worth 231,655.67 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.27   +2,609.63
+    AMD        +28     165.00     217.04   +1,457.25
+    AMZN       +28     152.21     156.54     +121.21
+    GOOGL      +28     169.42     182.34     +361.86
+    INTC       +28      23.67      17.07     -184.78
+    META       +28     493.06     631.95   +3,888.88
+    MSFT       +28     347.48     423.19   +2,119.71
+    NFLX       +18     804.07     494.86   -5,565.72
+    NVDA       +28     154.21     154.49       +7.91
+    ORCA       +12      25.55      23.01      -30.46
+    TSLA       +28     340.91     235.05   -2,963.85
+    cash 157,499.58 · realized -2,751.57 · unrealized +1,821.63 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:28:25 INFO    TICK 2441792 · rank 44/55 · net_worth 231,657.45 · realized -2,751.57 · unrealized +1,815.01
+15:28:34 INFO    BOOKS · net_worth 231,657.45 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.01   +2,599.48
+    AMD        +28     165.00     217.11   +1,459.12
+    AMZN       +28     152.21     156.55     +121.75
+    GOOGL      +28     169.42     182.35     +361.99
+    INTC       +28      23.67      17.07     -184.90
+    META       +28     493.06     631.83   +3,885.52
+    MSFT       +28     347.48     423.12   +2,117.82
+    NFLX       +18     804.07     495.15   -5,560.58
+    NVDA       +28     154.21     154.48       +7.63
+    ORCA       +12      25.55      23.03      -30.33
+    TSLA       +28     340.91     235.10   -2,962.65
+    cash 157,499.58 · realized -2,751.57 · unrealized +1,814.83 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:28:57 INFO    TICK 2441823 · rank 44/55 · net_worth 231,658.49 · realized -2,751.57 · unrealized +1,819.20
+15:29:04 INFO    BOOKS · net_worth 231,658.49 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.00   +2,598.90
+    AMD        +28     165.00     217.20   +1,461.48
+    AMZN       +28     152.21     156.53     +120.95
+    GOOGL      +28     169.42     182.26     +359.62
+    INTC       +28      23.67      17.06     -185.00
+    META       +28     493.06     631.99   +3,890.15
+    MSFT       +28     347.48     423.04   +2,115.56
+    NFLX       +18     804.07     495.27   -5,558.33
+    NVDA       +28     154.21     154.38       +4.68
+    ORCA       +12      25.55      23.02      -30.35
+    TSLA       +28     340.91     235.15   -2,961.09
+    cash 157,499.58 · realized -2,751.57 · unrealized +1,816.56 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:29:29 INFO    TICK 2441854 · rank 44/55 · net_worth 231,660.93 · realized -2,751.57 · unrealized +1,823.73
+15:29:34 INFO    BOOKS · net_worth 231,660.93 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     214.92   +2,595.72
+    AMD        +28     165.00     217.22   +1,462.05
+    AMZN       +28     152.21     156.50     +120.21
+    GOOGL      +28     169.42     182.27     +359.98
+    INTC       +28      23.67      17.06     -185.00
+    META       +28     493.06     631.87   +3,886.80
+    MSFT       +28     347.48     423.17   +2,119.36
+    NFLX       +18     804.07     495.46   -5,554.97
+    NVDA       +28     154.21     154.40       +5.40
+    ORCA       +12      25.55      23.04      -30.20
+    TSLA       +28     340.91     235.29   -2,957.35
+    cash 157,499.58 · realized -2,751.57 · unrealized +1,821.98 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:30:00 INFO    TICK 2441883 · rank 44/55 · net_worth 231,671.45 · realized -2,751.57 · unrealized +1,839.92
+15:30:00 INFO    BOOKS at close · net_worth 231,671.45 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.00   +2,599.05
+    AMD        +28     165.00     217.40   +1,467.10
+    AMZN       +28     152.21     156.50     +120.13
+    GOOGL      +28     169.42     182.17     +357.17
+    INTC       +28      23.67      17.06     -185.08
+    META       +28     493.06     632.07   +3,892.38
+    MSFT       +28     347.48     423.19   +2,119.87
+    NFLX       +18     804.07     495.77   -5,549.38
+    NVDA       +28     154.21     154.43       +6.03
+    ORCA       +12      25.55      23.04      -30.19
+    TSLA       +28     340.91     235.29   -2,957.17
+    cash 157,499.58 · realized -2,751.57 · unrealized +1,839.89 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:30:00 INFO    SESSION SUMMARY connects=1 rejects=0
+15:30:00 INFO    Session event: SESSION_CLOSED — Trading session is now CLOSED. Flatten positions.
+15:30:01 INFO    TICK 2441884 · rank 44/55 · net_worth 231,671.45 · realized -2,751.57 · unrealized +1,838.28
+15:30:01 INFO    CASH_AUDIT inferred_adjustments_this_run=+0.0000 recorded_nontrade_flows=+758.0156 residual_after_adjustments=+0.0000
+15:30:01 INFO    RECONCILE at close vs leaderboard — OK: accounting and unrealized P&L match at venue valuation marks (ours +1838.29, exchange +1838.28)
+15:30:04 INFO    BOOKS · net_worth 231,671.45 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.00   +2,599.05
+    AMD        +28     165.00     217.40   +1,467.10
+    AMZN       +28     152.21     156.50     +120.13
+    GOOGL      +28     169.42     182.17     +357.17
+    INTC       +28      23.67      17.06     -185.08
+    META       +28     493.06     632.07   +3,892.38
+    MSFT       +28     347.48     423.19   +2,119.87
+    NFLX       +18     804.07     495.77   -5,549.38
+    NVDA       +28     154.21     154.43       +6.03
+    ORCA       +12      25.55      23.04      -30.17
+    TSLA       +28     340.91     235.29   -2,957.17
+    cash 157,499.58 · realized -2,751.57 · unrealized +1,839.91 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:30:20 INFO    Session event: WEEK_CHANGED — Week 6: Scenario tournament — the whole market at once
+15:30:20 INFO    Session event: CALENDAR — No scheduled events this session
+15:30:21 INFO    TICK 2441901 · rank 44/55 · net_worth 231,452.18 · realized -2,751.57 · unrealized +1,910.96
+15:30:22 INFO    TICK 2441902 · rank 44/55 · net_worth 231,446.60 · realized -2,751.57 · unrealized +1,918.68
+15:30:24 INFO    TICK 2441904 · rank 44/55 · net_worth 231,436.39 · realized -2,751.57 · unrealized +1,938.05
+15:30:27 INFO    TICK 2441906 · rank 44/55 · net_worth 231,427.84 · realized -2,751.57 · unrealized +1,954.69
+15:30:30 INFO    TICK 2441909 · rank 44/55 · net_worth 231,416.11 · realized -2,751.57 · unrealized +1,985.84
+15:30:33 INFO    TICK 2441911 · rank 44/55 · net_worth 231,408.87 · realized -2,751.57 · unrealized +2,004.90
+15:30:34 INFO    BOOKS · net_worth 231,408.87 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.06   +2,601.19
+    AMD        +28     165.00     211.42   +1,299.84
+    AMZN       +28     152.21     156.61     +123.21
+    GOOGL      +28     169.42     182.19     +357.54
+    INTC       +28      23.67      17.06     -185.03
+    META       +28     493.06     631.81   +3,885.22
+    MSFT       +28     347.48     423.27   +2,122.14
+    NFLX       +18     804.07     495.60   -5,552.54
+    NVDA       +28     154.21     154.38       +4.90
+    ORCA       +12      25.55      23.03      -30.24
+    TSLA       +28     340.91     247.18   -2,624.45
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,001.78 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:30:36 INFO    TICK 2441913 · rank 44/55 · net_worth 231,402.72 · realized -2,751.57 · unrealized +2,024.57
+15:30:39 INFO    TICK 2441915 · rank 44/55 · net_worth 231,396.22 · realized -2,751.57 · unrealized +2,047.03
+15:30:42 INFO    TICK 2441918 · rank 44/55 · net_worth 231,387.05 · realized -2,751.57 · unrealized +2,079.87
+15:30:45 INFO    TICK 2441920 · rank 44/55 · net_worth 231,381.50 · realized -2,751.57 · unrealized +2,100.76
+15:30:55 INFO    TICK 2441930 · rank 44/55 · net_worth 231,357.85 · realized -2,751.57 · unrealized +2,223.91
+15:30:58 INFO    TICK 2441932 · rank 44/55 · net_worth 231,354.31 · realized -2,751.57 · unrealized +2,249.46
+15:31:01 INFO    TICK 2441934 · rank 44/55 · net_worth 231,351.46 · realized -2,751.57 · unrealized +2,275.53
+15:31:04 INFO    BOOKS · net_worth 231,351.46 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.03   +2,600.24
+    AMD        +28     165.00     209.34   +1,241.44
+    AMZN       +28     152.21     156.58     +122.59
+    GOOGL      +28     169.42     182.22     +358.31
+    INTC       +28      23.67      17.06     -185.01
+    META       +28     493.06     631.96   +3,889.29
+    MSFT       +28     347.48     423.22   +2,120.62
+    NFLX       +18     804.07     495.66   -5,551.43
+    NVDA       +28     154.21     154.38       +4.71
+    ORCA       +12      25.55      23.04      -30.21
+    TSLA       +28     340.91     260.36   -2,255.42
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,315.14 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:31:04 INFO    TICK 2441937 · rank 44/55 · net_worth 231,347.98 · realized -2,751.57 · unrealized +2,315.14
+15:31:07 INFO    TICK 2441939 · rank 44/55 · net_worth 231,346.63 · realized -2,751.57 · unrealized +2,342.75
+15:31:10 INFO    TICK 2441941 · rank 44/55 · net_worth 231,344.57 · realized -2,751.57 · unrealized +2,369.76
+15:31:13 INFO    TICK 2441944 · rank 44/55 · net_worth 231,341.15 · realized -2,751.57 · unrealized +2,407.60
+15:31:16 INFO    TICK 2441946 · rank 44/55 · net_worth 231,340.48 · realized -2,751.57 · unrealized +2,437.48
+15:31:18 INFO    TICK 2441948 · rank 44/55 · net_worth 231,341.02 · realized -2,751.57 · unrealized +2,468.11
+15:31:21 INFO    TICK 2441951 · rank 44/55 · net_worth 231,339.62 · realized -2,751.57 · unrealized +2,508.43
+15:31:23 INFO    Session event: WEEK_CHANGED — Week 6: Scenario tournament — the whole market at once
+15:31:23 INFO    Session event: CALENDAR — No scheduled events this session
+15:31:24 INFO    TICK 2441953 · rank 44/55 · net_worth 231,337.93 · realized -2,751.57 · unrealized +2,536.08
+15:31:25 INFO    TICK 2441953 · rank 44/55 · net_worth 231,337.93 · realized -2,751.57 · unrealized +2,536.08
+15:31:28 INFO    TICK 2441956 · rank 44/55 · net_worth 231,335.39 · realized -2,751.57 · unrealized +2,578.45
+15:31:31 INFO    TICK 2441958 · rank 44/55 · net_worth 231,334.96 · realized -2,751.57 · unrealized +2,603.70
+15:31:34 INFO    TICK 2441960 · rank 44/55 · net_worth 231,333.65 · realized -2,751.57 · unrealized +2,631.02
+15:31:34 INFO    BOOKS · net_worth 231,333.65 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.03   +2,600.19
+    AMD        +28     165.00     208.83   +1,227.12
+    AMZN       +28     152.21     156.57     +122.09
+    GOOGL      +28     169.42     182.17     +357.17
+    INTC       +28      23.67      17.06     -185.13
+    META       +28     493.06     631.77   +3,883.89
+    MSFT       +28     347.48     423.22   +2,120.80
+    NFLX       +18     804.07     495.33   -5,557.40
+    NVDA       +28     154.21     154.40       +5.22
+    ORCA       +12      25.55      23.03      -30.27
+    TSLA       +28     340.91     272.60   -1,912.60
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,631.07 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:31:36 INFO    TICK 2441963 · rank 44/55 · net_worth 231,333.81 · realized -2,751.57 · unrealized +2,676.40
+15:31:39 INFO    TICK 2441965 · rank 44/55 · net_worth 231,333.85 · realized -2,751.57 · unrealized +2,708.55
+15:31:42 INFO    TICK 2441967 · rank 44/55 · net_worth 231,332.77 · realized -2,751.57 · unrealized +2,733.90
+15:31:45 INFO    TICK 2441970 · rank 44/55 · net_worth 231,330.43 · realized -2,751.57 · unrealized +2,732.53
+15:31:55 INFO    TICK 2441979 · rank 44/55 · net_worth 231,325.34 · realized -2,751.57 · unrealized +2,723.89
+15:31:58 INFO    TICK 2441981 · rank 44/55 · net_worth 231,324.85 · realized -2,751.57 · unrealized +2,722.62
+15:32:01 INFO    TICK 2441984 · rank 44/55 · net_worth 231,323.14 · realized -2,751.57 · unrealized +2,721.22
+15:32:04 INFO    TICK 2441986 · rank 44/55 · net_worth 231,322.44 · realized -2,751.57 · unrealized +2,722.07
+15:32:04 INFO    BOOKS · net_worth 231,322.44 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     214.94   +2,596.61
+    AMD        +28     165.00     208.43   +1,215.90
+    AMZN       +28     152.21     156.63     +123.97
+    GOOGL      +28     169.42     182.20     +357.94
+    INTC       +28      23.67      17.05     -185.28
+    META       +28     493.06     631.81   +3,885.02
+    MSFT       +28     347.48     423.13   +2,118.25
+    NFLX       +18     804.07     495.35   -5,556.97
+    NVDA       +28     154.21     154.36       +4.22
+    ORCA       +12      25.55      23.03      -30.29
+    TSLA       +28     340.91     276.36   -1,807.30
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,722.07 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:32:07 INFO    TICK 2441988 · rank 44/55 · net_worth 231,323.61 · realized -2,751.57 · unrealized +2,723.86
+15:32:10 INFO    TICK 2441991 · rank 44/55 · net_worth 231,325.16 · realized -2,751.57 · unrealized +2,724.64
+15:32:13 INFO    TICK 2441994 · rank 44/55 · net_worth 231,326.65 · realized -2,751.57 · unrealized +2,726.36
+15:32:16 INFO    TICK 2441996 · rank 44/55 · net_worth 231,327.00 · realized -2,751.57 · unrealized +2,726.28
+15:32:19 INFO    TICK 2441999 · rank 44/55 · net_worth 231,326.36 · realized -2,751.57 · unrealized +2,723.45
+15:32:22 INFO    TICK 2442001 · rank 44/55 · net_worth 231,326.99 · realized -2,751.57 · unrealized +2,725.56
+15:32:25 INFO    TICK 2442004 · rank 44/55 · net_worth 231,329.02 · realized -2,751.57 · unrealized +2,728.93
+15:32:29 INFO    TICK 2442008 · rank 44/55 · net_worth 231,332.15 · realized -2,751.57 · unrealized +2,727.04
+15:32:32 INFO    TICK 2442010 · rank 44/55 · net_worth 231,333.88 · realized -2,751.57 · unrealized +2,729.60
+15:32:34 INFO    BOOKS · net_worth 231,333.88 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     214.91   +2,595.60
+    AMD        +28     165.00     208.87   +1,228.29
+    AMZN       +28     152.21     156.63     +123.97
+    GOOGL      +28     169.42     182.23     +358.79
+    INTC       +28      23.67      17.06     -185.14
+    META       +28     493.06     631.85   +3,886.28
+    MSFT       +28     347.48     423.03   +2,115.40
+    NFLX       +18     804.07     495.26   -5,558.63
+    NVDA       +28     154.21     154.33       +3.50
+    ORCA       +12      25.55      23.02      -30.34
+    TSLA       +28     340.91     276.42   -1,805.56
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,732.16 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:32:35 INFO    TICK 2442013 · rank 44/55 · net_worth 231,335.38 · realized -2,751.57 · unrealized +2,733.32
+15:32:38 INFO    TICK 2442015 · rank 44/55 · net_worth 231,337.62 · realized -2,751.57 · unrealized +2,733.86
+15:32:41 INFO    TICK 2442017 · rank 44/55 · net_worth 231,339.46 · realized -2,751.57 · unrealized +2,735.66
+15:32:44 INFO    TICK 2442020 · rank 44/55 · net_worth 231,342.97 · realized -2,751.57 · unrealized +2,733.92
+15:32:47 INFO    TICK 2442022 · rank 44/55 · net_worth 231,344.77 · realized -2,751.57 · unrealized +2,733.29
+15:32:50 INFO    TICK 2442024 · rank 44/55 · net_worth 231,346.91 · realized -2,751.57 · unrealized +2,734.28
+15:32:53 INFO    TICK 2442026 · rank 44/55 · net_worth 231,347.92 · realized -2,751.57 · unrealized +2,736.60
+15:32:56 INFO    TICK 2442029 · rank 44/55 · net_worth 231,351.61 · realized -2,751.57 · unrealized +2,742.03
+15:32:59 INFO    TICK 2442031 · rank 44/55 · net_worth 231,353.99 · realized -2,751.57 · unrealized +2,745.14
+15:32:59 INFO    Session event: WEEK_CHANGED — Week 6: Scenario tournament — the whole market at once
+15:32:59 INFO    Session event: CALENDAR — No scheduled events this session
+15:33:00 INFO    TICK 2442032 · rank 44/55 · net_worth 231,355.24 · realized -2,751.57 · unrealized +2,748.18
+15:33:02 INFO    TICK 2442033 · rank 44/55 · net_worth 231,356.19 · realized -2,751.57 · unrealized +2,748.91
+15:33:04 INFO    BOOKS · net_worth 231,356.19 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     214.92   +2,595.72
+    AMD        +28     165.00     209.69   +1,251.40
+    AMZN       +28     152.21     156.63     +123.78
+    GOOGL      +28     169.42     182.22     +358.41
+    INTC       +28      23.67      17.06     -185.23
+    META       +28     493.06     631.86   +3,886.49
+    MSFT       +28     347.48     423.11   +2,117.49
+    NFLX       +18     804.07     495.30   -5,557.90
+    NVDA       +28     154.21     154.29       +2.23
+    ORCA       +12      25.55      23.02      -30.37
+    TSLA       +28     340.91     276.25   -1,810.36
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,751.66 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:33:05 INFO    TICK 2442036 · rank 44/55 · net_worth 231,358.65 · realized -2,751.57 · unrealized +2,753.07
+15:33:08 INFO    TICK 2442038 · rank 44/55 · net_worth 231,359.86 · realized -2,751.57 · unrealized +2,755.65
+15:33:11 INFO    TICK 2442041 · rank 44/55 · net_worth 231,359.95 · realized -2,751.57 · unrealized +2,752.62
+15:33:14 INFO    TICK 2442043 · rank 44/55 · net_worth 231,360.35 · realized -2,751.57 · unrealized +2,752.33
+15:33:16 INFO    TICK 2442045 · rank 44/55 · net_worth 231,361.03 · realized -2,751.57 · unrealized +2,755.64
+15:33:19 INFO    TICK 2442048 · rank 44/55 · net_worth 231,360.93 · realized -2,751.57 · unrealized +2,757.61
+15:33:22 INFO    TICK 2442050 · rank 44/55 · net_worth 231,360.53 · realized -2,751.57 · unrealized +2,757.21
+15:33:25 INFO    TICK 2442052 · rank 44/55 · net_worth 231,360.81 · realized -2,751.57 · unrealized +2,756.55
+15:33:28 INFO    TICK 2442054 · rank 44/55 · net_worth 231,361.41 · realized -2,751.57 · unrealized +2,756.73
+15:33:30 INFO    TICK 2442057 · rank 44/55 · net_worth 231,362.15 · realized -2,751.57 · unrealized +2,757.26
+15:33:33 INFO    TICK 2442059 · rank 44/55 · net_worth 231,363.76 · realized -2,751.57 · unrealized +2,760.67
+15:33:34 INFO    BOOKS · net_worth 231,363.76 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     214.88   +2,594.42
+    AMD        +28     165.00     209.92   +1,257.88
+    AMZN       +28     152.21     156.67     +125.03
+    GOOGL      +28     169.42     182.25     +359.19
+    INTC       +28      23.67      17.06     -185.16
+    META       +28     493.06     631.78   +3,884.31
+    MSFT       +28     347.48     423.15   +2,118.75
+    NFLX       +18     804.07     495.32   -5,557.56
+    NVDA       +28     154.21     154.30       +2.41
+    ORCA       +12      25.55      23.02      -30.40
+    TSLA       +28     340.91     276.34   -1,807.85
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,761.03 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:33:36 INFO    TICK 2442061 · rank 44/55 · net_worth 231,365.02 · realized -2,751.57 · unrealized +2,760.65
+15:33:38 INFO    TICK 2442063 · rank 44/55 · net_worth 231,365.18 · realized -2,751.57 · unrealized +2,759.00
+15:33:41 INFO    TICK 2442066 · rank 44/55 · net_worth 231,365.90 · realized -2,751.57 · unrealized +2,756.60
+15:33:52 INFO    TICK 2442077 · rank 44/55 · net_worth 231,370.07 · realized -2,751.57 · unrealized +2,757.86
+15:33:55 INFO    TICK 2442079 · rank 44/55 · net_worth 231,369.51 · realized -2,751.57 · unrealized +2,755.82
+15:33:57 INFO    TICK 2442081 · rank 44/55 · net_worth 231,370.03 · realized -2,751.57 · unrealized +2,757.31
+15:34:00 INFO    TICK 2442084 · rank 44/55 · net_worth 231,369.91 · realized -2,751.57 · unrealized +2,754.61
+15:34:04 INFO    BOOKS · net_worth 231,369.91 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     214.83   +2,592.56
+    AMD        +28     165.00     210.14   +1,263.92
+    AMZN       +28     152.21     156.65     +124.35
+    GOOGL      +28     169.42     182.24     +358.87
+    INTC       +28      23.67      17.06     -185.22
+    META       +28     493.06     631.65   +3,880.54
+    MSFT       +28     347.48     423.04   +2,115.54
+    NFLX       +18     804.07     495.43   -5,555.53
+    NVDA       +28     154.21     154.33       +3.36
+    ORCA       +12      25.55      23.02      -30.42
+    TSLA       +28     340.91     276.30   -1,808.93
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,759.06 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:34:05 INFO    TICK 2442089 · rank 44/55 · net_worth 231,371.09 · realized -2,751.57 · unrealized +2,760.73
+15:34:07 INFO    TICK 2442091 · rank 44/55 · net_worth 231,372.27 · realized -2,751.57 · unrealized +2,761.61
+15:34:10 INFO    TICK 2442093 · rank 44/55 · net_worth 231,372.99 · realized -2,751.57 · unrealized +2,763.81
+15:34:12 INFO    TICK 2442096 · rank 44/55 · net_worth 231,375.28 · realized -2,751.57 · unrealized +2,770.30
+15:34:15 INFO    TICK 2442098 · rank 44/55 · net_worth 231,375.58 · realized -2,751.57 · unrealized +2,774.28
+15:34:17 INFO    TICK 2442100 · rank 44/55 · net_worth 231,376.80 · realized -2,751.57 · unrealized +2,776.79
+15:34:20 INFO    TICK 2442102 · rank 44/55 · net_worth 231,377.98 · realized -2,751.57 · unrealized +2,780.19
+15:34:22 INFO    TICK 2442104 · rank 44/55 · net_worth 231,379.19 · realized -2,751.57 · unrealized +2,780.58
+15:34:24 INFO    TICK 2442107 · rank 44/55 · net_worth 231,380.30 · realized -2,751.57 · unrealized +2,786.15
+15:34:27 INFO    TICK 2442109 · rank 44/55 · net_worth 231,379.61 · realized -2,751.57 · unrealized +2,784.43
+15:34:29 INFO    TICK 2442111 · rank 44/55 · net_worth 231,380.52 · realized -2,751.57 · unrealized +2,784.61
+15:34:32 INFO    TICK 2442113 · rank 44/55 · net_worth 231,381.16 · realized -2,751.57 · unrealized +2,784.66
+15:34:34 INFO    BOOKS · net_worth 231,381.16 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     214.84   +2,592.88
+    AMD        +28     165.00     210.54   +1,275.25
+    AMZN       +28     152.21     156.69     +125.52
+    GOOGL      +28     169.42     182.21     +358.19
+    INTC       +28      23.67      17.06     -185.08
+    META       +28     493.06     631.96   +3,889.15
+    MSFT       +28     347.48     423.10   +2,117.35
+    NFLX       +18     804.07     495.46   -5,555.01
+    NVDA       +28     154.21     154.40       +5.35
+    ORCA       +12      25.55      23.03      -30.31
+    TSLA       +28     340.91     276.32   -1,808.38
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,784.91 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:34:34 INFO    TICK 2442115 · rank 44/55 · net_worth 231,381.78 · realized -2,751.57 · unrealized +2,784.91
+15:34:34 INFO    Session event: WEEK_CHANGED — Week 6: Scenario tournament — the whole market at once
+15:34:34 INFO    Session event: CALENDAR — No scheduled events this session
+15:34:35 INFO    TICK 2442116 · rank 44/55 · net_worth 231,382.36 · realized -2,751.57 · unrealized +2,785.80
+15:34:37 INFO    TICK 2442117 · rank 44/55 · net_worth 231,382.22 · realized -2,751.57 · unrealized +2,785.26
+15:34:39 INFO    TICK 2442120 · rank 44/55 · net_worth 231,383.63 · realized -2,751.57 · unrealized +2,786.36
+15:34:42 INFO    TICK 2442122 · rank 44/55 · net_worth 231,383.70 · realized -2,751.57 · unrealized +2,787.00
+15:34:44 INFO    TICK 2442124 · rank 44/55 · net_worth 231,383.52 · realized -2,751.57 · unrealized +2,786.99
+15:34:47 INFO    TICK 2442126 · rank 44/55 · net_worth 231,383.45 · realized -2,751.57 · unrealized +2,786.83
+15:34:49 INFO    TICK 2442129 · rank 44/55 · net_worth 231,383.34 · realized -2,751.57 · unrealized +2,783.67
+15:34:52 INFO    TICK 2442131 · rank 44/55 · net_worth 231,383.63 · realized -2,751.57 · unrealized +2,785.61
+15:34:54 INFO    TICK 2442133 · rank 44/55 · net_worth 231,384.40 · realized -2,751.57 · unrealized +2,787.36
+15:34:57 INFO    TICK 2442135 · rank 44/55 · net_worth 231,383.78 · realized -2,751.57 · unrealized +2,785.98
+15:34:59 INFO    TICK 2442138 · rank 44/55 · net_worth 231,383.22 · realized -2,751.57 · unrealized +2,784.17
+15:35:02 INFO    TICK 2442140 · rank 44/55 · net_worth 231,380.85 · realized -2,751.57 · unrealized +2,784.13
+15:35:04 INFO    BOOKS · net_worth 231,380.85 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     214.92   +2,595.78
+    AMD        +28     165.00     210.49   +1,273.85
+    AMZN       +28     152.21     156.68     +125.24
+    GOOGL      +28     169.42     182.22     +358.31
+    INTC       +28      23.67      17.07     -184.90
+    META       +28     493.06     631.79   +3,884.66
+    MSFT       +28     347.48     423.15   +2,118.67
+    NFLX       +18     804.07     495.31   -5,557.72
+    NVDA       +28     154.21     154.41       +5.65
+    ORCA       +12      25.55      23.02      -30.41
+    TSLA       +28     340.91     276.42   -1,805.62
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,783.51 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:35:05 INFO    TICK 2442142 · rank 44/55 · net_worth 231,380.13 · realized -2,751.57 · unrealized +2,784.77
+15:35:08 INFO    TICK 2442145 · rank 44/55 · net_worth 231,381.08 · realized -2,751.57 · unrealized +2,789.22
+15:35:11 INFO    TICK 2442147 · rank 44/55 · net_worth 231,380.76 · realized -2,751.57 · unrealized +2,790.40
+15:35:13 INFO    TICK 2442149 · rank 44/55 · net_worth 231,381.19 · realized -2,751.57 · unrealized +2,790.85
+15:35:16 INFO    TICK 2442152 · rank 44/55 · net_worth 231,382.33 · realized -2,751.57 · unrealized +2,789.41
+15:35:18 INFO    TICK 2442154 · rank 44/55 · net_worth 231,382.92 · realized -2,751.57 · unrealized +2,791.92
+15:35:21 INFO    TICK 2442156 · rank 44/55 · net_worth 231,383.99 · realized -2,751.57 · unrealized +2,795.70
+15:35:23 INFO    TICK 2442158 · rank 44/55 · net_worth 231,383.92 · realized -2,751.57 · unrealized +2,793.05
+15:35:25 INFO    TICK 2442161 · rank 44/55 · net_worth 231,384.23 · realized -2,751.57 · unrealized +2,796.36
+15:35:28 INFO    TICK 2442163 · rank 44/55 · net_worth 231,384.50 · realized -2,751.57 · unrealized +2,795.08
+15:35:30 INFO    TICK 2442165 · rank 44/55 · net_worth 231,384.71 · realized -2,751.57 · unrealized +2,794.79
+15:35:33 INFO    TICK 2442167 · rank 44/55 · net_worth 231,386.11 · realized -2,751.57 · unrealized +2,800.13
+15:35:34 INFO    BOOKS · net_worth 231,386.11 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.02   +2,599.86
+    AMD        +28     165.00     210.70   +1,279.57
+    AMZN       +28     152.21     156.76     +127.62
+    GOOGL      +28     169.42     182.23     +358.74
+    INTC       +28      23.67      17.07     -184.78
+    META       +28     493.06     631.69   +3,881.73
+    MSFT       +28     347.48     423.12   +2,117.95
+    NFLX       +18     804.07     495.58   -5,552.87
+    NVDA       +28     154.21     154.45       +6.75
+    ORCA       +12      25.55      23.02      -30.40
+    TSLA       +28     340.91     276.46   -1,804.63
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,799.54 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:35:40 INFO    TICK 2442174 · rank 44/55 · net_worth 231,388.56 · realized -2,751.57 · unrealized +2,799.55
+15:35:42 INFO    TICK 2442176 · rank 44/55 · net_worth 231,388.74 · realized -2,751.57 · unrealized +2,800.06
+15:35:45 INFO    TICK 2442178 · rank 44/55 · net_worth 231,388.79 · realized -2,751.57 · unrealized +2,799.92
+15:35:48 INFO    TICK 2442180 · rank 44/55 · net_worth 231,389.16 · realized -2,751.57 · unrealized +2,799.78
+15:35:50 INFO    TICK 2442183 · rank 44/55 · net_worth 231,389.93 · realized -2,751.57 · unrealized +2,803.19
+15:35:53 INFO    TICK 2442185 · rank 44/55 · net_worth 231,389.34 · realized -2,751.57 · unrealized +2,805.03
+15:35:56 INFO    TICK 2442187 · rank 44/55 · net_worth 231,389.20 · realized -2,751.57 · unrealized +2,802.75
+15:35:59 INFO    TICK 2442190 · rank 44/55 · net_worth 231,388.55 · realized -2,751.57 · unrealized +2,806.50
+15:36:04 INFO    TICK 2442192 · rank 44/55 · net_worth 231,387.94 · realized -2,751.57 · unrealized +2,803.93
+15:36:04 INFO    BOOKS · net_worth 231,387.94 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.07   +2,601.89
+    AMD        +28     165.00     210.76   +1,281.41
+    AMZN       +28     152.21     156.75     +127.08
+    GOOGL      +28     169.42     182.27     +359.89
+    INTC       +28      23.67      17.07     -184.74
+    META       +28     493.06     631.64   +3,880.37
+    MSFT       +28     347.48     423.16   +2,118.98
+    NFLX       +18     804.07     495.72   -5,550.22
+    NVDA       +28     154.21     154.41       +5.71
+    ORCA       +12      25.55      23.02      -30.34
+    TSLA       +28     340.91     276.44   -1,804.93
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,805.10 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:36:07 INFO    TICK 2442195 · rank 44/55 · net_worth 231,387.40 · realized -2,751.57 · unrealized +2,805.56
+15:36:09 INFO    TICK 2442197 · rank 44/55 · net_worth 231,387.89 · realized -2,751.57 · unrealized +2,806.48
+15:36:09 INFO    Session event: WEEK_CHANGED — Week 6: Scenario tournament — the whole market at once
+15:36:09 INFO    Session event: CALENDAR — No scheduled events this session
+15:36:10 INFO    TICK 2442198 · rank 44/55 · net_worth 231,387.48 · realized -2,751.57 · unrealized +2,806.87
+15:36:12 INFO    TICK 2442199 · rank 44/55 · net_worth 231,386.26 · realized -2,751.57 · unrealized +2,807.59
+15:36:15 INFO    TICK 2442201 · rank 44/55 · net_worth 231,386.72 · realized -2,751.57 · unrealized +2,808.12
+15:36:17 INFO    TICK 2442203 · rank 44/55 · net_worth 231,387.80 · realized -2,751.57 · unrealized +2,808.48
+15:36:20 INFO    TICK 2442205 · rank 44/55 · net_worth 231,387.80 · realized -2,751.57 · unrealized +2,808.64
+15:36:23 INFO    TICK 2442208 · rank 44/55 · net_worth 231,387.06 · realized -2,751.57 · unrealized +2,807.13
+15:36:26 INFO    TICK 2442210 · rank 44/55 · net_worth 231,386.03 · realized -2,751.57 · unrealized +2,807.88
+15:36:28 INFO    TICK 2442213 · rank 44/55 · net_worth 231,386.27 · realized -2,751.57 · unrealized +2,806.89
+15:36:31 INFO    TICK 2442215 · rank 44/55 · net_worth 231,386.43 · realized -2,751.57 · unrealized +2,807.60
+15:36:34 INFO    TICK 2442217 · rank 44/55 · net_worth 231,387.10 · realized -2,751.57 · unrealized +2,806.28
+15:36:34 INFO    BOOKS · net_worth 231,387.10 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.05   +2,601.14
+    AMD        +28     165.00     210.76   +1,281.33
+    AMZN       +28     152.21     156.76     +127.42
+    GOOGL      +28     169.42     182.27     +359.82
+    INTC       +28      23.67      17.08     -184.57
+    META       +28     493.06     631.60   +3,879.12
+    MSFT       +28     347.48     423.19   +2,119.74
+    NFLX       +18     804.07     495.66   -5,551.32
+    NVDA       +28     154.21     154.41       +5.55
+    ORCA       +12      25.55      23.02      -30.36
+    TSLA       +28     340.91     276.57   -1,801.45
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,806.41 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:36:36 INFO    TICK 2442219 · rank 44/55 · net_worth 231,387.68 · realized -2,751.57 · unrealized +2,804.54
+15:36:39 INFO    TICK 2442222 · rank 44/55 · net_worth 231,388.38 · realized -2,751.57 · unrealized +2,805.30
+15:36:42 INFO    TICK 2442224 · rank 44/55 · net_worth 231,389.10 · realized -2,751.57 · unrealized +2,805.07
+15:36:45 INFO    TICK 2442226 · rank 44/55 · net_worth 231,389.72 · realized -2,751.57 · unrealized +2,804.61
+15:36:47 INFO    TICK 2442228 · rank 44/55 · net_worth 231,388.89 · realized -2,751.57 · unrealized +2,803.52
+15:36:50 INFO    TICK 2442230 · rank 44/55 · net_worth 231,388.32 · realized -2,751.57 · unrealized +2,801.34
+15:36:52 INFO    TICK 2442232 · rank 44/55 · net_worth 231,388.34 · realized -2,751.57 · unrealized +2,804.14
+15:37:03 INFO    TICK 2442243 · rank 44/55 · net_worth 231,386.81 · realized -2,751.57 · unrealized +2,804.96
+15:37:04 INFO    BOOKS · net_worth 231,386.81 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.06   +2,601.45
+    AMD        +28     165.00     210.69   +1,279.36
+    AMZN       +28     152.21     156.70     +125.86
+    GOOGL      +28     169.42     182.24     +359.04
+    INTC       +28      23.67      17.08     -184.67
+    META       +28     493.06     631.64   +3,880.44
+    MSFT       +28     347.48     423.23   +2,120.89
+    NFLX       +18     804.07     495.81   -5,548.67
+    NVDA       +28     154.21     154.38       +4.66
+    ORCA       +12      25.55      23.03      -30.28
+    TSLA       +28     340.91     276.43   -1,805.33
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,802.74 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:37:06 INFO    TICK 2442245 · rank 44/55 · net_worth 231,385.33 · realized -2,751.57 · unrealized +2,802.16
+15:37:09 INFO    TICK 2442247 · rank 44/55 · net_worth 231,383.98 · realized -2,751.57 · unrealized +2,799.55
+15:37:15 INFO    TICK 2442254 · rank 44/55 · net_worth 231,378.23 · realized -2,751.57 · unrealized +2,789.18
+15:37:27 INFO    TICK 2442265 · rank 44/55 · net_worth 231,369.40 · realized -2,751.57 · unrealized +2,782.69
+15:37:29 INFO    TICK 2442267 · rank 44/55 · net_worth 231,367.84 · realized -2,751.57 · unrealized +2,782.77
+15:37:32 INFO    TICK 2442269 · rank 44/55 · net_worth 231,364.71 · realized -2,751.57 · unrealized +2,779.65
+15:37:34 INFO    TICK 2442271 · rank 44/55 · net_worth 231,363.19 · realized -2,751.57 · unrealized +2,777.35
+15:37:34 INFO    BOOKS · net_worth 231,363.19 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.05   +2,601.12
+    AMD        +28     165.00     209.88   +1,256.65
+    AMZN       +28     152.21     156.75     +127.11
+    GOOGL      +28     169.42     182.24     +359.04
+    INTC       +28      23.67      17.08     -184.49
+    META       +28     493.06     631.72   +3,882.47
+    MSFT       +28     347.48     423.10   +2,117.39
+    NFLX       +18     804.07     495.79   -5,549.00
+    NVDA       +28     154.21     154.43       +6.14
+    ORCA       +12      25.55      23.03      -30.28
+    TSLA       +28     340.91     276.32   -1,808.42
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,777.74 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:37:37 INFO    TICK 2442273 · rank 44/55 · net_worth 231,360.96 · realized -2,751.57 · unrealized +2,771.59
+15:37:39 INFO    TICK 2442275 · rank 44/55 · net_worth 231,358.89 · realized -2,751.57 · unrealized +2,769.03
+15:37:41 INFO    TICK 2442278 · rank 44/55 · net_worth 231,356.96 · realized -2,751.57 · unrealized +2,764.60
+15:37:44 INFO    TICK 2442280 · rank 44/55 · net_worth 231,356.22 · realized -2,751.57 · unrealized +2,761.11
+15:37:45 INFO    Session event: WEEK_CHANGED — Week 6: Scenario tournament — the whole market at once
+15:37:45 INFO    Session event: CALENDAR — No scheduled events this session
+15:37:45 INFO    TICK 2442281 · rank 44/55 · net_worth 231,355.58 · realized -2,751.57 · unrealized +2,760.99
+15:37:46 INFO    TICK 2442282 · rank 44/55 · net_worth 231,355.16 · realized -2,751.57 · unrealized +2,761.94
+15:37:49 INFO    TICK 2442284 · rank 44/55 · net_worth 231,353.50 · realized -2,751.57 · unrealized +2,760.01
+15:37:51 INFO    TICK 2442286 · rank 44/55 · net_worth 231,352.62 · realized -2,751.57 · unrealized +2,760.97
+15:37:54 INFO    TICK 2442289 · rank 44/55 · net_worth 231,350.53 · realized -2,751.57 · unrealized +2,758.23
+15:37:56 INFO    TICK 2442291 · rank 44/55 · net_worth 231,349.34 · realized -2,751.57 · unrealized +2,757.12
+15:37:59 INFO    TICK 2442293 · rank 44/55 · net_worth 231,347.83 · realized -2,751.57 · unrealized +2,754.64
+15:38:02 INFO    TICK 2442295 · rank 44/55 · net_worth 231,348.20 · realized -2,751.57 · unrealized +2,755.66
+15:38:04 INFO    BOOKS · net_worth 231,348.20 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.09   +2,602.45
+    AMD        +28     165.00     209.34   +1,241.65
+    AMZN       +28     152.21     156.76     +127.51
+    GOOGL      +28     169.42     182.26     +359.56
+    INTC       +28      23.67      17.08     -184.59
+    META       +28     493.06     631.51   +3,876.55
+    MSFT       +28     347.48     423.04   +2,115.66
+    NFLX       +18     804.07     495.56   -5,553.16
+    NVDA       +28     154.21     154.49       +7.83
+    ORCA       +12      25.55      23.04      -30.20
+    TSLA       +28     340.91     276.35   -1,807.57
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,755.70 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:38:05 INFO    TICK 2442298 · rank 44/55 · net_worth 231,348.19 · realized -2,751.57 · unrealized +2,755.70
+15:38:07 INFO    TICK 2442300 · rank 44/55 · net_worth 231,348.09 · realized -2,751.57 · unrealized +2,756.78
+15:38:10 INFO    TICK 2442303 · rank 44/55 · net_worth 231,347.31 · realized -2,751.57 · unrealized +2,758.76
+15:38:12 INFO    TICK 2442305 · rank 44/55 · net_worth 231,347.59 · realized -2,751.57 · unrealized +2,760.80
+15:38:15 INFO    TICK 2442307 · rank 44/55 · net_worth 231,348.26 · realized -2,751.57 · unrealized +2,759.46
+15:38:17 INFO    TICK 2442309 · rank 44/55 · net_worth 231,348.84 · realized -2,751.57 · unrealized +2,758.89
+15:38:20 INFO    TICK 2442312 · rank 44/55 · net_worth 231,349.51 · realized -2,751.57 · unrealized +2,757.94
+15:38:23 INFO    TICK 2442314 · rank 44/55 · net_worth 231,349.77 · realized -2,751.57 · unrealized +2,758.02
+15:38:25 INFO    TICK 2442316 · rank 44/55 · net_worth 231,350.72 · realized -2,751.57 · unrealized +2,757.25
+15:38:28 INFO    TICK 2442318 · rank 44/55 · net_worth 231,351.13 · realized -2,751.57 · unrealized +2,755.30
+15:38:31 INFO    TICK 2442320 · rank 44/55 · net_worth 231,351.79 · realized -2,751.57 · unrealized +2,757.69
+15:38:34 INFO    TICK 2442323 · rank 44/55 · net_worth 231,353.08 · realized -2,751.57 · unrealized +2,760.36
+15:38:34 INFO    BOOKS · net_worth 231,353.08 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.08   +2,602.05
+    AMD        +28     165.00     209.54   +1,247.23
+    AMZN       +28     152.21     156.80     +128.71
+    GOOGL      +28     169.42     182.22     +358.47
+    INTC       +28      23.67      17.08     -184.65
+    META       +28     493.06     631.50   +3,876.53
+    MSFT       +28     347.48     423.09   +2,117.14
+    NFLX       +18     804.07     495.61   -5,552.20
+    NVDA       +28     154.21     154.48       +7.69
+    ORCA       +12      25.55      23.04      -30.16
+    TSLA       +28     340.91     276.23   -1,811.00
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,759.83 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:38:36 INFO    TICK 2442325 · rank 44/55 · net_worth 231,352.84 · realized -2,751.57 · unrealized +2,757.75
+15:38:39 INFO    TICK 2442327 · rank 44/55 · net_worth 231,353.85 · realized -2,751.57 · unrealized +2,761.09
+15:38:41 INFO    TICK 2442330 · rank 44/55 · net_worth 231,354.16 · realized -2,751.57 · unrealized +2,763.81
+15:38:44 INFO    TICK 2442332 · rank 44/55 · net_worth 231,355.67 · realized -2,751.57 · unrealized +2,766.04
+15:38:50 INFO    TICK 2442338 · rank 44/55 · net_worth 231,357.19 · realized -2,751.57 · unrealized +2,763.46
+15:38:53 INFO    TICK 2442340 · rank 44/55 · net_worth 231,358.62 · realized -2,751.57 · unrealized +2,764.97
+15:38:55 INFO    TICK 2442342 · rank 44/55 · net_worth 231,359.45 · realized -2,751.57 · unrealized +2,767.51
+15:39:04 INFO    BOOKS · net_worth 231,359.45 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.05   +2,601.14
+    AMD        +28     165.00     210.10   +1,262.67
+    AMZN       +28     152.21     156.81     +128.77
+    GOOGL      +28     169.42     182.24     +358.98
+    INTC       +28      23.67      17.08     -184.48
+    META       +28     493.06     631.48   +3,875.90
+    MSFT       +28     347.48     423.09   +2,117.17
+    NFLX       +18     804.07     495.58   -5,552.86
+    NVDA       +28     154.21     154.52       +8.73
+    ORCA       +12      25.55      23.05      -30.07
+    TSLA       +28     340.91     276.24   -1,810.81
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,775.15 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:39:06 INFO    TICK 2442353 · rank 44/55 · net_worth 231,370.42 · realized -2,751.57 · unrealized +2,773.91
+15:39:17 INFO    TICK 2442363 · rank 44/55 · net_worth 231,379.24 · realized -2,751.57 · unrealized +2,781.15
+15:39:19 INFO    TICK 2442365 · rank 44/55 · net_worth 231,380.96 · realized -2,751.57 · unrealized +2,781.72
+15:39:20 INFO    Session event: WEEK_CHANGED — Week 6: Scenario tournament — the whole market at once
+15:39:28 INFO    Session event: CALENDAR — No scheduled events this session
+15:39:29 INFO    TICK 2442374 · rank 44/55 · net_worth 231,381.47 · realized -2,751.57 · unrealized +2,783.17
+15:39:31 INFO    TICK 2442376 · rank 44/55 · net_worth 231,381.43 · realized -2,751.57 · unrealized +2,784.19
+15:39:33 INFO    TICK 2442378 · rank 44/55 · net_worth 231,381.56 · realized -2,751.57 · unrealized +2,784.94
+15:39:34 INFO    BOOKS · net_worth 231,381.56 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.07   +2,601.62
+    AMD        +28     165.00     210.51   +1,274.31
+    AMZN       +28     152.21     156.80     +128.65
+    GOOGL      +28     169.42     182.20     +357.91
+    INTC       +28      23.67      17.08     -184.48
+    META       +28     493.06     631.42   +3,874.12
+    MSFT       +28     347.48     423.10   +2,117.37
+    NFLX       +18     804.07     495.59   -5,552.58
+    NVDA       +28     154.21     154.48       +7.44
+    ORCA       +12      25.55      23.05      -30.02
+    TSLA       +28     340.91     276.25   -1,810.45
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,783.88 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:39:36 INFO    TICK 2442380 · rank 44/55 · net_worth 231,380.37 · realized -2,751.57 · unrealized +2,784.07
+15:39:38 INFO    TICK 2442382 · rank 44/55 · net_worth 231,380.58 · realized -2,751.57 · unrealized +2,785.49
+15:39:40 INFO    TICK 2442385 · rank 44/55 · net_worth 231,379.73 · realized -2,751.57 · unrealized +2,784.33
+15:39:43 INFO    TICK 2442387 · rank 44/55 · net_worth 231,380.34 · realized -2,751.57 · unrealized +2,784.69
+15:39:45 INFO    TICK 2442389 · rank 44/55 · net_worth 231,380.62 · realized -2,751.57 · unrealized +2,783.92
+15:39:48 INFO    TICK 2442391 · rank 44/55 · net_worth 231,381.02 · realized -2,751.57 · unrealized +2,783.89
+15:39:50 INFO    TICK 2442394 · rank 44/55 · net_worth 231,379.61 · realized -2,751.57 · unrealized +2,785.69
+15:39:55 INFO    TICK 2442399 · rank 44/55 · net_worth 231,374.99 · realized -2,751.57 · unrealized +2,782.76
+15:39:58 INFO    TICK 2442401 · rank 44/55 · net_worth 231,374.77 · realized -2,751.57 · unrealized +2,783.77
+15:40:00 INFO    TICK 2442403 · rank 44/55 · net_worth 231,374.33 · realized -2,751.57 · unrealized +2,785.19
+15:40:04 INFO    BOOKS · net_worth 231,374.33 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +39     148.36     215.08   +2,602.20
+    AMD        +28     165.00     210.29   +1,268.24
+    AMZN       +28     152.21     156.79     +128.42
+    GOOGL      +28     169.42     182.20     +357.76
+    INTC       +28      23.67      17.08     -184.58
+    META       +28     493.06     631.45   +3,874.98
+    MSFT       +28     347.48     423.18   +2,119.43
+    NFLX       +18     804.07     495.85   -5,547.99
+    NVDA       +28     154.21     154.45       +6.70
+    ORCA       +12      25.55      23.05      -29.99
+    TSLA       +28     340.91     276.20   -1,811.72
+    cash 157,499.58 · realized -2,751.57 · unrealized +2,783.44 · fees 1,067.64 · non-trade cash incl. inferred residuals +758.02
+15:40:09 INFO    GRANT starting shares: {'AAPL': 4, 'AMD': 4, 'NVDA': 4, 'AMZN': 4, 'MSFT': 4, 'TSLA': 4, 'NFLX': 4, 'INTC': 4, 'ORCA': 4, 'GOOGL': 4, 'META': 4}
+15:40:09 INFO    Session event: SESSION_PREOPEN — Pre-open: limit orders only — the opening auction crosses in 12 ticks
+15:40:09 INFO    Session event: AUCTION_INDICATIVE — Opening cross in 11 ticks
+15:40:10 INFO    TICK 2442413 · rank 44/55 · net_worth 243,661.04 · realized -2,751.57 · unrealized +2,631.40
+15:40:10 INFO    Session event: AUCTION_INDICATIVE — Opening cross in 10 ticks
+15:40:11 INFO    Session event: AUCTION_INDICATIVE — Opening cross in 9 ticks
+15:40:13 INFO    TICK 2442415 · rank 44/55 · net_worth 243,696.21 · realized -2,751.57 · unrealized +2,593.34
+15:40:13 INFO    Session event: AUCTION_INDICATIVE — Opening cross in 8 ticks
+15:40:14 INFO    Session event: AUCTION_INDICATIVE — Opening cross in 7 ticks
+15:40:15 INFO    TICK 2442417 · rank 44/55 · net_worth 243,785.68 · realized -2,751.57 · unrealized +2,613.30
+15:40:15 INFO    Session event: AUCTION_INDICATIVE — Opening cross in 6 ticks
+15:40:16 INFO    Session event: AUCTION_INDICATIVE — Opening cross in 5 ticks
+15:40:17 INFO    TICK 2442419 · rank 44/55 · net_worth 243,837.24 · realized -2,751.57 · unrealized +2,627.63
+15:40:18 INFO    Session event: AUCTION_INDICATIVE — Opening cross in 4 ticks
+15:40:19 INFO    Session event: AUCTION_INDICATIVE — Opening cross in 3 ticks
+15:40:20 INFO    TICK 2442421 · rank 44/55 · net_worth 243,759.52 · realized -2,751.57 · unrealized +2,629.56
+15:40:20 INFO    Session event: AUCTION_INDICATIVE — Opening cross in 2 ticks
+15:40:21 INFO    Session event: AUCTION_INDICATIVE — Opening cross in 1 ticks
+15:40:22 INFO    TICK 2442423 · rank 44/55 · net_worth 243,752.78 · realized -2,751.57 · unrealized +2,627.18
+15:40:23 INFO    Session event: TRADING_HALT — Trading halted on NFLX: NFLX session-band halt: 29.9% from open (threshold 25.0%)
+15:40:23 WARNING TRADING_HALT NFLX (NFLX session-band halt: 29.9% from open (threshold 25.0%)) — holding orders on it
+15:40:23 INFO    Session event: TRADING_HALT — Trading halted on AMD: AMD session-band halt: 27.8% from open (threshold 25.0%)
+15:40:23 WARNING TRADING_HALT AMD (AMD session-band halt: 27.8% from open (threshold 25.0%)) — holding orders on it
+15:40:23 INFO    Session event: CALENDAR — No scheduled events this session
+15:40:23 INFO    Session event: IPO_ANNOUNCE — IPO: Volta Grid (VLTA) — 3,500 shares at $30.00–34.00; book opens t150, lists t520
+15:40:23 INFO    Session event: SESSION_OPEN — Trading session is now OPEN. Bots activate!
+15:40:23 INFO    Session event: AUCTION_RESULT — Opening auction complete — continuous trading begins
+15:40:25 INFO    TICK 2442425 · rank 44/55 · net_worth 243,526.67 · realized -2,751.57 · unrealized +2,602.02
+15:40:25 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+0.6300 source=snapshot_residual (not independently verified interest)
+15:40:28 INFO    TICK 2442427 · rank 44/55 · net_worth 243,479.62 · realized -2,751.57 · unrealized +2,540.58
+15:40:28 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+1.2600 source=snapshot_residual (not independently verified interest)
+15:40:30 INFO    TICK 2442429 · rank 44/55 · net_worth 243,442.17 · realized -2,751.57 · unrealized +2,471.91
+15:40:30 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+1.8900 source=snapshot_residual (not independently verified interest)
+15:40:32 INFO    TICK 2442431 · rank 44/55 · net_worth 243,413.36 · realized -2,751.57 · unrealized +2,437.23
+15:40:32 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+2.5200 source=snapshot_residual (not independently verified interest)
+15:40:34 INFO    BOOKS · net_worth 243,413.36 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.12   +2,870.67
+    AMD        +32     165.00     211.76   +1,496.42
+    AMZN       +32     152.21     156.90     +150.23
+    GOOGL      +32     169.42     182.04     +403.89
+    INTC       +32      23.67      17.09     -210.59
+    META       +32     493.06     631.28   +4,423.25
+    MSFT       +32     347.48     423.11   +2,419.95
+    NFLX       +22     804.07     500.18   -6,685.61
+    NVDA       +32     154.21     153.96       -8.04
+    ORCA       +16      25.55      23.06      -39.81
+    TSLA       +32     340.91     265.41   -2,415.77
+    cash 157,502.10 · realized -2,751.57 · unrealized +2,404.59 · fees 1,067.64 · non-trade cash incl. inferred residuals +760.54
+15:40:35 INFO    TICK 2442434 · rank 44/55 · net_worth 243,367.27 · realized -2,751.57 · unrealized +2,385.79
+15:40:35 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+3.4700 source=snapshot_residual (not independently verified interest)
+15:40:37 INFO    TICK 2442436 · rank 44/55 · net_worth 243,328.54 · realized -2,751.57 · unrealized +2,350.29
+15:40:37 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+4.1000 source=snapshot_residual (not independently verified interest)
+15:40:40 INFO    TICK 2442438 · rank 44/55 · net_worth 243,278.29 · realized -2,751.57 · unrealized +2,319.42
+15:40:40 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+4.7300 source=snapshot_residual (not independently verified interest)
+15:40:40 INFO    Session event: TRADING_HALT — Trading halted on TSLA: TSLA velocity halt: 5.1% move in 60s (threshold 5.0%)
+15:40:40 WARNING TRADING_HALT TSLA (TSLA velocity halt: 5.1% move in 60s (threshold 5.0%)) — holding orders on it
+15:40:42 INFO    TICK 2442440 · rank 44/55 · net_worth 243,285.32 · realized -2,751.57 · unrealized +2,282.94
+15:40:42 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+5.3600 source=snapshot_residual (not independently verified interest)
+15:40:45 INFO    TICK 2442442 · rank 44/55 · net_worth 243,285.31 · realized -2,751.57 · unrealized +2,247.63
+15:40:45 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+5.9900 source=snapshot_residual (not independently verified interest)
+15:40:47 INFO    TICK 2442444 · rank 44/55 · net_worth 243,285.94 · realized -2,751.57 · unrealized +2,211.23
+15:40:47 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+6.6200 source=snapshot_residual (not independently verified interest)
+15:40:50 INFO    TICK 2442446 · rank 44/55 · net_worth 243,289.45 · realized -2,751.57 · unrealized +2,176.79
+15:40:50 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+7.2500 source=snapshot_residual (not independently verified interest)
+15:40:52 INFO    TICK 2442449 · rank 44/55 · net_worth 243,290.39 · realized -2,751.57 · unrealized +2,178.48
+15:40:52 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+8.1900 source=snapshot_residual (not independently verified interest)
+15:40:55 INFO    TICK 2442451 · rank 44/55 · net_worth 243,290.39 · realized -2,751.57 · unrealized +2,176.85
+15:40:55 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6400 cumulative_this_run=+8.8300 source=snapshot_residual (not independently verified interest)
+15:40:57 INFO    TICK 2442453 · rank 44/55 · net_worth 243,277.58 · realized -2,751.57 · unrealized +2,165.24
+15:40:57 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+9.4600 source=snapshot_residual (not independently verified interest)
+15:41:04 INFO    BOOKS · net_worth 243,277.58 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.12   +2,870.80
+    AMD        +32     165.00     211.68   +1,493.75
+    AMZN       +32     152.21     156.98     +152.80
+    GOOGL      +32     169.42     181.98     +401.85
+    INTC       +32      23.67      17.10     -210.33
+    META       +32     493.06     630.91   +4,411.29
+    MSFT       +32     347.48     422.87   +2,412.33
+    NFLX       +22     804.07     500.23   -6,684.56
+    NVDA       +32     154.21     153.93       -8.85
+    ORCA       +16      25.55      23.06      -39.81
+    TSLA       +32     340.91     258.60   -2,633.91
+    cash 157,509.04 · realized -2,751.57 · unrealized +2,165.35 · fees 1,067.64 · non-trade cash incl. inferred residuals +767.48
+15:41:09 INFO    TICK 2442465 · rank 44/55 · net_worth 243,249.46 · realized -2,751.57 · unrealized +2,147.74
+15:41:09 INFO    INFERRED_CASH_ADJUSTMENT delta=+3.7800 cumulative_this_run=+13.2400 source=snapshot_residual (not independently verified interest)
+15:41:17 INFO    TICK 2442473 · rank 44/55 · net_worth 243,234.82 · realized -2,751.57 · unrealized +2,121.96
+15:41:17 INFO    INFERRED_CASH_ADJUSTMENT delta=+2.5200 cumulative_this_run=+15.7600 source=snapshot_residual (not independently verified interest)
+15:41:20 INFO    TICK 2442475 · rank 44/55 · net_worth 243,230.33 · realized -2,751.57 · unrealized +2,121.59
+15:41:20 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+16.3900 source=snapshot_residual (not independently verified interest)
+15:41:22 INFO    TICK 2442477 · rank 44/55 · net_worth 243,230.96 · realized -2,751.57 · unrealized +2,120.84
+15:41:22 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+17.0200 source=snapshot_residual (not independently verified interest)
+15:41:25 INFO    TICK 2442479 · rank 44/55 · net_worth 243,230.95 · realized -2,751.57 · unrealized +2,122.49
+15:41:25 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+17.6500 source=snapshot_residual (not independently verified interest)
+15:41:27 INFO    TICK 2442481 · rank 44/55 · net_worth 243,231.58 · realized -2,751.57 · unrealized +2,122.37
+15:41:27 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+18.2800 source=snapshot_residual (not independently verified interest)
+15:41:30 INFO    TICK 2442483 · rank 44/55 · net_worth 243,232.53 · realized -2,751.57 · unrealized +2,124.11
+15:41:30 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+18.9100 source=snapshot_residual (not independently verified interest)
+15:41:32 INFO    TICK 2442486 · rank 44/55 · net_worth 243,233.47 · realized -2,751.57 · unrealized +2,121.93
+15:41:32 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+19.8500 source=snapshot_residual (not independently verified interest)
+15:41:34 INFO    BOOKS · net_worth 243,233.47 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.00   +2,865.51
+    AMD        +32     165.00     211.72   +1,494.92
+    AMZN       +32     152.21     156.97     +152.39
+    GOOGL      +32     169.42     181.62     +390.42
+    INTC       +32      23.67      17.10     -210.20
+    META       +32     493.06     630.58   +4,400.77
+    MSFT       +32     347.48     422.58   +2,403.11
+    NFLX       +22     804.07     500.03   -6,688.83
+    NVDA       +32     154.21     153.86      -11.26
+    ORCA       +16      25.55      23.05      -40.03
+    TSLA       +32     340.91     258.54   -2,635.85
+    cash 157,519.43 · realized -2,751.57 · unrealized +2,120.96 · fees 1,067.64 · non-trade cash incl. inferred residuals +777.87
+15:41:35 INFO    TICK 2442488 · rank 44/55 · net_worth 243,234.10 · realized -2,751.57 · unrealized +2,121.02
+15:41:35 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+20.4800 source=snapshot_residual (not independently verified interest)
+15:41:37 INFO    TICK 2442490 · rank 44/55 · net_worth 243,235.59 · realized -2,751.57 · unrealized +2,120.36
+15:41:37 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+21.1100 source=snapshot_residual (not independently verified interest)
+15:41:40 INFO    TICK 2442492 · rank 44/55 · net_worth 243,234.01 · realized -2,751.57 · unrealized +2,117.87
+15:41:40 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+21.7400 source=snapshot_residual (not independently verified interest)
+15:41:43 INFO    TICK 2442494 · rank 44/55 · net_worth 243,232.40 · realized -2,751.57 · unrealized +2,118.57
+15:41:43 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+22.3700 source=snapshot_residual (not independently verified interest)
+15:41:45 INFO    TICK 2442496 · rank 44/55 · net_worth 243,231.75 · realized -2,751.57 · unrealized +2,121.06
+15:41:45 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+23.0000 source=snapshot_residual (not independently verified interest)
+15:41:48 INFO    TICK 2442499 · rank 44/55 · net_worth 243,229.82 · realized -2,751.57 · unrealized +2,110.35
+15:41:48 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+23.9500 source=snapshot_residual (not independently verified interest)
+15:41:50 INFO    TICK 2442501 · rank 44/55 · net_worth 243,233.97 · realized -2,751.57 · unrealized +2,112.42
+15:41:50 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+24.5800 source=snapshot_residual (not independently verified interest)
+15:41:53 INFO    TICK 2442503 · rank 44/55 · net_worth 243,234.60 · realized -2,751.57 · unrealized +2,111.74
+15:41:53 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+25.2100 source=snapshot_residual (not independently verified interest)
+15:41:55 INFO    TICK 2442505 · rank 44/55 · net_worth 243,235.23 · realized -2,751.57 · unrealized +2,114.71
+15:41:55 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+25.8400 source=snapshot_residual (not independently verified interest)
+15:41:58 INFO    TICK 2442507 · rank 44/55 · net_worth 243,235.86 · realized -2,751.57 · unrealized +2,113.42
+15:41:58 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+26.4700 source=snapshot_residual (not independently verified interest)
+15:42:04 INFO    BOOKS · net_worth 243,235.86 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.19   +2,873.67
+    AMD        +32     165.00     211.71   +1,494.58
+    AMZN       +32     152.21     156.96     +152.08
+    GOOGL      +32     169.42     181.39     +382.96
+    INTC       +32      23.67      17.10     -210.44
+    META       +32     493.06     630.50   +4,398.09
+    MSFT       +32     347.48     422.53   +2,401.63
+    NFLX       +22     804.07     499.97   -6,690.23
+    NVDA       +32     154.21     153.94       -8.59
+    ORCA       +16      25.55      23.04      -40.20
+    TSLA       +32     340.91     258.45   -2,638.48
+    cash 157,526.05 · realized -2,751.57 · unrealized +2,115.08 · fees 1,067.64 · non-trade cash incl. inferred residuals +784.49
+15:42:09 INFO    TICK 2442518 · rank 44/55 · net_worth 243,249.88 · realized -2,751.57 · unrealized +2,124.45
+15:42:09 INFO    INFERRED_CASH_ADJUSTMENT delta=+3.4600 cumulative_this_run=+29.9300 source=snapshot_residual (not independently verified interest)
+15:42:11 INFO    TICK 2442520 · rank 44/55 · net_worth 243,253.07 · realized -2,751.57 · unrealized +2,126.12
+15:42:11 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+30.5600 source=snapshot_residual (not independently verified interest)
+15:42:14 INFO    TICK 2442522 · rank 44/55 · net_worth 243,254.66 · realized -2,751.57 · unrealized +2,128.50
+15:42:14 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+31.1900 source=snapshot_residual (not independently verified interest)
+15:42:16 INFO    TICK 2442524 · rank 44/55 · net_worth 243,255.29 · realized -2,751.57 · unrealized +2,126.60
+15:42:16 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+31.8200 source=snapshot_residual (not independently verified interest)
+15:42:19 INFO    TICK 2442527 · rank 44/55 · net_worth 243,256.08 · realized -2,751.57 · unrealized +2,126.50
+15:42:19 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+32.7700 source=snapshot_residual (not independently verified interest)
+15:42:21 INFO    TICK 2442529 · rank 44/55 · net_worth 243,258.31 · realized -2,751.57 · unrealized +2,129.62
+15:42:21 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+33.4000 source=snapshot_residual (not independently verified interest)
+15:42:24 INFO    TICK 2442531 · rank 44/55 · net_worth 243,258.94 · realized -2,751.57 · unrealized +2,129.69
+15:42:24 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+34.0300 source=snapshot_residual (not independently verified interest)
+15:42:26 INFO    TICK 2442533 · rank 44/55 · net_worth 243,259.89 · realized -2,751.57 · unrealized +2,128.18
+15:42:26 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+34.6600 source=snapshot_residual (not independently verified interest)
+15:42:29 INFO    TICK 2442535 · rank 44/55 · net_worth 243,260.52 · realized -2,751.57 · unrealized +2,127.26
+15:42:29 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+35.2900 source=snapshot_residual (not independently verified interest)
+15:42:31 INFO    TICK 2442537 · rank 44/55 · net_worth 243,261.15 · realized -2,751.57 · unrealized +2,128.93
+15:42:31 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+35.9200 source=snapshot_residual (not independently verified interest)
+15:42:34 INFO    TICK 2442539 · rank 44/55 · net_worth 243,261.78 · realized -2,751.57 · unrealized +2,127.55
+15:42:34 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+36.5500 source=snapshot_residual (not independently verified interest)
+15:42:34 INFO    BOOKS · net_worth 243,261.78 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.24   +2,875.85
+    AMD        +32     165.00     211.71   +1,494.78
+    AMZN       +32     152.21     157.09     +156.34
+    GOOGL      +32     169.42     181.49     +386.44
+    INTC       +32      23.67      17.10     -210.19
+    META       +32     493.06     630.34   +4,392.98
+    MSFT       +32     347.48     422.54   +2,402.01
+    NFLX       +22     804.07     500.07   -6,687.99
+    NVDA       +32     154.21     154.01       -6.44
+    ORCA       +16      25.55      23.04      -40.18
+    TSLA       +32     340.91     258.50   -2,637.08
+    cash 157,536.13 · realized -2,751.57 · unrealized +2,126.52 · fees 1,067.64 · non-trade cash incl. inferred residuals +794.57
+15:42:36 INFO    TICK 2442541 · rank 44/55 · net_worth 243,270.58 · realized -2,751.57 · unrealized +2,131.91
+15:42:36 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+37.1800 source=snapshot_residual (not independently verified interest)
+15:42:39 INFO    TICK 2442543 · rank 44/55 · net_worth 243,271.21 · realized -2,751.57 · unrealized +2,134.22
+15:42:39 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+37.8100 source=snapshot_residual (not independently verified interest)
+15:42:41 INFO    TICK 2442546 · rank 44/55 · net_worth 243,268.31 · realized -2,751.57 · unrealized +2,131.72
+15:42:41 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+38.7500 source=snapshot_residual (not independently verified interest)
+15:42:44 INFO    TICK 2442548 · rank 44/55 · net_worth 243,268.94 · realized -2,751.57 · unrealized +2,131.98
+15:42:44 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+39.3800 source=snapshot_residual (not independently verified interest)
+15:42:46 INFO    TICK 2442550 · rank 44/55 · net_worth 243,267.33 · realized -2,751.57 · unrealized +2,129.08
+15:42:46 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+40.0100 source=snapshot_residual (not independently verified interest)
+15:42:49 INFO    TICK 2442552 · rank 44/55 · net_worth 243,268.28 · realized -2,751.57 · unrealized +2,128.01
+15:42:49 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+40.6400 source=snapshot_residual (not independently verified interest)
+15:42:50 INFO    Session event: CALENDAR — Upcoming: earnings INTC @ t250
+15:42:52 INFO    TICK 2442555 · rank 44/55 · net_worth 243,260.97 · realized -2,751.57 · unrealized +2,124.90
+15:42:52 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+41.5900 source=snapshot_residual (not independently verified interest)
+15:42:55 INFO    TICK 2442557 · rank 44/55 · net_worth 243,261.93 · realized -2,751.57 · unrealized +2,120.66
+15:42:55 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+42.2200 source=snapshot_residual (not independently verified interest)
+15:42:59 INFO    TICK 2442561 · rank 44/55 · net_worth 243,268.46 · realized -2,751.57 · unrealized +2,119.66
+15:42:59 INFO    INFERRED_CASH_ADJUSTMENT delta=+1.2600 cumulative_this_run=+43.4800 source=snapshot_residual (not independently verified interest)
+15:43:03 INFO    TICK 2442563 · rank 44/55 · net_worth 243,266.85 · realized -2,751.57 · unrealized +2,121.75
+15:43:03 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+44.1100 source=snapshot_residual (not independently verified interest)
+15:43:04 INFO    BOOKS · net_worth 243,266.85 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.39   +2,882.33
+    AMD        +32     165.00     211.65   +1,492.81
+    AMZN       +32     152.21     157.04     +154.70
+    GOOGL      +32     169.42     181.51     +386.84
+    INTC       +32      23.67      17.03     -212.65
+    META       +32     493.06     630.14   +4,386.79
+    MSFT       +32     347.48     422.45   +2,398.93
+    NFLX       +22     804.07     499.97   -6,690.12
+    NVDA       +32     154.21     154.03       -5.89
+    ORCA       +16      25.55      23.06      -39.93
+    TSLA       +32     340.91     258.60   -2,633.85
+    cash 157,543.69 · realized -2,751.57 · unrealized +2,119.96 · fees 1,067.64 · non-trade cash incl. inferred residuals +802.13
+15:43:06 INFO    TICK 2442565 · rank 44/55 · net_worth 243,267.48 · realized -2,751.57 · unrealized +2,121.40
+15:43:06 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+44.7400 source=snapshot_residual (not independently verified interest)
+15:43:09 INFO    TICK 2442568 · rank 44/55 · net_worth 243,272.91 · realized -2,751.57 · unrealized +2,119.43
+15:43:09 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+45.6900 source=snapshot_residual (not independently verified interest)
+15:43:12 INFO    TICK 2442570 · rank 44/55 · net_worth 243,271.62 · realized -2,751.57 · unrealized +2,115.17
+15:43:12 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+46.3200 source=snapshot_residual (not independently verified interest)
+15:43:15 INFO    TICK 2442573 · rank 44/55 · net_worth 243,266.80 · realized -2,751.57 · unrealized +2,114.14
+15:43:15 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+47.2600 source=snapshot_residual (not independently verified interest)
+15:43:15 INFO    Session event: IPO_OPEN — VLTA book is OPEN — subscribe with quantity and max price ($30.00–34.00) before t420
+15:43:15 INFO    IPO VLTA: indicating 50 up to $30.00 (range $30.00–34.00, 50 offered)
+15:43:15 INFO    Session event: IPO_SUB_RESULT — indication recorded: 50 VLTA up to $30.00
+15:43:17 INFO    TICK 2442575 · rank 44/55 · net_worth 243,264.87 · realized -2,751.57 · unrealized +2,112.02
+15:43:17 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+47.8900 source=snapshot_residual (not independently verified interest)
+15:43:20 INFO    TICK 2442577 · rank 44/55 · net_worth 243,270.46 · realized -2,751.57 · unrealized +2,117.69
+15:43:20 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+48.5200 source=snapshot_residual (not independently verified interest)
+15:43:23 INFO    TICK 2442580 · rank 44/55 · net_worth 243,271.41 · realized -2,751.57 · unrealized +2,118.54
+15:43:23 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+49.4700 source=snapshot_residual (not independently verified interest)
+15:43:26 INFO    TICK 2442582 · rank 44/55 · net_worth 243,272.04 · realized -2,751.57 · unrealized +2,117.37
+15:43:26 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+50.1000 source=snapshot_residual (not independently verified interest)
+15:43:28 INFO    TICK 2442584 · rank 44/55 · net_worth 243,272.67 · realized -2,751.57 · unrealized +2,120.05
+15:43:28 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+50.7300 source=snapshot_residual (not independently verified interest)
+15:43:31 INFO    TICK 2442586 · rank 44/55 · net_worth 243,272.66 · realized -2,751.57 · unrealized +2,121.57
+15:43:31 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+51.3600 source=snapshot_residual (not independently verified interest)
+15:43:33 INFO    TICK 2442589 · rank 44/55 · net_worth 243,273.60 · realized -2,751.57 · unrealized +2,122.06
+15:43:33 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+52.3000 source=snapshot_residual (not independently verified interest)
+15:43:35 INFO    BOOKS · net_worth 243,273.60 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.40   +2,882.70
+    AMD        +32     165.00     211.55   +1,489.52
+    AMZN       +32     152.21     157.12     +157.09
+    GOOGL      +32     169.42     181.55     +388.12
+    INTC       +32      23.67      17.03     -212.66
+    META       +32     493.06     630.27   +4,390.83
+    MSFT       +32     347.48     422.29   +2,393.77
+    NFLX       +22     804.07     499.95   -6,690.58
+    NVDA       +32     154.21     154.05       -5.19
+    ORCA       +16      25.55      23.06      -39.85
+    TSLA       +32     340.91     258.59   -2,634.06
+    cash 157,551.88 · realized -2,751.57 · unrealized +2,119.69 · fees 1,067.64 · non-trade cash incl. inferred residuals +810.32
+15:43:36 INFO    TICK 2442591 · rank 44/55 · net_worth 243,274.23 · realized -2,751.57 · unrealized +2,120.19
+15:43:36 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+52.9300 source=snapshot_residual (not independently verified interest)
+15:43:39 INFO    TICK 2442593 · rank 44/55 · net_worth 243,274.86 · realized -2,751.57 · unrealized +2,119.50
+15:43:39 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+53.5600 source=snapshot_residual (not independently verified interest)
+15:43:41 INFO    TICK 2442595 · rank 44/55 · net_worth 243,275.49 · realized -2,751.57 · unrealized +2,116.78
+15:43:41 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+54.1900 source=snapshot_residual (not independently verified interest)
+15:43:44 INFO    TICK 2442598 · rank 44/55 · net_worth 243,276.44 · realized -2,751.57 · unrealized +2,113.26
+15:43:44 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+55.1400 source=snapshot_residual (not independently verified interest)
+15:43:47 INFO    TICK 2442600 · rank 44/55 · net_worth 243,277.07 · realized -2,751.57 · unrealized +2,113.56
+15:43:47 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+55.7700 source=snapshot_residual (not independently verified interest)
+15:43:50 INFO    TICK 2442602 · rank 44/55 · net_worth 243,277.70 · realized -2,751.57 · unrealized +2,113.21
+15:43:50 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+56.4000 source=snapshot_residual (not independently verified interest)
+15:43:52 INFO    TICK 2442604 · rank 44/55 · net_worth 243,278.49 · realized -2,751.57 · unrealized +2,111.01
+15:43:52 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+57.0300 source=snapshot_residual (not independently verified interest)
+15:43:55 INFO    TICK 2442606 · rank 44/55 · net_worth 243,284.71 · realized -2,751.57 · unrealized +2,113.89
+15:43:55 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+57.6600 source=snapshot_residual (not independently verified interest)
+15:43:58 INFO    TICK 2442609 · rank 44/55 · net_worth 243,277.02 · realized -2,751.57 · unrealized +2,119.99
+15:43:58 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+58.6100 source=snapshot_residual (not independently verified interest)
+15:44:01 INFO    TICK 2442611 · rank 44/55 · net_worth 243,277.97 · realized -2,751.57 · unrealized +2,114.72
+15:44:01 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+59.2400 source=snapshot_residual (not independently verified interest)
+15:44:04 INFO    TICK 2442613 · rank 44/55 · net_worth 243,278.60 · realized -2,751.57 · unrealized +2,115.85
+15:44:04 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+59.8700 source=snapshot_residual (not independently verified interest)
+15:44:05 INFO    BOOKS · net_worth 243,278.60 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.41   +2,883.05
+    AMD        +32     165.00     211.57   +1,490.13
+    AMZN       +32     152.21     157.17     +158.72
+    GOOGL      +32     169.42     181.53     +387.69
+    INTC       +32      23.67      17.03     -212.57
+    META       +32     493.06     630.39   +4,394.66
+    MSFT       +32     347.48     422.01   +2,384.86
+    NFLX       +22     804.07     499.80   -6,694.00
+    NVDA       +32     154.21     154.07       -4.61
+    ORCA       +16      25.55      23.07      -39.77
+    TSLA       +32     340.91     258.61   -2,633.61
+    cash 157,559.45 · realized -2,751.57 · unrealized +2,114.55 · fees 1,067.64 · non-trade cash incl. inferred residuals +817.89
+15:44:15 INFO    TICK 2442623 · rank 44/55 · net_worth 243,281.75 · realized -2,751.57 · unrealized +2,111.79
+15:44:15 INFO    INFERRED_CASH_ADJUSTMENT delta=+3.1500 cumulative_this_run=+63.0200 source=snapshot_residual (not independently verified interest)
+15:44:17 INFO    TICK 2442626 · rank 44/55 · net_worth 243,271.22 · realized -2,751.57 · unrealized +2,109.64
+15:44:17 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+63.9600 source=snapshot_residual (not independently verified interest)
+15:44:20 INFO    TICK 2442628 · rank 44/55 · net_worth 243,282.36 · realized -2,751.57 · unrealized +2,109.78
+15:44:20 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+64.5900 source=snapshot_residual (not independently verified interest)
+15:44:23 INFO    TICK 2442630 · rank 44/55 · net_worth 243,288.75 · realized -2,751.57 · unrealized +2,113.03
+15:44:23 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+65.2200 source=snapshot_residual (not independently verified interest)
+15:44:26 INFO    TICK 2442633 · rank 44/55 · net_worth 243,287.35 · realized -2,751.57 · unrealized +2,112.95
+15:44:26 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+66.1700 source=snapshot_residual (not independently verified interest)
+15:44:29 INFO    TICK 2442635 · rank 44/55 · net_worth 243,287.98 · realized -2,751.57 · unrealized +2,113.05
+15:44:29 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+66.8000 source=snapshot_residual (not independently verified interest)
+15:44:31 INFO    TICK 2442637 · rank 44/55 · net_worth 243,288.61 · realized -2,751.57 · unrealized +2,111.56
+15:44:31 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+67.4300 source=snapshot_residual (not independently verified interest)
+15:44:34 INFO    TICK 2442640 · rank 44/55 · net_worth 243,279.31 · realized -2,751.57 · unrealized +2,107.06
+15:44:34 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+68.3700 source=snapshot_residual (not independently verified interest)
+15:44:35 INFO    BOOKS · net_worth 243,279.31 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.37   +2,881.42
+    AMD        +32     165.00     211.50   +1,487.89
+    AMZN       +32     152.21     157.35     +164.63
+    GOOGL      +32     169.42     181.53     +387.51
+    INTC       +32      23.67      17.04     -212.30
+    META       +32     493.06     630.41   +4,395.16
+    MSFT       +32     347.48     421.62   +2,372.37
+    NFLX       +22     804.07     499.76   -6,694.93
+    NVDA       +32     154.21     154.07       -4.58
+    ORCA       +16      25.55      23.06      -39.86
+    TSLA       +32     340.91     258.67   -2,631.47
+    cash 157,567.95 · realized -2,751.57 · unrealized +2,105.85 · fees 1,067.64 · non-trade cash incl. inferred residuals +826.39
+15:44:37 INFO    TICK 2442642 · rank 44/55 · net_worth 243,273.06 · realized -2,751.57 · unrealized +2,103.56
+15:44:37 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+69.0000 source=snapshot_residual (not independently verified interest)
+15:44:39 INFO    TICK 2442645 · rank 44/55 · net_worth 243,274.01 · realized -2,751.57 · unrealized +2,095.53
+15:44:39 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+69.9500 source=snapshot_residual (not independently verified interest)
+15:44:42 INFO    TICK 2442647 · rank 44/55 · net_worth 243,272.06 · realized -2,751.57 · unrealized +2,097.92
+15:44:42 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+70.5800 source=snapshot_residual (not independently verified interest)
+15:44:45 INFO    TICK 2442649 · rank 44/55 · net_worth 243,266.77 · realized -2,751.57 · unrealized +2,093.51
+15:44:45 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+71.2100 source=snapshot_residual (not independently verified interest)
+15:44:48 INFO    TICK 2442652 · rank 44/55 · net_worth 243,265.16 · realized -2,751.57 · unrealized +2,092.40
+15:44:48 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+72.1600 source=snapshot_residual (not independently verified interest)
+15:44:51 INFO    TICK 2442654 · rank 44/55 · net_worth 243,265.79 · realized -2,751.57 · unrealized +2,089.41
+15:44:51 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+72.7900 source=snapshot_residual (not independently verified interest)
+15:44:54 INFO    TICK 2442656 · rank 44/55 · net_worth 243,268.02 · realized -2,751.57 · unrealized +2,091.31
+15:44:54 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+73.4200 source=snapshot_residual (not independently verified interest)
+15:44:57 INFO    TICK 2442659 · rank 44/55 · net_worth 243,268.96 · realized -2,751.57 · unrealized +2,091.46
+15:44:57 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+74.3600 source=snapshot_residual (not independently verified interest)
+15:45:00 INFO    TICK 2442661 · rank 44/55 · net_worth 243,267.67 · realized -2,751.57 · unrealized +2,092.54
+15:45:00 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+74.9900 source=snapshot_residual (not independently verified interest)
+15:45:03 INFO    TICK 2442663 · rank 44/55 · net_worth 243,273.74 · realized -2,751.57 · unrealized +2,097.21
+15:45:03 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+75.6200 source=snapshot_residual (not independently verified interest)
+15:45:05 INFO    BOOKS · net_worth 243,273.74 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.31   +2,878.73
+    AMD        +32     165.00     211.52   +1,488.69
+    AMZN       +32     152.21     157.52     +169.99
+    GOOGL      +32     169.42     181.42     +384.00
+    INTC       +32      23.67      17.04     -212.18
+    META       +32     493.06     630.49   +4,397.73
+    MSFT       +32     347.48     421.33   +2,363.22
+    NFLX       +22     804.07     499.75   -6,694.97
+    NVDA       +32     154.21     154.05       -5.27
+    ORCA       +16      25.55      23.06      -39.92
+    TSLA       +32     340.91     258.58   -2,634.56
+    cash 157,575.20 · realized -2,751.57 · unrealized +2,095.44 · fees 1,067.64 · non-trade cash incl. inferred residuals +833.64
+15:45:07 INFO    TICK 2442666 · rank 44/55 · net_worth 243,279.17 · realized -2,751.57 · unrealized +2,097.29
+15:45:07 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+76.5700 source=snapshot_residual (not independently verified interest)
+15:45:10 INFO    TICK 2442668 · rank 44/55 · net_worth 243,280.12 · realized -2,751.57 · unrealized +2,095.21
+15:45:10 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+77.2000 source=snapshot_residual (not independently verified interest)
+15:45:13 INFO    TICK 2442671 · rank 44/55 · net_worth 243,289.06 · realized -2,751.57 · unrealized +2,098.47
+15:45:13 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+78.1400 source=snapshot_residual (not independently verified interest)
+15:45:16 INFO    TICK 2442673 · rank 44/55 · net_worth 243,279.13 · realized -2,751.57 · unrealized +2,089.32
+15:45:16 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+78.7700 source=snapshot_residual (not independently verified interest)
+15:45:16 INFO    Session event: CALENDAR_EVENT — Earnings: INTC moving -5.8%
+15:45:16 INFO    RIDE INTC SHORT pct -5.81% pre 17.25 pos0 +32
+15:45:16 INFO    Order sent: sell 150 INTC @ 16.75 (IOC)
+15:45:16 INFO    ACK 996a8233 sell 150 INTC @ 16.75
+15:45:16 INFO    FILL sell 10 INTC @ 17.20 (fee 0.69) → INTC +22 @ 23.67 (mark 17.01, unrealized -146.65) · cash 157,749.66 · realized -2,816.28 · unrealized +2,155.48 · fees 1,068.33 · non-trade cash incl. inferred residuals +836.79
+15:45:16 INFO    Order sent: sell 150 INTC @ 16.75 (IOC)
+15:45:16 INFO    ACK 5ccf8471 sell 150 INTC @ 16.75
+15:45:17 INFO    Order sent: sell 150 INTC @ 16.75 (IOC)
+15:45:17 INFO    ACK f3fded38 sell 150 INTC @ 16.75
+15:45:18 INFO    RIDE INTC exit (take-profit): move +7.07% best +7.07%
+15:45:18 INFO    Order sent: buy 10 INTC @ 16.11 (IOC)
+15:45:18 INFO    ACK 563eb41a buy 10 INTC @ 16.11
+15:45:18 INFO    FILL buy 10 INTC @ 16.03 (fee 0.64) → INTC +32 @ 21.28 (mark 16.83, unrealized -142.38) · cash 157,588.72 · realized -2,816.28 · unrealized +2,160.57 · fees 1,068.97 · non-trade cash incl. inferred residuals +836.79
+15:45:19 INFO    TICK 2442675 · rank 44/55 · net_worth 243,252.22 · realized -2,816.28 · unrealized +2,161.57
+15:45:19 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6392 cumulative_this_run=+79.4092 source=snapshot_residual (not independently verified interest)
+15:45:21 INFO    TICK 2442677 · rank 44/55 · net_worth 243,273.63 · realized -2,816.28 · unrealized +2,156.07
+15:45:21 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+80.0392 source=snapshot_residual (not independently verified interest)
+15:45:23 INFO    Session event: TRADING_RESUMED — Trading resumed on NFLX
+15:45:23 WARNING TRADING_RESUMED NFLX — resuming activity
+15:45:23 INFO    Order sent: buy 1 NFLX @ 486.07 (IOC)
+15:45:23 INFO    Session event: TRADING_RESUMED — Trading resumed on AMD
+15:45:23 WARNING TRADING_RESUMED AMD — resuming activity
+15:45:23 INFO    ACK baa2bbd2 buy 1 NFLX @ 486.07
+15:45:23 INFO    Order sent: buy 1 AMD @ 206.97 (IOC)
+15:45:23 INFO    ACK f7e3bf46 buy 1 AMD @ 206.97
+15:45:24 INFO    TICK 2442679 · rank 44/55 · net_worth 243,335.02 · realized -2,816.28 · unrealized +2,147.05
+15:45:24 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+80.6692 source=snapshot_residual (not independently verified interest)
+15:45:27 INFO    TICK 2442682 · rank 44/55 · net_worth 243,371.14 · realized -2,816.28 · unrealized +2,118.59
+15:45:27 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+81.6092 source=snapshot_residual (not independently verified interest)
+15:45:27 INFO    Session event: TRADING_HALT — Trading halted on INTC: INTC velocity halt: 5.1% move in 60s (threshold 5.0%)
+15:45:27 WARNING TRADING_HALT INTC (INTC velocity halt: 5.1% move in 60s (threshold 5.0%)) — holding orders on it
+15:45:30 INFO    TICK 2442684 · rank 44/55 · net_worth 243,404.36 · realized -2,816.28 · unrealized +2,145.45
+15:45:30 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+82.2392 source=snapshot_residual (not independently verified interest)
+15:45:32 INFO    TICK 2442686 · rank 44/55 · net_worth 243,400.75 · realized -2,816.28 · unrealized +2,162.59
+15:45:32 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+82.8692 source=snapshot_residual (not independently verified interest)
+15:45:33 INFO    Session event: SSR_ON — INTC is now under the short-sale rule — shorts must add liquidity above the bid
+15:45:35 INFO    BOOKS · net_worth 243,400.75 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.29   +2,878.19
+    AMD        +32     165.00     213.28   +1,545.03
+    AMZN       +32     152.21     157.61     +172.80
+    GOOGL      +32     169.42     181.51     +387.06
+    INTC       +32      21.28      15.73     -177.81
+    META       +32     493.06     630.66   +4,403.29
+    MSFT       +32     347.48     421.10   +2,355.80
+    NFLX       +22     804.07     498.31   -6,726.78
+    NVDA       +32     154.21     154.04       -5.34
+    ORCA       +16      25.55      23.05      -40.10
+    TSLA       +32     340.91     258.58   -2,634.31
+    cash 157,592.82 · realized -2,816.28 · unrealized +2,157.85 · fees 1,068.97 · non-trade cash incl. inferred residuals +840.88
+15:45:35 INFO    TICK 2442688 · rank 44/55 · net_worth 243,391.68 · realized -2,816.28 · unrealized +2,157.86
+15:45:35 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+83.4992 source=snapshot_residual (not independently verified interest)
+15:45:38 INFO    TICK 2442690 · rank 44/55 · net_worth 243,394.98 · realized -2,816.28 · unrealized +2,157.26
+15:45:38 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+84.1292 source=snapshot_residual (not independently verified interest)
+15:45:40 INFO    Session event: TRADING_RESUMED — Trading resumed on TSLA
+15:45:40 WARNING TRADING_RESUMED TSLA — resuming activity
+15:45:40 INFO    Order sent: buy 1 TSLA @ 257.97 (IOC)
+15:45:41 INFO    ACK fe2adfc5 buy 1 TSLA @ 257.97
+15:45:49 INFO    TICK 2442700 · rank 44/55 · net_worth 243,248.29 · realized -2,816.28 · unrealized +2,125.47
+15:45:49 INFO    INFERRED_CASH_ADJUSTMENT delta=+3.1600 cumulative_this_run=+87.2892 source=snapshot_residual (not independently verified interest)
+15:45:51 INFO    TICK 2442702 · rank 44/55 · net_worth 243,242.86 · realized -2,816.28 · unrealized +2,096.21
+15:45:51 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+87.9192 source=snapshot_residual (not independently verified interest)
+15:45:54 INFO    TICK 2442704 · rank 44/55 · net_worth 243,234.25 · realized -2,816.28 · unrealized +2,070.14
+15:45:54 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+88.5492 source=snapshot_residual (not independently verified interest)
+15:45:56 INFO    Session event: SSR_ON — TSLA is now under the short-sale rule — shorts must add liquidity above the bid
+15:45:57 INFO    TICK 2442707 · rank 44/55 · net_worth 243,186.25 · realized -2,816.28 · unrealized +2,021.44
+15:45:57 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+89.1792 source=snapshot_residual (not independently verified interest)
+15:46:01 INFO    TICK 2442708 · rank 44/55 · net_worth 243,181.89 · realized -2,816.28 · unrealized +2,001.34
+15:46:01 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+89.8092 source=snapshot_residual (not independently verified interest)
+15:46:04 INFO    TICK 2442711 · rank 44/55 · net_worth 243,083.16 · realized -2,816.28 · unrealized +1,947.15
+15:46:04 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+90.7492 source=snapshot_residual (not independently verified interest)
+15:46:05 INFO    BOOKS · net_worth 243,083.16 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.28   +2,877.67
+    AMD        +32     165.00     212.95   +1,534.50
+    AMZN       +32     152.21     157.78     +178.47
+    GOOGL      +32     169.42     181.50     +386.59
+    INTC       +32      21.28      16.09     -166.18
+    META       +32     493.06     630.60   +4,401.24
+    MSFT       +32     347.48     421.03   +2,353.40
+    NFLX       +22     804.07     498.32   -6,726.46
+    NVDA       +32     154.21     154.08       -4.17
+    ORCA       +16      25.55      23.04      -40.19
+    TSLA       +32     340.91     251.40   -2,864.15
+    cash 157,600.70 · realized -2,816.28 · unrealized +1,930.72 · fees 1,068.97 · non-trade cash incl. inferred residuals +848.76
+15:46:06 INFO    TICK 2442713 · rank 44/55 · net_worth 243,028.78 · realized -2,816.28 · unrealized +1,919.62
+15:46:06 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+91.3792 source=snapshot_residual (not independently verified interest)
+15:46:09 INFO    TICK 2442715 · rank 44/55 · net_worth 242,987.65 · realized -2,816.28 · unrealized +1,882.56
+15:46:09 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+92.0092 source=snapshot_residual (not independently verified interest)
+15:46:12 INFO    TICK 2442717 · rank 44/55 · net_worth 242,963.88 · realized -2,816.28 · unrealized +1,849.34
+15:46:12 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+92.6392 source=snapshot_residual (not independently verified interest)
+15:46:15 INFO    TICK 2442720 · rank 44/55 · net_worth 242,911.55 · realized -2,816.28 · unrealized +1,797.72
+15:46:15 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+93.5892 source=snapshot_residual (not independently verified interest)
+15:46:18 INFO    TICK 2442722 · rank 44/55 · net_worth 242,895.90 · realized -2,816.28 · unrealized +1,759.29
+15:46:18 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+94.2192 source=snapshot_residual (not independently verified interest)
+15:46:19 INFO    Session event: TRADING_HALT — Trading halted on TSLA: TSLA velocity halt: 5.1% move in 60s (threshold 5.0%)
+15:46:19 WARNING TRADING_HALT TSLA (TSLA velocity halt: 5.1% move in 60s (threshold 5.0%)) — holding orders on it
+15:46:21 INFO    TICK 2442724 · rank 44/55 · net_worth 242,864.08 · realized -2,816.28 · unrealized +1,740.63
+15:46:21 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+94.8492 source=snapshot_residual (not independently verified interest)
+15:46:24 INFO    TICK 2442727 · rank 44/55 · net_worth 242,865.57 · realized -2,816.28 · unrealized +1,705.88
+15:46:24 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+95.7992 source=snapshot_residual (not independently verified interest)
+15:46:26 INFO    TICK 2442729 · rank 44/55 · net_worth 242,866.21 · realized -2,816.28 · unrealized +1,704.14
+15:46:26 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+96.4292 source=snapshot_residual (not independently verified interest)
+15:46:29 INFO    TICK 2442731 · rank 44/55 · net_worth 242,867.29 · realized -2,816.28 · unrealized +1,706.76
+15:46:29 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+97.0592 source=snapshot_residual (not independently verified interest)
+15:46:32 INFO    TICK 2442733 · rank 44/55 · net_worth 242,869.18 · realized -2,816.28 · unrealized +1,708.99
+15:46:32 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+97.6892 source=snapshot_residual (not independently verified interest)
+15:46:35 INFO    BOOKS · net_worth 242,869.18 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.32   +2,879.55
+    AMD        +32     165.00     213.16   +1,541.05
+    AMZN       +32     152.21     157.84     +180.23
+    GOOGL      +32     169.42     181.51     +386.92
+    INTC       +32      21.28      16.05     -167.49
+    META       +32     493.06     630.40   +4,394.93
+    MSFT       +32     347.48     421.08   +2,355.28
+    NFLX       +22     804.07     498.10   -6,731.33
+    NVDA       +32     154.21     154.21       -0.14
+    ORCA       +16      25.55      23.05      -40.06
+    TSLA       +32     340.91     244.35   -3,089.75
+    cash 157,607.64 · realized -2,816.28 · unrealized +1,709.18 · fees 1,068.97 · non-trade cash incl. inferred residuals +855.70
+15:46:35 INFO    TICK 2442735 · rank 44/55 · net_worth 242,869.45 · realized -2,816.28 · unrealized +1,709.18
+15:46:35 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+98.3192 source=snapshot_residual (not independently verified interest)
+15:46:38 INFO    TICK 2442738 · rank 44/55 · net_worth 242,872.70 · realized -2,816.28 · unrealized +1,707.11
+15:46:38 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+99.2592 source=snapshot_residual (not independently verified interest)
+15:46:40 INFO    TICK 2442740 · rank 44/55 · net_worth 242,873.28 · realized -2,816.28 · unrealized +1,708.52
+15:46:40 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+99.8892 source=snapshot_residual (not independently verified interest)
+15:46:43 INFO    TICK 2442743 · rank 44/55 · net_worth 242,879.25 · realized -2,816.28 · unrealized +1,711.91
+15:46:43 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+100.8392 source=snapshot_residual (not independently verified interest)
+15:46:46 INFO    TICK 2442745 · rank 44/55 · net_worth 242,880.55 · realized -2,816.28 · unrealized +1,714.08
+15:46:46 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+101.4692 source=snapshot_residual (not independently verified interest)
+15:46:49 INFO    TICK 2442747 · rank 44/55 · net_worth 242,876.70 · realized -2,816.28 · unrealized +1,714.13
+15:46:49 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+102.0992 source=snapshot_residual (not independently verified interest)
+15:46:52 INFO    TICK 2442749 · rank 44/55 · net_worth 242,877.30 · realized -2,816.28 · unrealized +1,715.90
+15:46:52 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+102.7292 source=snapshot_residual (not independently verified interest)
+15:46:55 INFO    TICK 2442752 · rank 44/55 · net_worth 242,878.27 · realized -2,816.28 · unrealized +1,708.16
+15:46:55 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+103.6792 source=snapshot_residual (not independently verified interest)
+15:46:57 INFO    TICK 2442754 · rank 44/55 · net_worth 242,878.81 · realized -2,816.28 · unrealized +1,705.95
+15:46:57 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+104.3092 source=snapshot_residual (not independently verified interest)
+15:47:00 INFO    TICK 2442756 · rank 44/55 · net_worth 242,879.36 · realized -2,816.28 · unrealized +1,704.09
+15:47:00 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+104.9392 source=snapshot_residual (not independently verified interest)
+15:47:03 INFO    TICK 2442758 · rank 44/55 · net_worth 242,879.88 · realized -2,816.28 · unrealized +1,704.61
+15:47:03 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+105.5692 source=snapshot_residual (not independently verified interest)
+15:47:05 INFO    BOOKS · net_worth 242,879.88 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.24   +2,875.84
+    AMD        +32     165.00     213.17   +1,541.45
+    AMZN       +32     152.21     158.01     +185.78
+    GOOGL      +32     169.42     181.56     +388.61
+    INTC       +32      21.28      16.04     -167.88
+    META       +32     493.06     630.22   +4,389.24
+    MSFT       +32     347.48     421.11   +2,356.03
+    NFLX       +22     804.07     497.84   -6,736.97
+    NVDA       +32     154.21     154.12       -3.03
+    ORCA       +16      25.55      23.05      -40.06
+    TSLA       +32     340.91     244.29   -3,091.64
+    cash 157,615.52 · realized -2,816.28 · unrealized +1,697.37 · fees 1,068.97 · non-trade cash incl. inferred residuals +863.58
+15:47:06 INFO    TICK 2442761 · rank 44/55 · net_worth 242,862.56 · realized -2,816.28 · unrealized +1,691.68
+15:47:06 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+106.5092 source=snapshot_residual (not independently verified interest)
+15:47:09 INFO    TICK 2442763 · rank 44/55 · net_worth 242,863.85 · realized -2,816.28 · unrealized +1,683.59
+15:47:09 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+107.1392 source=snapshot_residual (not independently verified interest)
+15:47:12 INFO    TICK 2442766 · rank 44/55 · net_worth 242,864.83 · realized -2,816.28 · unrealized +1,682.82
+15:47:12 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+108.0892 source=snapshot_residual (not independently verified interest)
+15:47:22 INFO    TICK 2442776 · rank 44/55 · net_worth 242,843.97 · realized -2,816.28 · unrealized +1,661.80
+15:47:22 INFO    INFERRED_CASH_ADJUSTMENT delta=+3.1500 cumulative_this_run=+111.2392 source=snapshot_residual (not independently verified interest)
+15:47:25 INFO    TICK 2442778 · rank 44/55 · net_worth 242,838.87 · realized -2,816.28 · unrealized +1,656.07
+15:47:25 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+111.8692 source=snapshot_residual (not independently verified interest)
+15:47:28 INFO    TICK 2442780 · rank 44/55 · net_worth 242,808.41 · realized -2,816.28 · unrealized +1,638.56
+15:47:28 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+112.4992 source=snapshot_residual (not independently verified interest)
+15:47:31 INFO    TICK 2442782 · rank 44/55 · net_worth 242,793.94 · realized -2,816.28 · unrealized +1,626.43
+15:47:31 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+113.1292 source=snapshot_residual (not independently verified interest)
+15:47:34 INFO    TICK 2442784 · rank 44/55 · net_worth 242,802.14 · realized -2,816.28 · unrealized +1,630.21
+15:47:34 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+113.7592 source=snapshot_residual (not independently verified interest)
+15:47:35 INFO    BOOKS · net_worth 242,802.14 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.25   +2,876.25
+    AMD        +32     165.00     211.39   +1,484.35
+    AMZN       +32     152.21     158.43     +199.13
+    GOOGL      +32     169.42     181.57     +388.94
+    INTC       +32      21.28      16.05     -167.38
+    META       +32     493.06     630.33   +4,392.89
+    MSFT       +32     347.48     421.12   +2,356.57
+    NFLX       +22     804.07     496.29   -6,771.12
+    NVDA       +32     154.21     154.10       -3.53
+    ORCA       +16      25.55      23.05      -40.12
+    TSLA       +32     340.91     244.20   -3,094.72
+    cash 157,623.71 · realized -2,816.28 · unrealized +1,621.26 · fees 1,068.97 · non-trade cash incl. inferred residuals +871.77
+15:47:37 INFO    TICK 2442787 · rank 44/55 · net_worth 242,792.29 · realized -2,816.28 · unrealized +1,614.88
+15:47:37 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+114.7092 source=snapshot_residual (not independently verified interest)
+15:47:40 INFO    TICK 2442789 · rank 44/55 · net_worth 242,777.00 · realized -2,816.28 · unrealized +1,600.59
+15:47:40 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+115.3392 source=snapshot_residual (not independently verified interest)
+15:47:42 INFO    TICK 2442791 · rank 44/55 · net_worth 242,766.98 · realized -2,816.28 · unrealized +1,590.84
+15:47:42 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+115.9692 source=snapshot_residual (not independently verified interest)
+15:47:45 INFO    TICK 2442793 · rank 44/55 · net_worth 242,741.80 · realized -2,816.28 · unrealized +1,582.54
+15:47:45 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+116.5992 source=snapshot_residual (not independently verified interest)
+15:47:57 INFO    TICK 2442805 · rank 44/55 · net_worth 242,768.50 · realized -2,816.28 · unrealized +1,581.20
+15:47:57 INFO    INFERRED_CASH_ADJUSTMENT delta=+3.7800 cumulative_this_run=+120.3792 source=snapshot_residual (not independently verified interest)
+15:48:00 INFO    TICK 2442807 · rank 44/55 · net_worth 242,754.29 · realized -2,816.28 · unrealized +1,575.85
+15:48:00 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+121.0092 source=snapshot_residual (not independently verified interest)
+15:48:03 INFO    TICK 2442809 · rank 44/55 · net_worth 242,752.42 · realized -2,816.28 · unrealized +1,574.75
+15:48:03 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6400 cumulative_this_run=+121.6492 source=snapshot_residual (not independently verified interest)
+15:48:05 INFO    BOOKS · net_worth 242,752.42 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.15   +2,871.84
+    AMD        +32     165.00     210.33   +1,450.65
+    AMZN       +32     152.21     158.45     +199.94
+    GOOGL      +32     169.42     181.54     +387.87
+    INTC       +32      21.28      16.06     -166.99
+    META       +32     493.06     630.43   +4,396.01
+    MSFT       +32     347.48     421.06   +2,354.56
+    NFLX       +22     804.07     495.80   -6,781.95
+    NVDA       +32     154.21     154.11       -3.31
+    ORCA       +16      25.55      23.04      -40.28
+    TSLA       +32     340.91     244.18   -3,095.13
+    cash 157,631.60 · realized -2,816.28 · unrealized +1,573.19 · fees 1,068.97 · non-trade cash incl. inferred residuals +879.66
+15:48:07 INFO    TICK 2442812 · rank 44/55 · net_worth 242,749.66 · realized -2,816.28 · unrealized +1,573.17
+15:48:07 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+122.5892 source=snapshot_residual (not independently verified interest)
+15:48:09 INFO    TICK 2442814 · rank 44/55 · net_worth 242,749.66 · realized -2,816.28 · unrealized +1,572.42
+15:48:09 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+123.2192 source=snapshot_residual (not independently verified interest)
+15:48:12 INFO    TICK 2442816 · rank 44/55 · net_worth 242,751.29 · realized -2,816.28 · unrealized +1,571.04
+15:48:12 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+123.8492 source=snapshot_residual (not independently verified interest)
+15:48:15 INFO    TICK 2442819 · rank 44/55 · net_worth 242,754.88 · realized -2,816.28 · unrealized +1,569.54
+15:48:15 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+124.7992 source=snapshot_residual (not independently verified interest)
+15:48:17 INFO    TICK 2442821 · rank 44/55 · net_worth 242,747.64 · realized -2,816.28 · unrealized +1,564.11
+15:48:17 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+125.4292 source=snapshot_residual (not independently verified interest)
+15:48:20 INFO    TICK 2442823 · rank 44/55 · net_worth 242,748.33 · realized -2,816.28 · unrealized +1,564.72
+15:48:20 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+126.0592 source=snapshot_residual (not independently verified interest)
+15:48:22 INFO    TICK 2442825 · rank 44/55 · net_worth 242,747.81 · realized -2,816.28 · unrealized +1,562.82
+15:48:22 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+126.6892 source=snapshot_residual (not independently verified interest)
+15:48:25 INFO    TICK 2442827 · rank 44/55 · net_worth 242,748.27 · realized -2,816.28 · unrealized +1,561.66
+15:48:25 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+127.3192 source=snapshot_residual (not independently verified interest)
+15:48:28 INFO    TICK 2442830 · rank 44/55 · net_worth 242,749.09 · realized -2,816.28 · unrealized +1,559.84
+15:48:28 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+128.2692 source=snapshot_residual (not independently verified interest)
+15:48:30 INFO    TICK 2442832 · rank 44/55 · net_worth 242,749.14 · realized -2,816.28 · unrealized +1,559.66
+15:48:30 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+128.8992 source=snapshot_residual (not independently verified interest)
+15:48:33 INFO    TICK 2442834 · rank 44/55 · net_worth 242,754.24 · realized -2,816.28 · unrealized +1,560.71
+15:48:33 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+129.5292 source=snapshot_residual (not independently verified interest)
+15:48:35 INFO    BOOKS · net_worth 242,754.24 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.09   +2,869.43
+    AMD        +32     165.00     210.11   +1,443.41
+    AMZN       +32     152.21     158.59     +204.23
+    GOOGL      +32     169.42     181.55     +388.26
+    INTC       +32      21.28      16.08     -166.42
+    META       +32     493.06     630.36   +4,393.61
+    MSFT       +32     347.48     421.00   +2,352.68
+    NFLX       +22     804.07     495.63   -6,785.66
+    NVDA       +32     154.21     154.14       -2.20
+    ORCA       +16      25.55      23.03      -40.32
+    TSLA       +32     340.91     244.19   -3,095.02
+    cash 157,639.48 · realized -2,816.28 · unrealized +1,562.01 · fees 1,068.97 · non-trade cash incl. inferred residuals +887.54
+15:48:36 INFO    TICK 2442836 · rank 44/55 · net_worth 242,753.91 · realized -2,816.28 · unrealized +1,560.70
+15:48:36 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+130.1592 source=snapshot_residual (not independently verified interest)
+15:48:39 INFO    TICK 2442839 · rank 44/55 · net_worth 242,754.81 · realized -2,816.28 · unrealized +1,557.60
+15:48:39 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+131.0992 source=snapshot_residual (not independently verified interest)
+15:48:41 INFO    TICK 2442841 · rank 44/55 · net_worth 242,754.16 · realized -2,816.28 · unrealized +1,558.29
+15:48:41 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+131.7292 source=snapshot_residual (not independently verified interest)
+15:48:44 INFO    TICK 2442843 · rank 44/55 · net_worth 242,751.47 · realized -2,816.28 · unrealized +1,553.99
+15:48:44 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+132.3592 source=snapshot_residual (not independently verified interest)
+15:48:45 INFO    Session event: IPO_PRICED — VLTA priced at $34.00 — 8,282 shares subscribed for 3,500 offered; lists t520
+15:48:47 INFO    TICK 2442845 · rank 44/55 · net_worth 242,749.26 · realized -2,816.28 · unrealized +1,553.71
+15:48:47 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6400 cumulative_this_run=+132.9992 source=snapshot_residual (not independently verified interest)
+15:48:50 INFO    TICK 2442848 · rank 44/55 · net_worth 242,752.71 · realized -2,816.28 · unrealized +1,550.27
+15:48:50 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+133.9392 source=snapshot_residual (not independently verified interest)
+15:48:53 INFO    TICK 2442850 · rank 44/55 · net_worth 242,752.05 · realized -2,816.28 · unrealized +1,549.73
+15:48:53 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+134.5692 source=snapshot_residual (not independently verified interest)
+15:49:03 INFO    TICK 2442860 · rank 44/55 · net_worth 242,757.63 · realized -2,816.28 · unrealized +1,548.54
+15:49:03 INFO    INFERRED_CASH_ADJUSTMENT delta=+3.1500 cumulative_this_run=+137.7192 source=snapshot_residual (not independently verified interest)
+15:49:05 INFO    BOOKS · net_worth 242,757.63 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     215.03   +2,866.85
+    AMD        +32     165.00     210.07   +1,442.14
+    AMZN       +32     152.21     158.50     +201.54
+    GOOGL      +32     169.42     181.51     +387.03
+    INTC       +32      21.28      16.09     -166.33
+    META       +32     493.06     630.31   +4,392.05
+    MSFT       +32     347.48     421.09   +2,355.47
+    NFLX       +22     804.07     495.52   -6,788.01
+    NVDA       +32     154.21     154.08       -4.11
+    ORCA       +16      25.55      23.04      -40.21
+    TSLA       +32     340.91     244.03   -3,099.94
+    cash 157,647.67 · realized -2,816.28 · unrealized +1,546.48 · fees 1,068.97 · non-trade cash incl. inferred residuals +895.73
+15:49:06 INFO    TICK 2442862 · rank 44/55 · net_worth 242,758.33 · realized -2,816.28 · unrealized +1,547.66
+15:49:06 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6400 cumulative_this_run=+138.3592 source=snapshot_residual (not independently verified interest)
+15:49:12 INFO    TICK 2442867 · rank 44/55 · net_worth 242,757.71 · realized -2,816.28 · unrealized +1,548.62
+15:49:12 INFO    INFERRED_CASH_ADJUSTMENT delta=+1.5700 cumulative_this_run=+139.9292 source=snapshot_residual (not independently verified interest)
+15:49:15 INFO    TICK 2442869 · rank 44/55 · net_worth 242,758.21 · realized -2,816.28 · unrealized +1,544.23
+15:49:15 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+140.5592 source=snapshot_residual (not independently verified interest)
+15:49:17 INFO    TICK 2442871 · rank 44/55 · net_worth 242,758.33 · realized -2,816.28 · unrealized +1,542.77
+15:49:17 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+141.1892 source=snapshot_residual (not independently verified interest)
+15:49:20 INFO    TICK 2442873 · rank 44/55 · net_worth 242,758.96 · realized -2,816.28 · unrealized +1,543.32
+15:49:20 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+141.8192 source=snapshot_residual (not independently verified interest)
+15:49:23 INFO    TICK 2442876 · rank 44/55 · net_worth 242,759.90 · realized -2,816.28 · unrealized +1,543.95
+15:49:23 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+142.7692 source=snapshot_residual (not independently verified interest)
+15:49:26 INFO    TICK 2442878 · rank 44/55 · net_worth 242,760.47 · realized -2,816.28 · unrealized +1,545.98
+15:49:26 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+143.3992 source=snapshot_residual (not independently verified interest)
+15:49:29 INFO    TICK 2442880 · rank 44/55 · net_worth 242,755.07 · realized -2,816.28 · unrealized +1,543.85
+15:49:29 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+144.0292 source=snapshot_residual (not independently verified interest)
+15:49:31 INFO    TICK 2442882 · rank 44/55 · net_worth 242,755.66 · realized -2,816.28 · unrealized +1,543.66
+15:49:31 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+144.6592 source=snapshot_residual (not independently verified interest)
+15:49:34 INFO    TICK 2442884 · rank 44/55 · net_worth 242,755.28 · realized -2,816.28 · unrealized +1,542.72
+15:49:34 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+145.2892 source=snapshot_residual (not independently verified interest)
+15:49:35 INFO    BOOKS · net_worth 242,755.28 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     214.84   +2,858.66
+    AMD        +32     165.00     210.08   +1,442.57
+    AMZN       +32     152.21     158.58     +203.93
+    GOOGL      +32     169.42     181.53     +387.58
+    INTC       +32      21.28      16.08     -166.61
+    META       +32     493.06     630.41   +4,395.39
+    MSFT       +32     347.48     421.05   +2,354.20
+    NFLX       +22     804.07     495.47   -6,789.14
+    NVDA       +32     154.21     154.11       -3.35
+    ORCA       +16      25.55      23.04      -40.19
+    TSLA       +32     340.91     244.00   -3,101.08
+    cash 157,655.24 · realized -2,816.28 · unrealized +1,541.96 · fees 1,068.97 · non-trade cash incl. inferred residuals +903.30
+15:49:37 INFO    TICK 2442886 · rank 44/55 · net_worth 242,755.92 · realized -2,816.28 · unrealized +1,543.61
+15:49:37 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+145.9192 source=snapshot_residual (not independently verified interest)
+15:49:40 INFO    TICK 2442889 · rank 44/55 · net_worth 242,756.88 · realized -2,816.28 · unrealized +1,544.72
+15:49:40 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+146.8692 source=snapshot_residual (not independently verified interest)
+15:49:43 INFO    TICK 2442891 · rank 44/55 · net_worth 242,760.99 · realized -2,816.28 · unrealized +1,544.69
+15:49:43 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+147.4992 source=snapshot_residual (not independently verified interest)
+15:49:46 INFO    TICK 2442893 · rank 44/55 · net_worth 242,759.72 · realized -2,816.28 · unrealized +1,545.80
+15:49:46 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+148.1292 source=snapshot_residual (not independently verified interest)
+15:49:49 INFO    TICK 2442895 · rank 44/55 · net_worth 242,759.99 · realized -2,816.28 · unrealized +1,542.50
+15:49:49 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+148.7592 source=snapshot_residual (not independently verified interest)
+15:49:51 INFO    TICK 2442897 · rank 44/55 · net_worth 242,760.57 · realized -2,816.28 · unrealized +1,541.07
+15:49:51 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+149.3892 source=snapshot_residual (not independently verified interest)
+15:49:54 INFO    TICK 2442899 · rank 44/55 · net_worth 242,761.78 · realized -2,816.28 · unrealized +1,541.37
+15:49:54 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+150.0192 source=snapshot_residual (not independently verified interest)
+15:49:57 INFO    TICK 2442902 · rank 44/55 · net_worth 242,762.57 · realized -2,816.28 · unrealized +1,542.54
+15:49:57 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+150.9692 source=snapshot_residual (not independently verified interest)
+15:49:58 INFO    Session event: CALENDAR — Upcoming: earnings MSFT @ t600
+15:50:00 INFO    TICK 2442904 · rank 44/55 · net_worth 242,758.08 · realized -2,816.28 · unrealized +1,543.20
+15:50:00 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+151.5992 source=snapshot_residual (not independently verified interest)
+15:50:04 INFO    TICK 2442906 · rank 44/55 · net_worth 242,753.86 · realized -2,816.28 · unrealized +1,537.26
+15:50:04 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+152.2292 source=snapshot_residual (not independently verified interest)
+15:50:05 INFO    BOOKS · net_worth 242,753.86 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     214.91   +2,861.78
+    AMD        +32     165.00     210.03   +1,441.01
+    AMZN       +32     152.21     158.68     +207.04
+    GOOGL      +32     169.42     181.52     +387.18
+    INTC       +32      21.28      16.06     -167.04
+    META       +32     493.06     630.27   +4,390.94
+    MSFT       +32     347.48     420.91   +2,349.64
+    NFLX       +22     804.07     495.46   -6,789.37
+    NVDA       +32     154.21     154.03       -5.83
+    ORCA       +16      25.55      23.04      -40.24
+    TSLA       +32     340.91     244.08   -3,098.31
+    cash 157,662.18 · realized -2,816.28 · unrealized +1,536.79 · fees 1,068.97 · non-trade cash incl. inferred residuals +910.24
+15:50:07 INFO    TICK 2442908 · rank 44/55 · net_worth 242,754.30 · realized -2,816.28 · unrealized +1,530.60
+15:50:07 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+152.8592 source=snapshot_residual (not independently verified interest)
+15:50:10 INFO    TICK 2442910 · rank 44/55 · net_worth 242,752.05 · realized -2,816.28 · unrealized +1,524.48
+15:50:10 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+153.4892 source=snapshot_residual (not independently verified interest)
+15:50:13 INFO    TICK 2442912 · rank 44/55 · net_worth 242,748.78 · realized -2,816.28 · unrealized +1,521.96
+15:50:13 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+154.1192 source=snapshot_residual (not independently verified interest)
+15:50:16 INFO    TICK 2442914 · rank 44/55 · net_worth 242,749.41 · realized -2,816.28 · unrealized +1,520.10
+15:50:16 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+154.7492 source=snapshot_residual (not independently verified interest)
+15:50:19 INFO    TICK 2442917 · rank 44/55 · net_worth 242,746.79 · realized -2,816.28 · unrealized +1,513.60
+15:50:19 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+155.6992 source=snapshot_residual (not independently verified interest)
+15:50:21 INFO    TICK 2442919 · rank 44/55 · net_worth 242,747.72 · realized -2,816.28 · unrealized +1,514.62
+15:50:21 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+156.3292 source=snapshot_residual (not independently verified interest)
+15:50:24 INFO    TICK 2442922 · rank 44/55 · net_worth 242,748.67 · realized -2,816.28 · unrealized +1,515.70
+15:50:24 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+157.2692 source=snapshot_residual (not independently verified interest)
+15:50:27 INFO    TICK 2442924 · rank 44/55 · net_worth 242,749.30 · realized -2,816.28 · unrealized +1,514.53
+15:50:27 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+157.8992 source=snapshot_residual (not independently verified interest)
+15:50:28 INFO    Session event: TRADING_RESUMED — Trading resumed on INTC
+15:50:28 WARNING TRADING_RESUMED INTC — resuming activity
+15:50:28 INFO    Order sent: buy 1 INTC @ 16.19 (IOC)
+15:50:28 INFO    ACK 127da3f7 buy 1 INTC @ 16.19
+15:50:35 INFO    BOOKS · net_worth 242,749.30 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     214.80   +2,856.87
+    AMD        +32     165.00     210.02   +1,440.51
+    AMZN       +32     152.21     158.73     +208.84
+    GOOGL      +32     169.42     181.51     +386.83
+    INTC       +32      21.28      16.16     -164.05
+    META       +32     493.06     629.98   +4,381.40
+    MSFT       +32     347.48     420.70   +2,342.85
+    NFLX       +22     804.07     495.23   -6,794.46
+    NVDA       +32     154.21     154.04       -5.30
+    ORCA       +16      25.55      23.04      -40.23
+    TSLA       +32     340.91     244.12   -3,097.33
+    cash 157,667.85 · realized -2,816.28 · unrealized +1,515.94 · fees 1,068.97 · non-trade cash incl. inferred residuals +915.91
+15:50:37 INFO    TICK 2442933 · rank 44/55 · net_worth 242,755.85 · realized -2,816.28 · unrealized +1,523.37
+15:50:37 INFO    INFERRED_CASH_ADJUSTMENT delta=+2.8400 cumulative_this_run=+160.7392 source=snapshot_residual (not independently verified interest)
+15:50:40 INFO    TICK 2442935 · rank 44/55 · net_worth 242,758.08 · realized -2,816.28 · unrealized +1,524.86
+15:50:40 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+161.3692 source=snapshot_residual (not independently verified interest)
+15:50:43 INFO    TICK 2442937 · rank 44/55 · net_worth 242,759.99 · realized -2,816.28 · unrealized +1,527.55
+15:50:43 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+161.9992 source=snapshot_residual (not independently verified interest)
+15:50:48 INFO    TICK 2442942 · rank 44/55 · net_worth 242,772.97 · realized -2,816.28 · unrealized +1,535.82
+15:50:48 INFO    INFERRED_CASH_ADJUSTMENT delta=+1.5800 cumulative_this_run=+163.5792 source=snapshot_residual (not independently verified interest)
+15:50:50 INFO    Session event: IPO_LISTED — VLTA is now trading — offered at $34.00. Where it belongs is yours to discover.
+15:50:51 INFO    TICK 2442944 · rank 44/55 · net_worth 242,773.60 · realized -2,816.28 · unrealized +1,536.07
+15:50:51 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+164.2092 source=snapshot_residual (not independently verified interest)
+15:50:54 INFO    TICK 2442946 · rank 44/55 · net_worth 242,779.99 · realized -2,816.28 · unrealized +1,550.23
+15:50:54 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+164.8392 source=snapshot_residual (not independently verified interest)
+15:50:57 INFO    TICK 2442948 · rank 44/55 · net_worth 242,784.46 · realized -2,816.28 · unrealized +1,552.54
+15:50:57 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+165.4692 source=snapshot_residual (not independently verified interest)
+15:50:59 INFO    TICK 2442950 · rank 44/55 · net_worth 242,780.29 · realized -2,816.28 · unrealized +1,551.07
+15:50:59 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+166.0992 source=snapshot_residual (not independently verified interest)
+15:51:03 INFO    TICK 2442952 · rank 44/55 · net_worth 242,774.52 · realized -2,816.28 · unrealized +1,542.11
+15:51:03 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+166.7292 source=snapshot_residual (not independently verified interest)
+15:51:05 INFO    BOOKS · net_worth 242,774.52 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     214.72   +2,853.50
+    AMD        +32     165.00     210.80   +1,465.67
+    AMZN       +32     152.21     158.86     +213.00
+    GOOGL      +32     169.42     181.59     +389.42
+    INTC       +32      21.28      16.56     -151.21
+    META       +32     493.06     629.84   +4,377.11
+    MSFT       +32     347.48     420.27   +2,329.38
+    NFLX       +22     804.07     495.33   -6,792.26
+    NVDA       +32     154.21     154.07       -4.37
+    ORCA       +16      25.55      23.04      -40.13
+    TSLA       +32     340.91     244.14   -3,096.45
+    cash 157,676.68 · realized -2,816.28 · unrealized +1,543.64 · fees 1,068.97 · non-trade cash incl. inferred residuals +924.74
+15:51:06 INFO    TICK 2442955 · rank 44/55 · net_worth 242,777.68 · realized -2,816.28 · unrealized +1,549.59
+15:51:06 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+167.6792 source=snapshot_residual (not independently verified interest)
+15:51:09 INFO    TICK 2442957 · rank 44/55 · net_worth 242,779.91 · realized -2,816.28 · unrealized +1,550.19
+15:51:09 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+168.3092 source=snapshot_residual (not independently verified interest)
+15:51:12 INFO    TICK 2442959 · rank 44/55 · net_worth 242,780.54 · realized -2,816.28 · unrealized +1,551.19
+15:51:12 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+168.9392 source=snapshot_residual (not independently verified interest)
+15:51:15 INFO    TICK 2442961 · rank 44/55 · net_worth 242,783.09 · realized -2,816.28 · unrealized +1,555.24
+15:51:15 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+169.5692 source=snapshot_residual (not independently verified interest)
+15:51:18 INFO    TICK 2442963 · rank 44/55 · net_worth 242,782.18 · realized -2,816.28 · unrealized +1,554.70
+15:51:18 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+170.1992 source=snapshot_residual (not independently verified interest)
+15:51:20 INFO    Session event: TRADING_RESUMED — Trading resumed on TSLA
+15:51:20 WARNING TRADING_RESUMED TSLA — resuming activity
+15:51:20 INFO    Order sent: buy 1 TSLA @ 240.93 (IOC)
+15:51:20 INFO    ACK 8de1dc90 buy 1 TSLA @ 240.93
+15:51:21 INFO    TICK 2442965 · rank 44/55 · net_worth 242,765.85 · realized -2,816.28 · unrealized +1,556.88
+15:51:21 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+170.8292 source=snapshot_residual (not independently verified interest)
+15:51:33 INFO    TICK 2442976 · rank 44/55 · net_worth 242,621.64 · realized -2,816.28 · unrealized +1,424.80
+15:51:33 INFO    INFERRED_CASH_ADJUSTMENT delta=+3.4700 cumulative_this_run=+174.2992 source=snapshot_residual (not independently verified interest)
+15:51:35 INFO    BOOKS · net_worth 242,621.64 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     214.70   +2,852.87
+    AMD        +32     165.00     211.46   +1,486.80
+    AMZN       +32     152.21     158.97     +216.36
+    GOOGL      +32     169.42     181.43     +384.48
+    INTC       +32      21.28      16.66     -147.84
+    META       +32     493.06     629.78   +4,375.02
+    MSFT       +32     347.48     420.33   +2,331.13
+    NFLX       +22     804.07     495.21   -6,794.89
+    NVDA       +32     154.21     153.86      -11.06
+    ORCA       +16      25.55      23.05      -40.08
+    TSLA       +32     340.91     238.62   -3,273.30
+    cash 157,684.25 · realized -2,816.28 · unrealized +1,379.49 · fees 1,068.97 · non-trade cash incl. inferred residuals +932.31
+15:51:36 INFO    TICK 2442978 · rank 44/55 · net_worth 242,556.63 · realized -2,816.28 · unrealized +1,379.49
+15:51:36 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+174.9292 source=snapshot_residual (not independently verified interest)
+15:51:38 INFO    TICK 2442980 · rank 44/55 · net_worth 242,533.90 · realized -2,816.28 · unrealized +1,344.99
+15:51:38 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+175.5592 source=snapshot_residual (not independently verified interest)
+15:51:44 INFO    TICK 2442985 · rank 44/55 · net_worth 242,460.92 · realized -2,816.28 · unrealized +1,283.11
+15:51:44 INFO    INFERRED_CASH_ADJUSTMENT delta=+1.5800 cumulative_this_run=+177.1392 source=snapshot_residual (not independently verified interest)
+15:51:46 INFO    TICK 2442987 · rank 44/55 · net_worth 242,463.15 · realized -2,816.28 · unrealized +1,255.28
+15:51:46 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+177.7692 source=snapshot_residual (not independently verified interest)
+15:51:57 INFO    TICK 2442997 · rank 44/55 · net_worth 242,445.35 · realized -2,816.28 · unrealized +1,239.14
+15:51:57 INFO    INFERRED_CASH_ADJUSTMENT delta=+3.1600 cumulative_this_run=+180.9292 source=snapshot_residual (not independently verified interest)
+15:52:00 INFO    TICK 2442999 · rank 44/55 · net_worth 242,429.98 · realized -2,816.28 · unrealized +1,222.84
+15:52:00 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+181.5592 source=snapshot_residual (not independently verified interest)
+15:52:03 INFO    TICK 2443001 · rank 44/55 · net_worth 242,421.33 · realized -2,816.28 · unrealized +1,221.77
+15:52:03 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+182.1892 source=snapshot_residual (not independently verified interest)
+15:52:05 INFO    BOOKS · net_worth 242,421.33 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     214.66   +2,850.86
+    AMD        +32     165.00     210.75   +1,464.09
+    AMZN       +32     152.21     158.96     +216.04
+    GOOGL      +32     169.42     181.29     +379.89
+    INTC       +32      21.28      16.81     -143.21
+    META       +32     493.06     629.88   +4,378.35
+    MSFT       +32     347.48     420.28   +2,329.59
+    NFLX       +22     804.07     495.21   -6,794.91
+    NVDA       +32     154.21     153.67      -17.28
+    ORCA       +16      25.55      23.04      -40.14
+    TSLA       +32     340.91     234.50   -3,404.89
+    cash 157,692.14 · realized -2,816.28 · unrealized +1,218.38 · fees 1,068.97 · non-trade cash incl. inferred residuals +940.20
+15:52:06 INFO    TICK 2443004 · rank 44/55 · net_worth 242,417.47 · realized -2,816.28 · unrealized +1,215.46
+15:52:06 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+183.1292 source=snapshot_residual (not independently verified interest)
+15:52:09 INFO    TICK 2443006 · rank 44/55 · net_worth 242,419.06 · realized -2,816.28 · unrealized +1,210.76
+15:52:09 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+183.7592 source=snapshot_residual (not independently verified interest)
+15:52:12 INFO    TICK 2443008 · rank 44/55 · net_worth 242,420.98 · realized -2,816.28 · unrealized +1,204.97
+15:52:12 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6400 cumulative_this_run=+184.3992 source=snapshot_residual (not independently verified interest)
+15:52:15 INFO    TICK 2443010 · rank 44/55 · net_worth 242,423.53 · realized -2,816.28 · unrealized +1,204.92
+15:52:15 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+185.0292 source=snapshot_residual (not independently verified interest)
+15:52:18 INFO    TICK 2443012 · rank 44/55 · net_worth 242,415.52 · realized -2,816.28 · unrealized +1,202.88
+15:52:18 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+185.6592 source=snapshot_residual (not independently verified interest)
+15:52:21 INFO    TICK 2443014 · rank 44/55 · net_worth 242,416.15 · realized -2,816.28 · unrealized +1,199.89
+15:52:21 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+186.2892 source=snapshot_residual (not independently verified interest)
+15:52:25 INFO    TICK 2443018 · rank 44/55 · net_worth 242,412.29 · realized -2,816.28 · unrealized +1,197.75
+15:52:25 INFO    INFERRED_CASH_ADJUSTMENT delta=+1.2600 cumulative_this_run=+187.5492 source=snapshot_residual (not independently verified interest)
+15:52:28 INFO    TICK 2443020 · rank 44/55 · net_worth 242,397.24 · realized -2,816.28 · unrealized +1,190.22
+15:52:28 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+188.1792 source=snapshot_residual (not independently verified interest)
+15:52:31 INFO    TICK 2443022 · rank 44/55 · net_worth 242,400.43 · realized -2,816.28 · unrealized +1,187.32
+15:52:31 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+188.8092 source=snapshot_residual (not independently verified interest)
+15:52:33 INFO    Session event: CALENDAR_EVENT — Earnings: MSFT moving +3.1%
+15:52:33 INFO    RIDE MSFT LONG pct +3.07% pre 420.69 pos0 +32
+15:52:33 INFO    Order sent: buy 140 MSFT @ 427.15 (IOC)
+15:52:33 INFO    ACK 034bffd6 buy 140 MSFT @ 427.15
+15:52:33 INFO    FILL buy 10 MSFT @ 422.74 (fee 16.91) → MSFT +42 @ 365.40 (mark 420.23, unrealized +2,302.75) · cash 153,454.45 · realized -2,816.28 · unrealized +1,161.71 · fees 1,085.88 · non-trade cash incl. inferred residuals +946.82
+15:52:33 INFO    FILL buy 30 MSFT @ 422.90 (fee 50.75) → MSFT +72 @ 389.36 (mark 421.36, unrealized +2,303.93) · cash 140,716.70 · realized -2,816.28 · unrealized +1,162.90 · fees 1,136.63 · non-trade cash incl. inferred residuals +946.82
+15:52:33 INFO    FILL buy 20 MSFT @ 423.06 (fee 33.84) → MSFT +92 @ 396.68 (mark 421.38, unrealized +2,271.52) · cash 132,221.66 · realized -2,816.28 · unrealized +1,130.48 · fees 1,170.47 · non-trade cash incl. inferred residuals +946.82
+15:52:33 INFO    FILL buy 30 MSFT @ 424.06 (fee 50.89) → MSFT +122 @ 403.42 (mark 421.39, unrealized +2,192.42) · cash 119,448.97 · realized -2,816.28 · unrealized +1,051.39 · fees 1,221.36 · non-trade cash incl. inferred residuals +946.82
+15:52:33 INFO    RIDE MSFT exit (take-profit): move +6.00% best +6.00%
+15:52:33 INFO    Order sent: sell 90 MSFT @ 443.70 (IOC)
+15:52:33 INFO    FILL buy 10 MSFT @ 424.40 (fee 16.98) → MSFT +132 @ 405.01 (mark 421.39, unrealized +2,162.53) · cash 115,187.99 · realized -2,816.28 · unrealized +1,021.50 · fees 1,238.33 · non-trade cash incl. inferred residuals +946.82
+15:52:33 INFO    FILL buy 10 MSFT @ 424.40 (fee 16.98) → MSFT +142 @ 406.37 (mark 421.37, unrealized +2,130.36) · cash 110,927.02 · realized -2,816.28 · unrealized +988.85 · fees 1,255.31 · non-trade cash incl. inferred residuals +946.82
+15:52:33 INFO    Order sent: sell 110 MSFT @ 425.00 (IOC)
+15:52:33 INFO    FILL buy 10 MSFT @ 425.03 (fee 17.00) → MSFT +152 @ 407.60 (mark 421.38, unrealized +2,094.06) · cash 106,659.72 · realized -2,816.28 · unrealized +950.09 · fees 1,272.31 · non-trade cash incl. inferred residuals +946.82
+15:52:34 INFO    Order sent: sell 120 MSFT @ 425.00 (IOC)
+15:52:34 INFO    TICK 2443024 · rank 44/55 · net_worth 242,827.34 · realized -2,816.28 · unrealized +950.26
+15:52:34 INFO    Order sent: sell 120 MSFT @ 425.00 (IOC)
+15:52:34 INFO    Order sent: sell 120 MSFT @ 425.00 (IOC)
+15:52:35 INFO    ACK 5cb55f5b sell 90 MSFT @ 443.70
+15:52:35 INFO    ACK fc96447a sell 110 MSFT @ 425.00
+15:52:35 INFO    FILL sell 55 MSFT @ 427.14 (fee 93.97) → MSFT +97 @ 407.60 (mark 421.38, unrealized +1,336.97) · cash 130,058.45 · realized -1,741.55 · unrealized +193.05 · fees 1,366.28 · non-trade cash incl. inferred residuals +946.82
+15:52:35 INFO    Order sent: sell 65 MSFT @ 423.00 (IOC)
+15:52:35 INFO    FILL sell 55 MSFT @ 425.13 (fee 93.53) → MSFT +42 @ 407.60 (mark 422.47, unrealized +624.60) · cash 153,347.07 · realized -777.37 · unrealized -520.43 · fees 1,459.81 · non-trade cash incl. inferred residuals +946.82
+15:52:35 INFO    ACK 5f6f4723 sell 120 MSFT @ 425.00
+15:52:35 INFO    ACK d9952aff sell 120 MSFT @ 425.00
+15:52:35 INFO    ACK 57f3a623 sell 120 MSFT @ 425.00
+15:52:35 INFO    ACK 87200c46 sell 65 MSFT @ 423.00
+15:52:35 INFO    Order sent: sell 10 MSFT @ 425.01 (IOC)
+15:52:35 INFO    BOOKS · net_worth 242,827.34 · check skipped (order in flight)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     214.69   +2,852.14
+    AMD        +32     165.00     210.73   +1,463.22
+    AMZN       +32     152.21     158.68     +207.27
+    GOOGL      +32     169.42     181.31     +380.46
+    INTC       +32      21.28      16.82     -142.92
+    META       +32     493.06     629.95   +4,380.68
+    MSFT       +42     407.60     422.46     +624.30
+    NFLX       +22     804.07     495.05   -6,798.49
+    NVDA       +32     154.21     153.43      -24.99
+    ORCA       +16      25.55      23.04      -40.17
+    TSLA       +32     340.91     233.97   -3,422.08
+    cash 153,347.07 · realized -777.37 · unrealized -520.58 · fees 1,459.81 · non-trade cash incl. inferred residuals +946.82
+15:52:35 INFO    ACK 8747b16b sell 10 MSFT @ 425.01
+15:52:35 INFO    FILL sell 3 MSFT @ 426.11 (fee 5.11) → MSFT +39 @ 407.60 (mark 422.46, unrealized +579.71) · cash 154,620.28 · realized -721.84 · unrealized -565.17 · fees 1,464.92 · non-trade cash incl. inferred residuals +946.82
+15:52:35 INFO    Order sent: sell 7 MSFT @ 420.89 (IOC)
+15:52:35 INFO    ACK 21da1615 sell 7 MSFT @ 420.89
+15:52:35 INFO    FILL sell 7 MSFT @ 422.68 (fee 11.84) → MSFT +32 @ 407.60 (mark 422.45, unrealized +475.12) · cash 157,567.21 · realized -616.27 · unrealized -669.76 · fees 1,476.76 · non-trade cash incl. inferred residuals +946.82
+15:52:37 INFO    TICK 2443026 · rank 44/55 · net_worth 242,389.60 · realized -616.27 · unrealized -629.02
+15:52:37 INFO    INFERRED_CASH_ADJUSTMENT delta=+1.1606 cumulative_this_run=+189.9698 source=snapshot_residual (not independently verified interest)
+15:52:40 INFO    TICK 2443028 · rank 44/55 · net_worth 242,475.19 · realized -616.27 · unrealized -555.72
+15:52:40 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+190.5998 source=snapshot_residual (not independently verified interest)
+15:52:43 INFO    TICK 2443030 · rank 44/55 · net_worth 242,551.98 · realized -616.27 · unrealized -486.20
+15:52:43 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+191.2298 source=snapshot_residual (not independently verified interest)
+15:52:45 INFO    TICK 2443033 · rank 44/55 · net_worth 242,613.41 · realized -616.27 · unrealized -377.96
+15:52:45 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+192.1798 source=snapshot_residual (not independently verified interest)
+15:52:48 INFO    TICK 2443035 · rank 44/55 · net_worth 242,699.96 · realized -616.27 · unrealized -307.88
+15:52:48 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+192.8098 source=snapshot_residual (not independently verified interest)
+15:52:51 INFO    TICK 2443037 · rank 44/55 · net_worth 242,757.04 · realized -616.27 · unrealized -235.80
+15:52:51 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+193.4398 source=snapshot_residual (not independently verified interest)
+15:52:54 INFO    TICK 2443040 · rank 44/55 · net_worth 242,741.96 · realized -616.27 · unrealized -250.88
+15:52:54 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9400 cumulative_this_run=+194.3798 source=snapshot_residual (not independently verified interest)
+15:52:57 INFO    TICK 2443042 · rank 44/55 · net_worth 242,689.75 · realized -616.27 · unrealized -291.25
+15:52:57 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+195.0098 source=snapshot_residual (not independently verified interest)
+15:53:00 INFO    TICK 2443044 · rank 44/55 · net_worth 242,608.78 · realized -616.27 · unrealized -325.34
+15:53:00 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+195.6398 source=snapshot_residual (not independently verified interest)
+15:53:03 INFO    TICK 2443046 · rank 44/55 · net_worth 242,638.23 · realized -616.27 · unrealized -344.22
+15:53:03 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+196.2698 source=snapshot_residual (not independently verified interest)
+15:53:05 INFO    BOOKS · net_worth 242,638.23 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     214.41   +2,840.21
+    AMD        +32     165.00     210.71   +1,462.69
+    AMZN       +32     152.21     158.73     +208.72
+    GOOGL      +32     169.42     181.38     +382.68
+    INTC       +32      21.28      16.82     -142.70
+    META       +32     493.06     630.03   +4,383.06
+    MSFT       +32     407.60     432.48     +796.32
+    NFLX       +22     804.07     494.86   -6,802.55
+    NVDA       +32     154.21     153.47      -23.78
+    ORCA       +16      25.55      23.04      -40.27
+    TSLA       +32     340.91     233.92   -3,423.50
+    cash 157,574.67 · realized -616.27 · unrealized -359.14 · fees 1,476.76 · non-trade cash incl. inferred residuals +954.29
+15:53:06 INFO    TICK 2443048 · rank 44/55 · net_worth 242,617.42 · realized -616.27 · unrealized -360.42
+15:53:06 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+196.8998 source=snapshot_residual (not independently verified interest)
+15:53:09 INFO    TICK 2443050 · rank 44/55 · net_worth 242,616.77 · realized -616.27 · unrealized -361.77
+15:53:09 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+197.5298 source=snapshot_residual (not independently verified interest)
+15:53:12 INFO    TICK 2443053 · rank 44/55 · net_worth 242,640.44 · realized -616.27 · unrealized -347.13
+15:53:12 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.9500 cumulative_this_run=+198.4798 source=snapshot_residual (not independently verified interest)
+15:53:15 INFO    TICK 2443055 · rank 44/55 · net_worth 242,634.35 · realized -616.27 · unrealized -348.60
+15:53:15 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+199.1098 source=snapshot_residual (not independently verified interest)
+15:53:18 INFO    TICK 2443057 · rank 44/55 · net_worth 242,629.22 · realized -616.27 · unrealized -353.75
+15:53:18 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+199.7398 source=snapshot_residual (not independently verified interest)
+15:53:21 INFO    TICK 2443059 · rank 44/55 · net_worth 242,627.93 · realized -616.27 · unrealized -362.66
+15:53:21 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+200.3698 source=snapshot_residual (not independently verified interest)
+15:53:24 INFO    TICK 2443061 · rank 44/55 · net_worth 242,626.96 · realized -616.27 · unrealized -364.49
+15:53:24 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+200.9998 source=snapshot_residual (not independently verified interest)
+15:53:27 INFO    TICK 2443063 · rank 44/55 · net_worth 242,624.05 · realized -616.27 · unrealized -365.55
+15:53:27 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+201.6298 source=snapshot_residual (not independently verified interest)
+15:53:29 INFO    TICK 2443065 · rank 44/55 · net_worth 242,625.64 · realized -616.27 · unrealized -365.16
+15:53:29 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+202.2598 source=snapshot_residual (not independently verified interest)
+15:53:32 INFO    TICK 2443067 · rank 44/55 · net_worth 242,626.41 · realized -616.27 · unrealized -360.12
+15:53:32 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+202.8898 source=snapshot_residual (not independently verified interest)
+15:53:35 INFO    BOOKS · net_worth 242,626.41 · accounting fields match (cash includes disclosed adjustments)
+    SYMBOL     QTY      ENTRY       MARK      UNREAL
+    AAPL       +43     148.36     214.36   +2,837.85
+    AMD        +32     165.00     210.69   +1,462.21
+    AMZN       +32     152.21     158.65     +206.23
+    GOOGL      +32     169.42     181.38     +382.78
+    INTC       +32      21.28      16.87     -141.28
+    META       +32     493.06     630.26   +4,390.37
+    MSFT       +32     407.60     432.67     +802.25
+    NFLX       +22     804.07     494.67   -6,806.82
+    NVDA       +32     154.21     153.47      -23.72
+    ORCA       +16      25.55      23.03      -40.38
+    TSLA       +32     340.91     233.63   -3,432.73
+    cash 157,581.29 · realized -616.27 · unrealized -363.24 · fees 1,476.76 · non-trade cash incl. inferred residuals +960.91
+15:53:35 INFO    TICK 2443069 · rank 44/55 · net_worth 242,620.32 · realized -616.27 · unrealized -363.24
+15:53:35 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+203.5198 source=snapshot_residual (not independently verified interest)
+15:53:38 INFO    TICK 2443071 · rank 44/55 · net_worth 242,628.31 · realized -616.27 · unrealized -365.13
+15:53:38 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+204.1498 source=snapshot_residual (not independently verified interest)
+15:53:41 INFO    TICK 2443073 · rank 44/55 · net_worth 242,628.94 · realized -616.27 · unrealized -361.41
+15:53:41 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+204.7798 source=snapshot_residual (not independently verified interest)
+15:53:44 INFO    TICK 2443075 · rank 44/55 · net_worth 242,626.03 · realized -616.27 · unrealized -360.26
+15:53:44 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+205.4098 source=snapshot_residual (not independently verified interest)
+15:53:47 INFO    TICK 2443077 · rank 44/55 · net_worth 242,625.06 · realized -616.27 · unrealized -362.99
+15:53:47 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+206.0398 source=snapshot_residual (not independently verified interest)
+15:53:50 INFO    TICK 2443079 · rank 44/55 · net_worth 242,618.41 · realized -616.27 · unrealized -374.05
+15:53:50 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+206.6698 source=snapshot_residual (not independently verified interest)
+15:53:53 INFO    TICK 2443081 · rank 44/55 · net_worth 242,620.74 · realized -616.27 · unrealized -374.55
+15:53:53 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+207.2998 source=snapshot_residual (not independently verified interest)
+15:53:56 INFO    TICK 2443083 · rank 44/55 · net_worth 242,624.33 · realized -616.27 · unrealized -381.26
+15:53:56 INFO    INFERRED_CASH_ADJUSTMENT delta=+0.6300 cumulative_this_run=+207.9298 source=snapshot_residual (not independently verified interest)

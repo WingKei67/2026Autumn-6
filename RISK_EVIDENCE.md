@@ -9,16 +9,18 @@ Each guard is backed by up to three kinds of evidence:
 
 **Test counts:**
 - Risk and broker tests: **59 passed** (`evidence/pytest_phase3_risk.txt`).
-- Whole suite: **323 passed** (`evidence/pytest_full_suite.txt`). On a machine without `yfinance` or arena access, the two network smoke tests skip, giving 321 passed and 2 skipped.
+- Whole suite: **323 passed** on our machine (`evidence/pytest_full_suite.txt`). Two network smoke tests skip where the arena (`.env`) or `yfinance` is unavailable: a clean checkout of this branch without `.env` gives 322 passed, 1 skipped.
 
 ```
 python -m pytest tests/test_risk_*.py tests/test_week6_broker.py -v
 python scripts/run_phase3_stress.py                        # → evidence/phase3_stress*.txt|log
 python week6/event_rider_backtest.py <tapes> --no-risk      # A/B → evidence/risk_backtest_ab.txt
 python scripts/session_evidence.py sessions/session_week06_20261106_214023_market.jsonl \
-    logs/6_rings_trader_4_20261106_152703.log logs/6_rings_trader_4_20261106_155412.log \
+    evidence/live_logs/6_rings_trader_4_20261106_152703.log evidence/live_logs/6_rings_trader_4_20261106_155412.log \
     --seat 6_rings_trader_4 --seat-cap 300 --utc-offset -6 --via-replay
 ```
+
+**Inputs.** Our Session 6 live logs are in `evidence/live_logs/`. The recordings (`sessions/*.jsonl`) are the course's session recordings; `sessions/` is not committed (the week-2 recording alone is 265 MB), so place them there to rerun the Session 6 evidence and the A/B backtest.
 
 **The stress session** (`scripts/run_phase3_stress.py`) is a local, accelerated run on the real exchange engine with the week-6 scenario. It is not a Friday recording. The bot connects over a real WebSocket, with `SEAT_POSITION_CAP=300` as in the Session 6 live run (the code default is 150). The run injects, in order:
 1. a halt on INTC mid-ride;
@@ -116,7 +118,7 @@ The INTC +130 left in the book at the end of the run is a *new* position. It cam
 | **Post-resume book**: one-sided, NaN, zero, crossed, wide and stale books are each refused | `test_post_resume_book_validation`, `test_after_the_grace_new_risk_needs_a_sane_spread` |
 
 **(b) Stress session.**
-- 49 orders, 43 fills, **0 rejects**.
+- 49 orders, 43 fills, **0 rejects**. The bot and the venue run concurrently, so order and fill counts vary slightly between runs; every check passes in each run (a rerun from a clean checkout of this branch gave 46 orders, 45 fills, 0 rejects, PASSED).
 - **0 orders** into a book the bot knew was halted.
 - Orders held back by the risk layer: `MARKET_HALT` 33, `RESUME_GRACE` 5, `HALTED` 3.
 - No liquidation.
