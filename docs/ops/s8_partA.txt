@@ -1,0 +1,22 @@
+=== S8 · 6_rings_trader_3 · 9 tapes · market session_week08_20261120_214022_market.jsonl.gz
+block 3001s · connected 88.7% (pass >= 80%) · venue feeds: feed-8767 89%, feed-8773 87%
+orders sent: 31 {'primary': 6, 'feed-8773': 20, 'feed-8767': 5}
+quota rejects: 0 = 0.0% of messages (pass < 5%) · all rejects by code: {('feed-8773', 'PRICE_BAND'): 3}
+both venues: primary 6 + secondary 25 orders (pass)
+lead-lag: 60 leader moves past the live thresholds after the warm-up · 13 follower orders in the predicted direction within the lag (pass >= 10) · follower then moved our way in 10 of 11 judged (91%, pass >= 60%)
+  NFLX->AMZN leader -15.0bp -> buy AMZN on primary 0.0s later; follower with us
+  NFLX->AMZN leader -20.0bp -> buy AMZN on feed-8773 0.0s later; follower against us
+  NFLX->AMZN leader -20.0bp -> buy AMZN on feed-8773 2.25s later; follower with us
+  NFLX->AMZN leader -20.1bp -> buy AMZN on feed-8773 0.0s later; follower with us
+  MSFT->TSLA leader +19.8bp -> sell TSLA on primary 0.0s later; follower with us
+  MSFT->TSLA leader +3.2bp -> sell TSLA on primary 0.0s later; follower with us
+  MSFT->TSLA leader +3.2bp -> sell TSLA on primary 2.77s later; follower with us
+  NFLX->AMZN leader +20.0bp -> sell AMZN on feed-8767 0.0s later; follower with us
+  NFLX->AMZN leader +20.0bp -> sell AMZN on feed-8767 1.75s later; follower with us
+  NFLX->AMZN leader +38.5bp -> sell AMZN on feed-8767 0.0s later; follower with us
+  AMD->GOOGL leader -4.0bp -> sell GOOGL on feed-8773 0.0s later; follower flat
+  MSFT->TSLA leader -5.0bp -> buy TSLA on feed-8767 0.0s later; follower with us
+  MSFT->TSLA leader -4.5bp -> buy TSLA on feed-8767 0.0s later; follower flat
+  triggers by link: {'NFLX->AMZN': 26, 'MSFT->TSLA': 17, 'AMD->GOOGL': 17}
+LUNA indication: [{'type': 'ipo_subscribe', 'team_id': '6_rings_trader_3', 'symbol': 'LUNA', 'quantity': 10, 'max_price': 45.0, 'team': '', 'request_id': ''}, {'result': 'indication recorded: 10 LUNA up to $45.00'}]
+  priced: 52.0 (range [45.0, 52.0])

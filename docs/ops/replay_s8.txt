@@ -1,0 +1,75 @@
+# S8 (Nov 20) — scripts/replay_session.py serving our live primary tape (sessions/live_6_rings_trader_3_20261120_15*.jsonl, x4), team.trader_w10 connected to it
+$ python scripts/monitor.py <decisions file> --summary
+1,230 lines · {'log': 161, 'start': 1, 'state': 901, 'event': 45, 'link': 105, 'signal': 1, 'order': 14, 'block': 1, 'ipo': 1}
+span 16:45:45.829 -> 17:00:47.623 (15.0 min) · primary feed live in 94% of state lines
+final: cash $257,187.68 · strategy P&L 0.0 · sent 13 · quota rejects 0 · rejects 0
+on_tick latency over the session: median of p50s 73.8us, worst p99 409.5us
+orders by venue: {'primary': 14} · fills by venue: -
+orders by reason: {'link NFLX->AMZN': 7, 'IPO indication': 1, 'link AMD->GOOGL': 2, 'link MSFT->TSLA': 4}
+rejects: - · risk blocks: {'max position 200 shares': 1}
+lead-lag triggers: {'warmup/closed': 22, 'queued': 29, 'cooldown': 10, 'muted': 44}
+
+## every order w10 sent, and the lead-lag trigger behind each link order
+16:48:04.439 EVENT IPO_ANNOUNCE: IPO: Luna Robotics (LUNA) — 3,000 shares at $45.00–52.00; book opens t150, lists t550
+16:48:46.305 LINK  NFLX->AMZN leader -15.0bp lag 8s sign -1: queued
+16:48:46.306 ORDER [primary] buy 5 AMZN @ 182.33 — link NFLX->AMZN lag 8 opp: leader -15.0bp; route primary all-in 190.87 vs 
+16:48:52.360 EVENT IPO_OPEN: LUNA book is OPEN — subscribe with quantity and max price ($45.00–52.00) before t450
+16:48:52.361 RISK  buy 250 LUNA -> 200 (max position 200 shares)
+16:48:52.361 IPO   bid 200 LUNA @ 52.0 (want 597, range 45.0-52.0)
+16:48:52.361 ORDER [primary] buy 200 LUNA @ 52.0 — IPO indication
+16:48:52.437 EVENT IPO_SUB_RESULT: indication recorded: 10 LUNA up to $45.00
+16:49:16.708 LINK  AMD->GOOGL leader +5.2bp lag 6s sign +1: queued
+16:49:16.709 ORDER [primary] buy 5 GOOGL @ 144.53 — link AMD->GOOGL lag 6 same: leader +5.2bp; route primary all-in 152.77 vs 
+16:49:16.846 LINK  MSFT->TSLA leader -2.5bp lag 4s sign -1: queued
+16:49:16.847 ORDER [primary] buy 5 TSLA @ 252.95 — link MSFT->TSLA lag 4 opp: leader -2.5bp; route primary all-in 263.33 vs 
+16:49:18.962 LINK  NFLX->AMZN leader -27.7bp lag 8s sign -1: queued
+16:49:18.963 ORDER [primary] buy 5 AMZN @ 182.77 — link NFLX->AMZN lag 8 opp: leader -27.7bp; route primary all-in 191.62 vs 
+16:49:22.895 LINK  NFLX->AMZN leader -20.0bp lag 8s sign -1: queued
+16:49:22.895 ORDER [primary] buy 5 AMZN @ 180.23 — link NFLX->AMZN lag 8 opp: leader -20.0bp; route primary all-in 191.62 vs 
+16:49:25.910 LINK  NFLX->AMZN leader -40.0bp lag 8s sign -1: queued
+16:49:25.910 LINK  AMD->GOOGL leader +4.1bp lag 6s sign +1: queued
+16:49:25.911 ORDER [primary] buy 5 AMZN @ 182.89 — link NFLX->AMZN lag 8 opp: leader -40.0bp; route primary all-in 191.73 vs 
+16:49:25.911 ORDER [primary] buy 5 GOOGL @ 146.89 — link AMD->GOOGL lag 6 same: leader +4.1bp; route primary all-in 152.92 vs 
+16:49:32.270 LINK  MSFT->TSLA leader +19.8bp lag 4s sign -1: queued
+16:49:32.270 ORDER [primary] sell 5 TSLA @ 255.63 — link MSFT->TSLA lag 4 opp: leader +19.8bp; route primary all-in 243.02 vs 
+16:49:33.754 LINK  NFLX->AMZN leader +60.0bp lag 8s sign -1: queued
+16:49:33.755 ORDER [primary] sell 5 AMZN @ 184.54 — link NFLX->AMZN lag 8 opp: leader +60.0bp; route primary all-in 176.03 vs 
+16:49:34.920 LINK  MSFT->TSLA leader +6.6bp lag 4s sign -1: queued
+16:49:34.920 ORDER [primary] sell 5 TSLA @ 256.61 — link MSFT->TSLA lag 4 opp: leader +6.6bp; route primary all-in 239.81 vs 
+16:49:37.401 LINK  MSFT->TSLA leader +4.3bp lag 4s sign -1: queued
+16:49:38.521 LINK  NFLX->AMZN leader +80.0bp lag 8s sign -1: queued
+16:49:38.521 ORDER [primary] sell 5 AMZN @ 184.28 — link NFLX->AMZN lag 8 opp: leader +80.0bp; route primary all-in 175.67 vs 
+16:49:44.922 LINK  NFLX->AMZN leader +42.3bp lag 8s sign -1: queued
+16:49:44.923 ORDER [primary] sell 5 AMZN @ 184.28 — link NFLX->AMZN lag 8 opp: leader +42.3bp; route primary all-in 175.62 vs 
+16:50:01.831 LINK  MSFT->TSLA leader +5.4bp lag 4s sign -1: queued
+16:50:51.839 EVENT IPO_PRICED: LUNA priced at $52.00 — 5,302 shares subscribed for 3,000 offered; lists t550
+16:51:03.521 LINK  MSFT->TSLA leader -4.3bp lag 4s sign -1: queued
+16:51:32.744 EVENT IPO_LISTED: LUNA is now trading — offered at $52.00. Where it belongs is yours to discover.
+16:52:06.314 LINK  MSFT->TSLA leader -3.5bp lag 4s sign -1: queued
+16:52:06.370 LINK  AMD->GOOGL leader -6.5bp lag 6s sign +1: queued
+16:52:20.203 LINK  MSFT->TSLA leader -5.0bp lag 4s sign -1: queued
+16:52:20.204 ORDER [primary] buy 5 TSLA @ 255.62 — link MSFT->TSLA lag 4 opp: leader -5.0bp; route primary all-in 266.39 vs 
+16:52:33.973 LINK  AMD->GOOGL leader +5.7bp lag 6s sign +1: queued
+16:53:27.696 LINK  AMD->GOOGL leader -7.1bp lag 6s sign +1: queued
+16:53:47.021 LINK  AMD->GOOGL leader +6.5bp lag 6s sign +1: queued
+16:56:30.293 LINK  MSFT->TSLA leader +5.5bp lag 4s sign -1: queued
+16:56:30.310 LINK  AMD->GOOGL leader +7.1bp lag 6s sign +1: queued
+16:57:17.813 LINK  NFLX->AMZN leader +14.2bp lag 8s sign -1: queued
+16:57:17.815 LINK  AMD->GOOGL leader +5.6bp lag 6s sign +1: queued
+16:57:35.886 LINK  AMD->GOOGL leader -9.2bp lag 6s sign +1: queued
+16:59:00.517 LINK  MSFT->TSLA leader -4.0bp lag 4s sign -1: queued
+16:59:00.535 LINK  AMD->GOOGL leader +7.0bp lag 6s sign +1: queued
+16:59:45.282 LINK  AMD->GOOGL leader -4.0bp lag 6s sign +1: queued
+
+## how to read this
+- replay_session.py only plays the tape back; it does not match orders. Every ORDER above is what w10
+  decided on Nov 20's market; nothing was filled or answered. Lines from the tape itself (IPO_SUB_RESULT
+  "10 LUNA up to $45.00", the leaderboard, fills) are what the live w8 bot got that day.
+- Only the primary was replayed (the two venue tapes load at different speeds and would play out of sync),
+  so every link order routes to the primary here; live, 25 of 31 orders went to the cheaper venues
+  (docs/ops/s8_partA.txt).
+- w10 bids LUNA at the TOP of the range ($52, where it priced: 5,302 for 3,000) instead of w8's $45.
+- This replay ran before commit e044430. Its first strategy signal (the w8 heartbeat at the bid) hit the
+  missing RiskManager.check_order and ended the SDK trading loop; the link orders and the IPO bid above
+  use their own paths and were unaffected. At a 400 bp primary the strategy emits only that one signal
+  all session (the offline harness on the same recording: 1 signal), so nothing else was lost.

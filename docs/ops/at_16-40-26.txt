@@ -1,0 +1,17 @@
+$ python scripts/monitor.py sessions/decisions_local_w10_20261204_163232.jsonl --at 16:40:26 --window 3
+── what the bot knew at 16:40:25.146 (tick 4560) ──
+  session OPEN · books synced
+  cash $100,000.00 · net worth $158,010.80 · strategy P&L 0.0 (peak 0.0) · kill switch off
+  risk: kill off · reduce-only off · session P&L 0 · reduce - · blocked {'max position (cut)': 1}
+  quota: 0 sent · 0 quota rejects (0.0%) · 0 other rejects · tokens 2.0 @ 1.0/s · throttled 0
+  latency: on_tick p50 171.7us p99 250.3us · ingest p50 30.5us p99 199.5us
+  positions: AAPL +20, AMD +20, AMZN +20, GOOGL +20, INTC +20, META +20, MSFT +20, NFLX +20, NVDA +20, TSLA +20
+  plans: - · flashes: - · halted: -
+  venues: primary UP (last frame 0.22s ago)
+  links: {'triggers': 1, 'sent': 0, 'late': 0, 'muted': 0, 'cooldown': 0, 'no_venue': 1}
+── what it did within ±3s ──
+  16:40:26.235 t4571 INFO IPO allocation 200 LUNA received — booked at the offer on IPO_PRICED
+  16:40:26.235 t4571 EVENT IPO_PRICED: LUNA priced at $45.00 — 200 shares subscribed for 3,000 offered; lists t550
+  16:40:26.235 t4571 INFO IPO ALLOCATED 200 LUNA @ 45.00
+  16:40:26.236 t4571 INFO IPO price captured: LUNA 45.00 (IPO_PRICED)
+  16:40:26.274 t4572 WARNING KILL SWITCH ON: strategy P&L -8909.96 (peak +0.00)
