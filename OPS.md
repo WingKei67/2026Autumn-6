@@ -79,4 +79,4 @@ In the local week-8 run the bot asked for 250 LUNA at $52; the risk layer cut th
 
 ## 6. CI
 
-`pytest tests/ -q` passes 512 tests, and `import arena, trader.trader, broker.broker, exchange.server, team.config` is clean. The green GitHub Actions run of the submitted commit is in `docs/ops/ci.png`.
+`pytest tests/ -q` passes 512 tests, and `import arena, trader.trader, broker.broker, exchange.server, team.config` is clean. The green GitHub Actions run is in `docs/ops/ci.png` (run #33, commit `3604605`); every later push runs the same checks: <https://github.com/WingKei67/2026Autumn-6/actions?query=branch%3Ayiran-week2>.
