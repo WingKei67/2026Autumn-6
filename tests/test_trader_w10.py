@@ -329,5 +329,40 @@ def test_malformed_frame_is_dropped(tmp_path):
     assert not bot.market._books
 
 
+@pytest.mark.parametrize("module", ["team.trader_w9", "team.trader_w10"])
+def test_signals_survive_the_sdk_trading_loop(module):
+    """The SDK loop gates every signal with bot.risk.check_order() before
+    _place_order. W9Bot puts team/risk.py's RiskManager there; it had no
+    check_order, so the first signal killed the loop (S7 replay, Dec 4)."""
+    import importlib
+    mod = importlib.import_module(module)
+    trader_cls = getattr(mod, "Week10Trader", None) or mod.Week9Trader
+    bot_cls = getattr(mod, "W10Bot", None) or mod.W9Bot
+    t = trader_cls(RiskLimits())
+    bot = bot_cls(t, [])
+    bot._ws = _WS()
+    bot._session_open, bot.auction = True, False
+    bot.portfolio.cash = 100_000.0
+    t.books_ready = True
+    bot.risk.on_connect(PRIMARY)
+    bot.risk.set_start_nw(100_000.0)
+    bot.market.update_book(_book("AMD", 134.0, 134.2))
+    bot.risk.on_quote(PRIMARY, "AMD", 134.0, 134.2)
+    sigs = iter([Signal(symbol="AMD", side="buy", quantity=2, price=134.2)])
+    t.on_tick = lambda market, portfolio: next(sigs, None)
+
+    async def run_loop():
+        task = asyncio.create_task(bot.trading_loop())
+        await asyncio.sleep(3 * config.TICK_INTERVAL_SEC + 0.05)
+        alive = not task.done()
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+        return alive
+
+    assert asyncio.run(run_loop())                    # the loop is still running
+    assert [m["symbol"] for m in bot._ws.sent if m["type"] == "place_order"] == ["AMD"]
+
+
 def test_imports_cleanly():
     import team.trader_w10  # noqa: F401

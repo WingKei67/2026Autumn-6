@@ -579,6 +579,19 @@ class RiskManager:
             out.append(o)
         return out
 
+    # ── the SDK's gate ────────────────────────────────────────────────────
+    def check_order(self, symbol: str, side: str, qty: int, price: float,
+                    portfolio=None, market=None) -> tuple[bool, str]:
+        """The SDK's `trading_loop` calls `bot.risk.check_order(...)` on every
+        signal before `_place_order`. W9Bot puts this RiskManager at `bot.risk`,
+        replacing the SDK's Level-1 gate (which approves everything); without
+        this method the first strategy signal raised AttributeError and killed
+        the trading loop (flash fades, event plans and the heartbeat stopped;
+        found replaying the Nov 13 tape through w10, Dec 4). Approve here, as
+        the SDK gate did: the real check is `check()`, run in W9Bot._place_order
+        with every venue's positions, where it can also trim the quantity."""
+        return True, "checked in _place_order"
+
     # ── the pre-trade check ───────────────────────────────────────────────
     def check(self, venue: str, symbol: str, side: str, qty: int, price: float,
               positions: Mapping[str, Mapping[str, int]], *, bid: float | None = None,

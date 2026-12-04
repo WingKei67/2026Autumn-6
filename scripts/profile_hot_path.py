@@ -252,7 +252,11 @@ async def _replay(bot, owner, wire, clock, module_name: str, frames: list[Frame]
             if sig is not None:
                 res.signals += 1
                 res.trail.append((len(res.decide_ns), sig.symbol, sig.side, int(sig.quantity), sig.price))
-                await bot._place_order(sig)            # risk check + the fake send (not timed)
+                # exactly the SDK trading_loop's path: its gate, then _place_order
+                approved, _ = bot.risk.check_order(sig.symbol, sig.side, sig.quantity, sig.price,
+                                                   bot.portfolio, bot.market)
+                if approved:
+                    await bot._place_order(sig)        # risk check + the fake send (not timed)
         clock.t = 1e6 + (fr.ts - t0_rec)
         if fr.kind == "book":
             t0 = perf()
