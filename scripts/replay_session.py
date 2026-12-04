@@ -55,14 +55,18 @@ def load(path: str) -> list[tuple[float, str]]:
 
 
 class ReplayServer:
-    def __init__(self, messages: list[tuple[float, str]], speed: float, loop: bool):
+    def __init__(self, messages: list[tuple[float, str]], speed: float, loop: bool,
+                 wait_client: bool = False):
         self.messages = messages
         self.speed = max(0.1, speed)
         self.loop = loop
         self.clients: set = set()
+        self.wait_client = wait_client
+        self._first_client = asyncio.Event()
 
     async def handle_client(self, ws) -> None:
         self.clients.add(ws)
+        self._first_client.set()
         print(f"  client connected ({len(self.clients)} total)")
         try:
             async for _ in ws:      # consume handshakes/commands, ignore
@@ -73,6 +77,12 @@ class ReplayServer:
             self.clients.discard(ws)
 
     async def stream(self) -> None:
+        if self.wait_client:
+            # a bot replayed against the tape must see it from the top
+            # (SESSION_OPEN, the fee schedule), not join it minutes in
+            print("  waiting for the first client before streaming…")
+            await self._first_client.wait()
+            await asyncio.sleep(1.0)        # its handshake, before the first frame
         while True:
             t0 = self.messages[0][0]
             start = asyncio.get_event_loop().time()
@@ -117,6 +127,8 @@ def main() -> None:
     ap.add_argument("--speed", type=float, default=1.0, help="playback speed multiplier")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--loop", action="store_true", help="restart from the top when done")
+    ap.add_argument("--wait-client", action="store_true",
+                    help="start streaming only once a client has connected (bot replays)")
     args = ap.parse_args()
 
     path = args.file
@@ -127,7 +139,7 @@ def main() -> None:
         path = candidates[-1]
         print(f"  Using latest recording: {path}")
 
-    server = ReplayServer(load(path), args.speed, args.loop)
+    server = ReplayServer(load(path), args.speed, args.loop, wait_client=args.wait_client)
     try:
         asyncio.run(server.run(args.port))
     except KeyboardInterrupt:
