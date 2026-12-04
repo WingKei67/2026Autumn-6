@@ -1,82 +1,39 @@
 # OPS — Team 6 Rings (Yao Zhao, Jiacheng Li, Yiran Shao, Zhuoyan Ma) · seat `6_rings_trader_3`
 
-**Code:** [`team/trader_w10.py`](team/trader_w10.py) is week 9's bot (the week-8 strategy behind the [`team/risk.py`](team/risk.py) layer) on a faster, logged path. Run it with `TEAM_ID=<seat> PYTHONPATH=engine:. python -m team.trader_w10`. Method details, honest caveats and every evidence file are in [`docs/ops/`](docs/ops/README.md).
+**Bot:** [`team/trader_w10.py`](team/trader_w10.py) — week 9's bot (week-8 strategy + [`team/risk.py`](team/risk.py)) on a faster, logged path. `make trader BOT=<seat>` runs it. Method, caveats and every evidence file: [`docs/ops/README.md`](docs/ops/README.md).
 
 ## 1. Optimised: the decision path
+[`scripts/profile_hot_path.py`](scripts/profile_hot_path.py) replays the course recording through the real bot objects on the recording's clock, timing every `on_tick` and book frame (5 runs, median reported).
 
-Measured with [`scripts/profile_hot_path.py`](scripts/profile_hot_path.py). It replays the course recording through the real bot objects offline, on the recording's own clock, with `perf_counter_ns` around every `on_tick` and every book frame. Each version ran 5 times; the table reports the median run.
-
-| course recording (live fee) | before (w9) `on_tick` µs, mean / p50 / p99 | after (w10) | ingest per frame, p50 |
+| recording | before (w9) `on_tick` µs mean / p50 / p99 | after (w10) | ingest p50 µs |
 |---|---|---|---|
 | S7 Nov 13, 29,961 ticks | 19.2 / 18.1 / 26.8 | **6.5 / 4.9 / 14.6** (p50 3.7× lower) | 7.9 → 8.3 |
 | S8 Nov 20, 29,998 ticks | 16.8 / 15.8 / 23.2 | **6.4 / 4.8 / 13.1** (p50 3.3× lower) | 5.2 → 5.6 |
 
-Both versions emit **identical decisions** on every replay, and CI checks this. What changed:
-- **Incremental marks.** A change set means only the books that moved are re-read, where week 7 read every book three times on every tick.
-- **numpy EWMA.** The EWMA lives in preallocated numpy arrays stepped in place (`out=`, `where=`); it is bit-identical to the scalar update.
-- **Positions-driven rebuilds.** Positions copy, long-only audit and P&L list are rebuilt only when positions change.
-- **Idle `_quiet`.** An exact guard skips `_quiet` when it can only return None.
+Decisions are **identical** before and after (checked in CI). Changes: only books that moved are re-read (week 7 read all of them 3× a tick); EWMA in preallocated numpy arrays, bit-identical; positions-driven state rebuilt only when positions change; an exact guard skips `_quiet` when it can only return None. At 13 symbols the incremental state, not numpy, is the win; ingest is 0.4 µs slower.
 
-Honest notes: at 13 symbols numpy is *not* the win; the incremental state is. Ingest is 0.4 µs slower.
+## 2. Instrumented: a JSON line per decision, a state line per second
+[`team/decision_log.py`](team/decision_log.py) logs `signal` (with why), `order` (venue, route, fee comparison), `block` (risk reason), `fill` (fee, position, P&L), `reject`, `link`, `ipo`, `event`, plus a per-second `state` line (cash, P&L, positions, quota, venue health, kill state, latency, marks). Logging is buffered: the per-second state task flushes it, with an early flush at 500 records. [`scripts/monitor.py`](scripts/monitor.py): `--follow` (live health, red when state is >5 s old; `docs/ops/monitor.png`), `--at 14:32` (what the bot was thinking then), `--summary`. Sample: `docs/ops/sample_decisions.jsonl`.
 
-## 2. Instrumented: one JSON line per decision, one state line per second
+The logs found two bugs, both fixed with regression tests: (1) an IPO allocation, unmarked until listing, tripped the kill switch (`docs/ops/at_16-40-26.txt`); (2) w9's risk object lacked the SDK's `check_order`, so the first strategy signal ended the trading loop (`e044430`; the live w7/w8 bots were not affected).
 
-[`team/decision_log.py`](team/decision_log.py) writes `signal` (with `why`), `order` (venue, route and fee comparison), `block` (risk reason), `fill` (fee, position, P&L), `reject`, `link`, `event` and `ipo` lines. A `state` line every second carries cash, net worth, P&L, positions, plans, flashes, quota, per-venue connectivity, kill / reduce-only state, latency p50/p99 and every mark. The trader's text logs are folded in too. The hot path only appends a dict; I/O happens off it.
+## 3. Upgrade: multi-venue NBBO + fee routing — it paid
+On Nov 20 the primary charged 400 bp taker vs 15 / 7 bp on the student venues; 25 of 31 orders went there. On `feed-8773`, 32 fills ($30.3k) made **+$496 after $45 of fees**; the same notional at the primary's fee would have cost $1,211 — **≈ $1,166 saved** (a fee counterfactual; it assumes the same fills and prices). Falls back to fixed ports if discovery fails; unhealthy venues drop out; every venue order passes the risk check. **Shop: nothing bought** — quota rejects were 0 %, and the decision path uses ~5 µs of a 100 ms tick.
 
-[`scripts/monitor.py`](scripts/monitor.py) has three modes:
-- `--follow` is the live health view; it goes red when the state line is more than 5 s old (`docs/ops/monitor.png`).
-- `--at 14:32` answers "what was the bot thinking at 14:32": the last state plus every decision within ±30 s.
-- `--summary` gives the session in numbers.
-
-The sample log is `docs/ops/sample_decisions.jsonl`, from a full local week-8 run driven by [`scripts/local_session.py`](scripts/local_session.py).
-
-**The log caught a real bug.** In that run `monitor.py --at 16:40:26` (`docs/ops/at_16-40-26.txt`) shows the sequence:
-1. The bot was allocated 200 LUNA at $45.
-2. 39 ms later the strategy kill switch went ON, at "P&L −$8,910".
-
-The cause: week 7's P&L marks shares at the book mid, and an IPO has no book until it lists, so the cash outlay counted and the shares did not. The bug had been latent since week 7. A 10-share bid never moved P&L by 3 %, but a real allocation does. w10 now marks an unlisted allocation at its offer, and a regression test pins it. The screenshot keeps the pre-fix state on purpose.
-
-**Replaying the Nov 13 tape found a worse one.** The decision log's `tick` stopped at 800 while the state lines went on. The SDK `trading_loop` calls `bot.risk.check_order()` before every order, and w9 had replaced the SDK risk object with ours, which had no such method. The first strategy signal raised an error and stopped the loop for good. Links and the IPO bid run on their own paths, so they kept going and hid the failure. No test drove the real loop, so CI missed it. The live S7/S8 bots (w7/w8) were not affected. Fixed in `e044430`, with a test that runs w9 and w10 through the SDK loop.
-
-## 3. Upgrade: multi-venue NBBO + fee routing (built). Shop: nothing bought.
-
-On Nov 20 the primary charged **400 bp** taker and the two student venues 15 bp and 7 bp, so 25 of our 31 orders went to the secondaries. On `feed-8773`, 32 fills ($30.3k notional) made **+$496 after $45 of fees**. The same flow on the primary would have paid **$1,211** in fees, more than the gross edge, so the router paid for itself.
-
-It degrades safely:
-- If venue discovery fails, it falls back to the fixed ports.
-- A venue that is down, halted, in auction, out of tokens or SSR'd drops out of routing.
-- With no venue left the order is logged `no venue` and not sent.
-- Every venue order passes the risk check.
-
-We bought nothing in the shop. Our quota rejects were 0 % in S7 and S8, so the quota upgrade fixed nothing we had. Colocation buys latency for a path that uses about 5 µs of a 100 ms tick, against a 5 s flash window where our median reaction was 0.03 s.
-
-## 4. Sessions 7 and 8 from the recordings
-
-Sources:
-- [`scripts/session_evidence.py`](scripts/session_evidence.py) on our live tapes plus the course recordings;
-- [`scripts/replay_session.py`](scripts/replay_session.py) serving those tapes to w10, with its decision log (`docs/ops/replay_*`).
-
-| S7 | quota rejects **0.0 %** (0 of 32) · flashes: **8 of 8 received faded within 5 s, median 0.03 s** (the 9th fell in a reconnect gap) · connected **89 %** · cancellation fees **$0**: every order is an IOC, nothing rests, nothing is cancelled · window 2: nothing bought |
+## 4. Sessions 7 and 8 (live tapes + course recordings; [`scripts/session_evidence.py`](scripts/session_evidence.py), [`scripts/replay_session.py`](scripts/replay_session.py))
+| S7 | quota rejects **0.0 %** · flashes **8 of 8 received faded within 5 s**, median 0.03 s · connected 89 % · cancellation fees $0 (IOC only) |
 |---|---|
-| **S8** | primary 6 + secondary 25 orders · lead-lag: **13** follower orders in the predicted direction within the lag, the follower moved our way in **10 of 11** (91 %) · LUNA indication recorded · connected **89 %** |
+| **S8** | primary 6 + secondary 25 orders · **13** lead-lag follower orders within the lag; follower then moved our way in **10 of 13 (76.9 %)**, or 10 of 11 non-flat (90.9 %) — our reconstruction, not the grader's metric · LUNA indication recorded · connected 89 % |
 
-## 5. LUNA, and what our first listing taught us
+Replays of both tapes with w10 connected (after the fix): `docs/ops/replay_s7.txt`, `replay_s8.txt` (primary only).
 
+## 5. LUNA, and Week 3's lesson
 | deal | range | priced | covered | our bid | allocated | first day |
 |---|---|---|---|---|---|---|
-| ORCA, Oct 23 | $24–28 | **$28** | 1.48× | 100 @ $27 | 0 | flat (+0.5 %) |
-| LUNA, Nov 20 | $45–52 | **$52** | 1.77× | 10 @ $45 | 0 | **+21 %** |
+| ORCA (wk 3), Oct 23 | $24–28 | $28 | 1.48× | 100 @ $27 | 0 | +0.5 % |
+| LUNA, Nov 20 | $45–52 | $52 | 1.77× | 10 @ $45 | 0 | **+21 %** |
 
-We did not apply the ORCA lesson on Nov 20. Our LUNA bid sat at the bottom of the range "to meet the requirement at little risk". Covered deals here clear at the top, so a bid below the clearing price is allocated nothing, and we missed a 21 % pop.
-
-The lesson, now coded in `trader_w10.on_ipo` (with `W10_IPO_POLICY=w8` as the fallback):
-1. Bid **at the top of the range**.
-2. Size for the **pro-rata cut**: 1.5–1.8× coverage leaves about 55–68 %, so we ask for `want / 0.55`, where `want` is 10 % of net worth.
-3. Cap the request by cash, the seat cap and the deal, so that even a full fill fits.
-4. The risk layer then checks it.
-
-In the local week-8 run the bot asked for 250 LUNA at $52; the risk layer cut that to 200, and the exchange recorded "200 LUNA up to $52.00". Nobody else bid in that run, so the deal priced at $45 and we were allocated all 200 shares. This is the undersubscribed case, and the caps held.
+We did not apply the ORCA lesson: covered deals clear at the top, so our bottom-of-range bid got nothing and missed a 21 % pop. w10 now bids **at the top of the range**, sized for the pro-rata cut (10 % of net worth ÷ 0.55), capped by cash, seat cap and deal, then risk-checked.
 
 ## 6. CI
-
-`pytest tests/ -q` passes 512 tests, and `import arena, trader.trader, broker.broker, exchange.server, team.config` is clean. The green GitHub Actions run is in `docs/ops/ci.png` (run #33, commit `3604605`); every later push runs the same checks: <https://github.com/WingKei67/2026Autumn-6/actions?query=branch%3Ayiran-week2>.
+`pytest tests/ -q` and the import check (`arena`, `team.trader`, `team.trader_w10`) are green on `yiran-phase4`: <https://github.com/WingKei67/2026Autumn-6/actions?query=branch%3Ayiran-phase4> (screenshot `docs/ops/ci.png`).

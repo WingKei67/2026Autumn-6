@@ -305,12 +305,26 @@ def test_order_fill_reject_and_state_lines(tmp_path):
         (PRIMARY, "AMD", "buy", 5, "flash fade")
     fill = next(r for r in recs if r["kind"] == "fill")
     assert fill["pos"] == 25 and fill["fee"] == 0.5
+    assert "strategy_pnl" in fill and isinstance(fill["session_pnl"], float)
     st = next(r for r in recs if r["kind"] == "state")
     for key in ("cash", "positions", "quota", "conn", "risk", "lat_us", "mids", "plans", "flashes"):
         assert key in st
     assert st["quota"]["quota_rejects"] == 1
     assert st["lat_us"]["ingest_p50"] is not None
 
+
+
+def test_venue_fill_line_carries_position_fee_and_pnl(tmp_path):
+    bot, t = _logged_bot(tmp_path)
+    v = w10.LoggedVenueClient("ws://localhost:8773", bot)
+    bot.risk.on_connect(v.name)
+    v._on_fill(TradeExecution(trade_id="v1", symbol="AMD", price=134.0, quantity=5,
+                              buyer_id="t3", seller_id="mm", taker_id="t3", maker_id="mm",
+                              fee=0.07, maker_rebate=0.0, aggressor="buy"))
+    t.dlog.flush()
+    fill = next(r for r in _lines(tmp_path / "d.jsonl") if r["kind"] == "fill")
+    assert (fill["venue"], fill["side"], fill["qty"], fill["fee"]) == (v.name, "buy", 5, 0.07)
+    assert fill["pos"] == 5 and isinstance(fill["session_pnl"], float)
 
 def test_risk_block_is_logged(tmp_path):
     bot, t = _logged_bot(tmp_path)

@@ -395,7 +395,8 @@ class LoggedVenueClient(RiskVenueClient):
             self.dlog.write("fill", venue=self.name, symbol=msg.symbol,
                             side="buy" if msg.buyer_id == me else "sell", qty=int(msg.quantity),
                             price=msg.price, fee=msg.fee if msg.taker_id == me else -msg.maker_rebate,
-                            pos=self.positions.get(msg.symbol, 0))
+                            pos=self.positions.get(msg.symbol, 0),
+                            session_pnl=round(self.bot.risk.session_pnl(), 2))
 
     def _on_reject(self, msg: ErrorMsg) -> None:
         super()._on_reject(msg)
@@ -496,7 +497,8 @@ class W10Bot(W9Bot):
                                  else -msg.maker_rebate if msg.maker_id == me else 0.0),
                             pos=int(self.portfolio.positions.get(msg.symbol, 0)),
                             strategy_pnl=(round(o.strategy_pnl(self.portfolio), 2)
-                                          if o._start_cash is not None else None))
+                                          if o._start_cash is not None else None),
+                            session_pnl=round(self.risk.session_pnl(), 2))
 
     def _on_reject(self, msg: ErrorMsg) -> None:
         super()._on_reject(msg)

@@ -134,13 +134,13 @@ def quota_line(d) -> list[str]:
     codes = Counter((v, m.get("code")) for _, v, m in d["rejects"])
     total = sum(sent.values())
     return [f"orders sent: {total} {dict(sent)}",
-            f"quota rejects: {sum(quota.values())} = {100 * sum(quota.values()) / max(1, total):.1f}% of "
-            f"messages (pass < 5%) · all rejects by code: {dict(codes) or 'none'}"]
+            (f"quota rejects: {sum(quota.values())} = {100 * sum(quota.values()) / max(1, total):.1f}% of "
+             f"messages (pass < 5%) · all rejects by code: {dict(codes) or 'none'}")]
 
 
 def s7(d, t0, t1, ev) -> list[str]:
-    out = [f"block {t1 - t0:.0f}s · connected {100 * coverage(d['frames']['primary'], t0, t1):.1f}% "
-           "(pass >= 80%)"]
+    out = [(f"block {t1 - t0:.0f}s · connected {100 * coverage(d['frames']['primary'], t0, t1):.1f}% "
+            "(pass >= 80%)")]
     out += quota_line(d)
     react = []
     for ts, data in d["flashes"]:
@@ -196,11 +196,13 @@ def s8(d, t0, t1, ev) -> list[str]:
                 right = None if not (m0 and m1) or m0 == m1 else ((m1 > m0) == (side == "buy"))
                 link_orders.append((ots, v, ln, side, round(ots - ts, 2), r, right))
                 break
-    judged = [x for x in link_orders if x[6] is not None]
+    n, judged = len(link_orders), [x for x in link_orders if x[6] is not None]
+    won = sum(1 for x in link_orders if x[6])
     out.append(f"lead-lag: {len(triggers)} leader moves past the live thresholds after the warm-up · "
-               f"{len(link_orders)} follower orders in the predicted direction within the lag "
-               f"(pass >= 10) · follower then moved our way in {sum(x[6] for x in judged)} of "
-               f"{len(judged)} judged ({100 * sum(x[6] for x in judged) / max(1, len(judged)):.0f}%, pass >= 60%)")
+               f"{n} follower orders in the predicted direction within the lag (pass >= 10) · "
+               f"follower then moved our way in {won} of {n} ({100 * won / max(1, n):.1f}%, flat counted "
+               f"as wrong) or {won} of {len(judged)} non-flat ({100 * won / max(1, len(judged)):.1f}%); "
+               f"pass >= 60%. This is our reconstruction from the tape, not the grader's own metric.")
     for ots, v, ln, side, dt, r, right in link_orders:
         out.append(f"  {ln.label()} leader {1e4 * r:+.1f}bp -> {side} {ln.follower} on {v} {dt}s later; "
                    f"follower {'with us' if right else 'against us' if right is False else 'flat'}")
