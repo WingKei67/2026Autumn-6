@@ -39,7 +39,7 @@ class Portfolio:
         self.positions = dict(msg.positions)
 
 
-def setup_bot(cash=100000.0, positions=None):
+def setup_bot(cash=100000.0, positions=None, target=105.0):
     bot = mod.ExecutionBot(mod.MyTrader())
     bot.market = Market()
     bot.portfolio = Portfolio(cash, positions)
@@ -49,21 +49,30 @@ def setup_bot(cash=100000.0, positions=None):
     bot._server_tick = 1000
     bot._enqueue_response("SHOCK", "earnings", {
         "shock_id": "test-1", "affected": ["NVDA"],
-        "prices": {"NVDA": 105.0},
+        "prices": {"NVDA": target},
     })
     return bot
 
 
 def test_shock_reduces_affected_inventory_immediately():
-    bot = setup_bot(positions={"NVDA": 3})
+    # Bearish target (below the 100 mid): reduce the affected holding first.
+    bot = setup_bot(positions={"NVDA": 3}, target=95.0)
     signal = bot._response_signal(bot._responses[0])
     assert (signal.symbol, signal.side, signal.quantity) == ("NVDA", "sell", 1)
 
 
 def test_no_affected_inventory_trims_other_portfolio_risk():
-    bot = setup_bot(positions={"AAPL": 2})
+    bot = setup_bot(positions={"AAPL": 2}, target=95.0)
     signal = bot._response_signal(bot._responses[0])
     assert (signal.symbol, signal.side, signal.quantity) == ("AAPL", "sell", 1)
+
+
+def test_bullish_shock_buys_affected_before_reducing():
+    # Oct 16 direction fix: a target above the market buys one share first,
+    # even while holding the affected symbol.
+    bot = setup_bot(positions={"NVDA": 3})
+    signal = bot._response_signal(bot._responses[0])
+    assert (signal.symbol, signal.side, signal.quantity) == ("NVDA", "buy", 1)
 
 
 def test_cash_only_account_can_submit_one_share_entry():
