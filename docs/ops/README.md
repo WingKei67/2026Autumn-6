@@ -9,7 +9,7 @@
 | `sample_decisions.jsonl` | an excerpt of the structured log of a full local week-8 run | `scripts/local_session.py` (exchange + bot + driver) |
 | `at_16-40-26.txt` | `monitor.py --at`: the IPO allocation and the kill switch it tripped (the bug w10 fixes) | `scripts/monitor.py <file> --at 16:40:26 --window 3` |
 | `monitor.png` | the health view at the end of that run | `scripts/monitor.py <file> --svg monitor.svg` |
-| `ci.png` | the green GitHub Actions run of the submitted commit | — |
+| `ci.png` | the green GitHub Actions run #36 (commit `d319ff4`, branch `yiran-phase4`) | — |
 
 ## Profiling method, in full
 

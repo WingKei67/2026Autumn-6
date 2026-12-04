@@ -36,4 +36,4 @@ Replays of both tapes with w10 connected (after the fix): `docs/ops/replay_s7.tx
 We did not apply the ORCA lesson: covered deals clear at the top, so our bottom-of-range bid got nothing and missed a 21 % pop. w10 now bids **at the top of the range**, sized for the pro-rata cut (10 % of net worth ÷ 0.55), capped by cash, seat cap and deal, then risk-checked.
 
 ## 6. CI
-`pytest tests/ -q` and the import check (`arena`, `team.trader`, `team.trader_w10`) are green on `yiran-phase4`: <https://github.com/WingKei67/2026Autumn-6/actions?query=branch%3Ayiran-phase4> (screenshot `docs/ops/ci.png`).
+`pytest tests/ -q` (516 tests) and the import check (`arena`, `team.trader`, `team.trader_w10`) are green: run #36 on `d319ff4`, <https://github.com/WingKei67/2026Autumn-6/actions/runs/47450060764> (screenshot `docs/ops/ci.png`); every later push on `yiran-phase4` runs the same checks: <https://github.com/WingKei67/2026Autumn-6/actions?query=branch%3Ayiran-phase4>.
