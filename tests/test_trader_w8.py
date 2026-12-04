@@ -391,7 +391,8 @@ def test_event_buy_on_the_cheapest_venue_then_exit_after_the_ramp():
     assert v0.ws.sent[-1]["side"] == "sell" and v0.ws.sent[-1]["quantity"] == o["quantity"]
 
 
-def test_event_sell_only_what_the_venue_holds_and_market_wide_caps():
+def test_event_sell_only_what_the_venue_holds_and_market_wide_caps(monkeypatch):
+    monkeypatch.setattr(w8, "EVENT_SHORTS", False)
     bot = make_bot(n_venues=1)
     v = bot.venues[0]
     v.cash = 37_500.0
@@ -425,3 +426,17 @@ def test_event_trades_follow_each_venues_own_calendar():
     bot._event_q.clear()
     assert asyncio.run(bot.event_trade(d, only=v1)) == 1
     assert v1.ws.sent and not v0.ws.sent                   # v0 is cheaper, but its event has not fired
+
+
+def test_event_sell_may_go_short_unless_the_venue_has_ssr():
+    bot = make_bot(n_venues=1)
+    v = bot.venues[0]
+    v.cash = 37_500.0
+    feed_quotes(bot, "AAPL", 100.0, 100.05)
+    feed_quotes(bot, "MSFT", 100.0, 100.05)
+    v.positions = {"AAPL": 4, "MSFT": 4}
+    v.no_short.add("MSFT")
+    v._tokens = 10.0
+    asyncio.run(bot.event_trade({"affected": ["AAPL", "MSFT"], "pct": -0.025, "market_wide": True}))
+    q = {o["symbol"]: o["quantity"] for o in v.ws.sent}
+    assert q["AAPL"] == int(4000 / 100.0) and q["MSFT"] == 4

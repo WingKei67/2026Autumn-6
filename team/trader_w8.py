@@ -141,6 +141,7 @@ EVENT_HOLD_RAMPS = 1.0           # exit after this many ramps (the move is in, t
 EVENT_MIN_EDGE = 0.003           # half the move must beat round-trip fees + spread by this
 EVENT_ENTRY_SLIP = 0.003
 EVENT_CASH_FLOOR = 2000.0
+EVENT_SHORTS = os.environ.get("W8_EVENT_SHORTS", "1") == "1"   # a falling event may sell short (SSR only above 8 %)
 
 # ── venues ──────────────────────────────────────────────────────────────────
 DEFAULT_SECONDARY_PORTS = (8767, 8773)   # STT_11, 3-sigma on Nov 20 (fallback if /api/venues fails)
@@ -799,7 +800,10 @@ class W8Bot(W7Bot):
                     qty = int(min(usd, max(0.0, cash)) / (ask * (1 + EVENT_ENTRY_SLIP + v.taker)))
                     px = ask * (1 + EVENT_ENTRY_SLIP)
                 else:
-                    qty = min(int(usd / bid), max(0, v.positions.get(sym, 0) - max(0, -v.link_net.get(sym, 0))))
+                    held = max(0, v.positions.get(sym, 0) - max(0, -v.link_net.get(sym, 0)))
+                    # shorts are allowed; only a symbol this venue has put under SSR (or that
+                    # refused a short) is limited to what we hold
+                    qty = int(usd / bid) if (EVENT_SHORTS and sym not in v.no_short) else min(int(usd / bid), held)
                     px = bid * (1 - EVENT_ENTRY_SLIP)
                 qty = min(qty, self._owner.position_cap())
                 if qty <= 0:
