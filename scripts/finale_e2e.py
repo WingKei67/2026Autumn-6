@@ -312,20 +312,31 @@ async def main_async(a) -> dict:
                     break
             drills["primary_reconnect_s"] = round(time.time() - t_drop, 2)
             say(f"DRIVER     primary dropped the bot's socket; bot back in {drills['primary_reconnect_s']} s")
-            await asyncio.sleep(max(0.0, 0.60 * total - (time.time() - t_run)))
+            await asyncio.sleep(max(0.0, 0.55 * total - (time.time() - t_run)))
             await set_primary_fee(0.0015)
             drills["primary_fee_to_15bp_at_s"] = round(time.time() - t_run, 1)
             say("DRIVER     primary fee cut to 15 bp (dynamic FEE_SCHEDULE: bot switches to taking there)")
+            kill_file = out / "risk" / f"KILL_{TEAM}"
+            if a.kill_flatten:
+                # Demo order: kill + flatten while the market trades (the risk layer never flattens into a halt or
+                # before a resumed symbol's re-entry check), resume, then the shock.
+                await asyncio.sleep(max(0.0, 0.62 * total - (time.time() - t_run)))
+                kill_file.write_text("flatten")
+                drills["kill_at"] = time.time()
+                say("DRIVER     KILL FILE touched (with flatten): no new orders; the gate closes what our fills opened")
+                await asyncio.sleep(max(0.0, 0.75 * total - (time.time() - t_run)))
+                kill_file.unlink()
+                drills["unkill_at"] = time.time()
+                say("DRIVER     kill file removed: the risk layer resets, trading resumes")
+                await asyncio.sleep(max(0.0, 0.80 * total - (time.time() - t_run)))
+                await server.inject_shock("flash_crash")
+                drills["flash_crash_at_s"] = round(time.time() - t_run, 1)
+                say("DRIVER     flash_crash shock injected on the primary (circuit breakers / halts)")
+                return
             await asyncio.sleep(max(0.0, 0.70 * total - (time.time() - t_run)))
             await server.inject_shock("flash_crash")
             drills["flash_crash_at_s"] = round(time.time() - t_run, 1)
             say("DRIVER     flash_crash shock injected on the primary (circuit breakers / halts)")
-            if a.kill_flatten:
-                # the risk layer never sends a flatten into a halt (it waits for the resume): end the shock's halts
-                # first, so the flatten is visible
-                await asyncio.sleep(max(0.0, total - 55 - (time.time() - t_run)))
-                await server.lift_circuit_breakers()
-                say("DRIVER     circuit breakers lifted: trading resumes on the primary")
             await asyncio.sleep(max(0.0, total - 40 - (time.time() - t_run)))
             (out / "risk" / f"KILL_{TEAM}").write_text("flatten" if a.kill_flatten else "kill switch drill")
             drills["kill_at"] = time.time()
@@ -426,6 +437,7 @@ async def main_async(a) -> dict:
         peak = max(peak, v)
         mdd = max(mdd, peak - v)
     kill_at = drills.pop("kill_at", None)
+    unkill_at = drills.pop("unkill_at", None)
     bot_log = (out / "bot.log").read_text(errors="replace")
     res = {
         "setup": {"minutes": a.minutes, "venues": ["primary (in-process)", f"venue2 :{p2} (process)"],
@@ -441,8 +453,10 @@ async def main_async(a) -> dict:
         "fills": {"primary": sum(1 for r in fills if r["_venue"] == "primary"),
                   "venue2": sum(1 for r in fills if r["_venue"] == "venue2")},
         "rejects_by_code": {c: sum(1 for r in rejects if r.get("code") == c) for c in {r.get("code") for r in rejects}},
-        "acks_after_kill": sum(1 for r in acks if kill_at and r["_ts"] > kill_at + 0.5),
-        "acks_after_kill_flatten_only": sum(1 for r in acks if kill_at and r["_ts"] > kill_at + 0.5) if a.kill_flatten else None,
+        "acks_after_kill": sum(1 for r in acks if kill_at and r["_ts"] > kill_at + 0.5
+                               and (unkill_at is None or r["_ts"] < unkill_at)),
+        "kill_window_fills": [(r["_venue"], r["symbol"], "buy" if r["buyer_id"] == TEAM else "sell", r["quantity"])
+                              for r in fills if kill_at and unkill_at and kill_at < r["_ts"] < unkill_at],
         "desk_by_acks": {"primary": desk_score(A, "primary"), "venue2": desk_score(A, "venue2")},
         "desk_by_fills": {"primary": desk_score(F, "primary"), "venue2": desk_score(F, "venue2")},
         "news_by_acks": news_score(A), "news_by_fills": news_score(F),

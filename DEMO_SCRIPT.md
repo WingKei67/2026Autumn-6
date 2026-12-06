@@ -40,10 +40,10 @@ Clock = time since `make demo` (8-minute scenario + summary). The drill times ar
 | 2:29 | `DRIVER venue2 restarted at 200 bp`; venue2 orders switch to `[touch]` | Yiran → **Yao** |
 | 2:30–3:30 | desk/news decisions continue; dashboard `[ESTIMATE] desk_moments_by_venue` fills in | Yao |
 | 3:36 | `DRIVER primary dropped the bot's socket; bot back in ~1 s` | Yao → **Zhuoyan** |
-| 4:48 | `DRIVER primary fee cut to 15 bp`: primary orders switch to `[take]` | Zhuoyan |
-| 5:36 | `DRIVER flash_crash shock`; `EVENT SHOCK`, `EVENT TRADING_HALT …`, `RISK BLOCK … halted` | Zhuoyan |
-| 7:05 | `DRIVER circuit breakers lifted: trading resumes` (the risk layer never flattens into a halt) | Zhuoyan |
-| 7:20 | `DRIVER KILL FILE touched (with flatten)`; flatten `FILL …` lines; dashboard `ALARMS: KILL SWITCH ON`, our positions go flat | Zhuoyan → **Jiacheng** |
+| 4:24 | `DRIVER primary fee cut to 15 bp`: primary orders switch to `[take]` | Zhuoyan |
+| 4:58 | `DRIVER KILL FILE touched (with flatten)`; `RISK BLOCK … kill switch`; flatten `FILL …` lines (the gate closes what our fills opened); dashboard `ALARMS: KILL SWITCH ON`, positions go flat | Zhuoyan |
+| 6:00 | `DRIVER kill file removed: the risk layer resets, trading resumes` | Zhuoyan |
+| 6:24 | `DRIVER flash_crash shock`; `EVENT SHOCK`, `EVENT TRADING_HALT …`, `RISK BLOCK … halted / reduce-only / LULD collar` | Zhuoyan → **Jiacheng** |
 | 8:00 | `DRIVER session closed`; the JSON summary prints (scores, fees, P&L, drawdown, drills) | Jiacheng |
 | 8:10–9:30 | Jiacheng walks the summary and the evidence files; closing | Jiacheng |
 
@@ -64,11 +64,12 @@ decision log you see on the left, and CI. Watch the mode: 5 bp venue -> `[take]`
 our own side of the book). When venue2 dies, the bot keeps trading the primary and reconnects by itself." (Built:
 `team/trader_w4`–`trader_w10.py`, `team/decision_log.py`, `scripts/monitor.py`, OPS.md, the CI workflow.)
 
-**Zhuoyan Ma — the risk layer (3:36–7:20).** "Every order — strategy, desk, news, exit — passes `team/risk.py`
+**Zhuoyan Ma — the risk layer (3:36–7:00).** "Every order — strategy, desk, news, exit — passes `team/risk.py`
 first: share and dollar limits, stops, halts and re-entry, reject storms, and a latched kill switch. On the flash
 crash the venue halts symbols and the gate refuses them, no retries. The ARENA-10 policy is flat: the gate refuses
-any futures order that is not reducing. Now the kill file: the very next order is refused, and with `flatten` the
-gate closes what our fills opened — you see the positions go to zero on the right." (Built: the Phase 3 risk layer
+any futures order that is not reducing. The kill file: the very next order is refused, and with `flatten` the gate
+closes what our fills opened — you see the positions go to zero on the right; removing the file resets it. A flatten
+never goes into a halt: it waits for the resume and the re-entry check." (Built: the Phase 3 risk layer
 and its tests, RISK.md, RISK_EVIDENCE.md, Session 6 evidence, week 6–7 trader fixes.)
 
 **Jiacheng Li — evidence and results (8:00–9:30).** "The summary is scored from the two venues' tapes — accepted
