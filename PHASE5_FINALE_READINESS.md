@@ -44,7 +44,8 @@ Live connection is NOT started; it needs the operator's explicit go (section 6).
 | news model (practice set) | unseen templates (grouped 5-fold): 82.4 % correct, 58.5 % coverage, 0 % neutral traded; seen templates: 99.9 %, 99 %, 0 % | `results/news_sentiment.json` |
 | news, the real bot (held-out headlines) | 226/226 directional correct, 0/65 neutral traded, decision + send 0.17 ms p50 | `results/replay_finale.json` |
 | two-venue end-to-end, 12 min, real local exchange | see section 4 | `results/e2e_12min/e2e.json` |
-| three-hour end-to-end | (filled in when it finishes) | `results/e2e_3h/e2e.json` |
+| three-hour end-to-end, run 1 | section 4c | `results/e2e_3h_run1/` |
+| operator drill (start/stop/kill/flatten/rearm/reset/restart) on the release tag | section 6b | `results/ops_drill/` |
 
 ## 4. Two-venue end-to-end on the real local exchange (12 min, `3da5a9f`)
 
@@ -62,6 +63,22 @@ duplicates, dynamic fees, drills. Scored from the two venues' own recordings.
   5–15 bp. Touch IOC fill rate: **0/52 on the primary, 0/22 on the secondary**.
 * Futures: 0 ARENA-10 orders, 0 fills, no margin or liquidation events.
 * Money: fees $67.71, session P&L −$43.98, max drawdown $118.90. No tracebacks, no critical lines, finale loop alive.
+
+## 4c. Three-hour two-venue run 1 (01:13–04:13 CT, bot code `3da5a9f`)
+
+* Uptime 100 % on the primary; forced primary disconnect → back in 1.02 s; secondary venue killed and restarted
+  (5 bp → 200 bp) → reconnected. 0 tracebacks, 0 critical lines, finale loop alive for 3 h.
+* 779 accepted orders (primary 325, secondary 454), 534 fills; rejects: 20 × `SSR_RESTRICTED` (the venue's short-sale
+  brake after the flash crash; excluded from the reject-rate kill, no retry storm); 0 orders accepted after the kill.
+* Desk (accepted orders): secondary 115/133 = 86.5 %, primary 28/38 = 73.7 % (small sample: see the limitation below).
+  Fills only: secondary 98/112 = 87.5 %, primary 2/4.
+* News (accepted orders): 229/231 directional correct (99.1 %), 2/65 neutral headlines had an order of ours in their
+  window (3.1 %; an earlier headline's exit), reaction 0.227 s p50 / 0.252 s p95; 21 duplicates → no second order.
+* Futures: 0 ARENA-10 orders and fills. Our account: no margin call, no liquidation. Fees $379.25; session P&L +$290.63;
+  max drawdown $905.14.
+* Harness limitation: the stand-in desk traded as an ordinary seat and was force-liquidated by the venues (primary at
+  tick 586, secondary ~10 min after its restart), so desk tells stopped there; the two LIQUIDATION events are
+  `house_desk`'s (checked in the venue recordings). Run 2 (in progress) makes the stand-in a house account.
 
 ## 4b. Demo workflow (Part B) — verified from a clean checkout
 
@@ -134,6 +151,14 @@ After 14:00: `SEAT=<seat id> scripts/finale_ctl.sh stop`, then copy `sessions/de
 `sessions/live_<seat>_*.jsonl` and `sessions/finale_console_<seat>_*.log` to `research/phase5/results/finale_live/`, and
 download the venue's posted market tape.
 
+### 6b. Operator drill on the release tag (offline, local exchange, `results/ops_drill/`)
+
+start refused while another trader bot ran (and for a duplicate seat); start with the override wrote the bot's own
+pid; `kill` → KILL SWITCH ON; rewriting the KILL file with "flatten" → no effect (as documented); `flatten` →
+OFF (reset file) then ON (flatten) in the same second; `rearm` → OFF; a 40 s exchange outage → automatic kill after
+30 s, unaffected by `rearm`, cleared after 30 s stable; `stop` → SIGINT, "Trader stopped", tapes and logs flushed, no
+process and no caffeinate left; restart + stop clean.
+
 ### Risk accounting (what the limits do and do not cap)
 
 The −1 % session soft stop is a trigger, not a loss cap: after it fires the bot sends no new risk-increasing order, but
@@ -153,3 +178,22 @@ stayed at a few thousand dollars gross and the drawdown at $75–119 per 8–12 
    (capital protection over scoring, by design); it is not a loss cap (see Risk accounting).
 5. Live headline wording may differ from the practice templates: unseen-template accuracy is 82 % (worst fold 69 %).
 6. A teammate's bot on another seat of the team at the same time would share the team's order quota.
+
+7. Known limitation (not changed on finale day): a news exit decides by the sign of the venue position, which includes
+   the venue's granted inventory. On a venue with grants a news sell is not bought back, and an exit can sell granted
+   shares; this converts granted long inventory to cash (run 1: primary −160 shares, included in its +$290 P&L) and
+   never shorts beyond the grant.
+
+## 8. Release fingerprints
+
+* Tag `finale-2026-12-06` = commit `61593a31cb30d81db75352d61818f1132594d2bf`; bot code trees identical to `3da5a9f`:
+  `team/` `5cc1935c108518c678e696fac7e898879af5ecf6`, `engine/` `cea045a197f94d07d68dcda8c843d97eb74bd56d`.
+* `team/models/desk_tell_v1.json` 1b85217716bba1d66a3c332ded82517daa72d0ba81d759b4e160923d058c0cd1
+* `team/models/news_v1.json` 5cc4760e92e545194188b51e0bd350029e2d202174b9543e163616e5ae81579b
+* `team/trader_finale.py` f0a4af22d9085bdc166c01f200dbe8b1a1406e45609d00f47a6aca6788e4d7b0
+* `team/finale.py` 37be3a58ef902ba252c0bbb81e5a1d313b46b62b93fe660c7adc2f3554bad630
+* `team/risk.py` c5c5c4a7c4c2dc4a7df5f5ed1edec8cfe6ad6b7aefcd250ba0ff075c3167b08a
+* `scripts/finale_ctl.sh` cc4fa70f5e9f11a206a4dcff08dd6b9df2062fc9c4a412459e2e4bddc5a61bff
+* `scripts/finale_monitor.py` 4d1ab30218d9d5a8d26c6df029a29eaf0dc1711ecd84245f9f57b654c0171d61
+* config fingerprint (finale + risk defaults) 2bf59efbd5052daa; Python 3.11, numpy 2.4.6, pandas 2.3.3,
+  pydantic 2.14.4, websockets 15.0.1.
