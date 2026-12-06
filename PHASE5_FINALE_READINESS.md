@@ -63,6 +63,17 @@ duplicates, dynamic fees, drills. Scored from the two venues' own recordings.
 * Futures: 0 ARENA-10 orders, 0 fills, no margin or liquidation events.
 * Money: fees $67.71, session P&L −$43.98, max drawdown $118.90. No tracebacks, no critical lines, finale loop alive.
 
+## 4b. Demo workflow (Part B) — verified from a clean checkout
+
+`git clone` of `phase5/finale` into an empty folder, fresh Python 3.11 venv: `make install` (exit 0), `make test`
+(564 passed, 1 skipped), `make sim` (exit 0), then `make demo` (exit 0) with `make demo-monitor` snapshots. Run 3
+(`research/phase5/results/demo_verification/`): kill-with-flatten while trading → 3 flatten orders, our primary fills
+closed (sell 5 NVDA, sell 1 AMZN), 15 desk/news attempts refused by the kill switch, only flatten orders accepted while
+killed; kill file removed → reset; flash crash → LULD / reduce-only blocks; desk 13/15 and 6/7 (accepted orders),
+news 12/12 with 0/4 neutral traded, P&L +$195, max drawdown $74.5, fees $57.5, 0 ARENA-10, no tracebacks. Runs 1–2
+showed, by design, that a flatten waits for a halt to end and for the re-entry check after the resume, and that the
+risk layer does not cross to flatten on a dear (200 bp) venue — documented, not changed on tournament day.
+
 ## 5. Grading semantics — what is verified and what is not
 
 * Verified (course source): the venue's recording writes every `order_ack` and `order_reject` (owner-only, tagged with

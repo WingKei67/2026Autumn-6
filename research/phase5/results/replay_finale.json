@@ -27,8 +27,8 @@
     "neutral": 65,
     "neutral_traded_rate": 0.0,
     "symbol_mapping_ok": true,
-    "decision_plus_send_us_p50": 170.6,
-    "decision_plus_send_us_p99": 296.4
+    "decision_plus_send_us_p50": 167.0,
+    "decision_plus_send_us_p99": 266.7
   },
   "per_session": [
     {
@@ -51,6 +51,7 @@
         "desk_tells": 744,
         "desk_views": 387,
         "desk_abstain": 357,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -59,7 +60,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3117860000347719,
+      "wall_s": 1.3066235419828445,
       "frames": 35280,
       "n_orders": 386
     },
@@ -83,6 +84,7 @@
         "desk_tells": 696,
         "desk_views": 305,
         "desk_abstain": 391,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -91,7 +93,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.2906282080803066,
+      "wall_s": 1.3394472079817206,
       "frames": 35257,
       "n_orders": 304
     },
@@ -115,6 +117,7 @@
         "desk_tells": 718,
         "desk_views": 357,
         "desk_abstain": 361,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -123,7 +126,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3167634169803932,
+      "wall_s": 1.293844792060554,
       "frames": 34864,
       "n_orders": 357
     },
@@ -147,6 +150,7 @@
         "desk_tells": 698,
         "desk_views": 314,
         "desk_abstain": 384,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -155,7 +159,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.274055124958977,
+      "wall_s": 1.332542415941134,
       "frames": 35179,
       "n_orders": 313
     },
@@ -179,6 +183,7 @@
         "desk_tells": 736,
         "desk_views": 339,
         "desk_abstain": 397,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -187,7 +192,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3060882919235155,
+      "wall_s": 1.33937483408954,
       "frames": 35893,
       "n_orders": 339
     },
@@ -211,6 +216,7 @@
         "desk_tells": 739,
         "desk_views": 374,
         "desk_abstain": 365,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -219,7 +225,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.328128374996595,
+      "wall_s": 1.31390300008934,
       "frames": 35344,
       "n_orders": 373
     },
@@ -243,6 +249,7 @@
         "desk_tells": 726,
         "desk_views": 365,
         "desk_abstain": 361,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -251,7 +258,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3263586249668151,
+      "wall_s": 1.3128433329984546,
       "frames": 35682,
       "n_orders": 365
     },
@@ -275,6 +282,7 @@
         "desk_tells": 751,
         "desk_views": 372,
         "desk_abstain": 379,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -283,7 +291,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3346247910521924,
+      "wall_s": 1.3659582920372486,
       "frames": 35536,
       "n_orders": 372
     },
@@ -307,6 +315,7 @@
         "desk_tells": 704,
         "desk_views": 362,
         "desk_abstain": 342,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -315,7 +324,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.310299125034362,
+      "wall_s": 1.2936347089707851,
       "frames": 34766,
       "n_orders": 361
     },
@@ -339,6 +348,7 @@
         "desk_tells": 690,
         "desk_views": 351,
         "desk_abstain": 339,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -347,7 +357,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.283167083049193,
+      "wall_s": 1.2484775830525905,
       "frames": 34754,
       "n_orders": 349
     },
@@ -371,6 +381,7 @@
         "desk_tells": 716,
         "desk_views": 363,
         "desk_abstain": 353,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -379,7 +390,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3096430000150576,
+      "wall_s": 1.3578615000005811,
       "frames": 35322,
       "n_orders": 363
     },
@@ -403,6 +414,7 @@
         "desk_tells": 771,
         "desk_views": 385,
         "desk_abstain": 386,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -411,7 +423,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3216257909080014,
+      "wall_s": 1.3372774579329416,
       "frames": 35912,
       "n_orders": 385
     },
@@ -435,6 +447,7 @@
         "desk_tells": 727,
         "desk_views": 338,
         "desk_abstain": 389,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -443,7 +456,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3201493750093505,
+      "wall_s": 1.3359392499551177,
       "frames": 35767,
       "n_orders": 337
     },
@@ -467,6 +480,7 @@
         "desk_tells": 736,
         "desk_views": 356,
         "desk_abstain": 380,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -475,7 +489,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3369124999735504,
+      "wall_s": 1.4288972089998424,
       "frames": 35455,
       "n_orders": 356
     },
@@ -499,6 +513,7 @@
         "desk_tells": 720,
         "desk_views": 341,
         "desk_abstain": 379,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -507,7 +522,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3121928749606013,
+      "wall_s": 1.3084105420857668,
       "frames": 35548,
       "n_orders": 339
     },
@@ -531,6 +546,7 @@
         "desk_tells": 706,
         "desk_views": 343,
         "desk_abstain": 363,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -539,7 +555,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3127292500576004,
+      "wall_s": 1.2926365000894293,
       "frames": 35370,
       "n_orders": 343
     },
@@ -563,6 +579,7 @@
         "desk_tells": 746,
         "desk_views": 382,
         "desk_abstain": 364,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -571,7 +588,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3812074579764158,
+      "wall_s": 1.2830053749494255,
       "frames": 35840,
       "n_orders": 381
     },
@@ -595,6 +612,7 @@
         "desk_tells": 750,
         "desk_views": 377,
         "desk_abstain": 373,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -603,7 +621,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3978631669888273,
+      "wall_s": 1.3354620001045987,
       "frames": 35688,
       "n_orders": 377
     },
@@ -627,6 +645,7 @@
         "desk_tells": 688,
         "desk_views": 329,
         "desk_abstain": 359,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -635,7 +654,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.334473374998197,
+      "wall_s": 1.260959041886963,
       "frames": 35214,
       "n_orders": 329
     },
@@ -659,6 +678,7 @@
         "desk_tells": 694,
         "desk_views": 343,
         "desk_abstain": 351,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -667,7 +687,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.4300435410114005,
+      "wall_s": 1.2875572920311242,
       "frames": 35141,
       "n_orders": 340
     },
@@ -691,6 +711,7 @@
         "desk_tells": 732,
         "desk_views": 377,
         "desk_abstain": 355,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -699,7 +720,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3731144999619573,
+      "wall_s": 1.2714136249851435,
       "frames": 35243,
       "n_orders": 376
     },
@@ -723,6 +744,7 @@
         "desk_tells": 715,
         "desk_views": 358,
         "desk_abstain": 357,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -731,7 +753,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3506293329410255,
+      "wall_s": 1.3114650410134345,
       "frames": 35039,
       "n_orders": 357
     },
@@ -755,6 +777,7 @@
         "desk_tells": 725,
         "desk_views": 347,
         "desk_abstain": 378,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -763,7 +786,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3874107080046088,
+      "wall_s": 1.2883273749612272,
       "frames": 35668,
       "n_orders": 347
     },
@@ -787,6 +810,7 @@
         "desk_tells": 750,
         "desk_views": 386,
         "desk_abstain": 364,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -795,7 +819,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.4308605830883607,
+      "wall_s": 1.3345814159838483,
       "frames": 35523,
       "n_orders": 385
     },
@@ -819,6 +843,7 @@
         "desk_tells": 701,
         "desk_views": 347,
         "desk_abstain": 354,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -827,7 +852,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3889304170152172,
+      "wall_s": 1.3208491249242797,
       "frames": 34995,
       "n_orders": 347
     },
@@ -851,6 +876,7 @@
         "desk_tells": 708,
         "desk_views": 334,
         "desk_abstain": 374,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -859,7 +885,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3887530840002,
+      "wall_s": 1.3203344580251724,
       "frames": 35143,
       "n_orders": 333
     },
@@ -883,6 +909,7 @@
         "desk_tells": 724,
         "desk_views": 364,
         "desk_abstain": 360,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -891,7 +918,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3745037079788744,
+      "wall_s": 1.346633292036131,
       "frames": 35677,
       "n_orders": 364
     },
@@ -915,6 +942,7 @@
         "desk_tells": 722,
         "desk_views": 346,
         "desk_abstain": 376,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -923,7 +951,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.292598083964549,
+      "wall_s": 1.3232498751021922,
       "frames": 35455,
       "n_orders": 345
     },
@@ -947,6 +975,7 @@
         "desk_tells": 685,
         "desk_views": 312,
         "desk_abstain": 373,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -955,7 +984,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3051448749611154,
+      "wall_s": 1.3659598750527948,
       "frames": 35435,
       "n_orders": 312
     },
@@ -979,6 +1008,7 @@
         "desk_tells": 769,
         "desk_views": 385,
         "desk_abstain": 384,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -987,7 +1017,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3110688750166446,
+      "wall_s": 1.4136702499818057,
       "frames": 35841,
       "n_orders": 384
     },
@@ -1011,6 +1041,7 @@
         "desk_tells": 717,
         "desk_views": 365,
         "desk_abstain": 352,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1019,7 +1050,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.2894547079922631,
+      "wall_s": 1.3303209589794278,
       "frames": 34936,
       "n_orders": 365
     },
@@ -1043,6 +1074,7 @@
         "desk_tells": 737,
         "desk_views": 372,
         "desk_abstain": 365,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1051,7 +1083,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3071672499645501,
+      "wall_s": 1.3990553750190884,
       "frames": 35148,
       "n_orders": 372
     },
@@ -1075,6 +1107,7 @@
         "desk_tells": 755,
         "desk_views": 370,
         "desk_abstain": 385,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1083,7 +1116,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3059082500403747,
+      "wall_s": 1.4095017089275643,
       "frames": 35787,
       "n_orders": 370
     },
@@ -1107,6 +1140,7 @@
         "desk_tells": 747,
         "desk_views": 377,
         "desk_abstain": 370,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1115,7 +1149,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3031199580291286,
+      "wall_s": 1.387522834003903,
       "frames": 35506,
       "n_orders": 377
     },
@@ -1139,6 +1173,7 @@
         "desk_tells": 730,
         "desk_views": 369,
         "desk_abstain": 361,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1147,7 +1182,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.27176120900549,
+      "wall_s": 1.4146743329474702,
       "frames": 35456,
       "n_orders": 369
     },
@@ -1171,6 +1206,7 @@
         "desk_tells": 708,
         "desk_views": 365,
         "desk_abstain": 343,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1179,7 +1215,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.2797375000081956,
+      "wall_s": 1.3424805420218036,
       "frames": 35106,
       "n_orders": 365
     },
@@ -1203,6 +1239,7 @@
         "desk_tells": 732,
         "desk_views": 368,
         "desk_abstain": 364,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1211,7 +1248,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.303022583015263,
+      "wall_s": 1.3218395840376616,
       "frames": 35363,
       "n_orders": 368
     },
@@ -1235,6 +1272,7 @@
         "desk_tells": 712,
         "desk_views": 354,
         "desk_abstain": 358,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1243,7 +1281,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.2586153340525925,
+      "wall_s": 1.2805779590271413,
       "frames": 34913,
       "n_orders": 354
     },
@@ -1267,6 +1305,7 @@
         "desk_tells": 725,
         "desk_views": 349,
         "desk_abstain": 376,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1275,7 +1314,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.2962226249510422,
+      "wall_s": 1.3747856670524925,
       "frames": 35636,
       "n_orders": 349
     },
@@ -1299,6 +1338,7 @@
         "desk_tells": 741,
         "desk_views": 361,
         "desk_abstain": 380,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1307,7 +1347,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3075497079407796,
+      "wall_s": 1.3394449579063803,
       "frames": 35415,
       "n_orders": 360
     },
@@ -1331,6 +1371,7 @@
         "desk_tells": 722,
         "desk_views": 356,
         "desk_abstain": 366,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1339,7 +1380,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.298334666993469,
+      "wall_s": 1.290604459005408,
       "frames": 35332,
       "n_orders": 356
     },
@@ -1363,6 +1404,7 @@
         "desk_tells": 731,
         "desk_views": 361,
         "desk_abstain": 370,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1371,7 +1413,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3151249580550939,
+      "wall_s": 1.4110558750107884,
       "frames": 35669,
       "n_orders": 359
     },
@@ -1395,6 +1437,7 @@
         "desk_tells": 758,
         "desk_views": 382,
         "desk_abstain": 376,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1403,7 +1446,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.2934596249833703,
+      "wall_s": 1.320877332938835,
       "frames": 35736,
       "n_orders": 382
     },
@@ -1427,6 +1470,7 @@
         "desk_tells": 732,
         "desk_views": 365,
         "desk_abstain": 367,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1435,7 +1479,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3146850410848856,
+      "wall_s": 1.3103657090105116,
       "frames": 35246,
       "n_orders": 365
     },
@@ -1459,6 +1503,7 @@
         "desk_tells": 738,
         "desk_views": 381,
         "desk_abstain": 357,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1467,7 +1512,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3218892499571666,
+      "wall_s": 1.313434417010285,
       "frames": 35575,
       "n_orders": 377
     },
@@ -1491,6 +1536,7 @@
         "desk_tells": 733,
         "desk_views": 348,
         "desk_abstain": 385,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1499,7 +1545,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.2911735830130056,
+      "wall_s": 1.3168206249829382,
       "frames": 35667,
       "n_orders": 347
     },
@@ -1523,6 +1569,7 @@
         "desk_tells": 707,
         "desk_views": 359,
         "desk_abstain": 348,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1531,7 +1578,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.30473379092291,
+      "wall_s": 1.2905707920435816,
       "frames": 34724,
       "n_orders": 357
     },
@@ -1555,6 +1602,7 @@
         "desk_tells": 724,
         "desk_views": 347,
         "desk_abstain": 377,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1563,7 +1611,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.319529499975033,
+      "wall_s": 1.306902417098172,
       "frames": 35470,
       "n_orders": 345
     },
@@ -1587,6 +1635,7 @@
         "desk_tells": 695,
         "desk_views": 325,
         "desk_abstain": 370,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1595,7 +1644,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.2748634999152273,
+      "wall_s": 1.2567712080199271,
       "frames": 34787,
       "n_orders": 325
     },
@@ -1619,6 +1668,7 @@
         "desk_tells": 729,
         "desk_views": 362,
         "desk_abstain": 367,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1627,7 +1677,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.310569291934371,
+      "wall_s": 1.3162829999346286,
       "frames": 35328,
       "n_orders": 362
     },
@@ -1651,6 +1701,7 @@
         "desk_tells": 665,
         "desk_views": 335,
         "desk_abstain": 330,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1659,7 +1710,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3050217920681462,
+      "wall_s": 1.279480000026524,
       "frames": 34761,
       "n_orders": 335
     },
@@ -1683,6 +1734,7 @@
         "desk_tells": 728,
         "desk_views": 365,
         "desk_abstain": 363,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1691,7 +1743,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.2888146669138223,
+      "wall_s": 1.283591957995668,
       "frames": 35564,
       "n_orders": 363
     },
@@ -1715,6 +1767,7 @@
         "desk_tells": 720,
         "desk_views": 348,
         "desk_abstain": 372,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1723,7 +1776,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3041300000622869,
+      "wall_s": 1.3051754999905825,
       "frames": 35406,
       "n_orders": 348
     },
@@ -1747,6 +1800,7 @@
         "desk_tells": 749,
         "desk_views": 373,
         "desk_abstain": 376,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1755,7 +1809,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3742352080298588,
+      "wall_s": 1.3183687089476734,
       "frames": 35713,
       "n_orders": 373
     },
@@ -1779,6 +1833,7 @@
         "desk_tells": 738,
         "desk_views": 350,
         "desk_abstain": 388,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1787,7 +1842,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.2968072090297937,
+      "wall_s": 1.2742476670537144,
       "frames": 35531,
       "n_orders": 350
     },
@@ -1811,6 +1866,7 @@
         "desk_tells": 721,
         "desk_views": 357,
         "desk_abstain": 364,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1819,7 +1875,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3205881250323728,
+      "wall_s": 1.311365667032078,
       "frames": 35534,
       "n_orders": 357
     },
@@ -1843,6 +1899,7 @@
         "desk_tells": 753,
         "desk_views": 368,
         "desk_abstain": 385,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1851,7 +1908,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3230100829387084,
+      "wall_s": 1.3280793749727309,
       "frames": 35746,
       "n_orders": 367
     },
@@ -1875,6 +1932,7 @@
         "desk_tells": 747,
         "desk_views": 392,
         "desk_abstain": 355,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1883,7 +1941,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.281512500019744,
+      "wall_s": 1.2921090419404209,
       "frames": 35528,
       "n_orders": 392
     },
@@ -1907,6 +1965,7 @@
         "desk_tells": 731,
         "desk_views": 372,
         "desk_abstain": 359,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1915,7 +1974,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3112314579775557,
+      "wall_s": 1.3160115409409627,
       "frames": 35453,
       "n_orders": 372
     },
@@ -1939,6 +1998,7 @@
         "desk_tells": 711,
         "desk_views": 359,
         "desk_abstain": 352,
+        "desk_quiet": 0,
         "news_in": 0,
         "news_dup": 0,
         "news_views": 0,
@@ -1947,7 +2007,7 @@
         "news_bad": 0
       },
       "blocks": {},
-      "wall_s": 1.3124847919680178,
+      "wall_s": 1.3106098750140518,
       "frames": 35003,
       "n_orders": 359
     }
