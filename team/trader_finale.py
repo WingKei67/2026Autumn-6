@@ -33,6 +33,7 @@ import os
 import asyncio  # noqa: E402
 import contextlib  # noqa: E402
 import logging  # noqa: E402
+import math  # noqa: E402
 import time  # noqa: E402
 
 from pydantic import ValidationError  # noqa: E402
@@ -168,6 +169,9 @@ class FinaleVenueClient(LoggedVenueClient):
                 if isinstance(msg, BookSnapshot):
                     bid = msg.bids[0][0] if msg.bids else None
                     ask = msg.asks[0][0] if msg.asks else None
+                    ref = msg.ref_price
+                    if ref and math.isfinite(ref) and ref > 0:      # this venue's own mark anchors its LULD collar;
+                        self.bot.risk.refs[(self.name, msg.symbol)] = float(ref)   # none yet -> the primary's
                     self.books[msg.symbol] = (bid, ask)
                     self.book_t[msg.symbol] = time.monotonic()
                     if msg.asset_type != "equity":

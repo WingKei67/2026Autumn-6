@@ -492,3 +492,51 @@ def test_stale_touch_order_that_fills_is_still_limit_checked(tmp_path):
     assert lim_hit.check(PRIMARY, "AAPL", "buy", 1, 199.9, {PRIMARY: {}}, bid=199.9, ask=200.1).ok
     lim_hit.on_order_sent(PRIMARY, "AAPL", "buy", 1, 199.9)          # in flight: may fill
     assert not lim_hit.check(PRIMARY, "AAPL", "buy", 1, 199.9, {PRIMARY: {}}, bid=199.9, ask=200.1).ok
+
+
+# ── hotfix: each secondary venue's LULD collar is anchored to that venue's own reference price ──────────
+def _venue_bot(tmp_path, venue_ref):
+    bot, _ = _bot(tmp_path)
+    _run(bot.handle_frame(_book("AAPL", 204.9, 205.1)))            # primary: AAPL ~205 (seat mark and primary ref)
+    v = tf.FinaleVenueClient("ws://localhost:8773", bot)
+    snap = json.loads(_book("AAPL", 179.9, 180.1))               # this venue trades AAPL ~180 (as live, Dec 6)
+    if venue_ref is None:
+        del snap["ref_price"]                                     # older venue: field absent -> schema default 0.0
+    else:
+        snap["ref_price"] = venue_ref
+    v.ws = _FrameWS([json.dumps(snap), _print("AAPL", 3, "mm", DESK_ID)])     # 3S -> sell
+    v.connected, v.taker = True, 0.0006
+    bot.venues = [v]
+    return bot, v
+
+
+def test_secondary_collar_uses_the_venue_reference(tmp_path):
+    bot, v = _venue_bot(tmp_path, 180.0)
+
+    async def go():
+        await v.listen()
+        await asyncio.sleep(0.2)
+        await bot.finale_step()
+    _run(go())
+    assert bot.risk.refs[(v.name, "AAPL")] == 180.0
+    assert [(o["side"], o["price"]) for o in v.ws.sent] == [("sell", 179.9)]
+
+
+@pytest.mark.parametrize("bad_ref", [0.0, float("nan"), -5.0, None])
+def test_missing_or_bad_venue_reference_falls_back_to_the_primary_collar(tmp_path, bad_ref):
+    bot, v = _venue_bot(tmp_path, bad_ref)
+
+    async def go():
+        await v.listen()
+        await asyncio.sleep(0.2)
+        await bot.finale_step()
+    _run(go())
+    assert (v.name, "AAPL") not in bot.risk.refs
+    assert v.ws.sent == [] and bot.risk.n_blocked.get("LULD collar", 0) >= 1   # 180 vs primary 205: still refused
+
+
+def test_venue_collar_still_refuses_a_price_outside_the_venue_band(tmp_path):
+    bot, v = _venue_bot(tmp_path, 180.0)
+    _run(v.listen())
+    d = bot.risk.check(v.name, "AAPL", "sell", 1, 160.0, bot.positions(), bid=179.9, ask=180.1)
+    assert not d.ok and "LULD collar" in d.reason                  # 160 is outside 180 +/- 7.5 %
