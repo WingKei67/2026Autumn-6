@@ -100,7 +100,7 @@ async def timeline(out: pathlib.Path, team: str) -> None:
             elif k == "finale" and r.get("sent"):
                 extra = f" tell {r.get('tell_qty')}{'B' if r.get('tell_side') == 1 else 'S'}" if r.get("what") == "desk" else ""
                 print(t, f"{r.get('what').upper():10} {r.get('venue')}{extra} -> {r.get('side').upper()} {r.get('qty')} "
-                      f"{r.get('symbol')} @ {r.get('price')} [{r.get('mode')}] {r.get('latency_ms')} ms", flush=True)
+                      f"{r.get('symbol')} @ {r.get('price')} [{r.get('mode')}]", flush=True)
             elif k == "fill":
                 print(t, f"FILL       {r.get('venue')} {r.get('side')} {r.get('qty')} {r.get('symbol')} @ {r.get('price')} "
                       f"fee {r.get('fee')} pos {r.get('pos')} session P&L {r.get('session_pnl')}", flush=True)
@@ -320,6 +320,12 @@ async def main_async(a) -> dict:
             await server.inject_shock("flash_crash")
             drills["flash_crash_at_s"] = round(time.time() - t_run, 1)
             say("DRIVER     flash_crash shock injected on the primary (circuit breakers / halts)")
+            if a.kill_flatten:
+                # the risk layer never sends a flatten into a halt (it waits for the resume): end the shock's halts
+                # first, so the flatten is visible
+                await asyncio.sleep(max(0.0, total - 55 - (time.time() - t_run)))
+                await server.lift_circuit_breakers()
+                say("DRIVER     circuit breakers lifted: trading resumes on the primary")
             await asyncio.sleep(max(0.0, total - 40 - (time.time() - t_run)))
             (out / "risk" / f"KILL_{TEAM}").write_text("flatten" if a.kill_flatten else "kill switch drill")
             drills["kill_at"] = time.time()

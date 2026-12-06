@@ -42,7 +42,8 @@ Clock = time since `make demo` (8-minute scenario + summary). The drill times ar
 | 3:36 | `DRIVER primary dropped the bot's socket; bot back in ~1 s` | Yao → **Zhuoyan** |
 | 4:48 | `DRIVER primary fee cut to 15 bp`: primary orders switch to `[take]` | Zhuoyan |
 | 5:36 | `DRIVER flash_crash shock`; `EVENT SHOCK`, `EVENT TRADING_HALT …`, `RISK BLOCK … halted` | Zhuoyan |
-| 7:20 | `DRIVER KILL FILE touched (with flatten)`; `RISK BLOCK … kill switch`; flatten fills; dashboard `ALARMS: KILL SWITCH ON`, positions go flat | Zhuoyan → **Jiacheng** |
+| 7:05 | `DRIVER circuit breakers lifted: trading resumes` (the risk layer never flattens into a halt) | Zhuoyan |
+| 7:20 | `DRIVER KILL FILE touched (with flatten)`; flatten `FILL …` lines; dashboard `ALARMS: KILL SWITCH ON`, our positions go flat | Zhuoyan → **Jiacheng** |
 | 8:00 | `DRIVER session closed`; the JSON summary prints (scores, fees, P&L, drawdown, drills) | Jiacheng |
 | 8:10–9:30 | Jiacheng walks the summary and the evidence files; closing | Jiacheng |
 
