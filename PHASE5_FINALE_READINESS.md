@@ -45,6 +45,7 @@ Live connection is NOT started; it needs the operator's explicit go (section 6).
 | news, the real bot (held-out headlines) | 226/226 directional correct, 0/65 neutral traded, decision + send 0.17 ms p50 | `results/replay_finale.json` |
 | two-venue end-to-end, 12 min, real local exchange | see section 4 | `results/e2e_12min/e2e.json` |
 | three-hour end-to-end, run 1 | section 4c | `results/e2e_3h_run1/` |
+| three-hour end-to-end, run 2 (desk stand-in as a house account) | section 4d | `results/e2e_3h_run2/` |
 | operator drill (start/stop/kill/flatten/rearm/reset/restart) on the release tag | section 6b | `results/ops_drill/` |
 
 ## 4. Two-venue end-to-end on the real local exchange (12 min, `3da5a9f`)
@@ -79,6 +80,20 @@ duplicates, dynamic fees, drills. Scored from the two venues' own recordings.
 * Harness limitation: the stand-in desk traded as an ordinary seat and was force-liquidated by the venues (primary at
   tick 586, secondary ~10 min after its restart), so desk tells stopped there; the two LIQUIDATION events are
   `house_desk`'s (checked in the venue recordings). Run 2 (in progress) makes the stand-in a house account.
+
+## 4d. Three-hour two-venue run 2 (04:53–07:53 CT, release bot code)
+
+* Uptime 100 %; primary reconnect 0.92 s; secondary venue killed/restarted; 0 tracebacks, 0 critical, loop alive.
+* 958 accepted orders (primary 371, secondary 587), 399 fills; rejects 8 × `SSR_RESTRICTED`; 0 orders accepted after
+  the kill.
+* Desk over the full 3 h (accepted orders): primary 115/137 = 83.9 %, secondary 145/175 = 82.9 %; fills only, secondary
+  89/105 = 84.8 %.
+* News: 62/62 directional traded correct, 0/65 neutral traded, reaction 0.232 s p50; 247 headlines got a view but
+  825 order attempts (desk + news) were skipped for lack of a two-sided book — the house-account stand-in swept the
+  local broker's small quotes (a local liquidity artifact; the bot never sends without a two-sided book).
+* Futures: 0 ARENA-10 orders/fills; no margin or liquidation event for anyone. Fees $147.16; session P&L −$249.32;
+  max drawdown $289.48. 208 risk blocks were a per-symbol reduce-only window after a position stop (NFLX on the
+  secondary), as designed.
 
 ## 4b. Demo workflow (Part B) — verified from a clean checkout
 
