@@ -222,7 +222,7 @@ class Action:
     symbol: str
     side: str            # "buy" | "sell"
     qty: int
-    mode: str            # "touch" (IOC at our own side of the book: states the view, takes nothing)
+    mode: str            # "touch" (IOC at our own side of our last snapshot: normally no fill, CAN fill if stale)
     #                      "take"  (IOC at the far touch: a real trade)
     why: str
     created: float
@@ -236,7 +236,7 @@ class FinaleConfig:
     desk_qty: int = 1
     desk_deadline_s: float = 1.5        # the large order starts 3 ticks (~3 s) after the tell
     desk_mode: str = "take"             # "take" = cross on venues whose taker fee <= desk_take_max_bp, else touch
-    desk_take_max_bp: float = 15.0      # a real 1-share trade on the cheap venues; a touch IOC (no fill) elsewhere
+    desk_take_max_bp: float = 15.0      # a real 1-share trade on the cheap venues; a touch IOC elsewhere
     news_on: bool = True
     news_qty: int = 5
     news_deadline_s: float = 10.0       # the move comes within about a minute

@@ -456,12 +456,39 @@ def test_kill_file_stops_the_very_next_order(tmp_path):
     assert bot.risk.killed and len(bot._ws.orders()) == 1
 
 
-def test_views_survive_the_soft_stop_but_not_the_kill_switch():
+def test_reduce_only_blocks_touch_orders_too():
+    """A touch IOC is priced on our last snapshot and matched on the live book: it can fill, so the session
+    soft stop (reduce-only), the kill switch and the limits apply to it exactly as to any other order."""
     r = _risk()
     r.reduce_only, r.reduce_only_reason = True, "session soft stop"
-    assert r.check(PRIMARY, "AAPL", "buy", 1, 199.9, {PRIMARY: {}}, bid=199.9, ask=200.1, purpose="view").qty == 1
-    assert not r.check(PRIMARY, "AAPL", "buy", 1, 200.1, {PRIMARY: {}}, bid=199.9, ask=200.1, purpose="view").ok
-    assert not r.check(PRIMARY, "AAPL", "buy", 1, 200.1, {PRIMARY: {}}, bid=199.9, ask=200.1).ok   # a real take
-    assert not r.check(PRIMARY, "AAPL", "buy", 5, 199.9, {PRIMARY: {}}, bid=199.9, ask=200.1, purpose="view").ok
+    for px in (199.9, 199.0):                                  # at our bid, or below it
+        assert not r.check(PRIMARY, "AAPL", "buy", 1, px, {PRIMARY: {}}, bid=199.9, ask=200.1).ok
+    assert r.check(PRIMARY, "AAPL", "sell", 1, 200.1, {PRIMARY: {"AAPL": 3}}, bid=199.9, ask=200.1).ok  # reducing
+    r.reduce_only = False
     r.kill("drill")
-    assert not r.check(PRIMARY, "AAPL", "buy", 1, 199.9, {PRIMARY: {}}, bid=199.9, ask=200.1, purpose="view").ok
+    assert not r.check(PRIMARY, "AAPL", "buy", 1, 199.9, {PRIMARY: {}}, bid=199.9, ask=200.1).ok
+
+
+def test_touch_news_is_one_share_on_a_dear_venue(tmp_path):
+    bot, _ = _bot(tmp_path)
+    bot.risk.taker[PRIMARY] = 0.04                                   # 400 bp
+
+    async def go():
+        await bot.handle_frame(_book("MSFT", 399.8, 400.2))
+        await bot.handle_frame(_news_frame("MSFT", "Microsoft raises full-year guidance"))
+        await bot.finale_step()
+    _run(go())
+    assert [(o["side"], o["price"], o["quantity"]) for o in bot._ws.orders()] == [("buy", 399.8, 1)]
+
+
+def test_stale_touch_order_that_fills_is_still_limit_checked(tmp_path):
+    """Adversarial: our snapshot says bid 199.9 but the live ask fell to 199.5 - the touch buy at 199.9 fills.
+    The gate counted it as a buy that adds a share (in flight), so the position limit holds."""
+    bot, t = _bot(tmp_path)
+    bot.risk = t.risk
+    lim_hit = tf.FinaleRiskManager(RiskLimits(max_pos_shares=1), team_id="fin_seat")
+    lim_hit.on_connect(PRIMARY)
+    lim_hit.set_start_nw(150_000.0)
+    assert lim_hit.check(PRIMARY, "AAPL", "buy", 1, 199.9, {PRIMARY: {}}, bid=199.9, ask=200.1).ok
+    lim_hit.on_order_sent(PRIMARY, "AAPL", "buy", 1, 199.9)          # in flight: may fill
+    assert not lim_hit.check(PRIMARY, "AAPL", "buy", 1, 199.9, {PRIMARY: {}}, bid=199.9, ask=200.1).ok

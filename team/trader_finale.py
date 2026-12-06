@@ -5,10 +5,11 @@ What it adds to team/trader_w10.py, and nothing else:
   * house-desk tells: every public print (the venue broadcasts each trade with buyer_id / seller_id) is fed
     to DeskTellTracker, on the primary and on every secondary venue; a closed small desk order is a tell, the
     size rule turns it into a direction, and the bot sends a 1-share IOC on THAT venue within
-    FINALE_DESK_DEADLINE_S. Default mode "touch": the IOC sits at our own side of the book (a buy at the bid,
-    a sell at the ask) — it states the view the grader checks and takes nothing, so it pays no fee
-    (the week-8 link orders used the same shape). The edge itself is ~13 bp against a ~16 bp spread
-    (research/phase5/results/desk_tells.json), so crossing for it loses money.
+    FINALE_DESK_DEADLINE_S. On a venue whose taker fee is <= FINALE_DESK_TAKE_MAX_BP (15) the IOC crosses (a real
+    1-share trade); elsewhere it is a "touch" IOC at our own side of our last snapshot (a buy at the bid, a sell
+    at the ask). A touch IOC normally takes nothing, but it is matched against the LIVE book, so after a fast move
+    it can fill as a taker; the risk gate therefore treats every finale order as risk-increasing (limits,
+    reduce-only, kill switch). The edge is ~13 bp against a ~16 bp spread (research/phase5/results/desk_tells.json).
   * the NEWS tape: session_event NEWS -> NewsModel -> an IOC on the headline's symbol on the venue that
     printed the headline (the tape differs per venue). It crosses the spread ("take") only where that venue's
     taker fee is <= FINALE_NEWS_TAKE_MAX_BP, otherwise it sends the touch IOC. A news position is closed
@@ -65,7 +66,7 @@ from team.finale import (  # noqa: E402
 )
 import team.trader_w7 as _w7  # noqa: E402
 import team.trader_w8 as _w8  # noqa: E402
-from team.risk import Decision, RiskManager  # noqa: E402
+from team.risk import RiskManager  # noqa: E402
 from team.trader_w7 import WIRE, code_version  # noqa: E402
 from team.trader_w8 import LinkDetector  # noqa: E402
 from team.trader_w9 import discover_ports, venue_url  # noqa: E402
@@ -108,16 +109,10 @@ class FinaleRiskManager(RiskManager):
             if not reducing:
                 return self._block(venue, symbol, "futures flat policy")
             qty = min(int(qty), abs(pos))
-        d = super().check(venue, symbol, side, qty, price, positions, bid=bid, ask=ask, purpose=purpose)
-        # A "view" is a 1-share IOC at our own side of the book: it cannot fill against the quote it was priced
-        # on, so it adds no exposure. The session SOFT stop (reduce-only) would still refuse it, and with it every
-        # graded desk/news moment for the rest of the block. Everything checked before reduce-only (kill switch,
-        # halts, re-entry, reject storms, LULD, fat finger) has already been applied by super().check().
-        if (purpose == "view" and not d.ok and d.reason.startswith("reduce-only") and not self.killed
-                and int(qty) == 1 and bid is not None and ask is not None
-                and ((side == "buy" and price <= bid) or (side == "sell" and price >= ask))):
-            return Decision(1, "view in reduce-only (cannot fill)")
-        return d
+        # Every finale order, touch or take, is a risk-increasing order for the gate: a touch IOC is priced on our
+        # last snapshot but matched against the live book, so it CAN fill (a stale quote, a fast market). No
+        # exception to reduce-only, limits or the kill switch.
+        return super().check(venue, symbol, side, qty, price, positions, bid=bid, ask=ask, purpose=purpose)
 
 
 # ── the strategy object ─────────────────────────────────────────────────────
@@ -301,7 +296,9 @@ class FinaleBot(W10Bot):
             px = ask if a.side == "buy" else bid
         else:
             px = bid if a.side == "buy" else ask
-        purpose = "flatten" if a.kind == "exit" else ("view" if mode == "touch" else "strategy")
+        purpose = "flatten" if a.kind == "exit" else "strategy"
+        if mode == "touch" and a.kind == "news":
+            a.qty = 1                    # the side is what is scored; 1 share caps an unexpected 400 bp fill
         why = f"FINALE {a.kind}: {a.why} [{mode}]"
         try:
             if a.venue == PRIMARY:
