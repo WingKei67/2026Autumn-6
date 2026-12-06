@@ -92,43 +92,57 @@ risk layer does not cross to flatten on a dear (200 bp) venue — documented, no
 
 ## 6. Deployment (operator; nothing here has been run live)
 
+Release: tag `finale-2026-12-06` (see the end of this file for its commit and hashes). Its bot code is byte-identical
+to the certified `3da5a9f`; it adds the monitor, the demo, the operator script and the evidence.
+
+Set-up (~10:15 CT):
 ```bash
 cd /Users/castorzhao/Desktop/FINM_33500/six-rings-phase5
-git switch --detach 3da5a9f                       # the certified bot (or stay on phase5/finale: same bot code)
-source .venv/bin/activate
-PYTHONPATH=engine:. python -m pytest tests/ -q    # expect 564 passed, 1 skipped
-cp ../2026Autumn-6-fresh/.env .                   # team token; git-ignored here (git check-ignore .env -> .env)
-ps -Ao pid,command | grep -E "team\.trader|week8_main" | grep -v grep   # must print nothing: ONE bot per team
+git switch --detach finale-2026-12-06 && git status --short -- team engine scripts     # must print nothing
+source .venv/bin/activate && PYTHONPATH=engine:. python -m pytest tests/ -q            # 564 passed, 1 skipped
+cp ../2026Autumn-6-fresh/.env . && git check-ignore .env                               # team token, never committed
+scripts/finale_ctl.sh bots                                                             # must print nothing
 ```
-Launch at ~10:45 CT (the bot waits through the pre-open; it sends nothing until continuous trading):
+Start (~10:45 CT; the bot sends nothing before continuous trading):
 ```bash
-mkdir -p sessions
-caffeinate -dimsu make finale BOT=<seat id> > sessions/finale_console_$(date +%H%M).log 2>&1 &
-echo $! > sessions/finale.pid
+SEAT=<seat id> scripts/finale_ctl.sh start
 ```
-Read-only monitoring:
+Monitor (read-only):
 ```bash
-python scripts/finale_monitor.py --team <seat id>             # dashboard: [EXCHANGE] / [BOT] / [ESTIMATE]
-tail -f sessions/finale_console_*.log | grep -E "FINALE BOT|VENUE|CONNECT|ORDER|RISK|CRITICAL|ERROR"
+SEAT=<seat id> scripts/finale_ctl.sh status
+python scripts/finale_monitor.py --team <seat id>
 ```
-Manual kill switch (the very next order is refused):
+Kill switch (files under `sessions/` in this folder; read every ~1 s and before every order):
 ```bash
-touch sessions/KILL_<seat id>                    # stop new orders
-echo flatten > sessions/KILL_<seat id>           # stop and flatten what our fills opened
-kill -USR1 $(cat sessions/finale.pid)            # same, by signal
-rm sessions/KILL_<seat id>                       # resume (or kill -USR2 <pid>)
+SEAT=<seat id> scripts/finale_ctl.sh kill       # no new orders (latched)
+SEAT=<seat id> scripts/finale_ctl.sh flatten    # no new orders + close what our fills opened (upgrades a kill)
+SEAT=<seat id> scripts/finale_ctl.sh rearm      # removes the KILL file: re-arms ONLY a kill-file kill
+SEAT=<seat id> scripts/finale_ctl.sh reset      # re-arms ANY kill (hard stop, reject rate) - check the cause first
 ```
-Note: a kill with flatten during a halt flattens only after the resume — the risk layer never sends into a halt
-(verified in the demo: a market-wide halt held the flatten until the breakers were lifted).
+Rewriting an existing KILL file has no effect while killed; `flatten` writes the file and a RESET so the bot resets
+and re-kills with flatten in one pass. A flatten never goes into a halt or before a resumed symbol's re-entry check,
+and does not cross on a dear (> threshold) venue: there the position is frozen reduce-only.
 
-Recovery: if the process dies or hangs, `kill -INT $(cat sessions/finale.pid)` and relaunch the same command; on
-connect the bot re-reads positions and cash from the venue (PortfolioUpdate) before any order. A kill file left in
-`sessions/` keeps the new process killed — remove it first if you want trading. Rollback: do not switch code
-mid-block; the safe fallback is to stop the bot (positions stay in the account). The only other certified build is
-`5acbc2c` (identical except 5-share touch news orders), not recommended.
+Stop / recovery:
+```bash
+SEAT=<seat id> scripts/finale_ctl.sh stop       # SIGINT (logs and tapes flushed) -> TERM -> KILL; verifies the seat is gone
+SEAT=<seat id> scripts/finale_ctl.sh start      # same command to restart; positions/cash come from the venue first
+```
+A KILL file left in `sessions/` makes the restarted bot start killed (the script warns). Do not switch code mid-block.
 
-After 14:00: keep `sessions/decisions_<seat>_*.jsonl`, `sessions/live_<seat>_*.jsonl` and the console log; copy them
-to `research/phase5/results/finale_live/` and download the venue's posted market tape for the Part B replay.
+After 14:00: `SEAT=<seat id> scripts/finale_ctl.sh stop`, then copy `sessions/decisions_<seat>_*.jsonl`,
+`sessions/live_<seat>_*.jsonl` and `sessions/finale_console_<seat>_*.log` to `research/phase5/results/finale_live/`, and
+download the venue's posted market tape.
+
+### Risk accounting (what the limits do and do not cap)
+
+The −1 % session soft stop is a trigger, not a loss cap: after it fires the bot sends no new risk-increasing order, but
+losses can still come from (1) inventory already held — the soft stop does not flatten; per-position stops (−3 %,
+≥ $25) flatten single positions on cheap venues and freeze them reduce-only on dear ones; (2) IOCs already in flight
+(≤ 4-message burst per venue, 1–5 shares each); (3) gaps and halts — a flatten waits for the resume and the re-entry
+check; (4) fees on closing orders. The −2 % hard stop kills and flattens with the same caveats. Hard limits bound the
+worst case (per symbol 200 sh / $30k, gross $135k / 900 sh, net $100k); in the offline runs the finale's own exposure
+stayed at a few thousand dollars gross and the drawdown at $75–119 per 8–12 minutes.
 
 ## 7. Remaining risks
 
@@ -136,6 +150,6 @@ to `research/phase5/results/finale_live/` and download the venue's posted market
 2. Whether student venues run the house desk — UNVERIFIED; the primary carries tells in any case.
 3. The seat id the grader credits for the team — operator to confirm (Week 8 production ran `6_rings_trader_1`).
 4. The session soft stop (−1 %) is strict: if P&L falls through it, no new desk/news orders for the rest of the block
-   (capital protection over scoring, by design). The 12-min run lost $44 with $68 of fees.
+   (capital protection over scoring, by design); it is not a loss cap (see Risk accounting).
 5. Live headline wording may differ from the practice templates: unseen-template accuracy is 82 % (worst fold 69 %).
 6. A teammate's bot on another seat of the team at the same time would share the team's order quota.
