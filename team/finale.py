@@ -243,6 +243,7 @@ class FinaleConfig:
     news_take_max_bp: float = 25.0      # cross the spread only where the taker fee is this cheap
     news_hold_s: float = 75.0           # then close what the news trade opened
     news_max_per_min: int = 12
+    news_quiet_s: float = 60.0          # after ANY headline on a symbol: no desk orders on it (the news window)
     group_s: float = 0.15
 
     @classmethod
@@ -270,7 +271,9 @@ class FinaleBrain:
         self.dedup = NewsDeduper()
         self.asset_types = asset_types if asset_types is not None else {}
         self._news_times: deque[float] = deque()
-        self.stats = {"desk_tells": 0, "desk_views": 0, "desk_abstain": 0, "news_in": 0, "news_dup": 0,
+        self.quiet_until: dict[str, float] = {}     # symbol -> no desk orders until (the headline's scoring window)
+        self.stats = {"desk_tells": 0, "desk_views": 0, "desk_abstain": 0, "desk_quiet": 0,
+                      "news_in": 0, "news_dup": 0,
                       "news_views": 0, "news_abstain": 0, "news_throttled": 0, "news_bad": 0}
 
     def on_print(self, venue: str, symbol: str, buyer_id: str, seller_id: str, qty: int,
@@ -286,6 +289,9 @@ class FinaleBrain:
             d = self.desk.predict(t.qty, t.side)
             if d == 0:
                 self.stats["desk_abstain"] += 1
+                continue
+            if now < self.quiet_until.get(t.symbol, -1.0):
+                self.stats["desk_quiet"] += 1          # a headline's window is open on this stock: stay out of it
                 continue
             self.stats["desk_views"] += 1
             out.append(Action("desk", t.venue, t.symbol, "buy" if d > 0 else "sell", self.cfg.desk_qty,
@@ -305,6 +311,9 @@ class FinaleBrain:
         if not sym or not head or is_future(sym, self.asset_types):
             self.stats["news_bad"] += 1
             return None
+        # Whatever the decision, the next minute on this stock belongs to the headline: a desk order there would
+        # count as trading a neutral headline, or dilute the net side of a directional one.
+        self.quiet_until[sym] = max(self.quiet_until.get(sym, -1.0), now + self.cfg.news_quiet_s)
         norm = self.news.normalize(head)
         if self.dedup.seen(venue, str(data.get("id") or ""), sym, norm, now):
             self.stats["news_dup"] += 1

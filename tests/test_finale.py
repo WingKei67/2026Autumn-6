@@ -433,3 +433,24 @@ def test_desk_takes_one_share_only_on_a_cheap_venue(tmp_path):
     _run(go())
     assert [(o["side"], o["price"], o["quantity"]) for o in cheap.ws.sent] == [("buy", 100.1, 1)]
     assert [(o["side"], o["price"], o["quantity"]) for o in dear.ws.sent] == [("buy", 99.9, 1)]
+
+
+def test_a_headline_quiets_desk_orders_on_that_stock(news):
+    b = FinaleBrain(FinaleConfig(news_quiet_s=60.0), DeskTellModel(RULE), news)
+    b.on_news("primary", {"symbol": "NFLX", "headline": "Netflix opens new office in Austin", "id": "q"}, now=100.0)
+    b.on_print("primary", "NFLX", DESK_ID, "mm", 3, now=110.0)       # inside the headline's minute: no order
+    b.on_print("primary", "AMD", DESK_ID, "mm", 3, now=110.0)        # another stock: trades
+    assert [a.symbol for a in b.poll(now=110.5)] == ["AMD"]
+    b.on_print("primary", "NFLX", DESK_ID, "mm", 3, now=161.0)       # after the window
+    assert [a.symbol for a in b.poll(now=161.5)] == ["NFLX"]
+    assert b.stats["desk_quiet"] == 1
+
+
+def test_kill_file_stops_the_very_next_order(tmp_path):
+    """No waiting for the risk tick: the kill file is read inside check(), right before the send."""
+    bot, _ = _bot(tmp_path)
+    _run(bot.handle_frame(_book("AAPL", 199.9, 200.1)))
+    assert _run(bot._send_finale_primary("AAPL", "buy", 1, 199.9, "before", "strategy")) is True
+    bot.risk.kill_file.write_text("drill")
+    assert _run(bot._send_finale_primary("AAPL", "buy", 1, 199.9, "after", "strategy")) is False
+    assert bot.risk.killed and len(bot._ws.orders()) == 1

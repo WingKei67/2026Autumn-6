@@ -97,6 +97,11 @@ class FinaleRiskManager(RiskManager):
         self.asset_types: dict[str, str] = {}
 
     def check(self, venue, symbol, side, qty, price, positions, *, bid=None, ask=None, purpose="strategy"):
+        # The manual kill file is honoured AT the send boundary (the Phase 3 repair), not only on the next
+        # risk tick: one stat() per order.
+        if self.kill_file is not None and not self.killed and self.kill_file.exists():
+            self._kill_file_t = float("-inf")
+            self._poll_files(self.clock())
         if is_future(symbol, self.asset_types):
             pos = int((positions.get(venue) or {}).get(symbol, 0))
             reducing = (side == "sell" and pos > 0) or (side == "buy" and pos < 0)
@@ -427,7 +432,8 @@ class FinaleBot(W10Bot):
         s = super().state()
         s["finale"] = {**self.brain.stats, **{k: v for k, v in self.fin.items() if k != "by_venue"},
                        "by_venue": dict(self.fin["by_venue"]), "desk_prints": self.brain.tracker.n_prints,
-                       "desk_groups": self.brain.tracker.n_groups, "futures": sorted(self.risk.asset_types)}
+                       "desk_groups": self.brain.tracker.n_groups, "futures": sorted(self.risk.asset_types),
+                       "loop_alive": bool(getattr(self, "_finale_task", None)) and not self._finale_task.done()}
         return s
 
     async def run(self) -> None:
@@ -438,6 +444,12 @@ class FinaleBot(W10Bot):
                     code_version(), config.TEAM_ID, o.brain.desk.name, o.brain.news.name,
                     BASE_STRATEGY, KEEP_LINKS, o.cfg)
         task = asyncio.create_task(self._finale_loop())
+
+        def _alarm(t: asyncio.Task) -> None:
+            if not t.cancelled() and t.exception() is not None:
+                logger.critical("FINALE LOOP DIED: %r — no desk/news orders until restart", t.exception())
+        task.add_done_callback(_alarm)
+        self._finale_task = task
         try:
             await super().run()
         finally:
