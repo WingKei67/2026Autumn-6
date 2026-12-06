@@ -454,3 +454,14 @@ def test_kill_file_stops_the_very_next_order(tmp_path):
     bot.risk.kill_file.write_text("drill")
     assert _run(bot._send_finale_primary("AAPL", "buy", 1, 199.9, "after", "strategy")) is False
     assert bot.risk.killed and len(bot._ws.orders()) == 1
+
+
+def test_views_survive_the_soft_stop_but_not_the_kill_switch():
+    r = _risk()
+    r.reduce_only, r.reduce_only_reason = True, "session soft stop"
+    assert r.check(PRIMARY, "AAPL", "buy", 1, 199.9, {PRIMARY: {}}, bid=199.9, ask=200.1, purpose="view").qty == 1
+    assert not r.check(PRIMARY, "AAPL", "buy", 1, 200.1, {PRIMARY: {}}, bid=199.9, ask=200.1, purpose="view").ok
+    assert not r.check(PRIMARY, "AAPL", "buy", 1, 200.1, {PRIMARY: {}}, bid=199.9, ask=200.1).ok   # a real take
+    assert not r.check(PRIMARY, "AAPL", "buy", 5, 199.9, {PRIMARY: {}}, bid=199.9, ask=200.1, purpose="view").ok
+    r.kill("drill")
+    assert not r.check(PRIMARY, "AAPL", "buy", 1, 199.9, {PRIMARY: {}}, bid=199.9, ask=200.1, purpose="view").ok

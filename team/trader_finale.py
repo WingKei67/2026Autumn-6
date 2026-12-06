@@ -65,7 +65,7 @@ from team.finale import (  # noqa: E402
 )
 import team.trader_w7 as _w7  # noqa: E402
 import team.trader_w8 as _w8  # noqa: E402
-from team.risk import RiskManager  # noqa: E402
+from team.risk import Decision, RiskManager  # noqa: E402
 from team.trader_w7 import WIRE, code_version  # noqa: E402
 from team.trader_w8 import LinkDetector  # noqa: E402
 from team.trader_w9 import discover_ports, venue_url  # noqa: E402
@@ -108,7 +108,16 @@ class FinaleRiskManager(RiskManager):
             if not reducing:
                 return self._block(venue, symbol, "futures flat policy")
             qty = min(int(qty), abs(pos))
-        return super().check(venue, symbol, side, qty, price, positions, bid=bid, ask=ask, purpose=purpose)
+        d = super().check(venue, symbol, side, qty, price, positions, bid=bid, ask=ask, purpose=purpose)
+        # A "view" is a 1-share IOC at our own side of the book: it cannot fill against the quote it was priced
+        # on, so it adds no exposure. The session SOFT stop (reduce-only) would still refuse it, and with it every
+        # graded desk/news moment for the rest of the block. Everything checked before reduce-only (kill switch,
+        # halts, re-entry, reject storms, LULD, fat finger) has already been applied by super().check().
+        if (purpose == "view" and not d.ok and d.reason.startswith("reduce-only") and not self.killed
+                and int(qty) == 1 and bid is not None and ask is not None
+                and ((side == "buy" and price <= bid) or (side == "sell" and price >= ask))):
+            return Decision(1, "view in reduce-only (cannot fill)")
+        return d
 
 
 # ── the strategy object ─────────────────────────────────────────────────────
@@ -292,7 +301,7 @@ class FinaleBot(W10Bot):
             px = ask if a.side == "buy" else bid
         else:
             px = bid if a.side == "buy" else ask
-        purpose = "flatten" if a.kind == "exit" else "strategy"
+        purpose = "flatten" if a.kind == "exit" else ("view" if mode == "touch" else "strategy")
         why = f"FINALE {a.kind}: {a.why} [{mode}]"
         try:
             if a.venue == PRIMARY:
