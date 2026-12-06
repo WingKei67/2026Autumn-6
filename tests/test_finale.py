@@ -390,6 +390,7 @@ def test_link_pass_survives_the_empty_link_set_with_a_secondary_venue(tmp_path):
     bot.venues = [v]
     bot.risk.on_connect(v.name)
     v.books["AMD"] = (99.9, 100.1)
+    bot.risk.set_venue_ref(v.name, "AMD", 100.0)   # live, every venue snapshot carries it (listen() sets it)
     v.positions["AMD"] = 5
     v.link_net["AMD"] = 5                     # a news fill on this venue
     v.stray["AMD"] = {"at": 0.0, "tries": 0, "last": 0.0}
@@ -523,7 +524,7 @@ def test_secondary_collar_uses_the_venue_reference(tmp_path):
 
 
 @pytest.mark.parametrize("bad_ref", [0.0, float("nan"), -5.0, None])
-def test_missing_or_bad_venue_reference_falls_back_to_the_primary_collar(tmp_path, bad_ref):
+def test_missing_or_bad_venue_reference_fails_closed(tmp_path, bad_ref):
     bot, v = _venue_bot(tmp_path, bad_ref)
 
     async def go():
@@ -532,7 +533,84 @@ def test_missing_or_bad_venue_reference_falls_back_to_the_primary_collar(tmp_pat
         await bot.finale_step()
     _run(go())
     assert (v.name, "AAPL") not in bot.risk.refs
-    assert v.ws.sent == [] and bot.risk.n_blocked.get("LULD collar", 0) >= 1   # 180 vs primary 205: still refused
+    assert v.ws.sent == [] and bot.risk.n_blocked.get("no fresh venue reference", 0) >= 1
+
+
+def test_stale_venue_reference_fails_closed(tmp_path):
+    bot, v = _venue_bot(tmp_path, 180.0)
+    _run(v.listen())
+    t = [bot.risk.clock() + 6.0]                      # 6 s after the venue's last snapshot (limit 5 s)
+    bot.risk.clock = lambda: t[0]
+    d = bot.risk.check(v.name, "AAPL", "sell", 1, 179.9, bot.positions(), bid=179.9, ask=180.1)
+    assert not d.ok and d.reason == "no fresh venue reference"
+
+
+def test_amd_14797_hollow_book_is_refused_locally_not_sent(tmp_path):
+    """Dec 6 12:04-12:12, feed-8773: the desk's 3-share sell swept the 1-share bids; the best bid left was a
+    stale 147.97 (venue mark 163.73, exchange band [150.63, 176.83]). Release code sent SELL 1 AMD @ 147.97
+    (collar on the PRIMARY ref 156.87: lower bound 145.1); 6 such rejects in 60 s killed the bot."""
+    bot, _ = _bot(tmp_path)
+    prim = json.loads(_book("AMD", 156.8, 156.94)); prim["ref_price"] = 156.87
+    _run(bot.handle_frame(json.dumps(prim)))
+    v = tf.FinaleVenueClient("ws://localhost:8773", bot)
+    snap = {"type": "book_snapshot", "symbol": "AMD", "bids": [[147.97, 1], [146.67, 1]], "asks": [[165.75, 9]],
+            "mid_price": 156.86, "spread": 17.78, "ref_price": 163.73, "asset_type": "equity"}
+    v.ws = _FrameWS([json.dumps(snap), _print("AMD", 3, "mm", DESK_ID)])          # 3S -> sell, take
+    v.connected, v.taker = True, 0.0006
+    bot.venues = [v]
+
+    async def go():
+        await v.listen()
+        await asyncio.sleep(0.2)
+        await bot.finale_step()
+    _run(go())
+    assert v.ws.sent == []
+    assert bot.risk.n_blocked.get("LULD collar", 0) >= 1
+    d = bot.risk.check(v.name, "AMD", "sell", 1, 152.0, {v.name: {"AMD": 7}}, bid=147.97, ask=165.75)
+    assert d.ok                                     # inside the venue's band (and ours: 163.73 -7.5% = 151.45)
+
+
+def test_price_band_reject_suppresses_that_venue_symbol_and_still_counts_for_the_rate_kill(tmp_path):
+    bot, v = _venue_bot(tmp_path, 180.0)
+    _run(v.listen())
+    t = [bot.risk.clock()]
+    bot.risk.clock = lambda: t[0]
+    bot.risk.set_venue_ref(v.name, "AAPL", 180.0)
+    n0 = len(bot.risk._rejects)
+    bot.risk.on_reject(v.name, "PRICE_BAND", "AAPL sell at 160.00 is outside the LULD band [165.6, 194.4] "
+                       "around the mark 180.00 — rejected", symbol="MSFT")       # our last order was MSFT
+    assert len(bot.risk._rejects) == n0 + 1
+    t[0] += 30.0
+    bot.risk.set_venue_ref(v.name, "AAPL", 180.0)
+    d = bot.risk.check(v.name, "AAPL", "sell", 1, 179.9, {v.name: {"AAPL": 5}}, bid=179.9, ask=180.1)
+    assert not d.ok and d.reason == "repeat reject"
+    t[0] += 31.0
+    bot.risk.set_venue_ref(v.name, "AAPL", 180.0)
+    assert bot.risk.check(v.name, "AAPL", "sell", 1, 179.9, {v.name: {"AAPL": 5}}, bid=179.9, ask=180.1).ok
+
+
+def test_restore_rebuilds_books_and_session_pnl_from_tapes(tmp_path):
+    team = tf.config.TEAM_ID
+    def ex(i, sym, side, qty, px, taker=True, fee=0.05, rebate=0.01):
+        buyer, seller = (team, "mm") if side == "buy" else ("mm", team)
+        m = {"type": "trade_execution", "trade_id": f"t{i}", "symbol": sym, "price": px, "quantity": qty,
+             "buyer_id": buyer, "seller_id": seller, "taker_id": team if taker else "mm",
+             "maker_id": "mm" if taker else team, "fee": fee if taker else 0.0, "maker_rebate": 0.0 if taker else rebate}
+        return json.dumps({"ts": 1000.0 + i, "msg": m})
+    tape = tmp_path / "v.jsonl"
+    tape.write_text("\n".join([ex(1, "AMD", "sell", 1, 160.0), ex(2, "AMD", "sell", 2, 161.0, taker=False),
+                                json.dumps({"ts": 1003.0, "msg": {"type": "book_snapshot", "symbol": "AMD"}}),
+                                ex(4, "GOOGL", "sell", 3, 175.0), ex(5, "AMD", "buy", 1, 162.0)]) + "\n")
+    a = tf.FinaleRiskManager()
+    assert tf.restore_risk_books(a, f"feed-8773={tape}", team) == 4
+    b = tf.FinaleRiskManager()
+    b.on_fill("feed-8773", "AMD", "sell", 1, 160.0, 0.05); b.on_fill("feed-8773", "AMD", "sell", 2, 161.0, -0.01)
+    b.on_fill("feed-8773", "GOOGL", "sell", 3, 175.0, 0.05); b.on_fill("feed-8773", "AMD", "buy", 1, 162.0, 0.05)
+    for r in (a, b):
+        r.on_quote("feed-8773", "AMD", 163.0, 163.2); r.on_quote("feed-8773", "GOOGL", 176.0, 176.2)
+    assert {k: (x.pos, round(x.cash, 6), round(x.cost, 6)) for k, x in a.books.items()} == \
+           {k: (x.pos, round(x.cash, 6), round(x.cost, 6)) for k, x in b.books.items()}
+    assert a.session_pnl() == pytest.approx(b.session_pnl()) and a.books[("feed-8773", "AMD")].pos == -2
 
 
 def test_venue_collar_still_refuses_a_price_outside_the_venue_band(tmp_path):

@@ -32,8 +32,10 @@ from __future__ import annotations
 import os
 import asyncio  # noqa: E402
 import contextlib  # noqa: E402
+import json  # noqa: E402
 import logging  # noqa: E402
 import math  # noqa: E402
+import re  # noqa: E402
 import time  # noqa: E402
 
 from pydantic import ValidationError  # noqa: E402
@@ -94,9 +96,32 @@ class FinaleRiskManager(RiskManager):
     """team/risk.py plus the futures flat policy: an order that would open or grow a futures position is
     refused; reducing an existing one (toward flat, never through it) is allowed."""
 
+    VENUE_REF_MAX_AGE_S = 5.0    # a secondary-venue order needs that venue's own mark, at most this old
+    PRICE_BAND_BLOCK_S = 60.0    # after a venue PRICE_BAND reject, no order on that venue/symbol for this long
+
     def __init__(self, *a, **kw) -> None:
         super().__init__(*a, **kw)
         self.asset_types: dict[str, str] = {}
+        self.venue_ref_t: dict[tuple[str, str], float] = {}
+
+    def set_venue_ref(self, venue: str, symbol: str, ref) -> None:
+        """A secondary venue's own mark (BookSnapshot.ref_price): that venue's exchange LULD band is centred
+        on it, so our collar for that venue is too. Missing / zero / non-finite values are ignored."""
+        if ref is not None and math.isfinite(ref) and ref > 0:
+            self.refs[(venue, symbol)] = float(ref)
+            self.venue_ref_t[(venue, symbol)] = self.clock()
+
+    def on_reject(self, venue: str, code: str, message: str = "", symbol: str | None = None) -> None:
+        if code == "PRICE_BAND":                        # "<SYM> <side> at <px> is outside the LULD band ..."
+            m = re.match(r"([A-Z][A-Z0-9.\-]*) (?:buy|sell) at ", message or "")
+            symbol = m.group(1) if m else symbol        # the reject names its symbol; our last order may not
+        super().on_reject(venue, code, message, symbol)
+        if code == "PRICE_BAND" and symbol:
+            until = self.clock() + self.PRICE_BAND_BLOCK_S
+            if until > self.blocked_until.get((venue, symbol), float("-inf")):
+                self.blocked_until[(venue, symbol)] = until
+            logger.warning("RISK %s %s PRICE_BAND reject: no orders there for %.0fs", venue, symbol,
+                           self.PRICE_BAND_BLOCK_S)
 
     def check(self, venue, symbol, side, qty, price, positions, *, bid=None, ask=None, purpose="strategy"):
         # The manual kill file is honoured AT the send boundary (the Phase 3 repair), not only on the next
@@ -104,6 +129,9 @@ class FinaleRiskManager(RiskManager):
         if self.kill_file is not None and not self.killed and self.kill_file.exists():
             self._kill_file_t = float("-inf")
             self._poll_files(self.clock())
+        if venue != PRIMARY and self.clock() - self.venue_ref_t.get((venue, symbol), float("-inf")) \
+                > self.VENUE_REF_MAX_AGE_S:
+            return self._block(venue, symbol, "no fresh venue reference")
         if is_future(symbol, self.asset_types):
             pos = int((positions.get(venue) or {}).get(symbol, 0))
             reducing = (side == "sell" and pos > 0) or (side == "buy" and pos < 0)
@@ -116,6 +144,35 @@ class FinaleRiskManager(RiskManager):
         return super().check(venue, symbol, side, qty, price, positions, bid=bid, ask=ask, purpose=purpose)
 
 
+def restore_risk_books(risk: RiskManager, spec: str, team: str) -> int:
+    """FINALE_RESTORE_TAPES="primary=<tape>,feed-8773=<tape>,...": replay OUR fills from a stopped process's
+    tapes into the risk layer's books, in time order and with the fee rule the live fill handlers use, so the
+    session P&L, the position stops and the flatten scope continue across a restart. Returns the fill count."""
+    fills = []
+    for part in [p for p in spec.split(",") if p.strip()]:
+        venue, path = (x.strip() for x in part.split("=", 1))
+        with open(path) as fh:
+            for line in fh:
+                if "trade_execution" not in line or team not in line:
+                    continue
+                r = json.loads(line)
+                m = r["msg"] if isinstance(r["msg"], dict) else json.loads(r["msg"])
+                if m.get("type") != "trade_execution" or team not in (m.get("buyer_id"), m.get("seller_id")):
+                    continue
+                side = "buy" if m["buyer_id"] == team else "sell"
+                if m.get("taker_id") == team:
+                    fee = float(m.get("fee") or 0.0)
+                elif venue != PRIMARY or m.get("maker_id") == team:
+                    fee = -float(m.get("maker_rebate") or 0.0)
+                else:
+                    fee = 0.0
+                fills.append((float(r["ts"]), venue, m["symbol"], side, int(m["quantity"]), float(m["price"]), fee))
+    fills.sort(key=lambda f: f[0])
+    for _, venue, sym, side, qty, px, fee in fills:
+        risk.on_fill(venue, sym, side, qty, px, fee)
+    return len(fills)
+
+
 # ── the strategy object ─────────────────────────────────────────────────────
 class FinaleTrader(Week10Trader):
     def __init__(self, limits: RiskLimits | None = None, cfg: FinaleConfig | None = None,
@@ -125,6 +182,11 @@ class FinaleTrader(Week10Trader):
         self.risk = FinaleRiskManager(old.limits, team_id=old.team_id, kill_file=old.kill_file,
                                       reset_file=old.reset_file, clock=old.clock)
         self._wrap_risk_check()                    # week 10's block logging, on the new gate
+        spec = os.environ.get("FINALE_RESTORE_TAPES", "").strip()
+        if spec:
+            n = restore_risk_books(self.risk, spec, config.TEAM_ID)
+            logger.warning("RISK RESTORED %d fills from a stopped process: open %s", n,
+                           {f"{v}:{s}": b.pos for (v, s), b in self.risk.books.items() if b.pos})
         self.cfg = cfg or FinaleConfig.from_env(os.environ)
         self.brain = FinaleBrain(self.cfg, desk or DeskTellModel.load(), news or NewsModel.load(),
                                  self.risk.asset_types)
@@ -169,9 +231,7 @@ class FinaleVenueClient(LoggedVenueClient):
                 if isinstance(msg, BookSnapshot):
                     bid = msg.bids[0][0] if msg.bids else None
                     ask = msg.asks[0][0] if msg.asks else None
-                    ref = msg.ref_price
-                    if ref and math.isfinite(ref) and ref > 0:      # this venue's own mark anchors its LULD collar;
-                        self.bot.risk.refs[(self.name, msg.symbol)] = float(ref)   # none yet -> the primary's
+                    self.bot.risk.set_venue_ref(self.name, msg.symbol, msg.ref_price)   # anchors this venue's collar
                     self.books[msg.symbol] = (bid, ask)
                     self.book_t[msg.symbol] = time.monotonic()
                     if msg.asset_type != "equity":
