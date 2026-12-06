@@ -618,3 +618,88 @@ def test_venue_collar_still_refuses_a_price_outside_the_venue_band(tmp_path):
     _run(v.listen())
     d = bot.risk.check(v.name, "AAPL", "sell", 1, 160.0, bot.positions(), bid=179.9, ask=180.1)
     assert not d.ok and "LULD collar" in d.reason                  # 160 is outside 180 +/- 7.5 %
+
+
+# ── one-sided secondary books: value at the venue's own mark, never at the primary's price level ──────────
+def _mark_case(cls, prim, venue_two_sided, ref0, fill, one_sided, ref1):
+    """prim=(bid, ask, ref); venue book two-sided then one-sided (bid only); our fill on the venue."""
+    r = cls()
+    r.on_quote(tf.PRIMARY, fill[0], prim[0], prim[1], prim[2])
+    if hasattr(r, "set_venue_ref"):
+        r.set_venue_ref("feed-8773", fill[0], ref0)
+    r.on_quote("feed-8773", fill[0], *venue_two_sided)
+    r.on_fill("feed-8773", fill[0], fill[1], fill[2], fill[3], 0.0)
+    pnl_two_sided = r.session_pnl()
+    if hasattr(r, "set_venue_ref") and ref1 is not None:
+        r.set_venue_ref("feed-8773", fill[0], ref1)
+    r.on_quote("feed-8773", fill[0], one_sided, None)
+    r._position_stops(r.clock())
+    return r, pnl_two_sided
+
+
+@pytest.mark.parametrize("sym,prim,two,ref0,fill,one,ref1", [
+    # Dec 6 12:30:25 feed-8773 META: short 6 @ 504.46, book bid 492.78 / no ask, venue ref 492.85, primary 584.35
+    ("META", (583.33, 585.34, 584.35), (492.5, 493.3), 492.9, ("META", "sell", 6, 504.46), 492.78, 492.85),
+    # Dec 6 12:31:03 feed-8773 AMZN: short 1 @ 181.32, venue ref 181.76, primary 210.49
+    ("AMZN", (209.67, 211.37, 210.49), (181.2, 182.66), 181.9, ("AMZN", "sell", 1, 181.32), 181.2, 181.76),
+])
+def test_one_sided_secondary_book_no_false_stop_no_phantom_loss(sym, prim, two, ref0, fill, one, ref1):
+    old, _ = _mark_case(tf.RiskManager, prim, two, ref0, fill, one, ref1)
+    assert sym in old.sym_reduce and ("feed-8773", sym) in old.flatten          # the release behaviour: false stop
+    new, pnl_before = _mark_case(tf.FinaleRiskManager, prim, two, ref0, fill, one, ref1)
+    assert sym not in new.sym_reduce and ("feed-8773", sym) not in new.flatten
+    assert new._mark("feed-8773", sym) == ref1
+    assert new.session_pnl() == pytest.approx(fill[2] * (fill[3] - ref1))       # valued at the venue's own mark
+    assert abs(new.session_pnl() - pnl_before) < 0.01 * fill[2] * fill[3]       # no phantom jump
+    assert old.session_pnl() < new.session_pnl() - 25                           # the phantom loss the fix removes
+
+
+def test_real_loss_on_a_one_sided_secondary_book_still_stops():
+    # the venue's own mark rallies 6 % against our short while the book is one-sided: a real loss -> stop
+    new, _ = _mark_case(tf.FinaleRiskManager, (583.33, 585.34, 584.35), (492.5, 493.3), 492.9,
+                        ("META", "sell", 6, 492.9), 522.0, 522.5)
+    assert "META" in new.sym_reduce and ("feed-8773", "META") in new.flatten
+
+
+def test_real_loss_on_a_two_sided_secondary_book_still_stops():
+    r = tf.FinaleRiskManager()
+    r.on_quote(tf.PRIMARY, "META", 583.33, 585.34, 584.35)
+    r.set_venue_ref("feed-8773", "META", 493.0)
+    r.on_quote("feed-8773", "META", 492.5, 493.3)
+    r.on_fill("feed-8773", "META", "sell", 6, 492.9, 0.0)
+    r.set_venue_ref("feed-8773", "META", 520.0)
+    r.on_quote("feed-8773", "META", 519.5, 520.5)                                 # +5.5 % two-sided: real
+    r._position_stops(r.clock())
+    assert "META" in r.sym_reduce
+
+
+def test_stale_venue_mark_is_kept_and_never_replaced_by_the_primary_price():
+    t = [1000.0]
+    r = tf.FinaleRiskManager(clock=lambda: t[0])
+    r.on_quote(tf.PRIMARY, "TSLA", 361.0, 362.0, 361.5)
+    r.set_venue_ref("feed-8773", "TSLA", 330.0)
+    r.on_quote("feed-8773", "TSLA", 329.8, 330.2)
+    r.on_fill("feed-8773", "TSLA", "sell", 22, 330.0, 0.0)
+    t[0] += 60.0                                                                  # no new venue snapshot for 60 s
+    r.on_quote("feed-8773", "TSLA", None, 330.4)                                  # bid side gone, no ref with it
+    assert r._mark("feed-8773", "TSLA") == 330.0
+    r._position_stops(r.clock())
+    assert "TSLA" not in r.sym_reduce
+
+
+@pytest.mark.parametrize("bad", [0.0, float("nan"), -1.0, None])
+def test_missing_or_invalid_venue_mark_falls_back_as_before(bad):
+    r = tf.FinaleRiskManager()
+    r.on_quote(tf.PRIMARY, "AMD", 157.0, 157.2, 157.1)
+    r.set_venue_ref("feed-8773", "AMD", bad)                                     # ignored: never stored
+    r.on_quote("feed-8773", "AMD", 163.0, None)
+    assert r._mark("feed-8773", "AMD") == pytest.approx(157.1)                   # unchanged release fallback
+
+
+def test_primary_valuation_is_unchanged():
+    a, b = tf.RiskManager(), tf.FinaleRiskManager()
+    for r in (a, b):
+        r.on_quote(tf.PRIMARY, "MSFT", 409.0, 410.0, 409.5)
+        r.on_fill(tf.PRIMARY, "MSFT", "sell", 3, 410.0, 0.1)
+        r.on_quote(tf.PRIMARY, "MSFT", 405.0, None, 409.8)
+    assert a._mark(tf.PRIMARY, "MSFT") == b._mark(tf.PRIMARY, "MSFT") and a.session_pnl() == b.session_pnl()

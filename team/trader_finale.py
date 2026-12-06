@@ -111,6 +111,20 @@ class FinaleRiskManager(RiskManager):
             self.refs[(venue, symbol)] = float(ref)
             self.venue_ref_t[(venue, symbol)] = self.clock()
 
+    def _mark(self, venue: str, symbol: str) -> float | None:
+        """Valuation for session P&L and position stops. RiskManager._mark falls back to the SEAT mark (the
+        primary's mid) when a venue's book is one-sided; the secondaries trade at other price levels (Dec 6:
+        META 493 vs 584, AMZN 182 vs 210), so a one-sided secondary book produced phantom losses and false
+        position stops. On a secondary: its two-sided mid, else ITS OWN last mark (ref_price, finite and
+        > 0, set only from that venue's snapshots), and the seat mark only if the venue never sent one."""
+        if venue != PRIMARY:
+            q = self.quotes.get((venue, symbol))
+            two_sided = q is not None and q[0] is not None and q[1] is not None and 0 < q[0] < q[1]
+            ref = self.refs.get((venue, symbol))
+            if not two_sided and ref is not None and (venue, symbol) in self.venue_ref_t:
+                return ref
+        return super()._mark(venue, symbol)
+
     def on_reject(self, venue: str, code: str, message: str = "", symbol: str | None = None) -> None:
         if code == "PRICE_BAND":                        # "<SYM> <side> at <px> is outside the LULD band ..."
             m = re.match(r"([A-Z][A-Z0-9.\-]*) (?:buy|sell) at ", message or "")
