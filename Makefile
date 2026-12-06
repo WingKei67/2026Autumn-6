@@ -73,4 +73,19 @@ finale-replay:
 finale-rehearsal:
 	python scripts/finale_rehearsal.py --history $(WEEK9_HISTORY) --headlines $(HEADLINES) --minutes 6
 
-.PHONY: install register trader broker exchange sim season replay test finale finale-research finale-replay finale-rehearsal
+# ── Phase 5 recorded demo (strictly localhost; never the hosted arena) ───────────
+# Terminal 1:  make demo          (exchange x2, broker, desk stand-ins, NEWS, the real FinaleBot; ~9 min)
+# Terminal 2:  make demo-monitor  (the read-only dashboard on the demo's files)
+DEMO_MINUTES ?= 8
+DEMO_OUT ?= demo/out/latest
+demo:
+	rm -rf $(DEMO_OUT) && mkdir -p $(DEMO_OUT)
+	python scripts/finale_e2e.py --history $(WEEK9_HISTORY) --headlines $(HEADLINES) \
+		--minutes $(DEMO_MINUTES) --news-every 15 --port 8931 --team demo_finale --seed 7 \
+		--timeline --kill-flatten --out $(DEMO_OUT) 2>&1 | tee $(DEMO_OUT)/timeline.txt | \
+		grep -E "^[0-9:]{8} (DRIVER|BOT START|EVENT|NEWS|DESK|EXIT|FILL|REJECT|RISK BLOCK|STATUS)|^[ {}\"]"
+
+demo-monitor:
+	python scripts/finale_monitor.py --dir $(DEMO_OUT) --team demo_finale --every 2
+
+.PHONY: install register trader broker exchange sim season replay test finale finale-research finale-replay finale-rehearsal demo demo-monitor

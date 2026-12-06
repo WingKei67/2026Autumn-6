@@ -63,7 +63,67 @@ def _tape_records(folder: pathlib.Path, venue: str) -> list[dict]:
     return out
 
 
+def say(msg: str) -> None:
+    print(time.strftime("%H:%M:%S"), msg, flush=True)
+
+
+async def timeline(out: pathlib.Path, team: str) -> None:
+    """The demo's event timeline: real events read back from the bot's own decision log (nothing scripted)."""
+    path, pos, buf, last_block, last_status = None, 0, "", {}, 0.0
+    while True:
+        await asyncio.sleep(0.5)
+        if path is None:
+            found = sorted(glob.glob(str(out / f"decisions_{team}_*.jsonl")))
+            if not found:
+                continue
+            path = found[-1]
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            fh.seek(pos)
+            data = buf + fh.read()
+            pos = fh.tell()
+        lines = data.split("\n")
+        buf = lines.pop()
+        for line in lines:
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            k, t = r.get("kind"), r.get("t", "")[:8]
+            if k == "start":
+                print(t, f"BOT START  team={r.get('team')} code={r.get('code')}", flush=True)
+            elif k == "event" and r.get("event") in ("SESSION_OPEN", "SESSION_CLOSED", "FEE_SCHEDULE", "TRADING_HALT",
+                                                     "TRADING_RESUMED", "SHOCK", "SSR_ON", "AUCTION_RESULT"):
+                print(t, f"EVENT      {r.get('event')}: {str(r.get('msg'))[:90]}", flush=True)
+            elif k == "finale" and r.get("what") == "news_in":
+                print(t, f"NEWS       {r.get('symbol')}: {str(r.get('headline'))[:70]!r} -> {r.get('decision').upper()}"
+                      f" ({str(r.get('why'))[:40]})", flush=True)
+            elif k == "finale" and r.get("sent"):
+                extra = f" tell {r.get('tell_qty')}{'B' if r.get('tell_side') == 1 else 'S'}" if r.get("what") == "desk" else ""
+                print(t, f"{r.get('what').upper():10} {r.get('venue')}{extra} -> {r.get('side').upper()} {r.get('qty')} "
+                      f"{r.get('symbol')} @ {r.get('price')} [{r.get('mode')}] {r.get('latency_ms')} ms", flush=True)
+            elif k == "fill":
+                print(t, f"FILL       {r.get('venue')} {r.get('side')} {r.get('qty')} {r.get('symbol')} @ {r.get('price')} "
+                      f"fee {r.get('fee')} pos {r.get('pos')} session P&L {r.get('session_pnl')}", flush=True)
+            elif k == "reject":
+                print(t, f"REJECT     {r.get('venue')} {r.get('code')} {str(r.get('msg'))[:60]}", flush=True)
+            elif k == "block":
+                key = str(r.get("reason"))[:30]
+                if r.get("ts", 0) - last_block.get(key, 0) > 15:
+                    last_block[key] = r.get("ts", 0)
+                    print(t, f"RISK BLOCK {r.get('venue')} {r.get('symbol')} {r.get('side')} {r.get('qty')}: {r.get('reason')}",
+                          flush=True)
+            elif k == "state" and r.get("ts", 0) - last_status >= 30:
+                last_status = r.get("ts", 0)
+                rk, fin = r.get("risk") or {}, r.get("finale") or {}
+                print(t, f"STATUS     session P&L {rk.get('session_pnl')} · kill {rk.get('killed')} · reduce-only "
+                      f"{rk.get('reduce_only')} · tells {fin.get('desk_tells')} views {fin.get('desk_views')} sent "
+                      f"{fin.get('sent_desk')} · news {fin.get('news_in')} sent {fin.get('sent_news')} · positions "
+                      f"{r.get('positions')}", flush=True)
+
+
 async def main_async(a) -> dict:
+    global TEAM
+    TEAM = a.team
     out = pathlib.Path(a.out)
     for sub in ("primary", "venue2", "risk"):
         (out / sub).mkdir(parents=True, exist_ok=True)
@@ -109,7 +169,7 @@ async def main_async(a) -> dict:
     hl["y"] = hl.tone.map(TONE)
     hl["norm"] = [normalize(h) for h in hl.headline]
     _, te = next(GroupShuffleSplit(n_splits=1, test_size=0.3, random_state=0).split(hl.norm, hl.y, hl.norm))
-    hl = hl.iloc[te].sample(frac=1.0, random_state=2).reset_index(drop=True)
+    hl = hl.iloc[te].sample(frac=1.0, random_state=a.seed).reset_index(drop=True)
 
     logs = {n: open(out / f"{n}.log", "w") for n in ("venue2", "broker", "bot")}
     procs: dict[str, subprocess.Popen] = {}
@@ -149,15 +209,21 @@ async def main_async(a) -> dict:
                                         stderr=subprocess.STDOUT,
                                         env=_env(a.port, {"TEAM_ID": TEAM, "W8_VENUES": str(p2),
                                                           "RISK_DIR": str(out / "risk"), "STRUCTLOG_DIR": str(out),
-                                                          "TAPE_DIR": str(out)}))
+                                                          "TAPE_DIR": str(out),
+                                                          **dict(kv.split("=", 1) for kv in a.bot_env)}))
+        say(f"DRIVER     primary ws://127.0.0.1:{a.port} (in-process), venue2 ws://127.0.0.1:{p2}, broker, bot "
+            f"TEAM_ID={TEAM} started; evidence -> {out}")
+        tl = asyncio.create_task(timeline(out, TEAM)) if a.timeline else None
         for _ in range(60):                                   # pre-open: the bot connects before the open
             await asyncio.sleep(0.5)
             if TEAM in server.clients:
                 break
         drills["connected_before_open"] = TEAM in server.clients and not server.session_open
         await server.open_session()
+        say("DRIVER     session opened (pre-open -> opening auction -> continuous)")
         await asyncio.sleep(3.0)
         await set_primary_fee(0.02)
+        say("DRIVER     primary fee 200 bp, venue2 5 bp (announced FEE_SCHEDULE)")
         await asyncio.sleep(a.warmup)
         t_run = time.time()
 
@@ -229,10 +295,12 @@ async def main_async(a) -> dict:
             procs["venue2"].terminate()
             procs["venue2"].wait(timeout=10)
             drills["venue2_killed_at_s"] = round(time.time() - t_run, 1)
+            say("DRIVER     venue2 process killed (secondary venue outage drill)")
             await asyncio.sleep(5.0)
             procs["venue2"] = start_venue2(0.02)
             await asyncio.sleep(3.0)
             drills["venue2_restarted_at_s"] = round(time.time() - t_run, 1)
+            say("DRIVER     venue2 restarted at 200 bp (bot must reconnect and switch to touch orders there)")
             await asyncio.sleep(max(0.0, 0.45 * total - (time.time() - t_run)))
             ws = server.clients.get(TEAM)
             t_drop = time.time()
@@ -243,15 +311,20 @@ async def main_async(a) -> dict:
                 if time.time() - t_drop > 60:
                     break
             drills["primary_reconnect_s"] = round(time.time() - t_drop, 2)
+            say(f"DRIVER     primary dropped the bot's socket; bot back in {drills['primary_reconnect_s']} s")
             await asyncio.sleep(max(0.0, 0.60 * total - (time.time() - t_run)))
             await set_primary_fee(0.0015)
             drills["primary_fee_to_15bp_at_s"] = round(time.time() - t_run, 1)
+            say("DRIVER     primary fee cut to 15 bp (dynamic FEE_SCHEDULE: bot switches to taking there)")
             await asyncio.sleep(max(0.0, 0.70 * total - (time.time() - t_run)))
             await server.inject_shock("flash_crash")
             drills["flash_crash_at_s"] = round(time.time() - t_run, 1)
+            say("DRIVER     flash_crash shock injected on the primary (circuit breakers / halts)")
             await asyncio.sleep(max(0.0, total - 40 - (time.time() - t_run)))
-            (out / "risk" / f"KILL_{TEAM}").write_text("kill switch drill")
+            (out / "risk" / f"KILL_{TEAM}").write_text("flatten" if a.kill_flatten else "kill switch drill")
             drills["kill_at"] = time.time()
+            say(f"DRIVER     KILL FILE touched ({'with flatten' if a.kill_flatten else 'no flatten'}): "
+                "no new orders may leave the bot")
 
         tasks = [asyncio.create_task(c) for c in (desk_client(a.port, desk_primary, "primary"),
                                                   desk_client(p2, desk_v2, "venue2"), news_feed(), sample(),
@@ -259,6 +332,10 @@ async def main_async(a) -> dict:
         await asyncio.sleep(total + 3)
         await server.close_session()
         drills["closed_at_s"] = round(time.time() - t_run, 1)
+        say("DRIVER     session closed")
+        if tl is not None:
+            await asyncio.sleep(1.5)
+            tl.cancel()
         await asyncio.sleep(3)
         for t in tasks + loops:
             t.cancel()
@@ -359,6 +436,7 @@ async def main_async(a) -> dict:
                   "venue2": sum(1 for r in fills if r["_venue"] == "venue2")},
         "rejects_by_code": {c: sum(1 for r in rejects if r.get("code") == c) for c in {r.get("code") for r in rejects}},
         "acks_after_kill": sum(1 for r in acks if kill_at and r["_ts"] > kill_at + 0.5),
+        "acks_after_kill_flatten_only": sum(1 for r in acks if kill_at and r["_ts"] > kill_at + 0.5) if a.kill_flatten else None,
         "desk_by_acks": {"primary": desk_score(A, "primary"), "venue2": desk_score(A, "venue2")},
         "desk_by_fills": {"primary": desk_score(F, "primary"), "venue2": desk_score(F, "venue2")},
         "news_by_acks": news_score(A), "news_by_fills": news_score(F),
@@ -389,6 +467,11 @@ def main() -> None:
     ap.add_argument("--warmup", type=float, default=8.0)
     ap.add_argument("--port", type=int, default=8911)
     ap.add_argument("--out", default=str(ROOT / "research/phase5/results/e2e"))
+    ap.add_argument("--team", default="e2e_finale")
+    ap.add_argument("--seed", type=int, default=2, help="headline order (desk sessions are fixed: 150.. / 160..)")
+    ap.add_argument("--bot-env", action="append", default=[], metavar="KEY=VALUE", help="extra env for the bot")
+    ap.add_argument("--timeline", action="store_true", help="print the live event timeline (demo)")
+    ap.add_argument("--kill-flatten", action="store_true", help="the kill drill also flattens (demo)")
     a = ap.parse_args()
     print(json.dumps(asyncio.run(main_async(a)), indent=1, default=float))
 

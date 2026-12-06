@@ -15,3 +15,4 @@ sessions/
 research/phase5/results/rehearsal/*.log
 research/phase5/results/rehearsal/live_*.jsonl
 research/phase5/results/rehearsal/risk/
+demo/out/
