@@ -51,4 +51,26 @@ replay:
 test:
 	pytest tests/ -q
 
-.PHONY: install register trader broker exchange sim season replay test
+# ── Phase 5 finale ───────────────────────────────────────────────────────────
+# The finale bot (desk tells, NEWS, ARENA-10 flat) on a seat:  make finale BOT=<seat id>
+finale:
+	TEAM_ID=$(TEAM_ID) python -m team.trader_finale
+
+# Course data for the finale research (not in git): WEEK9_HISTORY=<dir>/week09_history HEADLINES=<csv>
+WEEK9_HISTORY ?= ../phase5_data/week09_history
+HEADLINES ?= ../phase5_data/finale_headlines_practice.csv
+
+# Re-fit the desk-tell rule and the news model from the course data (writes team/models/*.json)
+finale-research:
+	python research/phase5/desk_tells.py $(WEEK9_HISTORY)
+	python research/phase5/news_sentiment.py $(HEADLINES)
+
+# The real bot on 60 held-out week-9 sessions + held-out headlines, no exchange
+finale-replay:
+	python research/phase5/replay_finale.py $(WEEK9_HISTORY) $(HEADLINES) --sessions 140-199
+
+# The finale bot as its own process on a LOCAL exchange (desk stand-in, NEWS, reconnect + kill drills)
+finale-rehearsal:
+	python scripts/finale_rehearsal.py --history $(WEEK9_HISTORY) --headlines $(HEADLINES) --minutes 6
+
+.PHONY: install register trader broker exchange sim season replay test finale finale-research finale-replay finale-rehearsal

@@ -1,0 +1,435 @@
+"""Finale (Phase 5 Part A): desk tells, the NEWS tape, the ARENA-10 flat policy, and the real bot's order path.
+
+Run:  PYTHONPATH=engine:. pytest tests/test_finale.py -v      (offline: no exchange, no network)
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+from collections import deque
+
+import pytest
+from trader import config
+
+import team.trader_finale as tf
+from team.decision_log import DecisionLog
+from team.finale import (
+    DESK_ID,
+    DeskTellModel,
+    DeskTellTracker,
+    FinaleBrain,
+    FinaleConfig,
+    NewsDeduper,
+    NewsModel,
+    is_future,
+)
+from team.risk import PRIMARY, RiskLimits
+
+RULE = {1: 0, 2: 0, 3: 1, 4: -1, 5: -1, 6: 1, 7: 0, 8: 0}
+
+
+@pytest.fixture(autouse=True)
+def _env(tmp_path, monkeypatch):
+    monkeypatch.setenv("RISK_DIR", str(tmp_path))
+    monkeypatch.setattr(config, "TEAM_ID", "fin_seat")
+
+
+@pytest.fixture(scope="module")
+def news() -> NewsModel:
+    return NewsModel.load()
+
+
+# ── the desk model and tracker ──────────────────────────────────────────────
+def test_shipped_desk_model_is_the_size_rule():
+    m = DeskTellModel.load()
+    assert m.rule == RULE and m.max_qty == 8
+    assert m.confidence(3) > 0.8 and m.confidence(1) < 0.55
+
+
+@pytest.mark.parametrize("qty,side,expected", [
+    (3, 1, 1), (6, 1, 1), (3, -1, -1),          # same direction
+    (4, 1, -1), (5, 1, -1), (5, -1, 1),         # opposite direction
+    (1, 1, 0), (2, -1, 0), (7, 1, 0), (8, -1, 0),   # no usable view
+    (9, 1, 0), (0, 1, 0), (3, 0, 0),            # not a tell / bad side
+])
+def test_desk_predict(qty, side, expected):
+    assert DeskTellModel(RULE).predict(qty, side) == expected
+
+
+def test_tracker_sums_split_fills_and_ignores_large_orders_and_others():
+    tr = DeskTellTracker(group_s=0.15)
+    tr.on_print("v", "AAPL", DESK_ID, "mm", 3, now=10.00)      # one desk buy walking two levels: 3 + 2 = 5
+    tr.on_print("v", "AAPL", DESK_ID, "mm", 2, now=10.01)
+    tr.on_print("v", "MSFT", "mm", DESK_ID, 13, now=10.00)     # a working order: not a tell
+    tr.on_print("v", "NFLX", "a", "b", 4, now=10.00)          # not the desk
+    tr.on_print("v", "META", DESK_ID, DESK_ID, 3, now=10.00)  # a self-cross is not a signal
+    assert tr.flush(now=10.10) == []                          # groups still open
+    tells = tr.flush(now=10.20)
+    assert [(t.symbol, t.side, t.qty, t.n_prints) for t in tells] == [("AAPL", 1, 5, 2)]
+
+
+def test_tracker_separates_venues_sides_and_later_ticks():
+    tr = DeskTellTracker(group_s=0.15)
+    tr.on_print("v1", "AMD", DESK_ID, "mm", 3, now=1.0)
+    tr.on_print("v2", "AMD", DESK_ID, "mm", 3, now=1.0)
+    tr.on_print("v1", "AMD", "mm", DESK_ID, 4, now=1.0)
+    tr.on_print("v1", "AMD", DESK_ID, "mm", 6, now=2.0)        # a new tick: a new group (the old one closes first)
+    got = sorted((t.venue, t.side, t.qty) for t in tr.flush(now=3.0))
+    assert got == [("v1", -1, 4), ("v1", 1, 3), ("v1", 1, 6), ("v2", 1, 3)]
+
+
+def test_brain_turns_tells_into_actions_with_deadlines(news):
+    b = FinaleBrain(FinaleConfig(desk_deadline_s=1.5), DeskTellModel(RULE), news)
+    for qty, buyer, seller in ((3, DESK_ID, "mm"), (4, DESK_ID, "mm"), (1, DESK_ID, "mm")):
+        b.on_print("primary", {3: "AAPL", 4: "MSFT", 1: "TSLA"}[qty], buyer, seller, qty, now=5.0)
+    acts = {a.symbol: a for a in b.poll(now=5.3)}
+    assert acts["AAPL"].side == "buy" and acts["MSFT"].side == "sell" and "TSLA" not in acts
+    assert acts["AAPL"].deadline == pytest.approx(6.5) and acts["AAPL"].mode == "take"
+    assert b.stats["desk_tells"] == 3 and b.stats["desk_views"] == 2 and b.stats["desk_abstain"] == 1
+
+
+def test_desk_prints_on_a_future_are_ignored(news):
+    b = FinaleBrain(FinaleConfig(), DeskTellModel(RULE), news)
+    b.on_print("primary", "ARENA10", DESK_ID, "mm", 3, now=1.0)
+    assert b.poll(now=2.0) == []
+
+
+# ── news ────────────────────────────────────────────────────────────────────
+def test_news_template_lexicon_and_abstain(news):
+    assert news.direction("Netflix opens new office in Austin")[0] == 0           # practice template: neutral
+    assert news.direction("AMD raises full-year guidance after strong Q4")[0] == 1
+    assert news.direction("Tesla operating income drops 3.2%, missing every estimate")[0] == -1
+    d, conf, tier = news.direction("Nvidia faces regulatory probe over chip exports")
+    assert d == -1 and tier in ("lexicon+model", "template")
+    assert news.direction("")[0] == 0 and news.direction("   ")[0] == 0
+
+
+def test_news_masks_company_names(news):
+    assert news.normalize("Netflix's margin") == news.normalize("Tesla margin")
+
+
+def test_dedup_by_id_and_by_text():
+    d = NewsDeduper(window_s=60)
+    assert not d.seen("v", "n1", "AAPL", "x", 0.0)
+    assert d.seen("v", "n1", "AAPL", "y", 1.0)                    # same id
+    assert d.seen("v", "n2", "AAPL", "x", 2.0)                    # same symbol + text
+    assert not d.seen("w", "n1", "AAPL", "x", 3.0)                # another venue's tape
+    assert not d.seen("v", "n3", "AAPL", "x", 100.0)              # outside the window
+
+
+def test_brain_news_throttle_dup_bad_and_futures(news):
+    b = FinaleBrain(FinaleConfig(news_max_per_min=2), DeskTellModel(RULE), news)
+    hd = "AMD raises full-year guidance after strong Q4"
+    assert b.on_news("primary", {"symbol": "AMD", "headline": hd, "id": "1"}, now=0.0).side == "buy"
+    assert b.on_news("primary", {"symbol": "AMD", "headline": hd, "id": "1"}, now=0.1) is None
+    assert b.on_news("primary", {"symbol": "ARENA10", "headline": hd, "id": "2"}, now=0.2) is None
+    assert b.on_news("primary", {"symbol": "", "headline": hd, "id": "3"}, now=0.3) is None
+    assert b.on_news("primary", {"symbol": "TSLA", "headline": "Tesla raises full-year guidance", "id": "4"},
+                     now=0.4) is not None
+    assert b.on_news("primary", {"symbol": "NVDA", "headline": "Nvidia raises full-year guidance", "id": "5"},
+                     now=0.5) is None                              # 2 per minute
+    assert b.stats["news_dup"] == 1 and b.stats["news_bad"] == 2 and b.stats["news_throttled"] == 1
+
+
+def test_config_from_env():
+    c = FinaleConfig.from_env({"FINALE_DESK_QTY": "2", "FINALE_NEWS_ON": "0", "FINALE_DESK_MODE": "take"})
+    assert c.desk_qty == 2 and c.news_on is False and c.desk_mode == "take"
+
+
+def test_is_future():
+    assert is_future("ARENA10") and not is_future("AAPL")
+    assert is_future("XFUT", {"XFUT": "future"}) and not is_future("MSFT", {"MSFT": "equity"})
+
+
+# ── ARENA-10: flat ──────────────────────────────────────────────────────────
+def _risk():
+    r = tf.FinaleRiskManager(RiskLimits(), team_id="fin_seat")
+    r.on_connect(PRIMARY)
+    r.set_start_nw(150_000.0)
+    r.on_quote(PRIMARY, "ARENA10", 99.9, 100.1, 100.0)
+    r.on_quote(PRIMARY, "AAPL", 199.9, 200.1, 200.0)
+    return r
+
+
+@pytest.mark.parametrize("side", ["buy", "sell"])
+def test_futures_flat_policy_blocks_opening(side):
+    d = _risk().check(PRIMARY, "ARENA10", side, 1, 100.0, {PRIMARY: {}})
+    assert not d.ok and d.reason == "futures flat policy"
+
+
+def test_futures_flat_policy_allows_only_reducing_to_flat():
+    r = _risk()
+    assert r.check(PRIMARY, "ARENA10", "sell", 5, 99.9, {PRIMARY: {"ARENA10": 3}}).qty == 3   # never through zero
+    assert not r.check(PRIMARY, "ARENA10", "buy", 1, 100.1, {PRIMARY: {"ARENA10": 3}}).ok
+    assert r.check(PRIMARY, "AAPL", "buy", 1, 200.1, {PRIMARY: {}}).ok                          # equities untouched
+
+
+# ── the real bot, fake transport ────────────────────────────────────────────
+class _WS:
+    def __init__(self):
+        self.sent = []
+
+    async def send(self, raw):
+        self.sent.append(json.loads(raw))
+
+    def orders(self):
+        return [o for o in self.sent if o.get("type") == "place_order"]
+
+
+def _bot(tmp_path, **cfg):
+    t = tf.FinaleTrader(RiskLimits(), cfg=FinaleConfig(**cfg))
+    t.dlog = DecisionLog(tmp_path / "d.jsonl", tick=lambda: t._n)
+    bot = tf.FinaleBot(t, [])
+    bot._pending_news = deque()
+    bot._ws = _WS()
+    bot._session_open, bot.auction = True, False
+    bot.portfolio.cash = 150_000.0
+    t.books_ready = True
+    bot.risk.on_connect(PRIMARY)
+    bot.risk.set_start_nw(150_000.0)
+    return bot, t
+
+
+def _book(sym, bid, ask, asset="equity"):
+    return json.dumps({"type": "book_snapshot", "symbol": sym, "bids": [[bid, 50]], "asks": [[ask, 50]],
+                       "mid_price": (bid + ask) / 2, "spread": ask - bid, "ref_price": (bid + ask) / 2,
+                       "asset_type": asset})
+
+
+def _print(sym, qty, buyer, seller, i=0):
+    return json.dumps({"type": "trade_execution", "trade_id": f"t{i}", "symbol": sym, "price": 100.0,
+                       "quantity": qty, "buyer_id": buyer, "seller_id": seller,
+                       "aggressor": "buy" if buyer == DESK_ID else "sell", "fee": 0.0})
+
+
+def _news_frame(sym, headline, nid="n1"):
+    return json.dumps({"type": "session_event", "event": "NEWS", "message": headline,
+                       "data": {"symbol": sym, "headline": headline, "source": "Wire", "tick": 1, "id": nid}})
+
+
+def _run(coro):
+    return asyncio.run(coro)
+
+
+def test_desk_tell_becomes_a_touch_ioc_on_the_primary(tmp_path):
+    bot, t = _bot(tmp_path)
+
+    async def go():
+        await bot.handle_frame(_book("AAPL", 199.9, 200.1))
+        await bot.handle_frame(_book("MSFT", 399.8, 400.2))
+        await bot.handle_frame(_print("AAPL", 3, DESK_ID, "mm", 1))     # 3B -> buy
+        await bot.handle_frame(_print("MSFT", 4, DESK_ID, "mm", 2))     # 4B -> sell (no inventory needed)
+        await asyncio.sleep(0.2)
+        return await bot.finale_step()
+    assert _run(go()) == 2
+    got = {(o["symbol"], o["side"], o["price"], o["order_type"], o["quantity"]) for o in bot._ws.orders()}
+    assert got == {("AAPL", "buy", 199.9, "ioc", 1), ("MSFT", "sell", 400.2, "ioc", 1)}   # our own side: takes nothing
+    t.dlog.flush()
+    lines = [json.loads(x) for x in (tmp_path / "d.jsonl").read_text().splitlines()]
+    fin = [x for x in lines if x["kind"] == "finale"]
+    assert {x["symbol"] for x in fin} == {"AAPL", "MSFT"} and all(x["sent"] for x in fin)
+
+
+@pytest.mark.parametrize("killed,auction,books_ready", [(True, False, True), (False, True, True), (False, False, False)])
+def test_no_desk_order_when_killed_in_auction_or_books_unknown(tmp_path, killed, auction, books_ready):
+    bot, t = _bot(tmp_path)
+    if killed:
+        bot.risk.kill("test")
+    bot.auction, t.books_ready = auction, books_ready
+
+    async def go():
+        await bot.handle_frame(_book("AAPL", 199.9, 200.1))
+        await bot.handle_frame(_print("AAPL", 3, DESK_ID, "mm"))
+        await asyncio.sleep(0.2)
+        await bot.finale_step()
+    _run(go())
+    assert bot._ws.orders() == []
+
+
+def test_no_order_without_a_two_sided_book_or_with_a_stale_one(tmp_path, monkeypatch):
+    bot, t = _bot(tmp_path)
+
+    async def go():
+        await bot.handle_frame(json.dumps({"type": "book_snapshot", "symbol": "AAPL", "bids": [], "asks": [],
+                                           "mid_price": 0, "spread": 0}))
+        await bot.handle_frame(_print("AAPL", 3, DESK_ID, "mm"))
+        await asyncio.sleep(0.2)
+        await bot.finale_step()
+        await bot.handle_frame(_book("TSLA", 299.9, 300.1))
+        bot.book_t["TSLA"] -= 60                                     # the feed stopped a minute ago
+        await bot.handle_frame(_print("TSLA", 3, DESK_ID, "mm"))
+        await asyncio.sleep(0.2)
+        await bot.finale_step()
+    _run(go())
+    assert bot._ws.orders() == [] and bot.fin["no_quote"] == 1 and bot.fin["stale"] == 1
+
+
+def test_a_late_tell_is_dropped(tmp_path):
+    bot, _ = _bot(tmp_path, desk_deadline_s=0.0)
+
+    async def go():
+        await bot.handle_frame(_book("AAPL", 199.9, 200.1))
+        await bot.handle_frame(_print("AAPL", 3, DESK_ID, "mm"))
+        await asyncio.sleep(0.2)
+        await bot.finale_step()
+    _run(go())
+    assert bot._ws.orders() == [] and bot.fin["late"] == 1
+
+
+def test_arena10_never_gets_an_order(tmp_path):
+    bot, _ = _bot(tmp_path)
+
+    async def go():
+        await bot.handle_frame(_book("ARENA10", 99.9, 100.1, asset="future"))
+        await bot.handle_frame(_print("ARENA10", 3, DESK_ID, "mm"))
+        await bot.handle_frame(_news_frame("ARENA10", "ARENA-10 index raises full-year guidance"))
+        await asyncio.sleep(0.2)
+        await bot.finale_step()
+        return await bot._send_finale_primary("ARENA10", "buy", 1, 100.1, "test", "strategy")
+    assert _run(go()) is False
+    assert bot._ws.orders() == [] and bot.risk.asset_types.get("ARENA10") == "future"
+
+
+def test_news_buy_on_a_cheap_venue_takes_and_is_closed_after_the_hold(tmp_path):
+    bot, t = _bot(tmp_path, news_hold_s=0.0)
+    bot.risk.taker[PRIMARY] = 0.0005                                 # 5 bp: cheap enough to cross
+
+    async def go():
+        await bot.handle_frame(_book("AMD", 99.9, 100.1))
+        await bot.handle_frame(_news_frame("AMD", "AMD raises full-year guidance after strong Q4"))
+        await bot.finale_step()
+        bot.portfolio.positions["AMD"] = 5                           # the IOC filled
+        await asyncio.sleep(0.01)
+        await bot.finale_step()
+    _run(go())
+    o = bot._ws.orders()
+    assert [(x["side"], x["price"], x["quantity"]) for x in o] == [("buy", 100.1, 5), ("sell", 99.9, 5)]
+    assert bot.fin["exits"] == 1
+
+
+def test_news_on_a_dear_venue_states_the_view_at_the_touch(tmp_path):
+    bot, _ = _bot(tmp_path)
+    bot.risk.taker[PRIMARY] = 0.02                                   # 200 bp: do not cross
+
+    async def go():
+        await bot.handle_frame(_book("TSLA", 299.9, 300.1))
+        await bot.handle_frame(_news_frame("TSLA", "Tesla operating income drops 3.2%, missing every estimate"))
+        await bot.finale_step()
+    _run(go())
+    assert [(x["side"], x["price"]) for x in bot._ws.orders()] == [("sell", 300.1)]
+
+
+def test_neutral_and_duplicate_headlines_send_nothing(tmp_path):
+    bot, _ = _bot(tmp_path)
+
+    async def go():
+        await bot.handle_frame(_book("NFLX", 79.9, 80.1))
+        await bot.handle_frame(_news_frame("NFLX", "Netflix opens new office in Austin", "a"))
+        await bot.handle_frame(_news_frame("NFLX", "Netflix raises full-year guidance", "b"))
+        await bot.handle_frame(_news_frame("NFLX", "Netflix raises full-year guidance", "b"))
+        await bot.finale_step()
+    _run(go())
+    assert len(bot._ws.orders()) == 1 and bot.brain.stats["news_dup"] == 1
+
+
+class _FrameWS:
+    """A secondary venue's socket: yields queued frames, records what is sent."""
+
+    def __init__(self, frames):
+        self.frames, self.sent = list(frames), []
+
+    def __aiter__(self):
+        return self
+
+    async def __anext__(self):
+        if not self.frames:
+            raise StopAsyncIteration
+        return self.frames.pop(0)
+
+    async def send(self, raw):
+        self.sent.append(json.loads(raw))
+
+
+def test_secondary_venue_feeds_tells_and_news_and_gets_the_order(tmp_path):
+    bot, _ = _bot(tmp_path)
+    v = tf.FinaleVenueClient("ws://localhost:8773", bot)
+    bot.venues = [v]
+    v.ws = _FrameWS([_book("AMD", 99.9, 100.1), _print("AMD", 6, "mm", DESK_ID),     # 6S -> sell
+                     _book("NVDA", 199.9, 200.1),
+                     _news_frame("NVDA", "Nvidia raises full-year guidance", "z")])
+    v.connected, v.taker = True, 0.02
+
+    async def go():
+        await v.listen()
+        await asyncio.sleep(0.2)
+        await bot.finale_step()
+    _run(go())
+    sent = {(o["symbol"], o["side"], o["price"]) for o in v.ws.sent}
+    assert sent == {("AMD", "sell", 100.1), ("NVDA", "buy", 199.9)}
+    assert bot._ws.orders() == []                                     # nothing leaked to the primary
+
+
+def test_finale_preset_disables_week8_links_and_base_strategy(tmp_path):
+    bot, t = _bot(tmp_path)
+    assert bot.links == () and tf.BASE_STRATEGY is False
+    assert t._decide(bot.market, bot.portfolio) is None
+
+
+def test_state_line_carries_finale_counters(tmp_path):
+    bot, _ = _bot(tmp_path)
+    st = bot.state()
+    assert {"desk_tells", "news_in", "sent", "late", "futures"} <= set(st["finale"])
+
+
+def test_link_pass_survives_the_empty_link_set_with_a_secondary_venue(tmp_path):
+    """W8's loop did max(ln.lag for ln in links): a ValueError on the finale preset (no links) as soon as a
+    secondary venue is connected. The finale pass uses the news hold instead, and closes a stray news fill."""
+    bot, _ = _bot(tmp_path, news_hold_s=0.0)
+    v = tf.FinaleVenueClient("ws://localhost:8773", bot)
+    v.ws, v.connected, v.taker = _FrameWS([]), True, 0.0005
+    bot.venues = [v]
+    bot.risk.on_connect(v.name)
+    v.books["AMD"] = (99.9, 100.1)
+    v.positions["AMD"] = 5
+    v.link_net["AMD"] = 5                     # a news fill on this venue
+    v.stray["AMD"] = {"at": 0.0, "tries": 0, "last": 0.0}
+    _run(bot._link_pass())
+    assert [(o["side"], o["quantity"]) for o in v.ws.sent] == [("sell", 5)]
+
+
+def test_no_ipo_indication_in_the_finale_preset(tmp_path):
+    bot, t = _bot(tmp_path)
+    assert t.on_ipo("NEWCO", 20.0, 24.0, 5000, {}) is None
+
+
+def test_calendar_event_trades_are_off_in_the_finale_preset(tmp_path):
+    bot, _ = _bot(tmp_path)
+    called = []
+
+    async def fake_event_trade(d, only=None):
+        called.append(d)
+        return 1
+    bot.event_trade = fake_event_trade
+    bot._event_q.append((None, {"symbol": "AAPL", "pct": 0.05}))
+    _run(bot._link_pass())
+    assert called == [] and not bot._event_q
+
+
+def test_desk_takes_one_share_only_on_a_cheap_venue(tmp_path):
+    bot, _ = _bot(tmp_path)
+    cheap = tf.FinaleVenueClient("ws://localhost:8773", bot)
+    dear = tf.FinaleVenueClient("ws://localhost:8767", bot)
+    cheap.ws = _FrameWS([_book("AMD", 99.9, 100.1), _print("AMD", 3, DESK_ID, "mm")])
+    dear.ws = _FrameWS([_book("AMD", 99.9, 100.1), _print("AMD", 3, DESK_ID, "mm")])
+    cheap.connected, cheap.taker = True, 0.0007            # 7 bp: take
+    dear.connected, dear.taker = True, 0.02                # 200 bp: touch
+    bot.venues = [cheap, dear]
+
+    async def go():
+        await cheap.listen()
+        await dear.listen()
+        await asyncio.sleep(0.2)
+        await bot.finale_step()
+    _run(go())
+    assert [(o["side"], o["price"], o["quantity"]) for o in cheap.ws.sent] == [("buy", 100.1, 1)]
+    assert [(o["side"], o["price"], o["quantity"]) for o in dear.ws.sent] == [("buy", 99.9, 1)]

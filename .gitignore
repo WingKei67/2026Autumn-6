@@ -10,3 +10,8 @@ sessions/
 
 # Secrets — your team token. NEVER commit this.
 .env
+
+# Phase 5: course data stays outside git (week09_history.zip, practice headlines); rehearsal logs are local
+research/phase5/results/rehearsal/*.log
+research/phase5/results/rehearsal/live_*.jsonl
+research/phase5/results/rehearsal/risk/

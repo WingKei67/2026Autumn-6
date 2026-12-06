@@ -1,0 +1,1955 @@
+{
+  "desk": {
+    "sessions": 60,
+    "scored_moments": 8191,
+    "correct": 6923,
+    "hit_rate": 0.8452,
+    "ci95": [
+      0.8372,
+      0.8529
+    ],
+    "moments_per_session_mean": 136.5,
+    "per_session_hit_rate_min": 0.775,
+    "per_session_hit_rate_median": 0.8437,
+    "orders_on_nothing_tells": 13054,
+    "arena10_orders": 0
+  },
+  "news": {
+    "headlines": 320,
+    "directional": 255,
+    "traded_directional": 226,
+    "correct": 226,
+    "accuracy": 1.0,
+    "ci95": [
+      0.9833,
+      1.0
+    ],
+    "neutral": 65,
+    "neutral_traded_rate": 0.0,
+    "symbol_mapping_ok": true,
+    "decision_plus_send_us_p50": 170.6,
+    "decision_plus_send_us_p99": 296.4
+  },
+  "per_session": [
+    {
+      "session": 140,
+      "fin": {
+        "sent": 386,
+        "sent_desk": 386,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 1,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 386
+        }
+      },
+      "stats": {
+        "desk_tells": 744,
+        "desk_views": 387,
+        "desk_abstain": 357,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3117860000347719,
+      "frames": 35280,
+      "n_orders": 386
+    },
+    {
+      "session": 141,
+      "fin": {
+        "sent": 304,
+        "sent_desk": 304,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 1,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 304
+        }
+      },
+      "stats": {
+        "desk_tells": 696,
+        "desk_views": 305,
+        "desk_abstain": 391,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.2906282080803066,
+      "frames": 35257,
+      "n_orders": 304
+    },
+    {
+      "session": 142,
+      "fin": {
+        "sent": 357,
+        "sent_desk": 357,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 357
+        }
+      },
+      "stats": {
+        "desk_tells": 718,
+        "desk_views": 357,
+        "desk_abstain": 361,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3167634169803932,
+      "frames": 34864,
+      "n_orders": 357
+    },
+    {
+      "session": 143,
+      "fin": {
+        "sent": 313,
+        "sent_desk": 313,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 1,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 313
+        }
+      },
+      "stats": {
+        "desk_tells": 698,
+        "desk_views": 314,
+        "desk_abstain": 384,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.274055124958977,
+      "frames": 35179,
+      "n_orders": 313
+    },
+    {
+      "session": 144,
+      "fin": {
+        "sent": 339,
+        "sent_desk": 339,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 339
+        }
+      },
+      "stats": {
+        "desk_tells": 736,
+        "desk_views": 339,
+        "desk_abstain": 397,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3060882919235155,
+      "frames": 35893,
+      "n_orders": 339
+    },
+    {
+      "session": 145,
+      "fin": {
+        "sent": 373,
+        "sent_desk": 373,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 1,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 373
+        }
+      },
+      "stats": {
+        "desk_tells": 739,
+        "desk_views": 374,
+        "desk_abstain": 365,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.328128374996595,
+      "frames": 35344,
+      "n_orders": 373
+    },
+    {
+      "session": 146,
+      "fin": {
+        "sent": 365,
+        "sent_desk": 365,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 365
+        }
+      },
+      "stats": {
+        "desk_tells": 726,
+        "desk_views": 365,
+        "desk_abstain": 361,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3263586249668151,
+      "frames": 35682,
+      "n_orders": 365
+    },
+    {
+      "session": 147,
+      "fin": {
+        "sent": 372,
+        "sent_desk": 372,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 372
+        }
+      },
+      "stats": {
+        "desk_tells": 751,
+        "desk_views": 372,
+        "desk_abstain": 379,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3346247910521924,
+      "frames": 35536,
+      "n_orders": 372
+    },
+    {
+      "session": 148,
+      "fin": {
+        "sent": 361,
+        "sent_desk": 361,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 1,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 361
+        }
+      },
+      "stats": {
+        "desk_tells": 704,
+        "desk_views": 362,
+        "desk_abstain": 342,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.310299125034362,
+      "frames": 34766,
+      "n_orders": 361
+    },
+    {
+      "session": 149,
+      "fin": {
+        "sent": 349,
+        "sent_desk": 349,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 2,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 349
+        }
+      },
+      "stats": {
+        "desk_tells": 690,
+        "desk_views": 351,
+        "desk_abstain": 339,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.283167083049193,
+      "frames": 34754,
+      "n_orders": 349
+    },
+    {
+      "session": 150,
+      "fin": {
+        "sent": 363,
+        "sent_desk": 363,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 363
+        }
+      },
+      "stats": {
+        "desk_tells": 716,
+        "desk_views": 363,
+        "desk_abstain": 353,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3096430000150576,
+      "frames": 35322,
+      "n_orders": 363
+    },
+    {
+      "session": 151,
+      "fin": {
+        "sent": 385,
+        "sent_desk": 385,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 385
+        }
+      },
+      "stats": {
+        "desk_tells": 771,
+        "desk_views": 385,
+        "desk_abstain": 386,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3216257909080014,
+      "frames": 35912,
+      "n_orders": 385
+    },
+    {
+      "session": 152,
+      "fin": {
+        "sent": 337,
+        "sent_desk": 337,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 1,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 337
+        }
+      },
+      "stats": {
+        "desk_tells": 727,
+        "desk_views": 338,
+        "desk_abstain": 389,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3201493750093505,
+      "frames": 35767,
+      "n_orders": 337
+    },
+    {
+      "session": 153,
+      "fin": {
+        "sent": 356,
+        "sent_desk": 356,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 356
+        }
+      },
+      "stats": {
+        "desk_tells": 736,
+        "desk_views": 356,
+        "desk_abstain": 380,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3369124999735504,
+      "frames": 35455,
+      "n_orders": 356
+    },
+    {
+      "session": 154,
+      "fin": {
+        "sent": 339,
+        "sent_desk": 339,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 2,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 339
+        }
+      },
+      "stats": {
+        "desk_tells": 720,
+        "desk_views": 341,
+        "desk_abstain": 379,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3121928749606013,
+      "frames": 35548,
+      "n_orders": 339
+    },
+    {
+      "session": 155,
+      "fin": {
+        "sent": 343,
+        "sent_desk": 343,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 343
+        }
+      },
+      "stats": {
+        "desk_tells": 706,
+        "desk_views": 343,
+        "desk_abstain": 363,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3127292500576004,
+      "frames": 35370,
+      "n_orders": 343
+    },
+    {
+      "session": 156,
+      "fin": {
+        "sent": 381,
+        "sent_desk": 381,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 1,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 381
+        }
+      },
+      "stats": {
+        "desk_tells": 746,
+        "desk_views": 382,
+        "desk_abstain": 364,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3812074579764158,
+      "frames": 35840,
+      "n_orders": 381
+    },
+    {
+      "session": 157,
+      "fin": {
+        "sent": 377,
+        "sent_desk": 377,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 377
+        }
+      },
+      "stats": {
+        "desk_tells": 750,
+        "desk_views": 377,
+        "desk_abstain": 373,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3978631669888273,
+      "frames": 35688,
+      "n_orders": 377
+    },
+    {
+      "session": 158,
+      "fin": {
+        "sent": 329,
+        "sent_desk": 329,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 329
+        }
+      },
+      "stats": {
+        "desk_tells": 688,
+        "desk_views": 329,
+        "desk_abstain": 359,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.334473374998197,
+      "frames": 35214,
+      "n_orders": 329
+    },
+    {
+      "session": 159,
+      "fin": {
+        "sent": 340,
+        "sent_desk": 340,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 3,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 340
+        }
+      },
+      "stats": {
+        "desk_tells": 694,
+        "desk_views": 343,
+        "desk_abstain": 351,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.4300435410114005,
+      "frames": 35141,
+      "n_orders": 340
+    },
+    {
+      "session": 160,
+      "fin": {
+        "sent": 376,
+        "sent_desk": 376,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 1,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 376
+        }
+      },
+      "stats": {
+        "desk_tells": 732,
+        "desk_views": 377,
+        "desk_abstain": 355,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3731144999619573,
+      "frames": 35243,
+      "n_orders": 376
+    },
+    {
+      "session": 161,
+      "fin": {
+        "sent": 357,
+        "sent_desk": 357,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 1,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 357
+        }
+      },
+      "stats": {
+        "desk_tells": 715,
+        "desk_views": 358,
+        "desk_abstain": 357,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3506293329410255,
+      "frames": 35039,
+      "n_orders": 357
+    },
+    {
+      "session": 162,
+      "fin": {
+        "sent": 347,
+        "sent_desk": 347,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 347
+        }
+      },
+      "stats": {
+        "desk_tells": 725,
+        "desk_views": 347,
+        "desk_abstain": 378,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3874107080046088,
+      "frames": 35668,
+      "n_orders": 347
+    },
+    {
+      "session": 163,
+      "fin": {
+        "sent": 385,
+        "sent_desk": 385,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 1,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 385
+        }
+      },
+      "stats": {
+        "desk_tells": 750,
+        "desk_views": 386,
+        "desk_abstain": 364,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.4308605830883607,
+      "frames": 35523,
+      "n_orders": 385
+    },
+    {
+      "session": 164,
+      "fin": {
+        "sent": 347,
+        "sent_desk": 347,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 347
+        }
+      },
+      "stats": {
+        "desk_tells": 701,
+        "desk_views": 347,
+        "desk_abstain": 354,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3889304170152172,
+      "frames": 34995,
+      "n_orders": 347
+    },
+    {
+      "session": 165,
+      "fin": {
+        "sent": 333,
+        "sent_desk": 333,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 1,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 333
+        }
+      },
+      "stats": {
+        "desk_tells": 708,
+        "desk_views": 334,
+        "desk_abstain": 374,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3887530840002,
+      "frames": 35143,
+      "n_orders": 333
+    },
+    {
+      "session": 166,
+      "fin": {
+        "sent": 364,
+        "sent_desk": 364,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 364
+        }
+      },
+      "stats": {
+        "desk_tells": 724,
+        "desk_views": 364,
+        "desk_abstain": 360,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3745037079788744,
+      "frames": 35677,
+      "n_orders": 364
+    },
+    {
+      "session": 167,
+      "fin": {
+        "sent": 345,
+        "sent_desk": 345,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 1,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 345
+        }
+      },
+      "stats": {
+        "desk_tells": 722,
+        "desk_views": 346,
+        "desk_abstain": 376,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.292598083964549,
+      "frames": 35455,
+      "n_orders": 345
+    },
+    {
+      "session": 168,
+      "fin": {
+        "sent": 312,
+        "sent_desk": 312,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 312
+        }
+      },
+      "stats": {
+        "desk_tells": 685,
+        "desk_views": 312,
+        "desk_abstain": 373,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3051448749611154,
+      "frames": 35435,
+      "n_orders": 312
+    },
+    {
+      "session": 169,
+      "fin": {
+        "sent": 384,
+        "sent_desk": 384,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 1,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 384
+        }
+      },
+      "stats": {
+        "desk_tells": 769,
+        "desk_views": 385,
+        "desk_abstain": 384,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3110688750166446,
+      "frames": 35841,
+      "n_orders": 384
+    },
+    {
+      "session": 170,
+      "fin": {
+        "sent": 365,
+        "sent_desk": 365,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 365
+        }
+      },
+      "stats": {
+        "desk_tells": 717,
+        "desk_views": 365,
+        "desk_abstain": 352,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.2894547079922631,
+      "frames": 34936,
+      "n_orders": 365
+    },
+    {
+      "session": 171,
+      "fin": {
+        "sent": 372,
+        "sent_desk": 372,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 372
+        }
+      },
+      "stats": {
+        "desk_tells": 737,
+        "desk_views": 372,
+        "desk_abstain": 365,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3071672499645501,
+      "frames": 35148,
+      "n_orders": 372
+    },
+    {
+      "session": 172,
+      "fin": {
+        "sent": 370,
+        "sent_desk": 370,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 370
+        }
+      },
+      "stats": {
+        "desk_tells": 755,
+        "desk_views": 370,
+        "desk_abstain": 385,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3059082500403747,
+      "frames": 35787,
+      "n_orders": 370
+    },
+    {
+      "session": 173,
+      "fin": {
+        "sent": 377,
+        "sent_desk": 377,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 377
+        }
+      },
+      "stats": {
+        "desk_tells": 747,
+        "desk_views": 377,
+        "desk_abstain": 370,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3031199580291286,
+      "frames": 35506,
+      "n_orders": 377
+    },
+    {
+      "session": 174,
+      "fin": {
+        "sent": 369,
+        "sent_desk": 369,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 369
+        }
+      },
+      "stats": {
+        "desk_tells": 730,
+        "desk_views": 369,
+        "desk_abstain": 361,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.27176120900549,
+      "frames": 35456,
+      "n_orders": 369
+    },
+    {
+      "session": 175,
+      "fin": {
+        "sent": 365,
+        "sent_desk": 365,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 365
+        }
+      },
+      "stats": {
+        "desk_tells": 708,
+        "desk_views": 365,
+        "desk_abstain": 343,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.2797375000081956,
+      "frames": 35106,
+      "n_orders": 365
+    },
+    {
+      "session": 176,
+      "fin": {
+        "sent": 368,
+        "sent_desk": 368,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 368
+        }
+      },
+      "stats": {
+        "desk_tells": 732,
+        "desk_views": 368,
+        "desk_abstain": 364,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.303022583015263,
+      "frames": 35363,
+      "n_orders": 368
+    },
+    {
+      "session": 177,
+      "fin": {
+        "sent": 354,
+        "sent_desk": 354,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 354
+        }
+      },
+      "stats": {
+        "desk_tells": 712,
+        "desk_views": 354,
+        "desk_abstain": 358,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.2586153340525925,
+      "frames": 34913,
+      "n_orders": 354
+    },
+    {
+      "session": 178,
+      "fin": {
+        "sent": 349,
+        "sent_desk": 349,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 349
+        }
+      },
+      "stats": {
+        "desk_tells": 725,
+        "desk_views": 349,
+        "desk_abstain": 376,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.2962226249510422,
+      "frames": 35636,
+      "n_orders": 349
+    },
+    {
+      "session": 179,
+      "fin": {
+        "sent": 360,
+        "sent_desk": 360,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 1,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 360
+        }
+      },
+      "stats": {
+        "desk_tells": 741,
+        "desk_views": 361,
+        "desk_abstain": 380,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3075497079407796,
+      "frames": 35415,
+      "n_orders": 360
+    },
+    {
+      "session": 180,
+      "fin": {
+        "sent": 356,
+        "sent_desk": 356,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 356
+        }
+      },
+      "stats": {
+        "desk_tells": 722,
+        "desk_views": 356,
+        "desk_abstain": 366,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.298334666993469,
+      "frames": 35332,
+      "n_orders": 356
+    },
+    {
+      "session": 181,
+      "fin": {
+        "sent": 359,
+        "sent_desk": 359,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 2,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 359
+        }
+      },
+      "stats": {
+        "desk_tells": 731,
+        "desk_views": 361,
+        "desk_abstain": 370,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3151249580550939,
+      "frames": 35669,
+      "n_orders": 359
+    },
+    {
+      "session": 182,
+      "fin": {
+        "sent": 382,
+        "sent_desk": 382,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 382
+        }
+      },
+      "stats": {
+        "desk_tells": 758,
+        "desk_views": 382,
+        "desk_abstain": 376,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.2934596249833703,
+      "frames": 35736,
+      "n_orders": 382
+    },
+    {
+      "session": 183,
+      "fin": {
+        "sent": 365,
+        "sent_desk": 365,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 365
+        }
+      },
+      "stats": {
+        "desk_tells": 732,
+        "desk_views": 365,
+        "desk_abstain": 367,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3146850410848856,
+      "frames": 35246,
+      "n_orders": 365
+    },
+    {
+      "session": 184,
+      "fin": {
+        "sent": 377,
+        "sent_desk": 377,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 4,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 377
+        }
+      },
+      "stats": {
+        "desk_tells": 738,
+        "desk_views": 381,
+        "desk_abstain": 357,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3218892499571666,
+      "frames": 35575,
+      "n_orders": 377
+    },
+    {
+      "session": 185,
+      "fin": {
+        "sent": 347,
+        "sent_desk": 347,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 1,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 347
+        }
+      },
+      "stats": {
+        "desk_tells": 733,
+        "desk_views": 348,
+        "desk_abstain": 385,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.2911735830130056,
+      "frames": 35667,
+      "n_orders": 347
+    },
+    {
+      "session": 186,
+      "fin": {
+        "sent": 357,
+        "sent_desk": 357,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 2,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 357
+        }
+      },
+      "stats": {
+        "desk_tells": 707,
+        "desk_views": 359,
+        "desk_abstain": 348,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.30473379092291,
+      "frames": 34724,
+      "n_orders": 357
+    },
+    {
+      "session": 187,
+      "fin": {
+        "sent": 345,
+        "sent_desk": 345,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 2,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 345
+        }
+      },
+      "stats": {
+        "desk_tells": 724,
+        "desk_views": 347,
+        "desk_abstain": 377,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.319529499975033,
+      "frames": 35470,
+      "n_orders": 345
+    },
+    {
+      "session": 188,
+      "fin": {
+        "sent": 325,
+        "sent_desk": 325,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 325
+        }
+      },
+      "stats": {
+        "desk_tells": 695,
+        "desk_views": 325,
+        "desk_abstain": 370,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.2748634999152273,
+      "frames": 34787,
+      "n_orders": 325
+    },
+    {
+      "session": 189,
+      "fin": {
+        "sent": 362,
+        "sent_desk": 362,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 362
+        }
+      },
+      "stats": {
+        "desk_tells": 729,
+        "desk_views": 362,
+        "desk_abstain": 367,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.310569291934371,
+      "frames": 35328,
+      "n_orders": 362
+    },
+    {
+      "session": 190,
+      "fin": {
+        "sent": 335,
+        "sent_desk": 335,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 335
+        }
+      },
+      "stats": {
+        "desk_tells": 665,
+        "desk_views": 335,
+        "desk_abstain": 330,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3050217920681462,
+      "frames": 34761,
+      "n_orders": 335
+    },
+    {
+      "session": 191,
+      "fin": {
+        "sent": 363,
+        "sent_desk": 363,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 2,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 363
+        }
+      },
+      "stats": {
+        "desk_tells": 728,
+        "desk_views": 365,
+        "desk_abstain": 363,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.2888146669138223,
+      "frames": 35564,
+      "n_orders": 363
+    },
+    {
+      "session": 192,
+      "fin": {
+        "sent": 348,
+        "sent_desk": 348,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 348
+        }
+      },
+      "stats": {
+        "desk_tells": 720,
+        "desk_views": 348,
+        "desk_abstain": 372,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3041300000622869,
+      "frames": 35406,
+      "n_orders": 348
+    },
+    {
+      "session": 193,
+      "fin": {
+        "sent": 373,
+        "sent_desk": 373,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 373
+        }
+      },
+      "stats": {
+        "desk_tells": 749,
+        "desk_views": 373,
+        "desk_abstain": 376,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3742352080298588,
+      "frames": 35713,
+      "n_orders": 373
+    },
+    {
+      "session": 194,
+      "fin": {
+        "sent": 350,
+        "sent_desk": 350,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 350
+        }
+      },
+      "stats": {
+        "desk_tells": 738,
+        "desk_views": 350,
+        "desk_abstain": 388,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.2968072090297937,
+      "frames": 35531,
+      "n_orders": 350
+    },
+    {
+      "session": 195,
+      "fin": {
+        "sent": 357,
+        "sent_desk": 357,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 357
+        }
+      },
+      "stats": {
+        "desk_tells": 721,
+        "desk_views": 357,
+        "desk_abstain": 364,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3205881250323728,
+      "frames": 35534,
+      "n_orders": 357
+    },
+    {
+      "session": 196,
+      "fin": {
+        "sent": 367,
+        "sent_desk": 367,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 1,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 367
+        }
+      },
+      "stats": {
+        "desk_tells": 753,
+        "desk_views": 368,
+        "desk_abstain": 385,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3230100829387084,
+      "frames": 35746,
+      "n_orders": 367
+    },
+    {
+      "session": 197,
+      "fin": {
+        "sent": 392,
+        "sent_desk": 392,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 392
+        }
+      },
+      "stats": {
+        "desk_tells": 747,
+        "desk_views": 392,
+        "desk_abstain": 355,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.281512500019744,
+      "frames": 35528,
+      "n_orders": 392
+    },
+    {
+      "session": 198,
+      "fin": {
+        "sent": 372,
+        "sent_desk": 372,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 372
+        }
+      },
+      "stats": {
+        "desk_tells": 731,
+        "desk_views": 372,
+        "desk_abstain": 359,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3112314579775557,
+      "frames": 35453,
+      "n_orders": 372
+    },
+    {
+      "session": 199,
+      "fin": {
+        "sent": 359,
+        "sent_desk": 359,
+        "sent_news": 0,
+        "late": 0,
+        "no_quote": 0,
+        "stale": 0,
+        "not_ready": 0,
+        "risk_or_quota": 0,
+        "exits": 0,
+        "by_venue": {
+          "primary": 359
+        }
+      },
+      "stats": {
+        "desk_tells": 711,
+        "desk_views": 359,
+        "desk_abstain": 352,
+        "news_in": 0,
+        "news_dup": 0,
+        "news_views": 0,
+        "news_abstain": 0,
+        "news_throttled": 0,
+        "news_bad": 0
+      },
+      "blocks": {},
+      "wall_s": 1.3124847919680178,
+      "frames": 35003,
+      "n_orders": 359
+    }
+  ]
+}
