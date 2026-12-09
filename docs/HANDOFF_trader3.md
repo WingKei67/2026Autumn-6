@@ -60,7 +60,8 @@ git log --all --oneline -- .env                             # 必须没有输出
 ## 6. Yiran 在 12 号之前会交付的
 
 - [ ] Demo 里 trader_3 那一段的录屏（文件或链接）
-- [ ] POSTMORTEM 里 trader_3 的 TODO：REPLAY 截图，以及新闻那一项的数字核对
+- [x] REPLAY 截图（`docs/ops/s9_replay_*.svg`，由 `scripts/replay_session.py` 回放生成）
+- [x] 新闻那一项的数字核对（`docs/ops/s9_news_follow.txt`）
 - [ ] 确认 who-did-what 里自己那一条
 
 TODO (Yiran): 需要队友额外知道的事写在这里。

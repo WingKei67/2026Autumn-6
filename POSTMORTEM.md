@@ -53,7 +53,9 @@ Most of this P&L is the granted inventory moving with the market. In the finale,
 
 ## 4. Finale (Sun Dec 6) — replay evidence
 
-The finale was re-run on Sunday. Source: `docs/ops/s9_partA.txt`. TODO: REPLAY screenshots.
+The finale was re-run on Sunday. Live numbers: `docs/ops/s9_partA.txt`. We also replayed the recording through the bot with `scripts/replay_session.py` (`docs/ops/s9_replay_summary.txt`, six snapshots `docs/ops/s9_replay_*.svg`): a news trade, a flash fade, an event de-risk, and two risk blocks (reduce-only, fat finger).
+
+<img src="docs/ops/s9_replay_1_news.svg" width="49%"> <img src="docs/ops/s9_replay_4_fat_finger.svg" width="49%">
 
 | Check | trader_3 | Bar |
 |---|---|---|
@@ -78,7 +80,7 @@ The finale was re-run on Sunday. Source: `docs/ops/s9_partA.txt`. TODO: REPLAY s
 
 - **Model:** reduce each headline to a template skeleton and look its tone up in a table built from the 1,000 practice headlines. Unseen skeletons fall back to a lexicon. An n-gram model scored below 50 %, so we dropped it.
 - **Practice set:** on a held-out time split, 155/155 directional right and 0/45 neutral traded.
-- **Live:** on primary headlines, the price 60 s later followed the tone in 32/36. TODO: reconcile with the earlier 56-59 % check.
+- **Live:** on all three venues, the price 60 s later followed the tone for 89 of 106 directional headlines (84 %); at 30 s it was 73 % (`docs/ops/s9_news_follow.txt`).
 
 ## 7. Another month (ranked)
 

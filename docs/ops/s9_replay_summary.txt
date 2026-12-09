@@ -1,0 +1,20 @@
+S9 replay — team.trader_finale (trader_3) re-run against the Dec 6 finale, served by scripts/replay_session.py at x5.
+
+How it was made (2026-12-08):
+  * replay input = the course recording session_week10_20261206_171016_market.jsonl.gz (books, trades, NEWS,
+    FLASH, halts, ...) merged by timestamp with the 4,094 leaderboard / portfolio_update frames the venue sent
+    to 6_rings_trader_3 that day (from our own tapes, trimmed to our row). Without them the bot never syncs
+    its books and, by design, sends no tell orders.
+  * EXCHANGE_URL=ws://localhost:8765, no secondary venues; orders go to the replay server and never fill
+    against it (the 2 fills below are the recording's own fills of our live orders, sent to us on Dec 6).
+  * snapshots: docs/ops/s9_replay_*.svg = scripts/monitor.py's health view at that moment of the replay log.
+
+scripts/monitor.py --summary of the replay decision log:
+9,977 lines · {'log': 1815, 'start': 1, 'state': 2168, 'event': 83, 'link': 453, 'tell': 2283, 'signal': 911, 'block': 899, 'order': 1317, 'news': 45, 'fill': 2}
+span 20:28:26.845 -> 21:04:53.468 (36.4 min) · primary feed live in 95% of state lines
+final: cash $265,508.45 · strategy P&L 419.26 · sent 1317 · quota rejects 0 · rejects 0
+on_tick latency over the session: median of p50s 191.0us, worst p99 606.7us
+orders by venue: {'primary': 1317} · fills by venue: {'primary': 2}
+rejects: - · risk blocks: {'max net $100,000': 889, 're-entry wait': 4, 'reduce-only (gap +5.0% on primary)': 1, 'fat finger: buy 345.12 vs ask 333.64': 1, 'fat finger: buy 121.63 vs ask 117.34': 1, 'reduce-only (gap +3.1% on primary)': 3}
+lead-lag triggers: {'warmup/closed': 49, 'queued': 207, 'cooldown': 176, 'muted': 21}
+FLASH reactions (s, None = no order within 5 s): {'AAPL': [2.82], 'GOOGL': [None, 0.33], 'AMD': [None], 'META': [0.21], 'NVDA': [0.68, 0.8], 'TSLA': [None]}
