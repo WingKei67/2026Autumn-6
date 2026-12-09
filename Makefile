@@ -24,8 +24,8 @@ test-remote:
 # Run a bot seat: make trader BOT=<id>  — TEAM_ID=<id> works too.
 TEAM_ID ?= $(BOT)
 
-# The bot to run: Phase 4's is team.trader_w10. Older weeks: make trader TRADER_MODULE=team.trader_w8
-TRADER_MODULE ?= team.trader_w10
+# The bot to run: the finale's is team.trader_finale (trader_3). Older weeks: make trader TRADER_MODULE=team.trader_w10
+TRADER_MODULE ?= team.trader_finale
 
 trader:
 	TEAM_ID=$(TEAM_ID) python -m $(TRADER_MODULE)
