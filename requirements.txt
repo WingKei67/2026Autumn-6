@@ -24,6 +24,8 @@ PyYAML>=6.0                     # ta_bot/config.yaml (teacher-only TA bot)
 # ── Strategy / analytics ──────────────────────────────────────────────────────
 numpy>=1.26,<3.0                # vectorised signal computation
 pandas>=2.0,<3.0                # OHLCV data wrangling in advanced strategies
+duckdb>=1.0                     # finale research: scripts/finale_tells_study.py over the week-9 parquet
+pyarrow>=15.0                   # parquet reader for the week-8/9 history
 
 # ── Testing ───────────────────────────────────────────────────────────────────
 pytest>=7.0,<11.0               # test runner
