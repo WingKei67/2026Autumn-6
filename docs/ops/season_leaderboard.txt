@@ -1,0 +1,114 @@
+NOT THE OFFICIAL SCORE. Rebuilt by scripts/season_leaderboard.py from the leaderboard frames in our own tapes
+using engine/exchange/scoring.py; the hosted scorer scores differently (see docs/ops/official_leaderboard.txt).
+Use these numbers only to compare 6_rings desks with each other (P&L, drawdown).
+
+
+=== 20261029 week 5: Risk — breakers, stops and liquidation live
+    53 snapshots · 18 teams · our tape saw ticks 1987830-1990974
+    rank team                             P&L $   return  vol/snap   maxDD  risk-adj
+       1 2026autumn_27                  +58,898    4.65%    0.574%   0.13%    +0.134
+       2 team_gerds                     +62,189    4.79%    0.625%   0.23%    +0.127
+       3 stt_11                         +56,719    5.94%    0.849%   1.17%    +0.118
+       4 6_rings                        +59,237    4.55%    0.636%   1.06%    +0.116   <== us
+       5 2026autumn_group2              +35,688    4.05%    0.569%   0.96%    +0.114
+       6 alpha_assassins                +57,043    4.39%    0.646%   1.34%    +0.110
+       7 dt_connect_trading             +55,697    4.43%    0.658%   1.08%    +0.109
+       8 2026autumn_3                   +52,851    5.43%    0.814%   2.31%    +0.109
+    6_rings seats:
+      6_rings_broker           P&L    +11,009 · return +2.38% · maxDD 1.03% · risk-adj +0.089
+      6_rings_trader_1         P&L    +10,495 · return +4.99% · maxDD 1.65% · risk-adj +0.104
+      6_rings_trader_2         P&L    +10,360 · return +4.90% · maxDD 1.73% · risk-adj +0.103
+      6_rings_trader_3         P&L    +17,356 · return +8.35% · maxDD 1.06% · risk-adj +0.176
+      6_rings_trader_4         P&L    +10,016 · return +4.78% · maxDD 1.87% · risk-adj +0.097
+    venue's season-to-date standings at the block's last frame: 3 rank 1 ra +0.132, 1 rank 25 ra +0.121, 2 rank 28 ra +0.120, 4 rank 33 ra +0.119, broker rank 10 ra +0.094
+
+=== 20261106 week 6: Scenario tournament — the whole market at once
+    49 snapshots · 19 teams · our tape saw ticks 2441901-2444812
+    rank team                             P&L $   return  vol/snap   maxDD  risk-adj
+       1 2026autumn_27                  +52,093    3.79%    0.527%   0.14%    +0.126
+       2 smo_trader_smo                 +12,390   19.81%    3.227%   2.52%    +0.121
+       3 2026autumn_3                   +49,172    4.64%    0.721%   0.60%    +0.117
+       4 alpha_assassins                +53,686    3.80%    0.593%   0.60%    +0.112
+       5 dt_connect_trading             +53,004    3.92%    0.617%   0.53%    +0.112
+       6 2026autumn_17                  +50,230    3.59%    0.621%   0.91%    +0.100
+       7 team_gerds                     +46,987    3.33%    0.583%   0.94%    +0.097
+       8 midway_traders                 +45,692    3.39%    0.606%   0.91%    +0.096
+      15 6_rings                        +43,134    3.00%    0.623%   1.33%    +0.080   <== us
+    6_rings seats:
+      6_rings_broker           P&L     +5,065 · return +1.05% · maxDD 2.19% · risk-adj +0.022
+      6_rings_trader_1         P&L     +9,672 · return +4.19% · maxDD 1.13% · risk-adj +0.100
+      6_rings_trader_2         P&L     +8,867 · return +3.71% · maxDD 1.37% · risk-adj +0.089
+      6_rings_trader_3         P&L    +10,687 · return +4.17% · maxDD 0.38% · risk-adj +0.122
+      6_rings_trader_4         P&L     +8,843 · return +3.82% · maxDD 1.52% · risk-adj +0.089
+    venue's season-to-date standings at the block's last frame: 3 rank 1 ra +0.134, 2 rank 16 ra +0.123, 1 rank 18 ra +0.123, 4 rank 28 ra +0.121, broker rank 11 ra +0.090
+
+=== 20261113 week 7: Execution in a fast market — quotas, latency, cancel fees, flashes; bo
+    34 snapshots · 19 teams · our tape saw ticks 2498040-2500022
+    rank team                             P&L $   return  vol/snap   maxDD  risk-adj
+       1 2026autumn_27                  +50,590    3.41%    0.635%   0.42%    +0.143
+       2 team_gerds                     +48,206    3.15%    0.679%   0.92%    +0.122
+       3 dt_connect_trading             +43,150    2.91%    0.715%   1.32%    +0.105
+       4 2026autumn_3                   +38,186    3.17%    0.809%   1.60%    +0.103
+       5 smo_trader_smo                  +8,912    9.20%    2.643%   5.89%    +0.096
+       6 alpha_assassins                +39,078    2.52%    0.674%   1.50%    +0.095
+       7 mpoddar_uchicago_edu           +33,134    2.12%    0.628%   1.48%    +0.083
+       8 midway_traders                 +31,559    2.17%    0.694%   1.86%    +0.077
+      14 6_rings                        +12,909    0.83%    0.736%   3.29%    +0.020   <== us
+    6_rings seats:
+      6_rings_broker           P&L    -18,796 · return -3.72% · maxDD 6.45% · risk-adj -0.228
+      6_rings_trader_1         P&L     +8,695 · return +3.42% · maxDD 1.81% · risk-adj +0.105
+      6_rings_trader_2         P&L     +7,064 · return +2.71% · maxDD 2.37% · risk-adj +0.081
+      6_rings_trader_3         P&L    +11,116 · return +3.96% · maxDD 0.57% · risk-adj +0.142
+      6_rings_trader_4         P&L     +4,829 · return +1.85% · maxDD 2.98% · risk-adj +0.054
+    venue's season-to-date standings at the block's last frame: 3 rank 1 ra +0.138, 1 rank 22 ra +0.125, 2 rank 24 ra +0.124, 4 rank 25 ra +0.119, broker rank 12 ra +0.071
+
+=== 20261120 week 8: Multi-venue and big data — NBBO routing, fee wars, hidden lead-lag lin
+    41 snapshots · 19 teams · our tape saw ticks 3032074-3034510
+    rank team                             P&L $   return  vol/snap   maxDD  risk-adj
+       1 smo                            +58,926    4.14%    0.408%   0.66%    +0.218
+       2 3_sigma                        +68,814    5.72%    0.594%   0.72%    +0.214
+       3 kunkun_capital                 +69,811    4.15%    0.424%   0.58%    +0.211
+       4 butter_chicken_pasta           +74,861    4.71%    0.497%   0.60%    +0.207
+       5 group_8                        +47,122    6.63%    0.725%   0.97%    +0.205
+       6 big_shorties                   +56,632    4.12%    0.458%   0.44%    +0.195
+       7 2026autumn_group2              +62,126    4.50%    0.512%   0.40%    +0.193
+       8 2026autumn_17                  +67,667    4.23%    0.492%   0.42%    +0.187
+      12 6_rings                        +70,403    4.43%    0.526%   0.57%    +0.184   <== us
+    6_rings seats:
+      6_rings_broker           P&L    +17,931 · return +3.77% · maxDD 1.03% · risk-adj +0.203
+      6_rings_trader_1         P&L    +11,412 · return +4.22% · maxDD 0.02% · risk-adj +0.153
+      6_rings_trader_2         P&L    +15,413 · return +5.61% · maxDD 0.69% · risk-adj +0.171
+      6_rings_trader_3         P&L    +12,051 · return +4.02% · maxDD 0.24% · risk-adj +0.166
+      6_rings_trader_4         P&L    +13,595 · return +5.05% · maxDD 0.63% · risk-adj +0.189
+    venue's season-to-date standings at the block's last frame: 3 rank 1 ra +0.139, 1 rank 22 ra +0.128, 2 rank 24 ra +0.127, 4 rank 27 ra +0.120, broker rank 13 ra +0.068
+
+=== 20261206 week 10: Finale — futures, the desk's tells, the news tape and the full market 
+    139 snapshots · 19 teams · our tape saw ticks 3327049-3335382
+    rank team                             P&L $   return  vol/snap   maxDD  risk-adj
+       1 2026autumn_27                  +74,998    4.17%    0.267%   0.46%    +0.067
+       2 smo_trader_smo                 +17,534   10.36%    0.923%   3.04%    +0.065
+       3 mvk_trading                    +70,603    4.09%    0.278%   0.49%    +0.062
+       4 team_gerds                     +79,553    4.22%    0.295%   0.65%    +0.062
+       5 dt_connect_trading             +78,320    4.30%    0.328%   0.95%    +0.057
+       6 midway_traders                 +71,133    4.03%    0.341%   1.30%    +0.049
+       7 alpha_assassins                +72,169    3.84%    0.315%   1.06%    +0.049
+       8 2026autumn_group2              +63,617    3.93%    0.343%   1.34%    +0.047
+      14 6_rings                        +71,711    3.83%    0.371%   1.70%    +0.041   <== us
+    6_rings seats:
+      6_rings_broker           P&L    +17,966 · return +3.28% · maxDD 2.56% · risk-adj +0.029
+      6_rings_trader_1         P&L    +15,736 · return +4.92% · maxDD 0.47% · risk-adj +0.070
+      6_rings_trader_2         P&L    +11,609 · return +3.54% · maxDD 2.37% · risk-adj +0.032
+      6_rings_trader_3         P&L    +15,346 · return +4.35% · maxDD 0.84% · risk-adj +0.059
+      6_rings_trader_4         P&L    +11,054 · return +3.41% · maxDD 2.21% · risk-adj +0.030
+    venue's season-to-date standings at the block's last frame: 3 rank 4 ra +0.116, 1 rank 20 ra +0.110, 2 rank 22 ra +0.105, 4 rank 27 ra +0.100, broker rank 13 ra +0.061
+
+=== season over the blocks above: mean team block score
+       1 2026autumn_27              mean +0.123 · sd 0.029 · blocks 5 [+0.13, +0.13, +0.14, +0.14, +0.07]
+       2 smo_trader_smo             mean +0.117 · sd 0.044 · blocks 4 [+0.12, +0.10, +0.19, +0.06]
+       3 team_gerds                 mean +0.114 · sd 0.034 · blocks 5 [+0.13, +0.10, +0.12, +0.16, +0.06]
+       4 dt_connect_trading         mean +0.112 · sd 0.038 · blocks 5 [+0.11, +0.11, +0.11, +0.18, +0.06]
+       5 2026autumn_3               mean +0.112 · sd 0.045 · blocks 5 [+0.11, +0.12, +0.10, +0.19, +0.05]
+       6 alpha_assassins            mean +0.110 · sd 0.043 · blocks 5 [+0.11, +0.11, +0.09, +0.18, +0.05]
+       7 midway_traders             mean +0.100 · sd 0.042 · blocks 5 [+0.11, +0.10, +0.08, +0.17, +0.05]
+       8 2026autumn_17              mean +0.098 · sd 0.051 · blocks 5 [+0.11, +0.10, +0.05, +0.19, +0.04]
+      14 6_rings                    mean +0.088 · sd 0.058 · blocks 5 [+0.12, +0.08, +0.02, +0.18, +0.04]   <== us

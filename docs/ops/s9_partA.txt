@@ -1,0 +1,23 @@
+=== S9 · 6_rings_trader_3 · 24 tapes · market session_week10_20261206_171016_market.jsonl.gz
+block 11:10:16-14:00:17 CT (10201s) · connected 92.9% (pass >= 80%) · venue feeds: feed-8767 94%, feed-8773 95%
+orders sent: 1529 {'primary': 1423, 'feed-8767': 61, 'feed-8773': 45}
+quota rejects: 0 = 0.0% of messages (pass < 5%) · all rejects by code: none
+futures: 0 ARENA-10 orders sent · max |ARENA-10 position| 0 · margin/liquidation events on our tapes: none · liquidated flag ever true: False -> deliberately flat (pass)
+seat P&L (4178 leaderboard frames): net worth 365,822 -> 369,029 (+3,207, +0.88%) · max drawdown 4,168 (1.13%) · realized -17 · fees 70 · trades 2
+  risk carried (3 portfolio updates): max gross 102,826 · max leverage 0.28 · min margin ratio 3.56
+tells: 3037 desk tells in the block · 1129 followed by work within 6 ticks (748 exactly 3 ticks later)
+  the rule live (no orders involved): view on 1033 of 1129 worked tells, W right 681/1033 = 65.9% · baseline follow-the-side 53.9% (history: 84.4% / 49.6%)
+  our net orders within 4s of a worked tell: 592 scored moments, 406 with the desk = 68.6% (z 9.0) · bar: >= 50 moments at >= 65%. Reconstruction: label = the desk's own later work.
+    11:10:16-11:40:16: ours 122/154 · rule 147/196
+    11:40:16-12:10:16: ours 90/120 · rule 127/190
+    12:10:16-12:40:16: ours 68/122 · rule 103/158
+    12:40:16-13:10:16: ours 83/125 · rule 111/169
+    13:10:16-13:40:16: ours 42/70 · rule 131/215
+    13:40:16-14:00:17: ours 1/1 · rule 62/105
+    ours by tell size: q1:153/215  q2:18/29  q3:30/40  q4:33/46  q5:25/28  q6:41/52  q7:22/33  q8:84/149
+news: 143 headlines on our venues {'primary': 45, 'feed-8773': 50, 'feed-8767': 48} · tone from {'table': 138, 'lexicon': 5} · 106 directional, 37 neutral
+  directional: traded 99/106, net side with the tone 99/99 = 100.0% (bar: >= 65% of >= 20) · median reaction 0.03s
+  neutral: traded 2/37 = 5.4% (bar: < 40%; any order of ours on that symbol and venue within 30s counts, strategy orders too)
+  did the price follow the tone? primary headlines, mid 60s later: 32/36 (flat excluded)
+risk guard blocks in the block: 9952 · LULD collar # outside # #: 5241 · max net #: 3613 · reduce#only (gap # on primary): 488 · reduce#only (gap # on feed#): 328 · reduce#only (position stop feed# TSLA # @ #: # (#)): 244 · re#entry wait: 21 · re#entry book: 10 · flatten: reduce only: 5
+bot starts: 8 at 10:53:55, 10:57:32, 11:13:05, 11:33:32, 11:55:46, 12:45:04, 13:11:19, 13:27:31
