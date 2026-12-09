@@ -1,0 +1,2 @@
+trade_id,symbol,price,quantity,buyer_id,seller_id,aggressor,fee,timestamp
+94c6100d-8385-4461-b64a-66d62fb9b6b8,AAPL,220.1491,1,my_finale_bot,sim_broker,buy,0.2201491,1796791982.905335

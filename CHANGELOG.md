@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to the team bot. Versions follow [SemVer](https://semver.org):
+MAJOR for a change in how the bot is run, MINOR for a feature, PATCH for a fix.
+
+## [Unreleased]
+
+### Added
+- `team/kill_switch.py`: `RiskGuard` at the top of `on_tick`. It enforces a max position per symbol, a max gross notional and a daily-loss stop that flattens and then returns None for the rest of the session. Thresholds come from `GUARD_*` env vars.
+- `team/trader_shipped.py`: the finale strategy behind the guard. A guard trip also latches `team/risk.py`'s kill switch and writes the kill file, so the bot stays stopped across a restart.
+- Tests: `tests/test_kill_switch.py`, `tests/test_trader_shipped.py`, `tests/test_runbook.py` and the shared doubles in `tests/fakes.py`.
+- CI: a coverage floor on `team/` (70 %), the offline end-to-end smoke run, `make test` and `make sim`.
+- `docs/RUNBOOK.md`: the run-book for two failures, "disconnected" and "book gone / stale price".
+- `scripts/hw9_integrated_run.py` and `artifacts/`: the integrated offline run (seed 7) with its risk-adjusted table.
+
+## [1.0.0] - 2026-12-06
+- The finale bot as it ran live: `team/trader_finale.py` (the week-10 strategy, desk tells, the news model, ARENA-10 kept flat).
