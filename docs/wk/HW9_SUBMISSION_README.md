@@ -38,9 +38,17 @@ PYTHONPATH=engine:. python scripts/hw9_mutation_check_wk.py tests/wk/test_hw9_wk
 
 The bot, live: `make trader TRADER_MODULE=team.trader_shipped_wk BOT=6_rings_trader_1`.
 
-## Results (verified from a clean extract of this ZIP)
+## Results (verified from a clean extract of this ZIP, external network blocked)
 
-See the final section of `HW9_WRITEUP.md` and `TRACEABILITY_MATRIX.md`. The numbers from the extract are in `VERIFICATION.txt` when present.
+| Check | Result |
+|---|---|
+| `pytest tests/ --cov=team --cov-fail-under=70` | 1,167 passed, 3 skipped, 0 failed; coverage 76.93 % |
+| trader_1's HW 9 + finale tests | 141 passed |
+| `python -m sim.session`, `make test`, `make sim`, `ruff`, bot imports | all pass |
+| `scripts/hw9_integrated_run_wk.py` | Same table as committed: score −1.0000, 0 fills, fees reconcile; `finale_equity.csv` is byte-identical |
+| `scripts/hw9_mutation_check_wk.py` | 14 of 14 breaks caught |
+
+`VERIFICATION.txt` has the commands and their output.
 
 ## Status and what is still open
 

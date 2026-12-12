@@ -18,6 +18,10 @@ The claim is about the technique, not about profit.
 **Whole suite:** `PYTHONPATH=engine:. python -m pytest tests/ -q` gives **1,178 passed, 8 skipped, 0 failed**, with no network (`artifacts/wk/ci_local_pytest_cov.txt`).
 - **Skips:** 6 are Trader 1 season end-to-end tests that need a research harness not ported to develop (`docs/wk/TRADER1_TESTS_wk.md`), 1 needs course data that is not in git, and 1 is the live-connect check, which needs `EXCHANGE_URL`, i.e. a network.
 
+**From a clean extract of the ZIP**, with external network blocked (macOS `sandbox-exec`; loopback allowed for the local websocket tests): **1,167 passed, 3 skipped, 0 failed**, coverage of `team/` 76.93 %.
+- The package leaves out `tests/wk/test_wk_trader1_exit_e2e.py` (16 tests, Trader 1's season strategy), because it hard-codes a local log directory.
+- `tests/test_smoke.py::test_yfinance_live_price`, the course template's Week-0 check, calls Yahoo when the network is up; offline it skips. It is the only test that touches an external service.
+
 **trader_1's HW 9 tests:** 72 new tests in `tests/wk/test_hw9_wk.py` (58), `tests/wk/test_runbook_wk.py` (10) and `tests/wk/test_hw9_metrics_wk.py` (4). They sit on top of the 69 finale tests already in `tests/test_finale_wk.py`; all 141 pass (`artifacts/wk/hw9_trader1_tests.txt`).
 
 | Requirement | Tests (all in `tests/wk/test_hw9_wk.py` unless named) |

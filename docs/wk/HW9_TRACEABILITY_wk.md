@@ -18,7 +18,7 @@
 | 1.9 | Failure injection (book disappears / invalid prices) | | as 1.4 | `test_failure_injection_book_vanishes_then_invalid_bot_returns_none[2]` | 40 ticks: vanish, then NaN/0, then raising accessors | PASS |
 | 1.10 | Integration in `SimSession` | | `arena.as_signal_fn` | `test_integration_the_shipped_trader_1_bot_runs_in_the_simulator`, `test_integration_guard_stops_a_losing_strategy_inside_the_simulator` | 400 / 600 ticks | PASS |
 | 1.11 | Determinism | | n/a | `test_session_is_deterministic_under_a_seed`, `test_determinism_holds_for_a_bot_that_trades_and_the_path_seed_matters` | Equal trades and equity; non-vacuity shown via `FUNDAMENTAL_SEED` (the engine ignores `seed` for prices) | PASS |
-| 1.12 | No network | | `tests/conftest.py` isolation | Full suite offline | 1,178 passed, 8 skipped (reasons in `HW9_wk.md` §1) | PASS |
+| 1.12 | No network | | `tests/conftest.py` isolation | Clean ZIP extract, external network blocked: 1,167 passed, 3 skipped, 0 failed | The template's `test_yfinance_live_price` calls Yahoo when the network is up and skips offline; every trader_1 test is offline | PASS |
 | 2.1 | Max position per symbol | 2 | `kill_switch.py:65`; `risk.py:77` (+ $30k) | `test_position_cap_cuts_a_buy_to_the_shares_left` | 100 → 50 at 150 held; `None` at 200 | PASS |
 | 2.2 | Max gross notional | | `kill_switch.py:66`; `risk.py:79` | `test_gross_notional_cap_cuts_a_buy` | 100 → 75 at $120k gross | PASS |
 | 2.3 | Daily-loss stop → kill | | `kill_switch.py:222`; `risk.py:511` | `test_daily_loss_trips_…`, `test_risk_layer_session_hard_stop_…` | Trips at the threshold | PASS |
