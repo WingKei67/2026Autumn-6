@@ -1,3 +1,4 @@
+
 # Changelog
 
 All notable changes to the team bot. Versions follow [SemVer](https://semver.org):
@@ -6,12 +7,13 @@ MAJOR for a change in how the bot is run, MINOR for a feature, PATCH for a fix.
 ## [Unreleased]
 
 ### Added
-- `team/trader_4.py`: seat 4's entry point. It runs the bot in `team/seat4/` that traded the 2026-12-06 make-up finale block: NEWS headlines scored by a TF-IDF + logistic model exported to JSON (`news_model.py`, word-list fallback for unseen phrasings), the house desk's tells (3 or 6 shares → follow, 4 or 5 → fade; `desk_tells.py`), ARENA10 kept flat by the risk layer (`risk.py`). Self-contained: it imports no other `team/` module. Run `scripts/run_seat4.sh` or `make trader TRADER_MODULE=team.trader_4 BOT=6_rings_trader_4`; tests in `tests/seat4/`.
 
-### Added
+- `team/trader_1.py`: seat 1's entry point (one file per seat). It runs the trader_1 finale bot as it ran live on Dec 6: `make trader TRADER_MODULE=team.trader_1 BOT=6_rings_trader_1`.
+- `team/trader_finale_wk.py` + `team/finale_wk.py`: the trader_1 finale bot (desk tells, NEWS, ARENA-10 flat), its research (`research/phase5/`), operator script (`scripts/finale_ctl.sh`), monitor, rehearsal and `make demo-wk` / `make finale-wk-replay`. Renamed from `team/trader_finale.py` / `team/finale.py` (the names it had live; commits 61593a3, 3c1927e, 76628a6) so it no longer collides with trader_3's `team/trader_finale.py`.
+- `team/trader_wk.py` (+ `team/{event2,inventory_risk,ledger,risk}_wk.py`): Trader 1, seat 1's season strategy, from ee28a88; tests in `tests/wk/`.
 - `team/trader_3.py`: seat 3's entry point (one file per seat, `team/trader_<N>.py`). It runs the shipped finale bot: `make trader TRADER_MODULE=team.trader_3 BOT=6_rings_trader_3`.
-
-### Added
+- `team/trader_4.py`: seat 4's entry point. It runs the bot in `team/seat4/` that traded the 2026-12-06 make-up finale block: NEWS headlines scored by a TF-IDF + logistic model exported to JSON (`news_model.py`, word-list fallback for unseen phrasings), the house desk's tells (3 or 6 shares → follow, 4 or 5 → fade; `desk_tells.py`), ARENA10 kept flat by the risk layer (`risk.py`). Self-contained: it imports no other `team/` module. Run `scripts/run_seat4.sh` or `make trader TRADER_MODULE=team.trader_4 BOT=6_rings_trader_4`; tests in `tests/seat4/`.
+- `make wheelhouse` / `make install-offline`: install without network from a prebuilt wheelhouse (built once, online, on the same OS/CPU/Python). Plain `make install` still needs PyPI.
 - `team/kill_switch.py`: `RiskGuard` at the top of `on_tick`. It enforces a max position per symbol, a max gross notional and a daily-loss stop that flattens and then returns None for the rest of the session. Thresholds come from `GUARD_*` env vars.
 - `team/trader_shipped.py`: the finale strategy behind the guard. A guard trip also latches `team/risk.py`'s kill switch and writes the kill file, so the bot stays stopped across a restart.
 - Tests: `tests/test_kill_switch.py`, `tests/test_trader_shipped.py`, `tests/test_runbook.py` and the shared doubles in `tests/fakes.py`.
@@ -21,4 +23,5 @@ MAJOR for a change in how the bot is run, MINOR for a feature, PATCH for a fix.
 - `scripts/hw9_integrated_run.py` and `artifacts/`: the integrated offline run (seed 7) with its risk-adjusted table.
 
 ## [1.0.0] - 2026-12-06
+
 - The finale bot as it ran live: `team/trader_finale.py` (the week-10 strategy, desk tells, the news model, ARENA-10 kept flat).

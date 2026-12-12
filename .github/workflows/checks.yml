@@ -1,3 +1,4 @@
+
 name: checks
 on: [push, pull_request]
 jobs:
@@ -7,16 +8,38 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
+
       - run: pip install -r requirements.txt pytest-cov
+
       - name: pytest + coverage floor on our package (team/)
         run: PYTHONPATH=engine:. python -m pytest tests/ -q --cov=team --cov-report=term --cov-fail-under=70
+
       - name: end-to-end smoke, no network
         run: PYTHONPATH=engine:. python -m sim.session
+
       - name: make test and make sim (the class exchange's gates)
         run: make test && make sim
+
       - name: lint the HW 9 files
-        run: ruff check team/kill_switch.py team/trader_shipped.py scripts/hw9_integrated_run.py tests/fakes.py tests/test_kill_switch.py tests/test_trader_shipped.py tests/test_runbook.py tests/test_spread_gate.py team/trader_3.py tests/test_seat_entries.py team/trader_4.py tests/seat4/test_seat4_entry.py
+        run: >
+          ruff check
+          team/kill_switch.py
+          team/trader_shipped.py
+          scripts/hw9_integrated_run.py
+          tests/fakes.py
+          tests/test_kill_switch.py
+          tests/test_trader_shipped.py
+          tests/test_runbook.py
+          tests/test_spread_gate.py
+          team/trader_3.py
+          tests/test_seat_entries.py
+          team/trader_1.py
+          tests/wk/test_wk_seat_entry.py
+          tests/wk/test_wk_integration_boundaries.py
+          team/trader_4.py
+          tests/seat4/test_seat4_entry.py
+
       - name: bots import cleanly
         run: |
           PYTHONPATH=engine:. python -c "import arena, trader.trader, broker.broker, exchange.server"
-          PYTHONPATH=engine:. python -c "import team.config, team.trader, team.trader_w10, team.trader_finale, team.trader_shipped, team.trader_3, team.trader_4"
+          PYTHONPATH=engine:. python -c "import team.config, team.trader, team.trader_w10, team.trader_finale, team.trader_shipped, team.trader_3, team.trader_1, team.trader_finale_wk, team.trader_wk, team.trader_4"

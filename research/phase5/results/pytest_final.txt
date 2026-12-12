@@ -1,0 +1,16 @@
+/Users/castorzhao/Desktop/FINM_33500/six-rings-phase5/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [ 12%]
+........................................................................ [ 25%]
+........................................................................ [ 38%]
+........................................................................ [ 50%]
+...........................................s
+Week-0 smoke test: 5 passed, 1 skipped — a skip is NOT a green check.
+    5/6 checks actually ran green. Deliverable 1 needs 6/6: read each SKIPPED line above, configure what it names, and run this again.
+........................................................................ [ 71%]
+........................................................................ [ 84%]
+........................................................................ [ 96%]
+.................                                                        [100%]
+564 passed, 1 skipped in 7.11s

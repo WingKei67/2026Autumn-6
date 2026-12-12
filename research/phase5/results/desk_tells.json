@@ -1,0 +1,183 @@
+{
+  "data": {
+    "root": "/Users/castorzhao/Desktop/FINM_33500/phase5_data/week09_history",
+    "sessions": 200,
+    "desk_prints": 1401330,
+    "large_orders": 88197,
+    "large_orders_with_tell_at_lag3": 83071,
+    "tells": 145988,
+    "tells_per_session": 729.9,
+    "ticks_per_session": 2400
+  },
+  "split": {
+    "train_sessions": [
+      0,
+      139
+    ],
+    "test_sessions": [
+      140,
+      199
+    ]
+  },
+  "rule": {
+    "1": {
+      "mult": 0,
+      "p_same": 0.4881,
+      "n": 9677,
+      "announce_rate": 0.7526
+    },
+    "2": {
+      "mult": 0,
+      "p_same": 0.5019,
+      "n": 9845,
+      "announce_rate": 0.7597
+    },
+    "3": {
+      "mult": 1,
+      "p_same": 0.8547,
+      "n": 4797,
+      "announce_rate": 0.3772
+    },
+    "4": {
+      "mult": -1,
+      "p_same": 0.1496,
+      "n": 4766,
+      "announce_rate": 0.3774
+    },
+    "5": {
+      "mult": -1,
+      "p_same": 0.1558,
+      "n": 4873,
+      "announce_rate": 0.3794
+    },
+    "6": {
+      "mult": 1,
+      "p_same": 0.8406,
+      "n": 4798,
+      "announce_rate": 0.3741
+    },
+    "7": {
+      "mult": 0,
+      "p_same": 0.4917,
+      "n": 9812,
+      "announce_rate": 0.7586
+    },
+    "8": {
+      "mult": 0,
+      "p_same": 0.4947,
+      "n": 9613,
+      "announce_rate": 0.7573
+    }
+  },
+  "baselines_test": {
+    "follow_tell": {
+      "traded": 43523,
+      "scored_moments": 24890,
+      "correct": 12350,
+      "hit_rate": 0.4962,
+      "ci95": [
+        0.49,
+        0.5024
+      ],
+      "p_value_vs_50": 0.8857666406491269,
+      "traded_on_nothing_tells": 18633
+    },
+    "fade_tell": {
+      "traded": 43523,
+      "scored_moments": 24890,
+      "correct": 12540,
+      "hit_rate": 0.5038,
+      "ci95": [
+        0.4976,
+        0.51
+      ],
+      "p_value_vs_50": 0.1142333593508731,
+      "traded_on_nothing_tells": 18633
+    },
+    "momentum10": {
+      "traded": 43343,
+      "scored_moments": 24767,
+      "correct": 11671,
+      "hit_rate": 0.4712,
+      "ci95": [
+        0.465,
+        0.4775
+      ],
+      "p_value_vs_50": 1.0,
+      "traded_on_nothing_tells": 18576
+    }
+  },
+  "model_test": {
+    "traded": 21494,
+    "scored_moments": 8191,
+    "correct": 6923,
+    "hit_rate": 0.8452,
+    "ci95": [
+      0.8372,
+      0.8529
+    ],
+    "p_value_vs_50": 0.0,
+    "traded_on_nothing_tells": 13303
+  },
+  "model_test_per_session": {
+    "hit_rate_min": 0.775,
+    "hit_rate_p10": 0.80728,
+    "hit_rate_median": 0.84365,
+    "hit_rate_max": 0.922,
+    "moments_per_session_median": 135.5,
+    "moments_per_session_min": 109
+  },
+  "model_cv5_by_session": {
+    "hit_rates": [
+      0.852,
+      0.8439,
+      0.8382,
+      0.848,
+      0.8516
+    ],
+    "mean": 0.8467,
+    "std": 0.0052
+  },
+  "control_shuffled_labels": {
+    "rule_mults": {
+      "1": -1,
+      "2": -1,
+      "3": -1,
+      "4": -1,
+      "5": -1,
+      "6": -1,
+      "7": -1,
+      "8": -1
+    },
+    "test": {
+      "traded": 43523,
+      "scored_moments": 24890,
+      "correct": 12540,
+      "hit_rate": 0.5038,
+      "ci95": [
+        0.4976,
+        0.51
+      ],
+      "p_value_vs_50": 0.1142333593508731,
+      "traded_on_nothing_tells": 18633
+    }
+  },
+  "gbm_vs_rule": {
+    "gbm_accuracy_same_vs_opposite_all_sizes": 0.6323,
+    "n_test_announcing": 24890
+  },
+  "economics_test": {
+    "n": 21423,
+    "mean_move_bp": 13.345,
+    "median_move_bp": 11.306,
+    "hit_rate_of_move": 0.6703,
+    "median_half_spread_bp": 7.997,
+    "net_bp_round_trip_fee0": -2.648,
+    "net_bp_round_trip_fee5": -12.648,
+    "net_bp_round_trip_fee10": -22.648,
+    "net_bp_round_trip_fee50": -102.648,
+    "net_bp_round_trip_fee200": -402.648,
+    "net_bp_round_trip_fee400": -802.648
+  },
+  "elapsed_s": 8.5
+}

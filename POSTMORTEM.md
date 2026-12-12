@@ -11,7 +11,7 @@ We split $1M into a broker desk (40 %) and four trader desks (15 % each), and bo
 | Desk | Owner | Edge harvested |
 |---|---|---|
 | broker | TODO | TODO |
-| trader_1 | TODO | TODO |
+| trader_1 | Yao Zhao | Event plans; in the finale, tells and news (scored, not profitable). |
 | trader_2 | TODO | TODO |
 | trader_3 | Yiran Shao | Information the venue publishes before the price moves: event parameters, flashes, lead-lag links, and in the finale the desk's tells and the news tape. It trades only when the edge beats fees. |
 | trader_4 | TODO | TODO |
@@ -36,7 +36,7 @@ B6 (fast market) alone cost −0.079 of the season mean. The winner held it to �
 | Desk | P&L per block | Worst DD | Risk carried |
 |---|---|---|---|
 | broker | −$18.8k to +$18.0k | 6.5 % | TODO |
-| trader_1 | +$3.6k to +$15.7k | 1.8 % | TODO |
+| trader_1 | +$3.6k to +$15.7k | 1.8 % | finale: own shorts −$78k |
 | trader_2 | +$1.1k to +$15.4k | 2.4 % | TODO |
 | trader_3 | +$1.0k to +$17.4k (sd $5.2k) | 1.1 % | max gross $103k, leverage 0.28 |
 | trader_4 | +$1.1k to +$13.6k | 3.0 % | TODO |
@@ -49,6 +49,7 @@ Most of this P&L is the granted inventory moving with the market. In the finale,
 - **Shocks decided the season.** The winner lost least in B5 and B6.
 - **Fees.** The primary's 400 bp taker fee made most trading there uneconomic.
 - **IPOs.** ORCA and LUNA both priced at the top of their range. Our low bids got nothing.
+- **Venue-local checks.** trader_1's collar used the primary's price: auto-kill 12:12.
 - TODO (other desks): one line each.
 
 ## 4. Finale (Sun Dec 6) — replay evidence
@@ -57,12 +58,12 @@ The finale was re-run on Sunday. Live numbers: `docs/ops/s9_partA.txt`. We also 
 
 <img src="docs/ops/s9_replay_1_news.svg" width="49%"> <img src="docs/ops/s9_replay_4_fat_finger.svg" width="49%">
 
-| Check | trader_3 | Bar |
-|---|---|---|
-| Connected | 92.9 %, no liquidation | ≥ 80 % |
-| Futures | 0 ARENA-10 orders (flat) | no margin call |
-| Tells | 592 moments, 68.6 % right | ≥ 50 at ≥ 65 % |
-| News | 99/99 directional right; 2/37 neutral traded | ≥ 65 %; < 40 % |
+| Check | trader_3 | trader_1 | Bar |
+|---|---|---|---|
+| Connected | 92.9 %, no liquidation | 90.0 % | ≥ 80 % |
+| Futures | 0 ARENA-10 orders (flat) | 0 orders | no margin call |
+| Tells | 592 moments, 68.6 % right | 342, 75 % | ≥ 50 at ≥ 65 % |
+| News | 99/99 directional right; 2/37 neutral traded | 34/41; 0/36 | ≥ 65 %; < 40 % |
 
 - Risk guards fired 9,952 times, mostly the LULD collar and max net.
 - We restarted 8 times; the 13:27 restart switched the tells off after they decayed.
@@ -94,7 +95,7 @@ The finale was re-run on Sunday. Live numbers: `docs/ops/s9_partA.txt`. We also 
 
 Jiacheng Li：
 
-Yao Zhao：
+Yao Zhao: trader_1, its finale bot, models, hotfixes (`docs/wk/CONTRIBUTION_wk.md`).
 
 Yiran Shao: trader_3, its bots, the tell and news models, and the evidence scripts.
 
