@@ -1,3 +1,4 @@
+
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -11,12 +12,13 @@ sessions/
 # Secrets — your team token. NEVER commit this.
 .env
 
-# Phase 5: course data stays outside git (week09_history.zip, practice headlines); rehearsal logs are local
+# Phase 5: rehearsal logs and local artifacts
 research/phase5/results/rehearsal/*.log
 research/phase5/results/rehearsal/live_*.jsonl
 research/phase5/results/rehearsal/risk/
 demo/out/
-# Phase 5 e2e runs: summaries (e2e.json, README) are committed; bot logs, tapes, decision logs and venue recordings stay on disk
+
+# Phase 5 e2e runs: keep summaries, exclude runtime artifacts
 research/phase5/results/e2e*/bot.log
 research/phase5/results/e2e*/live_*.jsonl
 research/phase5/results/e2e*/decisions_*.jsonl
@@ -25,8 +27,10 @@ research/phase5/results/e2e*/venue2/
 research/phase5/results/e2e*/risk/
 research/phase5/results/e2e*/broker.log
 research/phase5/results/e2e*/venue2.log
-# Trader 1 (team/trader_wk.py) runtime state and seat logs
+
+# Trader 1 and Trader 4 runtime state and seat logs
 team/state/
 logs/
-# Offline install wheels (make wheelhouse): platform-specific, never committed
+
+# Offline install wheels: platform-specific, never committed
 wheelhouse/
