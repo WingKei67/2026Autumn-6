@@ -6,6 +6,9 @@ MAJOR for a change in how the bot is run, MINOR for a feature, PATCH for a fix.
 ## [Unreleased]
 
 ### Added
+- `team/trader_4.py`: seat 4's entry point. It runs the bot in `team/seat4/` that traded the 2026-12-06 make-up finale block: NEWS headlines scored by a TF-IDF + logistic model exported to JSON (`news_model.py`, word-list fallback for unseen phrasings), the house desk's tells (3 or 6 shares → follow, 4 or 5 → fade; `desk_tells.py`), ARENA10 kept flat by the risk layer (`risk.py`). Self-contained: it imports no other `team/` module. Run `scripts/run_seat4.sh` or `make trader TRADER_MODULE=team.trader_4 BOT=6_rings_trader_4`; tests in `tests/seat4/`.
+
+### Added
 - `team/trader_3.py`: seat 3's entry point (one file per seat, `team/trader_<N>.py`). It runs the shipped finale bot: `make trader TRADER_MODULE=team.trader_3 BOT=6_rings_trader_3`.
 
 ### Added

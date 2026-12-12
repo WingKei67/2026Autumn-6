@@ -10,3 +10,7 @@ sessions/
 
 # Secrets — your team token. NEVER commit this.
 .env
+
+# Seat 4 bot runtime state and logs
+team/state/
+logs/
