@@ -38,8 +38,10 @@ jobs:
           tests/wk/test_wk_integration_boundaries.py
           team/trader_4.py
           tests/seat4/test_seat4_entry.py
+          team/trader_2.py
+          tests/seat2/test_seat2_entry.py
 
       - name: bots import cleanly
         run: |
           PYTHONPATH=engine:. python -c "import arena, trader.trader, broker.broker, exchange.server"
-          PYTHONPATH=engine:. python -c "import team.config, team.trader, team.trader_w10, team.trader_finale, team.trader_shipped, team.trader_3, team.trader_1, team.trader_finale_wk, team.trader_wk, team.trader_4"
+          PYTHONPATH=engine:. python -c "import team.config, team.trader, team.trader_w10, team.trader_finale, team.trader_shipped, team.trader_3, team.trader_1, team.trader_finale_wk, team.trader_wk, team.trader_4, team.trader_2"
