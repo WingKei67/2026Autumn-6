@@ -6,6 +6,9 @@ MAJOR for a change in how the bot is run, MINOR for a feature, PATCH for a fix.
 ## [Unreleased]
 
 ### Added
+- `team/trader_3.py`: seat 3's entry point (one file per seat, `team/trader_<N>.py`). It runs the shipped finale bot: `make trader TRADER_MODULE=team.trader_3 BOT=6_rings_trader_3`.
+
+### Added
 - `team/kill_switch.py`: `RiskGuard` at the top of `on_tick`. It enforces a max position per symbol, a max gross notional and a daily-loss stop that flattens and then returns None for the rest of the session. Thresholds come from `GUARD_*` env vars.
 - `team/trader_shipped.py`: the finale strategy behind the guard. A guard trip also latches `team/risk.py`'s kill switch and writes the kill file, so the bot stays stopped across a restart.
 - Tests: `tests/test_kill_switch.py`, `tests/test_trader_shipped.py`, `tests/test_runbook.py` and the shared doubles in `tests/fakes.py`.
