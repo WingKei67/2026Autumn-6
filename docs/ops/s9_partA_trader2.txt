@@ -1,0 +1,68 @@
+=== S9 · 6_rings_trader_2 · from the bot's run log run_1206_1052.log
+block 11:10:17-14:00:17 CT (10200s) · connected 84.4% (TICK gaps > 5s count as down) · 100.0% with gaps up to 15s · WebSocket connects in the whole log: 1
+  venue clock across TICK gaps: 1.83 venue ticks per normal gap, 2.40 per gap > 5s (156 of them) -> in the long gaps the venue was slow, it did not tick without us
+  RECONCILE at close vs leaderboard — OK: positions, entries, cash, fees and realized P&L match the exchange (non-trade cash flows +4530.49)
+futures: 0 log lines mention ARENA-10 inside the block -> deliberately flat (pass)
+seat P&L (4190 TICK lines): net worth 342,369 -> 340,275 (-2,094, -0.61%) · max drawdown 9,044 (2.62%) · rank 43/56 -> 43/56
+  fills in the block: 228 (228 shares) · fees paid 2,889.00 · after the last fill: realized +4,496.80, season fees 5,671.06
+tells: 215 rule tells logged (size 3/6 follow: 98, size 4/5 fade: 117) · by size {3: 57, 4: 65, 5: 52, 6: 41}
+  orders sent on a tell: 215 {'buy': 116, 'sell': 99} · latency after the signal median 371 ms, max 504 ms
+  bot counters at the last stats line: {'news': 45, 'news_directional': 36, 'news_no_trade': 9, 'news_sent': 36, 'tell_blocked': 52, 'tell_news_window': 18, 'tell_q1': 845, 'tell_q2': 389, 'tell_q3': 464, 'tell_q4': 263, 'tell_q5': 245, 'tell_q6': 261, 'tell_q7': 216, 'tell_q8': 474, 'tell_rate_limited': 410, 'tell_rule': 1233, 'tell_sent': 214, 'tell_unclean': 539}
+  hit rate vs the desk's later work: NOT in this log (the large desk prints were not logged); needs the course market recording
+news: 45 headlines scored on the primary · 36 given a direction, 9 no direction
+  directional: order sent on 36/36 · median reaction 151.5 ms after the headline
+  no direction: news orders sent on 0/9 by construction
+  official-style check, all our orders (tell orders included): directional net side with the tone 36/36 = 100.0% within 60s (bar: >= 65% of >= 20) · no-direction headlines with any order of ours on the symbol within 30s: 0/9 = 0.0% (bar: < 40%)
+  every headline (time, id, symbol, score, decision):
+    11:15:26 N00267 TSLA  +0.95 buy      Tesla doubles flagship device capacity on strong demand
+    11:19:47 N00472 GOOGL -0.90 sell     Alphabet raises prices again as unit sales slump
+    11:23:49 N00656 NVDA  +0.04 no trade NVIDIA ad platform available in 9 more languages
+    11:25:50 N00751 AMZN  +0.92 buy      Amazon beats Q3 estimates as revenue jumps 14.7%
+    11:33:57 N01110 AMZN  +0.95 buy      Amazon restores full production ahead of schedule
+    11:35:37 N01188 GOOGL -0.96 sell     GOOGL earnings fall by half on weak sales
+    11:38:43 N01362 META  -0.96 sell     META earnings fall by half on weak sales
+    11:40:38 N01468 AAPL  -0.92 sell     AAPL gross margin contracts 176 bps, below forecasts
+    11:44:18 N01650 MSFT  +0.00 no trade Microsoft dividend unchanged at $5.29; record date set
+    11:48:39 N01855 META  +0.95 buy      Meta cash pile grows to $35.9 billion; raises payout
+    11:50:10 N01934 AMZN  +0.92 buy      Amazon gains as Microsoft picks it for 2028 consumer app rollout
+    11:54:44 N02133 TSLA  +0.93 buy      Tesla reports no material impact from Japan disruption
+    11:56:20 N02205 GOOGL -0.88 sell     Alphabet recalls streaming tier over safety concerns
+    12:05:08 N02542 MSFT  -0.04 no trade Microsoft fails to win approval for flagship device in Japan
+    12:09:48 N02745 NVDA  +0.85 buy      Strong Japan demand data lifts NVIDIA sales outlook
+    12:12:46 N02878 GOOGL -0.92 sell     Amazon warns on demand, dragging Alphabet lower
+    12:15:35 N03000 AAPL  -0.93 sell     Apple subscriber numbers decline for the first time
+    12:20:54 N03209 MSFT  -0.96 sell     Microsoft cash burn widens to $30.5 billion
+    12:22:58 N03301 NVDA  -0.95 sell     NVIDIA growth stalls; no improvement seen before 2027
+    12:26:39 N03477 TSLA  +0.00 no trade Tesla to hold annual meeting virtually
+    12:31:41 N03713 NFLX  -0.93 sell     Netflix Q2 EPS of $4.81 misses consensus by 2.9%
+    12:35:18 N03880 TSLA  +0.86 buy      Kinzie Research lifts Tesla estimates after strong channel checks
+    12:38:57 N04077 META  -0.87 sell     META margins shrink for a third straight quarter
+    12:40:17 N04145 AAPL  -0.96 sell     Apple suffers data breach affecting 7 million users
+    12:44:14 N04340 NFLX  +0.87 buy      Netflix lifts long-term margin target at investor day
+    12:47:00 N04463 AAPL  -0.94 sell     Apple loses $9.4 billion contract to Netflix; shares fall
+    12:50:50 N04636 NVDA  +0.86 buy      NVDA earnings surge 2.7% on strong AI accelerator sales
+    12:55:21 N04842 META  -0.74 sell     Weak India demand data hits Meta sales outlook
+    13:01:05 N05117 NVDA  -0.01 no trade NVIDIA publishes annual sustainability report
+    13:05:43 N05299 TSLA  -0.00 no trade Tesla to release Q3 figures before the bell on Thursday
+    13:09:00 N05446 NFLX  +0.94 buy      Netflix announces $22.4 billion buyback, its largest ever
+    13:11:30 N05577 AMD   +0.93 buy      AMD raises full-year guidance after strong Q1
+    13:14:59 N05738 AMZN  -0.92 sell     Insiders sell Amazon shares; CEO cuts stake
+    13:18:15 N05869 MSFT  -0.94 sell     Microsoft beats on revenue, misses on margin, cuts guidance
+    13:21:59 N06047 NFLX  -0.95 sell     Netflix suspends share repurchases as cash burn widens
+    13:24:42 N06187 AAPL  -0.01 no trade Apple streaming tier available in 5 more languages
+    13:27:51 N06360 AMZN  -0.94 sell     AMZN tumbles on profit warning
+    13:28:30 N06397 NVDA  -0.95 sell     Meta cuts capex plan; NVIDIA seen losing orders
+    13:33:09 N06630 MSFT  +0.95 buy      Microsoft ends investigation overhang with clean audit
+    13:35:02 N06712 AMD   +0.01 no trade AMD sets record date for quarterly dividend
+    13:41:08 N06958 MSFT  +0.95 buy      Microsoft ends investigation overhang with clean audit
+    13:44:01 N07084 AAPL  -0.93 sell     Apple subscriber numbers decline for the first time
+    13:49:58 N07329 MSFT  -0.01 no trade Microsoft chief operating officer to step down at year-end; search under way
+    13:55:22 N07545 NVDA  -0.92 sell     Insiders sell NVIDIA shares; CEO cuts stake
+    13:57:40 N07646 AMD   +0.90 buy      AMD posts record quarterly revenue of $40.8 billion
+halts seen: 5 · flashes answered: 8 (order out median 0.12 s)
+  HALT AMD for 300 s AMD velocity halt: 5.3% move in 60s (threshold 5.0%) — nothing is sent
+  HALT AAPL for 300 s AAPL velocity halt: 5.6% move in 60s (threshold 5.0%) — nothing is sent
+  HALT AMD for 300 s AMD velocity halt: 5.3% move in 60s (threshold 5.0%) — nothing is sent
+  HALT TSLA for 300 s TSLA velocity halt: 5.2% move in 60s (threshold 5.0%) — nothing is sent
+  HALT NVDA for 300 s NVDA velocity halt: 5.1% move in 60s (threshold 5.0%) — nothing is sent
+warnings by kind: {'HALT': 5}
