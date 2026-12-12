@@ -1,3 +1,5 @@
+> **For recording, use `docs/wk/DEMO_RECORDING_wk.md`:** a one-take, ≈ 2:00 kit with a local simulation, the commands, cues, a checklist and dry-run timings. This file is the shorter evidence-only variant.
+
 # Demo segment — Yao Zhao, trader_1 (≈ 90 s; trims to 60 s by skipping step 3)
 
 **What I show:** the trader_1 finale bot that ran live on Dec 6 (`team/trader_finale_wk.py`). Trader 1, the season
