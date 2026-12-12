@@ -63,7 +63,7 @@ The finale was re-run on Sunday. Live numbers: `docs/ops/s9_partA.txt`. We also 
 |---|---|---|---|---|
 | Connected | 92.9 %, no liquidation | 90.0 % | 1 connection all block; 84.4 % by 5 s gaps (the venue was slow) | ≥ 80 % |
 | Futures | 0 ARENA-10 orders (flat) | 0 orders | 0 orders | no margin call |
-| Tells | 592 moments, 68.6 % right | 342, 75 % | 215 orders; hit rate needs the recording | ≥ 50 at ≥ 65 % |
+| Tells | 592 moments, 68.6 % right | 342, 75 % | 89 moments, 69.7 % right (z 3.7) | ≥ 50 at ≥ 65 % |
 | News | 99/99 directional right; 2/37 neutral traded | 34/41; 0/36 | 36/36; 0/9 | ≥ 65 %; < 40 % |
 
 - Risk guards fired 9,952 times, mostly the LULD collar and max net.

@@ -72,3 +72,16 @@ def test_report_prints_each_check():
 
 def test_report_without_a_week_10_block():
     assert "no complete Week 10 block" in report(parse(["11:00:00 INFO    TICK primary 1 · rank 1/1 · net_worth 1.00"]), "x")
+
+
+def test_tell_scorer_puts_acks_on_the_server_clock():
+    from research.seat2.finale_tells_hit import net_side, timed_orders
+
+    acks = [(100.0, "AMD", 1, 150.0), (105.0, "MSFT", -1, 400.0)]       # log seconds
+    log_fills = [(100.0, "AMD", 1, 150.0)]                              # only AMD filled
+    server = [(100.42, "AMD", 1, 150.0)]                                # the fill on the server clock
+    orders, lag, matched = timed_orders(acks, log_fills, server)
+    assert matched == 1 and abs(lag - 0.42) < 1e-9
+    assert orders == [(100.42, "AMD", 1), (105.42, "MSFT", -1)]         # unfilled: log second + lag
+    assert net_side(orders, "AMD", 100.0, 104.0) == 1
+    assert net_side(orders, "MSFT", 100.0, 104.0) == 0

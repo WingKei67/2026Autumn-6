@@ -1,0 +1,15 @@
+=== S9 · 6_rings_trader_2 · tells scored against the market recording session_week10_20261206_171016_market.jsonl
+block 11:10:16-14:00:17 CT · orders (ACK lines) 264 · fills: log 228, recording 228 · ACKs given the server time of their fill: 227 · median server-minus-log-second 0.386 s (used for the rest)
+desk tells in the block: 3037 · worked (desk's own 9+ order within 6 ticks): 1129
+  our net side within 4s of a worked tell: 89 scored moments, 62 with the desk = 69.7% (z 3.7)  <- the window trader_3's evidence uses
+  our net side within 3s of a worked tell: 88 scored moments, 61 with the desk = 69.3% (z 3.6)
+  our net side within 5s of a worked tell: 90 scored moments, 63 with the desk = 70.0% (z 3.8)
+  bar: >= 50 moments at >= 65% (partial: >= 57% and significant, or 10-49 moments at >= 80%)
+    11:10:16-11:40:16: 12/16
+    11:40:16-12:10:16: 10/17
+    12:10:16-12:40:16: 9/13
+    12:40:16-13:10:16: 10/13
+    13:10:16-13:40:16: 13/18
+    13:40:16-14:00:17: 8/12
+    by tell size: q1:1/2  q2:0/0  q3:12/18  q4:16/25  q5:14/19  q6:18/24  q7:1/1  q8:0/0
+  the rule itself on every worked tell (no orders involved): 681/1033 = 65.9%

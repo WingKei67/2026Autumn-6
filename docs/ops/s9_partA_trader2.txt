@@ -8,7 +8,7 @@ seat P&L (4190 TICK lines): net worth 342,369 -> 340,275 (-2,094, -0.61%) · max
 tells: 215 rule tells logged (size 3/6 follow: 98, size 4/5 fade: 117) · by size {3: 57, 4: 65, 5: 52, 6: 41}
   orders sent on a tell: 215 {'buy': 116, 'sell': 99} · latency after the signal median 371 ms, max 504 ms
   bot counters at the last stats line: {'news': 45, 'news_directional': 36, 'news_no_trade': 9, 'news_sent': 36, 'tell_blocked': 52, 'tell_news_window': 18, 'tell_q1': 845, 'tell_q2': 389, 'tell_q3': 464, 'tell_q4': 263, 'tell_q5': 245, 'tell_q6': 261, 'tell_q7': 216, 'tell_q8': 474, 'tell_rate_limited': 410, 'tell_rule': 1233, 'tell_sent': 214, 'tell_unclean': 539}
-  hit rate vs the desk's later work: NOT in this log (the large desk prints were not logged); needs the course market recording
+  hit rate vs the desk's later work: not in this log (the large desk prints were not logged); scored against the market recording by research/seat2/finale_tells_hit.py -> docs/ops/s9_tells_trader2.txt
 news: 45 headlines scored on the primary · 36 given a direction, 9 no direction
   directional: order sent on 36/36 · median reaction 151.5 ms after the headline
   no direction: news orders sent on 0/9 by construction

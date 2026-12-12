@@ -10,7 +10,7 @@ every headline and its score, the halts and flashes, and a net-worth TICK
 about every 2.5 s. The block is the Week 10 session: from the SESSION_OPEN
 after "WEEK_CHANGED — Week 10" to the next SESSION_CLOSED.
 
-What the log can NOT give is the tell hit rate. A tell counts as right when
+What the log can NOT give is the tell hit rate (research/seat2/finale_tells_hit.py does it). A tell counts as right when
 the desk later works a large order in the predicted direction, and the bot
 never logged those large prints. That needs the course's market recording,
 so this report only prints the bot's side of each check.
@@ -235,8 +235,8 @@ def report(ev: Evidence, name: str) -> str:
         w(f"  orders sent on a tell: {len(ev.tells_sent)} {dict(ev.tell_sides)} · latency after the signal"
           f" median {statistics.median(ev.tells_sent)} ms, max {max(ev.tells_sent)} ms")
     w(f"  bot counters at the last stats line: {ev.stats}")
-    w("  hit rate vs the desk's later work: NOT in this log (the large desk prints were not logged);"
-      " needs the course market recording")
+    w("  hit rate vs the desk's later work: not in this log (the large desk prints were not logged);"
+      " scored against the market recording by research/seat2/finale_tells_hit.py -> docs/ops/s9_tells_trader2.txt")
 
     directional = [h for h in ev.headlines if h.decision != "no trade"]
     neutral = [h for h in ev.headlines if h.decision == "no trade"]
