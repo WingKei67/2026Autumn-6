@@ -49,25 +49,25 @@ These are the drill times measured in the dry runs (clock from pressing Enter in
 - **reduce-only refusal ≈ 1:19**;
 - summary ≈ 1:35.
 
-## Script (≈ 270 words; read at a normal pace; the cues are what appears on screen)
+## Script (285 spoken words, about 1:55 at 150 words a minute; the cues are what appears on screen)
 
 **[0:00, press Enter in T1, then T2]**
-"I'm Yao Zhao, and I owned trader_1: our seat's season strategy and the finale bot that traded it live on December 6th. This is a local simulation on my laptop, not the real exchange: two venues, a stand-in for the house desk replaying held-out history, a news feed, and the exact bot code that ran live."
+"I'm Yao Zhao. I owned trader_1: our season strategy and the finale bot that traded it live on December 6th. This is a local simulation on my laptop, not the real exchange: two venues, a house-desk stand-in replaying held-out history, a news feed, and the exact bot code that ran live."
 
 **[≈ 0:15, `DESK … tell 4B -> SELL 1 … [take]` lines]**
-"The desk-tell model is a rule fitted on 140 sessions of history. The size of the desk's small order announces its next large one: sizes 3 and 6 mean the same direction, 4 and 5 the opposite. On 60 held-out sessions it is right 84.5 percent of the time, over 8,191 moments, where the starter baselines are a coin flip. Each tell becomes a one-share order: it crosses the spread on the cheap venue, and on the expensive one it is priced at our own side so it doesn't pay the fee."
+"The desk-tell model is a rule fitted on 140 sessions. The size of the desk's small order announces its next large one: sizes 3 and 6 mean the same direction, 4 and 5 the opposite. On 60 held-out sessions it is right 84.5 percent of the time, over 8,191 moments, against a coin flip for the starter baselines."
 
-**[≈ 0:40, a `NEWS … -> SELL` line]**
-"Headlines go through a template table and a logistic model that must agree, or the bot abstains. On templates it has never seen it is 82 to 90 percent right on what it trades, and it trades no neutral headlines."
+**[≈ 0:35, a `NEWS … -> SELL` line]**
+"Headlines go through a template table and a logistic model that must agree, or the bot abstains. On unseen templates it is 82 to 90 percent right on what it trades, and it never trades neutral headlines."
 
 **[≈ 1:00, `KILL FILE touched`; T2 shows `"killed": true`]**
-"This is the operator kill switch: no new orders leave the bot until it is re-armed."
+"Here is the operator kill switch: nothing leaves the bot until it is re-armed."
 
 **[≈ 1:13, `SHOCK: Flash crash`, then `RISK BLOCK … reduce-only`]**
-"A flash crash: the venue halts symbols, and the risk layer refuses to add risk. On the right are positions per venue, fees, session P&L, drawdown, and ARENA-10 futures held flat at zero."
+"A flash crash: the venue halts symbols and the risk layer refuses to add risk. On the right: positions, fees, P&L, drawdown, and futures held flat."
 
 **[≈ 1:36, type the pytest command → `1 passed`]**
-"Live on December 6th, by our own tapes, trader_1 was 90 percent connected with no liquidation: 342 desk moments at 75 percent, and 41 news reactions at 83 percent. The failure: at 12:12 the bot killed itself. It checked a secondary venue's price against the primary's reference, so a stale AMD bid was sent and rejected six times in a minute. This test replays that exact book; it is now refused locally. We hot-fixed it live and rebuilt the risk state from our tapes. The lesson: check every venue against its own data, and size the limits to the inventory you actually hold."
+"Live on December 6th, by our own tapes, trader_1 was 90 percent connected with no liquidation: 342 desk moments at 75 percent and 41 news reactions at 83 percent. The failure: at 12:12 the bot killed itself. It checked a secondary venue's price against the primary's reference, so a stale AMD bid was sent and rejected six times in a minute. This test replays that book; it's now refused locally. We hot-fixed it live and rebuilt the risk state from our tapes. Lesson: check every venue against its own data, and size limits to the inventory you hold."
 
 **[≈ 2:00, stop]**
 
