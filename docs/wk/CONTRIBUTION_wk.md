@@ -88,27 +88,29 @@ Seat **`6_rings_trader_1`**. Every claim below points to code, a test, a commit 
 | no secrets | PASS | `git log --all -- .env` is empty; the diff scan found no tokens |
 | strategy intuition | PASS | §2 |
 | risk-adjusted performance | PARTIAL | live numbers are reported honestly (negative); season attribution is limited (§3) |
-| machine learning | PASS | features (tell size, group total), label (desk side 3 ticks later), split by session, OOS, w9_starter baselines, live vs OOS |
-| news sentiment | PASS | model, practice accuracy, neutral behaviour, latency, live follow-through |
-| replay evidence | PARTIAL | held-out replay plus live tapes; no replay of the course's Dec 6 recording for trader_1 (the recording isn't local) |
-| postmortem section | PASS | `POSTMORTEM.md`, trader_1 slots |
+| machine learning | PASS | `docs/wk/ML_NEWS_EVAL_wk.md`: features, label, split by session, leakage checks, OOS 84.5 % against the w9_starter baselines (49.6 % / 47.1 %), coverage, live 75 % |
+| news sentiment | PASS | same file: grouped (unseen-template) split, accuracy on traded vs coverage vs all-directional, 0 neutral traded, live 34/41 with p50 31 ms reaction |
+| replay evidence | PASS (scope noted) | `make finale-wk-replay` on 60 held-out sessions. The live tape replayed through `scripts/replay_session.py` (12:47–12:58, primary): 76/76 live desk decisions and 2/2 news decisions reproduced. Not a replay of the course's own recording, which isn't local |
+| postmortem section | PASS | trader_1 slots (+47 words). Measured at 3 pages (pandoc → Chrome PDF, Letter); the team draft has ~50 words of room left |
 | demo segment | PARTIAL | `docs/wk/DEMO_SEGMENT_wk.md` is ready; not yet recorded |
 
-## 5. Verification run on this branch (2026-12-11, macOS, Python 3.11)
+## 5. Verification run on this branch (2026-12-11, macOS, Python 3.11, fresh `git clone`, new venv)
 
-Fresh `git clone` of `feature/wk-trader1-finale` and a new venv:
+| command | with network | **network blocked** (`sandbox-exec`: no outbound except localhost) |
+|---|---|---|
+| `make install` | exit 0 | **exit 2**: pip needs an index. This is expected; use the next row |
+| `make install-offline WHEELHOUSE=<dir>` (`make wheelhouse` once, online: 60 wheels, 134 MB) | — | **exit 0** |
+| `make test` | 895 passed, 7 skipped, exit 0 | **894 passed, 8 skipped, exit 0** |
+| `make sim` | exit 0 | **exit 0** |
+| CI gate `pytest tests/ --cov=team --cov-fail-under=70` | 79.76 % | 79.76 % |
+| CI import step + `ruff` on the listed files | ok / all checks passed | — |
+| `make finale-wk-replay` (course data in `../phase5_data`) | exit 0, 82 s; identical to the committed results except the latency timings | — |
+| Trader 1's original suite at `ee28a88` | 573 passed, 3 skipped (16/16 in `test_trader1_exit_e2e.py`) | — |
 
-| command | result |
-|---|---|
-| `make install` | exit 0, 14 s (network/pip cache available) |
-| `make test` | **889 passed, 1 skipped**, exit 0 |
-| `make sim` | exit 0 |
-| the 1 skip | `tests/test_smoke.py:251`, the course's live-connect check; it needs `EXCHANGE_URL` (the class arena), so it skips offline by design |
-| CI gate `pytest tests/ --cov=team --cov-fail-under=70` | 79.74 %, passed. By module: `finale_wk` 98 %, `trader_finale_wk` 78 %, `trader_wk` 79 % |
-| CI import step + `ruff` on the HW 9 files | ok / all checks passed |
-| `make finale-wk-replay` (course data in `../phase5_data`) | exit 0, 82 s; identical to the committed `replay_finale.json` except the latency timings |
-| `pip install --no-index -r requirements.txt` (offline) | **fails**: no wheelhouse is vendored; an offline install needs a pre-filled pip cache or `--find-links` |
-| original Trader 1 suite at `ee28a88` | 573 passed, 3 skipped. The six end-to-end replays that need the research harness live only there |
+* **Skips:** 6 are the Trader 1 replays (`docs/wk/TRADER1_TESTS_wk.md`). The others are the course's smoke checks that need the internet by design:
+  * `tests/test_smoke.py:251`: live arena connect, needs `EXCHANGE_URL`;
+  * `:215`: a yfinance price, which skips only when the network is blocked.
+* **Wheelhouse platform:** it is platform-specific. Build it on the same OS, CPU and Python as the offline machine. It is git-ignored, never committed.
 
 ## 6. What failed, and what I'd change (ranked by expected impact)
 
@@ -118,5 +120,6 @@ Fresh `git clone` of `feature/wk-trader1-finale` and a new venv:
 4. **Handle SSR in the desk and news paths.** Cap a sell to the shares held while a symbol is under the short-sale rule.
 5. **Measure session stops on the account, or hedge-adjusted.** Stops on our own fills alone fired while the account as a whole was hedged.
 
-> Note on dates: the repository, the tapes and the course recording all date the live finale to **Sunday Dec 6, 2026**
-> (it was rescheduled; `POSTMORTEM.md` §4). Nothing here claims that code written after Dec 6 ran live. Code ran live only at `61593a3`, `3c1927e` and `76628a6`.
+> Note on dates. The graded finale block B8 is **Sunday Dec 6, 2026**, per the course dashboard copied into
+> `docs/ops/official_leaderboard.txt`: "B8 Finale Dec 6 (re-run of Thu Dec 3)". Thursday Dec 3 was the original date. There is no
+> trader_1 tape, log or decision file from Dec 3 anywhere in our records; every trader_1 finale number here is from Dec 6. Nothing here claims that code written after Dec 6 ran live. Code ran live only at `61593a3`, `3c1927e` and `76628a6`.

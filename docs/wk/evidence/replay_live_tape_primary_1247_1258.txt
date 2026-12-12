@@ -1,0 +1,17 @@
+# trader_1 bot replayed on its own live tape through scripts/replay_session.py (2026-12-11)
+# [REPLAY] The input is the primary-venue tape of the live process started 12:47:14 (code 76628a6), from its connect
+# frames (FEE_SCHEDULE, SESSION_OPEN) at 12:47:15 to 12:58:00. Our own outgoing orders were removed. 11,064 frames,
+# served at x1. The bot is the same code (team/trader_finale_wk.py, logic = 76628a6): primary only, no fills, fresh risk state.
+# Commands:
+#   python scripts/finale_wk_tape_to_replay.py <evidence>/sessions/live_6_rings_trader_1_20261206_124714.jsonl slice.jsonl --until 12:58:00
+#   python scripts/replay_session.py slice.jsonl --port 8941 --wait-client
+#   (scratch dir) EXCHANGE_URL=ws://127.0.0.1:8941 ARENA_TOKEN= W8_VENUES= TEAM_ID=6_rings_trader_1 PYTHONPATH=<repo>/engine:<repo> python -m team.trader_finale_wk
+#   python scripts/finale_wk_replay_compare.py <evidence>/sessions/decisions_6_rings_trader_1_20261206_124714.jsonl <replay decisions> --from 12:47:15 --until 12:58:00
+# Replay outputs are kept with the local evidence bundle (replay_live_tape/), not in git.
+window 12:47:15-12:58:00 · clock offset (replay - live) 463,857.0 s from the first common headline
+headlines: live 2, replay 2, common 2, same decision 2/2
+   12:50:50 NVDA  live buy  replay buy  | NVDA earnings surge 2.7% on strong AI accelerator sales
+   12:55:21 META  live sell replay sell | Weak India demand data hits Meta sales outlook
+desk decisions on the primary: live 76 (sent 55), replay 80 (sent 80) · same symbol+side within 1.5 s: 76 = 100 % of live, 95 % of replay
+live by side: {'buy': 24, 'sell': 52} · replay by side: {'buy': 25, 'sell': 55}
+# Expected differences: the replay sends orders the live risk layer refused (max net with all venues' positions known, reduce-only), because it has no fills, no secondary venues and a fresh risk state.

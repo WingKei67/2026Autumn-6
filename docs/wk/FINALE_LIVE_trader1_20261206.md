@@ -70,12 +70,27 @@ Source: `docs/wk/evidence/finale_live_session_evidence.txt`, made by `scripts/fi
   whole was hedged. The tells' economics were known in advance to be negative after the spread (+13.3 bp mean move vs
   8.0 bp half-spread, research/phase5/results/desk_tells.json): the desk orders were for the Part A score, not profit.
 
+## Replay of the live tape through `scripts/replay_session.py` [REPLAY]
+
+The primary-venue tape of the third process (code `76628a6`) was turned into a recording by
+`scripts/finale_wk_tape_to_replay.py`. The window runs from its connect frames at 12:47:15 to 12:58:00, 11,064 frames, served at ×1, and the
+same bot was run against it (primary only, no fills, fresh risk state).
+
+`scripts/finale_wk_replay_compare.py` gives the result:
+* both primary headlines in the window got the same decision (NVDA buy, META sell);
+* **all 76 live desk decisions reappear in the replay** (same symbol and side within 1.5 s); 76 of the replay's 80 match live.
+
+The replay sent every order, while live sent 55 of the 76. That is expected: the live risk layer knew all three venues'
+positions (max net) and its own fills, and the replay does not. Commands and output are in
+`docs/wk/evidence/replay_live_tape_primary_1247_1258.txt`. This is not a replay of the course's own market recording, which is
+not available to us.
+
 ## Evidence (paths)
 
 * In git: `docs/wk/evidence/finale_live_summary_1400.txt` (the 14:00 report), `docs/wk/evidence/deploy_gate_*.txt`
   (the two restart gates), `scripts/finale_wk_news_score.py` and `scripts/finale_wk_desk_score.py` (the scoring code,
   rerunnable on the tapes: `FINALE_SESSIONS=<dir> python scripts/finale_wk_news_score.py`).
-* Local only (GB): `/Users/castorzhao/Desktop/FINM_33500/phase5_finale_evidence_20261206/` — every tape, decision log and
+* Local only (GB): `phase5_finale_evidence_20261206/` (kept next to the repo on the operator's machine) — every tape, decision log and
   console log of the five starts on the seat, rehearsal outputs, the hotfix patches, `MANIFEST.sha256` (60 files).
 * Not available locally: the course's own Dec 6 recording (`session_week10_20261206_171016_market.jsonl.gz`, used by
   Yiran for the trader_3 replay in `docs/ops/s9_replay_summary.txt`). With it, `scripts/replay_session.py` can replay the
