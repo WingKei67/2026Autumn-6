@@ -38,12 +38,12 @@ NAME = "HW9_Six_Rings_CANVAS_READY"
 EXCLUDE = [
     (r"^docs/(?!wk/(HW9_wk|HW9_TRACEABILITY_wk|HW9_SUBMISSION_README|RUNBOOK_wk|FINALE_LIVE_trader1_20261206)\.md$"
      r"|wk/evidence/|HW9\.md$|RUNBOOK\.md$|hw9_ci_green\.png$)"),
-    r"^research/(?!phase5/(desk_tells|news_sentiment)\.py$|phase5/results/news_sentiment\.json$)",
+    r"^research/phase5/results/(desk_tells\.json|pytest_final\.txt)$",   # carry local data / venv paths
+                                                                          # (their numbers: HELDOUT_SUMMARY.json)
     r"^artifacts/(?!wk/)",                       # artifacts/*.{csv,txt,md} on develop are trader_3's run
     r"^tests/wk/test_wk_trader1_exit_e2e\.py$",  # hard-codes a local log directory (season strategy, not the finale bot)
     r"^scripts/week08_find_links\.py$",
     r"^(ALLOCATION|OPS|POSTMORTEM|README)\.md$",
-    r"^week2/",
 ]
 FORBIDDEN = [
     (re.compile(r"/Users/[A-Za-z]|/home/[a-z]+/|C:\\Users\\"), "home-directory path"),
@@ -82,10 +82,14 @@ def print_pdf(md: Path, pdf: Path) -> bool:
     pandoc = shutil.which("pandoc")
     if not (pandoc and chrome.exists()):
         return False
-    css = ("body{font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:8.6pt;line-height:1.22;margin:0}"
+    css = ("html,body{max-width:none!important;padding:0!important;margin:0!important}"
+           "body{font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:8.3pt;line-height:1.2}"
+           "code{white-space:pre-wrap!important;word-break:break-word;overflow-wrap:anywhere}"
+           "table{table-layout:fixed}"
            "h1{font-size:12.5pt;margin:0 0 3pt}h2{font-size:10pt;margin:6pt 0 2pt}p{margin:2pt 0}"
            "table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:1.5pt 3pt;vertical-align:top}"
-           "th{display:none}td:first-child{width:13%;font-weight:600}code{font-size:7.8pt}"
+           "th{text-align:left;background:#f2f2f2}th:first-child,td:first-child{width:12%}td:first-child{font-weight:600}"
+           "code{font-size:7.6pt}col:first-child{width:12%!important}col:last-child{width:88%!important}"
            "@page{size:Letter;margin:0.45in}")
     with tempfile.TemporaryDirectory() as t:
         html = Path(t) / "runbook.html"
