@@ -11,6 +11,7 @@ MAJOR for a change in how the bot is run, MINOR for a feature, PATCH for a fix.
 - Tests: `tests/test_kill_switch.py`, `tests/test_trader_shipped.py`, `tests/test_runbook.py` and the shared doubles in `tests/fakes.py`.
 - CI: a coverage floor on `team/` (70 %), the offline end-to-end smoke run, `make test` and `make sim`.
 - `docs/RUNBOOK.md`: the run-book for two failures, "disconnected" and "book gone / stale price".
+- `SHIP_SPREAD_GATE_BPS` (feature flag, **OFF by default**): when it is set, the shipped trader drops a signal that would add risk into a spread wider than the gate. Reducing orders always go.
 - `scripts/hw9_integrated_run.py` and `artifacts/`: the integrated offline run (seed 7) with its risk-adjusted table.
 
 ## [1.0.0] - 2026-12-06
