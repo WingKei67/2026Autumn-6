@@ -82,7 +82,9 @@ The trip also latches `team/risk.py`'s kill switch with `flatten=True`. The live
 5. `ruff` on the HW 9 files
 6. the bot-import check
 
-**Coverage of `team/`: 78.6 %** locally. The two new modules alone are at 96 % (`kill_switch.py`) and 87 % (`trader_shipped.py`). Green run: [Actions run 48236247581](https://github.com/WingKei67/2026Autumn-6/actions/runs/48236247581) on branch `hw9`: every step passed (install, pytest with the coverage floor, smoke, `make test`/`make sim`, lint, imports). Screenshot: _TODO_.
+**Coverage of `team/`: 78.6 %** locally. The two new modules alone are at 96 % (`kill_switch.py`) and 87 % (`trader_shipped.py`). Green runs on branch `hw9`: [run #41](https://github.com/WingKei67/2026Autumn-6/actions/runs/48236247581) (`bd83eb4`) and [run #42](https://github.com/WingKei67/2026Autumn-6/actions/runs/48236453349) (`82c7a87`). Every step passed: install, pytest with the coverage floor, smoke, `make test`/`make sim`, lint, imports.
+
+![Green CI run #42](hw9_ci_green.png)
 
 `make test` gives 639 passed (`artifacts/make_test.txt`). `make sim` gives the 3,600-tick demo with no network (`artifacts/make_sim.txt`).
 
