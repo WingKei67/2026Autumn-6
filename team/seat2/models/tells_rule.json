@@ -1,0 +1,16 @@
+{
+ "tell_max_qty": 8,
+ "follow": [
+  3,
+  6
+ ],
+ "fade": [
+  4,
+  5
+ ],
+ "lag_ticks": 3,
+ "order_ticks": 5,
+ "hold_ticks": 8,
+ "test_accuracy": 0.8432543384959881,
+ "trained_on": "week09_history sessions < 140"
+}

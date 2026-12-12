@@ -14,7 +14,10 @@ Budget invested: $1,000,000
 
 - 🤖 `6_rings_trader_2` ($175,000):
 
-      TEAM_ID=6_rings_trader_2 python -m team.trader
+      TICK_INTERVAL=0.25 make trader TRADER_MODULE=team.trader_2 BOT=6_rings_trader_2
+
+  Seat 2 (Jiacheng): the finale bot in `team/seat2/` (desk tells + news + flat ARENA-10);
+  models trained by `research/seat2/`, tests in `tests/seat2/`.
 
 ## Where to write code
 
