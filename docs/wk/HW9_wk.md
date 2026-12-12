@@ -15,7 +15,7 @@ The claim is about the technique, not about profit.
 
 ## 1. Test suite (3 pts)
 
-**Whole suite:** `PYTHONPATH=engine:. python -m pytest tests/ -q` gives **1,178 passed, 8 skipped, 0 failed**, with no network (`artifacts/wk/ci_local_pytest_cov.txt`).
+**Whole suite:** `PYTHONPATH=engine:. python -m pytest tests/ -q` gives **1,178 passed, 8 skipped, 0 failed** on the full repository (`artifacts/wk/ci_local_pytest_cov.txt`; that machine had a network connection, so see the offline run below).
 - **Skips:** 6 are Trader 1 season end-to-end tests that need a research harness not ported to develop (`docs/wk/TRADER1_TESTS_wk.md`), 1 needs course data that is not in git, and 1 is the live-connect check, which needs `EXCHANGE_URL`, i.e. a network.
 
 **From a clean extract of the ZIP**, with external network blocked (macOS `sandbox-exec`; loopback allowed for the local websocket tests): **1,167 passed, 3 skipped, 0 failed**, coverage of `team/` 76.93 %.
