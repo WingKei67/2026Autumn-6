@@ -1,0 +1,157 @@
+# captured 2026-12-12 17:11 CST from a fresh clone of https://github.com/WingKei67/2026Autumn-6 (all remote branches tracked locally)
+$ git log --graph --oneline --decorate --all
+* 785b235 (HEAD -> develop, origin/develop) team/trader_2.py: seat 2's finale bot, S9 evidence, POSTMORTEM slots (#7)
+| * e12cb13 (origin/jiacheng-trader2, jiacheng-trader2) S9 tells for seat 2: 89 scored moments, 69.7 % with the desk (z 3.7)
+| * e21a1e8 POSTMORTEM.md: fill trader_2's slots
+| * f1d05ab S9 evidence for seat 2, rebuilt from the bot's own run log
+| * 06a7083 team/trader_2.py: seat 2's entry point (one file per seat)
+|/  
+* 9fe5a1a trader_1: integrate season strategy, finale bot, research, replay evidence and Phase 5 documentation (#5)
+| *   a996576 (origin/feature/wk-trader1-finale, feature/wk-trader1-finale) Merge branch 'develop' into feature/wk-trader1-finale
+| |\  
+| |/  
+|/|   
+* | c5a976d team/trader_4.py: seat 4's entry point (one file per seat) (#6)
+| * d7bc8ef docs: demo script trimmed to 285 words (fits the two-minute segment)
+| * 077aa41 docs: one-take demo recording kit for the trader_1 segment (local simulation, dry-run timed)
+| * ef35051 Drop rehearsal console logs from git, seat-level risk evidence, durable PR description
+| * e37cf81 Live-tape replay through scripts/replay_session.py; postmortem trimmed to 3 pages
+| * 7fa31d9 Acceptance fixes: seat-1 entry, offline install, all 174 Trader 1 tests accounted, eval definitions
+| *   777a76d Merge latest develop (785fa4c: team/trader_3.py, one file per seat) into feature/wk-trader1-finale
+| |\  
+| |/  
+|/|   
+| * dca6492 docs: trader_1 contribution, live finale record, demo segment; fill trader_1 postmortem slots
+| * 689fdd3 Preserve Trader 1 (season strategy, seat 6_rings_trader_1) as team/trader_wk.py
+| *   4322bde Merge the trader_1 finale bot (Dec 6, live on 6_rings_trader_1) into develop's line as *_wk
+| |\  
+| | * 895b155 Rename the trader_1 finale bot to *_wk (one file per owner)
+| | *   3aa9c5e Merge the Dec 6 release evidence (3-hour runs, operator drill) into the live hotfix line
+| | |\  
+| | | * 831e562 Evidence: 3-hour run 2 on the release bot code (desk stand-in as a house account)
+| | | * f4c8bb3 Readiness: 3-hour run 1, operator drill, known limitation, release fingerprints
+| | | * 5676541 Evidence: 3-hour run 1 and the operator drill on finale-2026-12-06; e2e harness desk as a house account
+| | * | 76628a6 Value one-sided secondary books at the venue's own mark, not the primary's price
+| | * | 3c1927e Fail closed on missing/stale venue marks, suppress PRICE_BAND repeats, restore risk books on restart
+| | * | 6e12db2 Anchor each secondary venue's LULD collar to that venue's own ref_price
+| | |/  
+| | * 61593a3 Operator control script for the finale bot; deployment and risk-accounting sections
+| | * da2c1e9 Evidence on candidate 3da5a9f: tests, 60-session replay, 12-min two-venue e2e, clean-checkout demo
+| | * 16dd690 Demo: kill-and-flatten while the market trades, resume, then the shock
+| | * 0170c7b Demo: lift the shock's halts before the kill-and-flatten drill; readiness report
+| | * 3ff2832 Phase 5 demo: make demo / make demo-monitor on the real local stack, DEMO_SCRIPT.md
+| | * 09fbacf Read-only finale monitor: venue health, desk/news, ARENA-10, equity, kill state, labelled sources
+| | * 3da5a9f Finale: strict reduce-only restored; 1-share touch news on dear venues
+| | * 0e8a6e2 Finale: a no-fill view order survives the session soft stop (never the kill switch)
+| | * 5acbc2c Finale hardening: news quiet window, kill file at the send boundary, loop alarm, two-venue e2e test
+| | * 82ec5e3 Phase 5 finale bot: house-desk tells, NEWS tape, ARENA-10 flat policy
+| | | * dffb603 (origin/feature/seat-4-entry, feature/seat-4-entry) team/trader_4.py: seat 4's entry point (one file per seat)
+| |_|/  
+|/| |   
+* | | 785fa4c team/trader_3.py: seat 3's entry point (one file per seat)
+|/ /  
+| | * 455be49 (origin/feature/seat-3-entry, feature/seat-3-entry) team/trader_3.py: seat 3's entry point (one file per seat)
+| |/  
+|/|   
+* | 00cc246 Spread gate behind SHIP_SPREAD_GATE_BPS (OFF by default) (#2)
+| | * de84cfe (origin/feature/spread-gate-v2, feature/spread-gate-v2) feat: spread gate behind SHIP_SPREAD_GATE_BPS (OFF by default)
+| | * da01f28 test: spread gate behind SHIP_SPREAD_GATE_BPS (OFF by default) — tests first
+| |/  
+|/|   
+* | 62ed1e4 Revert PR #1: it was merged before the required review
+* |   76e688b Merge pull request #1 from WingKei67/feature/spread-gate
+|\ \  
+| * | e6cbb79 (origin/feature/spread-gate, feature/spread-gate) feat: spread gate behind SHIP_SPREAD_GATE_BPS (OFF by default)
+| * | 69c47b4 test: spread gate behind SHIP_SPREAD_GATE_BPS (OFF by default) — tests first
+|/ /  
+* | 04e30b5 (origin/hw9, hw9) docs/HW9.md: screenshot of the green CI run
+* | 82c7a87 docs/HW9.md: link the green CI run
+* | bd83eb4 HW 9: kill switch at the top of on_tick, tests, CI coverage floor, run-book, integrated run
+* | 0f60eb7 (origin/yiran-phase5, yiran-phase5) S9 replay evidence and news follow-through check
+* | 7e86c77 docs/HANDOFF_trader3.md: what teammates need to integrate trader_3 on Dec 12
+* | ed6bc0f make trader runs the finale bot by default; drop Oct 16 backup copies
+* | f1200d6 POSTMORTEM.md: Phase 5 draft with a slot for each desk
+* | 50399e2 Session 9 evidence and season results from our own tapes
+* | d201b03 Finale bot: desk-tell rule, news skeleton model, ARENA-10 flat
+|/  
+* 228170a (origin/yiran-phase4, yiran-phase4) OPS.md under 400 words (detail stays in docs/ops/README.md)
+* bd1870b docs/ops: CI screenshot of run #36 (d319ff4, green); OPS.md links that run
+* d319ff4 Phase 4 review fixes: one-page OPS.md, CI imports the bots, S8 replay at the fixed code
+* 6cf67b4 (origin/yiran-week2, yiran-week2) docs/ops: CI screenshot (run #33, green)
+* 3604605 OPS.md and docs/ops: profiling tables, sample decision log, monitor screenshot, S7/S8 evidence
+* e044430 risk: give RiskManager the SDK's check_order gate (w9/w10 trading loop died on the first signal)
+* 1380668 Add week 10 trader: faster decision path, structured decision log, top-of-range IPO bid
+* 340a976 tests: shock tests follow the Oct 16 direction fix (CI was red)
+* 12256db Add week 9: team/risk.py risk layer in front of every order path (trader_w9)
+* 66f8900 trader_w8: an event sell may go short unless the venue has SSR'd the symbol
+* 77e3519 trader_w8: live-block fixes and event trades on the cheap venue (Nov 20)
+* 8c7706f trader_w8: hosted open-play fixes (free heartbeat, no short sells, venue books)
+* 4b2c949 Earlier local work: trader.py and w6/w7 edits, backups, tests, notes, logs
+* 4f1cfcb Add week 8 trader: multi-venue NBBO + fee routing, lead-lag links, LUNA bid
+* b018d63 Engine update from the course template (week 8 big data)
+* 48ed902 Add week 7 strategy notes
+* e6097a4 Add week 7 trader: flash fades, message quota, cash over inventory
+* 8a8fb68 trader_w6: half-size fade shorts, small IPO bid at the bottom, PnL line per update
+* abe7549 Add fade shorts and the seat's $150k / 1000-share limits to trader_w6
+* f10d511 Add week 6 trader: VLTA IPO bid and Oct 29 post-mortem fixes
+* a0c5c04 Add week 5 trader: halts, hard position and cash limits, live fixes
+* 9e72652 Add week 4 trader with session tape, markout analysis and fixes
+* 870eb6c (origin/yiran-week1, yiran-week1) Add revised Phase 0 capital allocation
+| * 3afd074 (origin/joanna-phase3, joanna-phase3) Evidence: commit the Session 6 live logs; reproducibility notes; README pointer
+| * 63df62a Docs: RISK.md on one page; RISK_EVIDENCE with roles, broker and Session 6 event table
+| * 16689c6 Evidence: A/B backtest with and without the risk layer, flatten completion in the stress run
+| * 7e60fee Broker: Jiacheng Li's risk-aware broker on this branch, with Phase 3 tests
+| * 90cacba Tests: robustness of the risk layer across halts, resets and restarts
+| * 6184d0f Risk layer: single-use kill commands, flatten until flat, account limits on every order
+| * 142a8cb Phase 3 evidence and write-up: RISK.md, RISK_EVIDENCE.md
+| * 05425dc Tests: one or more per risk guard (32), fix stale week-5 fixture
+| * 3166787 Wire the risk layer into the trader; size multi-symbol SHOCK as one event
+| * e085a98 Phase 3: isolated risk layer (team/risk.py)
+| * e9b59f6 Week 7: answer every FLASH, fade it when the edge beats fees; quota bucket
+| * f29323b Trader P0: reject attribution, restart-proof SSR/halts, ACK-based in-flight
+| * dde24a2 Week 6: two-sided event rider, low IPO bid, live-session fixes
+| * 53998c2 Add seat_pnl.py: trading P&L per seat from a session tape
+| * f1d987a Add an end-to-end Week 5 rehearsal: halt a symbol the bot is trading
+| * 39bb60b Break the reject loop: clear in-flight state on ErrorMsg, cap the reject budget
+| * 9347102 Week 5 risk rules: halt/resume handling, margin-call derisk, venue position limit
+| | * 8e96715 (origin/jiacheng, jiacheng) BACKTEST.md: fix fee range, define ±, explain why momentum has no live run
+| | * 3d2d62a shorten the wording
+| | * c0bd44e Phase 2: MomentumTrader signal, SimSession + recorded backtests, BACKTEST.md
+| | | * 4fee882 (origin/research/competition-optimization, research/competition-optimization) Trader 1 production-readiness: audit, process-level rehearsal (baseline+event2 PASS), deployment report
+| | | * b3a96ef Trader 1 final evaluation (seeds 4001-4100), stress re-run, reports
+| | | * bc5dbac Trader 1 integration: week-aware activation, futures guard, selectable Event2 (team/event2.py), pins with documented approval, harness reconnect fidelity, rehearsal fixes
+| | | * 406c5bf Trader 1: validation, stress, sealed results and deliverable reports
+| | | * 8afa91e Research: validation + stress results, paired per-condition report
+| | | * a2aa1d9 Research: EventTrader (long/short, notional sizing), rsearch/maxboot, trader baseline doc, frozen candidates
+| | | * 216312f Research: futures guard, harness reconnect emulation, touch brokers, signal study, regression tests; broker sweep checkpointed (partial)
+| | | * 061ec3c Research: harness, strategy variants, paired analysis, registry, E1 dev results
+| | | * e4d8c54 (origin/castor-phase1-final, castor-phase1-final) Added features up to week 5
+| | |/  
+| |/|   
+| * | 40f7f05 (origin/phase1, phase1) Finalize Phase 1 real-time validation evidence
+| * | 9ed9fa8 Complete Phase 1 fixes and real-time session validation
+| * | c05b23b Fix Phase 1 recovery and reconciliation; update replay evidence
+| |/  
+| * 60ed0f3 (tag: phase1) PHASE1.md: Session 4 replay evidence
+| * 75ee1ce Phase 1: a bot that survives — own books, reconnect, typed wire, ORCA IPO
+| * 835cacb further finish HW1 and start week2 preparation
+| * 8b6e674 Complete lab1 and HW1
+|/  
+| * fc80668 (origin/main, origin/HEAD, main) Update trader and add research checks and tests
+|/  
+| * 3739c0c (origin/joanna-week1, joanna-week1) Update UML: message types, MyBroker, overrides/inherits; README box mapping
+| * 9d6fdec Use teammate's ALLOCATION wording
+| * 0dc8db6 Add behaviour-through-events section and bot log screenshot
+| * 4a17ce7 PHASE_0: list only team/trader.py as code deliverable
+| * 180a5e7 Trim PHASE_0 to required deliverables
+| * 15f75b6 Add Phase 0 report, tape evidence and final allocation
+| * 4a76898 Re-arm one order on WEEK_CHANGED so the graded block gets a fill
+| * 5016092 Update to revised allocation (no exchange); add ALLOCATION.md
+| * 87dd257 Add live-arena connect and fill log to write-up
+| * 693ea58 Add Week 1 write-up with design justification
+| * 7dfa7ec Implement Level 1 MyTrader: one small buy, log fills
+| * 5dd24c2 Add UML README mapping diagram boxes to source files
+| * 4cd715f Add UML class diagram of arena SDK
+|/  
+* 3bd7b14 Set up team and verify remote smoke test
+* 0c05dc7 Initial commit
