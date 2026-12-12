@@ -38,7 +38,7 @@ def test_trader1_seat_state_is_isolated_from_the_repository():
 
 def _ctl_pattern() -> re.Pattern:
     text = (ROOT / "scripts" / "finale_ctl.sh").read_text()
-    pat = re.search(r"^PAT='(.*)'$", text, re.M).group(1)
+    pat = re.search(r"^PAT='(.*)'$", text, re.MULTILINE).group(1)
     return re.compile(pat)
 
 
@@ -47,7 +47,8 @@ def test_operator_script_starts_trader1_and_its_guard_sees_every_finale_bot():
     assert re.search(r"-m team\.trader_finale_wk\b", text)
     pat = _ctl_pattern()
     for cmd in ("python -m team.trader_finale_wk", "python -m team.trader_finale", "python -m team.trader_w10",
-                "python -m team.trader"):
+                "python -m team.trader", "python -m team.trader_1", "python -m team.trader_3", "python -m team.trader_wk",
+                "python -m team.trader_shipped"):
         assert pat.search(cmd), cmd                     # any of these on the machine blocks a second start
     assert not pat.search("python -m team.trader_finale_wkx")
 
@@ -55,5 +56,5 @@ def test_operator_script_starts_trader1_and_its_guard_sees_every_finale_bot():
 def test_make_targets_for_the_trader1_finale_bot_and_demo_exist():
     mk = (ROOT / "Makefile").read_text()
     for target in ("finale-wk", "finale-wk-replay", "finale-wk-rehearsal", "demo-wk", "demo-wk-monitor"):
-        assert re.search(rf"^{re.escape(target)}:", mk, re.M), target
+        assert re.search(rf"^{re.escape(target)}:", mk, re.MULTILINE), target
     assert "python -m team.trader_finale_wk" in mk

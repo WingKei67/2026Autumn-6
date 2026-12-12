@@ -45,6 +45,22 @@ headlines were refused by our own $100k net cap all session (the seat's granted 
 
 ## Risk and P&L (actual)
 
+Source: `docs/wk/evidence/finale_live_session_evidence.txt`, made by `scripts/finale_wk_session_evidence.py` from the seat's tapes. Every line in it is [LIVE] (venue frames or the bot's log) or marked [DERIVED].
+
+* Seat net worth on the exchange leaderboard, all 3 venues, including the granted inventory: $620,217 (11:23:44) → $627,973 (14:00:16), **+$7,757**.
+  Max drawdown **$2,330 (0.37 %)** at 12:01:36. Fees paid $231.71.
+* The bot's session P&L (its own fills only), sampled with all venues up: final −$2,869 at the close; max drawdown from its peak $2,939.
+* 1,264 fills; 2,023 orders (primary 653, feed-8767 631, feed-8773 739).
+* Limits:
+  * refusals by reason: max net 38,571 (mostly the 0.5 s close-out retry loop), reduce-only 13,358, refusals while killed 13,063, no fresh venue reference 2,064, LULD collar 1,746;
+  * 27 position-stop triggers.
+  * Margin ratio at the close 6.2 – 7.5; never liquidated.
+* Shocks: 23 FLASH, 12 economic prints, 14 trading halts, 5 SSR events (all venues).
+  * 76 one-update price gaps put a symbol in reduce-only for 60 s.
+  * There were 17 re-entry waits after a resume and 0 attempts into a halt.
+* IPO: none in this session (the IPO bid is off in the finale preset). ARENA-10: 0 orders, max position 0.
+* Season P&L dispersion across blocks is a team reconstruction (`POSTMORTEM.md` §2); this file covers the finale only.
+
 * Session P&L (our own fills since 11:23:43, how the risk layer measures it): **−$2,833.36** at 14:00:41.
 * Exchange-reported net worth just before the close: primary $335,915.38 · feed-8773 $156,798.21 · feed-8767 $135,260.65
   (these include the granted inventory and are not strategy P&L).

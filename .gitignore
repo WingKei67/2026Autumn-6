@@ -27,3 +27,5 @@ research/phase5/results/e2e*/venue2.log
 # Trader 1 (team/trader_wk.py) runtime state and seat logs
 team/state/
 logs/
+# Offline install wheels (make wheelhouse): platform-specific, never committed
+wheelhouse/

@@ -89,4 +89,15 @@ demo-wk:
 demo-wk-monitor:
 	python scripts/finale_monitor.py --dir $(DEMO_OUT) --team demo_finale --every 2
 
-.PHONY: install register trader broker exchange sim season replay test finale-wk finale-wk-research finale-wk-replay finale-wk-rehearsal demo-wk demo-wk-monitor
+
+# ── Offline install (Phase 5: clean clone -> make install && make test && make sim without network) ──────
+# Once, on a machine with network and the SAME OS/CPU/Python as the offline one:  make wheelhouse
+# Then offline, from a clean clone:  make install-offline WHEELHOUSE=<that dir>  (pip never contacts an index)
+WHEELHOUSE ?= wheelhouse
+wheelhouse:
+	pip wheel -r requirements.txt -w $(WHEELHOUSE)
+
+install-offline:
+	pip install --no-index --find-links $(WHEELHOUSE) -r requirements.txt
+
+.PHONY: install install-offline wheelhouse register trader broker exchange sim season replay test finale-wk finale-wk-research finale-wk-replay finale-wk-rehearsal demo-wk demo-wk-monitor

@@ -42,6 +42,9 @@ class FakeWS:
         self.closed = True
 
 
+
+NOT_PORTED = ("needs research/nflx_replay.py + research/harness.py from the Trader 1 research line (and through them a second broker, research/strategies.py, alpha_lab/), not ported to develop; passes unchanged at ee28a88: docs/wk/TRADER1_TESTS_wk.md")
+
 def seat(week=6, qty=28, entry=836.36, ref=635.0):
     t, b = make()
     t.on_event('WEEK_CHANGED', '', {'week': week})
@@ -242,12 +245,81 @@ HIST = [Path(os.environ['TRADER1_LOG_DIR']) if os.environ.get('TRADER1_LOG_DIR')
         Path('/Users/castorzhao/Desktop/FINM_33500/2026Autumn-6-fresh/logs')]
 
 
-# ── Not ported to develop: the six end-to-end replays ─────────────────────────────────────────────────
-# test_replay_* ran `python -m research.nflx_replay`, which needs research/harness.py (and through it
-# team/broker.py's MyBroker, research/strategies.py, research/legacy_trader_e4d8c54.py) from the Trader 1
-# research line, and two of them read live seat logs that were never in git (logs/ is ignored).
-# Porting that harness would bring a second broker and the whole research tree into develop, so they stay
-# at their original commit, where they pass unchanged:
-#     git worktree add ../t1 ee28a88 && cd ../t1 && PYTHONPATH=engine:. pytest tests/test_trader1_exit_e2e.py
-#     -> 16 passed (full original suite at ee28a88: 573 passed, 3 skipped; 2026-12-11)
-# Tests not ported: test_replay_synthetic_nflx_failure_prevented, test_replay_week0_orphan_exit_with_partial_fills, test_replay_historical_nflx_oct29_failure_prevented, test_replay_restart_mid_exit_after_recovery_resumes_from_saved_state, test_replay_nov02_restart_does_not_liquidate_on_historical_basis
+def replay(case, variant, tmp_path, population='thin'):
+    out = tmp_path / f'{case}_{variant}.json'
+    cp = subprocess.run([sys.executable, '-m', 'research.nflx_replay', 'one', '--case', case,
+                         '--variant', variant, '--population', population, '--out', str(out)],
+                        cwd=ROOT, capture_output=True, text=True, timeout=600)
+    assert cp.returncode == 0, cp.stderr[-2000:]
+    return json.loads(out.read_text())
+
+
+def assert_exit_executed(r):
+    trig = [i for i, l in enumerate(r['log']) if l[2].startswith('RISK INVENTORY STOP NFLX')]
+    assert trig, 'stop never triggered'
+    after = r['log'][trig[0]:]
+    sent = [l for l in after if l[2].startswith('Order sent') and ' NFLX ' in l[2]]
+    assert sent and all(l[2].startswith('Order sent: sell') for l in sent)       # exits only
+    assert any('RISK STOP EXIT COMPLETE NFLX' in l[2] for l in after)
+    assert r['at_week5_close']['positions'].get('NFLX', 0) == 0 or r['case'] == 'synthetic_orphan150'
+    assert r['accounting_errors'] == [] and set(r['wire_errors']) <= {'ORDER_NOT_FOUND'}
+    assert r['never_short'] if 'never_short' in r else all(q >= 0 for q in r['final']['positions'].values())
+    assert not any('REJECT' in l[2] for l in r['log'])
+
+
+@pytest.mark.skip(reason=NOT_PORTED)
+@pytest.mark.parametrize('population', ['thin', 'mixed'])
+def test_replay_synthetic_nflx_failure_prevented(tmp_path, population):
+    ctl = replay('synthetic_nflx', 'control', tmp_path, population)
+    assert ctl['at_week5_close']['positions']['NFLX'] == 24 and ctl['final']['positions']['NFLX'] == 28
+    fix = replay('synthetic_nflx', 'fix', tmp_path, population)
+    assert_exit_executed(fix)
+
+
+@pytest.mark.skip(reason=NOT_PORTED)
+def test_replay_week0_orphan_exit_with_partial_fills(tmp_path):
+    ctl = replay('synthetic_orphan150', 'control', tmp_path)
+    assert ctl['final']['positions']['NFLX'] == 154
+    fix = replay('synthetic_orphan150', 'fix', tmp_path)
+    assert_exit_executed(fix)
+    assert fix['final']['week'] == 0 and fix['final']['positions'].get('NFLX', 0) == 4   # grant kept
+    sells = [f for f in fix['fills'] if f['symbol'] == 'NFLX' and f['side'] == 'sell']
+    assert sum(f['qty'] for f in sells) == 150 and len(sells) > 1             # partials retried
+    assert sum(f['fee'] for f in sells) == pytest.approx(sum(f['qty'] * f['price'] for f in sells) * .003, rel=1e-6)
+
+
+
+@pytest.mark.skip(reason=NOT_PORTED)
+@pytest.mark.skipif(not any((d / '6_rings_trader_1_20261029_165753.log').exists() for d in HIST),
+                    reason='historical seat log not on this machine (gitignored private data)')
+def test_replay_historical_nflx_oct29_failure_prevented(tmp_path):
+    ctl = replay('oct29_resume', 'control', tmp_path)
+    assert ctl['at_week5_close']['positions']['NFLX'] == 24
+    assert ctl['at_week5_close']['avg_cost']['NFLX'] == pytest.approx(836.36, abs=.01)
+    assert ctl['final']['positions']['NFLX'] == 28                           # the observed live state
+    fix = replay('oct29_resume', 'fix', tmp_path)
+    assert_exit_executed(fix)
+    trig = next(l for l in fix['log'] if l[2].startswith('RISK INVENTORY STOP NFLX'))
+    assert trig[1] == '17:36:25' and 'RESTORED qty=24 anchor=837.71' in trig[2]
+    assert fix['at_week5_close']['positions'].get('NFLX', 0) == 0
+
+
+@pytest.mark.skip(reason=NOT_PORTED)
+def test_replay_restart_mid_exit_after_recovery_resumes_from_saved_state(tmp_path):
+    fix = replay('synthetic_restart', 'fix', tmp_path)
+    assert_exit_executed(fix)
+    lines = [l[2] for l in fix['log']]
+    i = lines.index('PROCESS RESTART (replay)')
+    assert any(x.startswith('FILL sell') for x in lines[:i]) and any(x.startswith('FILL sell') for x in lines[i:])
+    after = [p for p in fix['nflx_path'] if p['tick'] >= 15]
+    assert after and all(p['nflx_ref'] > 823.81 for p in after)       # recovered above the trigger
+    assert fix['at_week5_close']['positions'].get('NFLX', 0) == 0
+
+
+@pytest.mark.skip(reason=NOT_PORTED)
+@pytest.mark.skipif(not any((d / '6_rings_trader_1_20261102_103800.log').exists() for d in HIST),
+                    reason='historical seat log not on this machine (gitignored private data)')
+def test_replay_nov02_restart_does_not_liquidate_on_historical_basis(tmp_path):
+    fix = replay('nov02_restart', 'fix', tmp_path)
+    assert not fix['fills'] and fix['final']['positions']['NFLX'] == 28
+    assert not any('RISK INVENTORY STOP' in l[2] for l in fix['log'])

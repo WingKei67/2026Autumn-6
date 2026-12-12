@@ -26,7 +26,7 @@ cd "$(dirname "$0")/.."
 RUN=sessions
 mkdir -p "$RUN"
 PY=.venv/bin/python
-PAT='-m (team\.trader_finale(_wk)?|team\.trader_w[0-9]+|team\.trader|team\.week[0-9]+_main|trader\.trader)( |$)'
+PAT='-m (team\.trader_finale(_wk)?|team\.trader_w[0-9]+|team\.trader_[0-9]+|team\.trader_(wk|shipped)|team\.trader|team\.week[0-9]+_main|trader\.trader)( |$)'
 
 seat_of() { ps -Eww -o command= -p "$1" 2>/dev/null | tr ' ' '\n' | sed -n 's/^TEAM_ID=//p' | head -1; }
 bots() {

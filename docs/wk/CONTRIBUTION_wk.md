@@ -61,10 +61,10 @@ Seat **`6_rings_trader_1`**. Every claim below points to code, a test, a commit 
 | Tell rule out of sample (sessions 140–199; trained on 0–139) | **84.5 %** (6,923/8,191; CI 83.7–85.3 %). 5-fold CV by session 84.7 % ± 0.5 %. Shuffled-label control 50.4 % | [REPLAY] `research/phase5/results/desk_tells.json` |
 | w9_starter baselines, same label | follow the tell 49.6 % · fade 50.4 % · 10-tick momentum 47.1 % | same file; the starter's own definitions |
 | Tell economics | mean move 13.3 bp against an 8.0 bp half-spread, so **−2.6 bp per round trip even at zero fee** | same file: a scoring signal, not a profit signal |
-| News, unseen templates (grouped 5-fold CV) | 82.4 % right on traded headlines; 58.5 % coverage; 0 % of neutral traded; worst fold 69.1 % | [REPLAY] `news_sentiment.json` |
-| News replay (320 held-out practice headlines) | 226/226 traded directional right (templates may repeat); decision + send p50 167 µs | [REPLAY] `replay_finale.json` |
+| News, unseen templates (grouped split; 5-fold grouped CV) | 89.9 % right on traded (125/139), coverage 54.5 % of 255 directional, 0/65 neutral traded; CV mean 82.4 % (worst fold 69.1 %) | [REPLAY] `news_sentiment.json`; definitions in `docs/wk/ML_NEWS_EVAL_wk.md` |
+| News replay (320 test-split headlines through the real bot) | 226 of 255 directional traded, 0 of 65 neutral; decision + send p50 167 µs. The shipped model was fitted on all 1,000 rows, so this checks the live path, **not** accuracy | [REPLAY] `replay_finale.json` |
 | Live desk (Dec 6) | primary 119 moments at 76 % · all venues 342 at 75 % (down from 84.5 % OOS) | [LIVE][EST] `docs/wk/FINALE_LIVE_trader1_20261206.md` |
-| Live news | all venues 41 reactions, 34 right (83 %); primary 16 (14 right); 0/36 neutral headlines traded | [LIVE][EST] same |
+| Live news | 41 of 98 directional headlines reacted (ACKed), 34 right (82.9 %); primary 16 of 32 (14 right); 0/36 neutral traded; reaction p50 31 ms (n = 43) | [LIVE][EST] same |
 | Live uptime / liquidation / futures | 90.0 % connected / none / 0 ARENA-10 orders | [LIVE] same |
 | Live P&L | session P&L (own fills) **−$2,833**; soft stop hit 13:50; auto-kill 12:12–12:26 | [LIVE] same |
 | Trader 1, season | desk P&L +$3.6k to +$15.7k per block, worst DD 1.8 %, "mostly granted inventory" | [RECON] `POSTMORTEM.md` §2 (team table) |
@@ -82,8 +82,8 @@ Seat **`6_rings_trader_1`**. Every claim below points to code, a test, a commit 
 | correctness and robustness | PARTIAL | The release `61593a3` had a real defect: the LULD collar was anchored to the primary, which caused the live kill. Fixed and tested live (`3c1927e`, `76628a6`). One gap remains open: SSR shorts in the desk and news paths |
 | readable code, type hints, docstrings | PASS / PARTIAL | `finale_wk` is typed and documented; `trader_wk` is one 1,800-line module |
 | strategy / execution / risk separated | PASS / PARTIAL | finale: logic in `finale_wk`, orders in `trader_finale_wk`, risk in `team/risk.py`; Trader 1 mixes them |
-| reproducible | PASS | `make install && make test && make sim` (§5); `make finale-wk-replay` and `make demo-wk` need the course data (`WEEK9_HISTORY`, `HEADLINES`) |
-| meaningful tests and edge cases | PASS | 69 finale tests (stale/missing/NaN marks, hollow book AMD @ 147.97, one-sided book, restore, kill and flatten); 168 ported Trader 1 tests + 5 integration-boundary tests (`tests/wk/`) |
+| reproducible | PASS (with a wheelhouse for offline) | online: `make install && make test && make sim`; offline: `make wheelhouse` once, then `make install-offline`. Both are verified with network access blocked (§5). `make finale-wk-replay` and `make demo-wk` need the course data |
+| meaningful tests and edge cases | PASS | all 174 original Trader 1 cases accounted for (`docs/wk/TRADER1_TESTS_wk.md`: 168 pass, 6 visible skips with a reason); 69 finale tests (stale/missing/NaN marks, hollow book AMD @ 147.97, one-sided book, restore, kill and flatten); 168 ported Trader 1 tests + 5 integration-boundary tests (`tests/wk/`) |
 | clean git history | PARTIAL | the finale history is kept by SHA; Trader 1's history and the tags are local only until pushed |
 | no secrets | PASS | `git log --all -- .env` is empty; the diff scan found no tokens |
 | strategy intuition | PASS | §2 |
