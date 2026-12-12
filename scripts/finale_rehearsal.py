@@ -12,7 +12,7 @@ What runs (all on 127.0.0.1; the script refuses anything else):
     (tells and large orders, sizes and sides as recorded, 1 tick = 1 s) as marketable IOCs, so the venue
     broadcasts real prints with buyer_id / seller_id = house_desk;
   * NEWS: held-out practice headlines broadcast as session_event NEWS by the server every --news-every seconds;
-  * the finale bot: python -m team.trader_finale, TEAM_ID=rehearsal_finale, no token, no secondary venues.
+  * the finale bot: python -m team.trader_finale_wk, TEAM_ID=rehearsal_finale, no token, no secondary venues.
 Drills: at half time the server drops the bot's socket (reconnect); 40 s before the end the kill file is
 touched (the bot must go quiet). Everything is scored from what the EXCHANGE received (its order handler).
 """
@@ -100,7 +100,7 @@ async def main_async(a) -> dict:
                                            env=_env(a.port, {"TEAM_ID": "rehearsal_broker"}))
         risk_dir = out / "risk"
         risk_dir.mkdir(exist_ok=True)
-        procs["bot"] = subprocess.Popen([PY, "-m", "team.trader_finale"], cwd=ROOT, stdout=logs["bot"],
+        procs["bot"] = subprocess.Popen([PY, "-m", "team.trader_finale_wk"], cwd=ROOT, stdout=logs["bot"],
                                         stderr=subprocess.STDOUT,
                                         env=_env(a.port, {"TEAM_ID": TEAM, "RISK_DIR": str(risk_dir),
                                                           "STRUCTLOG_DIR": str(out), "TAPE_DIR": str(out)}))

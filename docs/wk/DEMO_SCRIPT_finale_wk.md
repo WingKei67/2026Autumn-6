@@ -1,9 +1,15 @@
 # Phase 5 recorded demo — Team Six Rings (8–10 minutes)
 
-**What is on screen is the real program.** `make demo` runs, on 127.0.0.1 only: the course exchange
+> **Renamed 2026-12-11.** This document was written before and during the Dec 6 finale, when the trader_1 finale bot
+> lived in `team/trader_finale.py` / `team/finale.py` and its targets were `make finale` / `make demo`. Names below
+> use the new `*_wk` files and targets; the code and the recorded results are unchanged (commits `61593a3`,
+> `3c1927e`, `76628a6`). `team/trader_finale.py` on develop is Yiran Shao's trader_3 bot, not this one.
+
+
+**What is on screen is the real program.** `make demo-wk` runs, on 127.0.0.1 only: the course exchange
 (`exchange.server`, week-10 finale scenario) twice — a primary and a secondary venue — the template broker, two
 house-desk stand-ins that replay held-out week-9 sessions (real tell sizes, sides and timing), a NEWS feed of
-held-out practice headlines, and our finale bot (`team/trader_finale.py`, the same code as the finale candidate).
+held-out practice headlines, and our finale bot (`team/trader_finale_wk.py`, the same code as the finale candidate).
 Every timeline line is read back from the bot's own decision log; the dashboard reads the bot's tapes. Nothing
 is scripted to "succeed": orders, ACKs, fills, fees, blocks and positions come from the exchange.
 
@@ -20,15 +26,15 @@ make test                                # 564 passed, 1 skipped
 # course data (not in git): Canvas -> Week 9 -> week09_history.zip and finale_headlines_practice.csv
 mkdir -p ../phase5_data && unzip -q week09_history.zip -d ../phase5_data && cp finale_headlines_practice.csv ../phase5_data/
 ```
-Rehearse once end to end (`make demo` + `make demo-monitor`); a full run takes about 9 minutes.
+Rehearse once end to end (`make demo-wk` + `make demo-wk-monitor`); a full run takes about 9 minutes.
 
-Screen: two terminals side by side, font 15–16 pt, dark theme. Left: **timeline** (`make demo`). Right:
-**dashboard** (`make demo-monitor`). Record with macOS Cmd-Shift-5 ("Record Entire Screen", microphone on) or a
+Screen: two terminals side by side, font 15–16 pt, dark theme. Left: **timeline** (`make demo-wk`). Right:
+**dashboard** (`make demo-wk-monitor`). Record with macOS Cmd-Shift-5 ("Record Entire Screen", microphone on) or a
 Zoom call with all four on camera, shared screen, cloud/local recording.
 
-## 1. Timeline (start recording, then type `make demo` at 0:00)
+## 1. Timeline (start recording, then type `make demo-wk` at 0:00)
 
-Clock = time since `make demo` (8-minute scenario + summary). The drill times are fixed by the script.
+Clock = time since `make demo-wk` (8-minute scenario + summary). The drill times are fixed by the script.
 
 | clock | on screen (left: timeline / right: dashboard) | speaker |
 |---|---|---|
@@ -56,7 +62,7 @@ announce the same direction, 4 and 5 the opposite. Trained on sessions 0–139, 
 moments, against about 50 % for the follow, fade and momentum baselines. The news model is a template table plus a
 lexicon/logistic ensemble: 82 % on templates it never saw, and it trades none of the neutral headlines. Here the
 bot reacts in about 165 ms from the tell's first print." (Built: Trader 1, the Phase 3 risk repair, the HW8 ML
-pipeline, `team/finale.py`, `team/trader_finale.py`, the replay and this demo.)
+pipeline, `team/finale_wk.py`, `team/trader_finale_wk.py`, the replay and this demo.)
 
 **Yiran Shao — the production bot under it (0:10–2:29).** "The finale bot is a thin layer on our Week 10 trader:
 multi-venue connections with their own backoff, fee-aware routing from each venue's FEE_SCHEDULE, the structured
@@ -83,7 +89,7 @@ the risk-aware broker.)
 
 `demo/out/latest/`: `timeline.txt` (everything printed), `e2e.json` (the scored summary), `decisions_demo_finale_*.jsonl`
 (the bot's log), `live_demo_finale_*.jsonl` (the bot's tapes), `primary/` and `venue2/` (the venues' own recordings),
-`bot.log`, `broker.log`, `venue2.log`. Copy the folder before the next run (`make demo` empties it).
+`bot.log`, `broker.log`, `venue2.log`. Copy the folder before the next run (`make demo-wk` empties it).
 Deterministic inputs: desk sessions 150.. (primary) and 160.. (venue2), headline order `--seed 7`, scenario
 `season/week10.json`; exchange prices are the engine's own and may differ slightly run to run.
 
@@ -91,8 +97,8 @@ Deterministic inputs: desk sessions 150.. (primary) and 160.. (venue2), headline
 
 * A step looks wrong or a process hangs: **Ctrl-C** in the left terminal (stops the driver, the venues, the broker
   and the bot together), then check nothing is left on the demo ports: `lsof -ti tcp:8931,8932` (kill those PIDs
-  only). Restart with `make demo`; cut the recording at the restart.
-* `Address already in use`: something still listens on 8931/8932 — see above; or run `make demo` with
+  only). Restart with `make demo-wk`; cut the recording at the restart.
+* `Address already in use`: something still listens on 8931/8932 — see above; or run `make demo-wk` with
   `--port` changed in the Makefile (`DEMO` ports only; never 8765).
 * The dashboard is empty: it starts showing once the bot's first log lines exist (a few seconds); check
   `DEMO_OUT` is the same in both terminals.
@@ -101,7 +107,7 @@ Deterministic inputs: desk sessions 150.. (primary) and 160.. (venue2), headline
 
 ## 5. Status
 
-The demo workflow is verified from a clean checkout (see PHASE5_FINALE_READINESS.md, "Demo"). **The video itself
+The demo workflow is verified from a clean checkout (see docs/wk/FINALE_READINESS_wk.md, "Demo"). **The video itself
 is not recorded yet**: all four of us must record our sections; the link goes here once it is uploaded and checked.
 
 Video link: _TODO after recording_

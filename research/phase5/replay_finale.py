@@ -41,8 +41,8 @@ from news_sentiment import TONE, normalize  # noqa: E402
 from sklearn.model_selection import GroupShuffleSplit  # noqa: E402
 from trader import config  # noqa: E402
 
-import team.finale as fin  # noqa: E402
-import team.trader_finale as tf  # noqa: E402
+import team.finale_wk as fin  # noqa: E402
+import team.trader_finale_wk as tf  # noqa: E402
 
 WINDOW_TICKS = 3
 

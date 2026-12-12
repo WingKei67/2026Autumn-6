@@ -1,4 +1,4 @@
-"""Finale trader (Phase 5 Part A) — Week 10's production bot plus the three finale skills in team/finale.py.
+"""Finale trader (Phase 5 Part A) — Week 10's production bot plus the three finale skills in team/finale_wk.py.
 
 What it adds to team/trader_w10.py, and nothing else:
 
@@ -24,7 +24,14 @@ What it adds to team/trader_w10.py, and nothing else:
 Every order still goes through team/risk.py (limits, stops, kill switch, halts, reject storms) and into the
 decision log (kind "finale" lines: tell, headline, decision, why, venue, latency).
 
-Run:  TEAM_ID=<seat id> PYTHONPATH=engine:. python -m team.trader_finale
+Provenance (renamed 2026-12-11 to follow the team's one-file-per-owner convention; owner: Yao Zhao, seat
+6_rings_trader_1). During the live finale on Sun Dec 6 this module was team/trader_finale.py (team/finale.py for the
+logic). Three versions ran on 6_rings_trader_1: 61593a3 (tag finale-2026-12-06, 11:23:43-12:25:13; auto-killed 12:12:42
+by the reject-rate check), 3c1927e (12:25:37-12:47:13: venue-anchored LULD collar, PRICE_BAND suppression, risk-book
+restore) and 76628a6 (12:47:14 to the close: venue-own marks for one-sided books). This file is 76628a6's code; its
+logic is unchanged by the rename. team/trader_finale.py on develop is a DIFFERENT bot (Yiran Shao's, trader_3).
+
+Run:  TEAM_ID=<seat id> PYTHONPATH=engine:. python -m team.trader_finale_wk
 Kill: touch sessions/KILL_<team id>   (write "flatten" in it to also flatten)   or   kill -USR1 <pid>
 """
 from __future__ import annotations
@@ -59,7 +66,7 @@ from shared.messages import (  # noqa: E402
 )
 from trader import config  # noqa: E402
 
-from team.finale import (  # noqa: E402
+from team.finale_wk import (  # noqa: E402
     Action,
     DeskTellModel,
     FinaleBrain,
@@ -74,7 +81,7 @@ from team.trader_w7 import WIRE, code_version  # noqa: E402
 from team.trader_w8 import LinkDetector  # noqa: E402
 from team.trader_w9 import discover_ports, venue_url  # noqa: E402
 
-logger = logging.getLogger("team.trader_finale")
+logger = logging.getLogger("team.trader_finale_wk")
 
 FINALE_LOOP_S = float(os.environ.get("FINALE_LOOP_S", "0.05"))
 BOOK_STALE_S = float(os.environ.get("FINALE_BOOK_STALE_S", "10"))

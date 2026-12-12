@@ -5,7 +5,7 @@ practice set (finale_headlines_practice.csv: 1,000 labelled headlines; tone = po
 
 Model: multinomial logistic regression on word unigrams + bigrams of the headline with the company name masked
 (so "Netflix raises guidance" and "Tesla raises guidance" are the same evidence). It is exported as plain
-weights to team/models/news_v1.json; the bot scores headlines in pure Python (team/finale.py), no sklearn at
+weights to team/models/news_v1.json; the bot scores headlines in pure Python (team/finale_wk.py), no sklearn at
 run time. A word-list (lexicon) baseline and the course's 3-word example are reported next to it.
 
 Leakage control: headlines are generated from templates, so identical or near-identical texts must not sit in

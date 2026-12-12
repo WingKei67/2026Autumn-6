@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Operator control for the finale bot (team/trader_finale.py). Run from anywhere; it works in the repo root.
+# Operator control for the finale bot (team/trader_finale_wk.py). Run from anywhere; it works in the repo root.
 #
 #   SEAT=<seat id> scripts/finale_ctl.sh start     # refuses if this seat (or any other trader bot) already runs
 #   SEAT=<seat id> scripts/finale_ctl.sh status    # pid, kill state, risk state, venues, last log lines
@@ -26,7 +26,7 @@ cd "$(dirname "$0")/.."
 RUN=sessions
 mkdir -p "$RUN"
 PY=.venv/bin/python
-PAT='-m (team\.trader_finale|team\.trader_w[0-9]+|team\.trader|team\.week[0-9]+_main|trader\.trader)( |$)'
+PAT='-m (team\.trader_finale(_wk)?|team\.trader_w[0-9]+|team\.trader|team\.week[0-9]+_main|trader\.trader)( |$)'
 
 seat_of() { ps -Eww -o command= -p "$1" 2>/dev/null | tr ' ' '\n' | sed -n 's/^TEAM_ID=//p' | head -1; }
 bots() {
@@ -69,7 +69,7 @@ case "$cmd" in
     stamp=$(date +%Y%m%d_%H%M%S)
     LOG="$RUN/finale_console_${SEAT}_${stamp}.log"
     set -m                                     # job control: the background bot keeps a default SIGINT (graceful stop)
-    nohup "$PY" -m team.trader_finale >> "$LOG" 2>&1 &
+    nohup "$PY" -m team.trader_finale_wk >> "$LOG" 2>&1 &
     pid=$!
     set +m
     echo "$pid" > "$PIDF"

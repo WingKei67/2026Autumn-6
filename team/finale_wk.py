@@ -1,4 +1,6 @@
-"""team/finale.py — the finale's decision logic (Phase 5 Part A), pure Python and unit-tested offline.
+"""team/finale_wk.py — the finale's decision logic (Phase 5 Part A), pure Python and unit-tested offline.
+
+(Renamed 2026-12-11 from team/finale.py, the name it had in the Dec 6 finale; owner Yao Zhao. See team/trader_finale_wk.py.)
 
 Three things the finale scores, besides staying up inside the limits:
 
@@ -15,7 +17,7 @@ Three things the finale scores, besides staying up inside the limits:
    +1 / -1 / 0 (abstain). Tier 1: a headline template seen in practice -> its label. Tier 2: lexicon and a
    logistic model must agree. Duplicates (same id, or same symbol and text) are dropped.
 3. ARENA-10 futures: a deliberate FLAT policy. `is_future` is what the risk gate uses to refuse any order
-   that would open or grow a futures position (team/trader_finale.py, FinaleRiskManager).
+   that would open or grow a futures position (team/trader_finale_wk.py, FinaleRiskManager).
 
 Nothing here touches the network; the trader turns `Action`s into risk-checked orders.
 """

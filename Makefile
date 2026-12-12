@@ -52,40 +52,40 @@ test:
 	pytest tests/ -q
 
 # ── Phase 5 finale ───────────────────────────────────────────────────────────
-# The finale bot (desk tells, NEWS, ARENA-10 flat) on a seat:  make finale BOT=<seat id>
-finale:
-	TEAM_ID=$(TEAM_ID) python -m team.trader_finale
+# The finale bot (desk tells, NEWS, ARENA-10 flat) on a seat:  make finale-wk BOT=<seat id>
+finale-wk:
+	TEAM_ID=$(TEAM_ID) python -m team.trader_finale_wk
 
 # Course data for the finale research (not in git): WEEK9_HISTORY=<dir>/week09_history HEADLINES=<csv>
 WEEK9_HISTORY ?= ../phase5_data/week09_history
 HEADLINES ?= ../phase5_data/finale_headlines_practice.csv
 
 # Re-fit the desk-tell rule and the news model from the course data (writes team/models/*.json)
-finale-research:
+finale-wk-research:
 	python research/phase5/desk_tells.py $(WEEK9_HISTORY)
 	python research/phase5/news_sentiment.py $(HEADLINES)
 
 # The real bot on 60 held-out week-9 sessions + held-out headlines, no exchange
-finale-replay:
+finale-wk-replay:
 	python research/phase5/replay_finale.py $(WEEK9_HISTORY) $(HEADLINES) --sessions 140-199
 
 # The finale bot as its own process on a LOCAL exchange (desk stand-in, NEWS, reconnect + kill drills)
-finale-rehearsal:
+finale-wk-rehearsal:
 	python scripts/finale_rehearsal.py --history $(WEEK9_HISTORY) --headlines $(HEADLINES) --minutes 6
 
 # ── Phase 5 recorded demo (strictly localhost; never the hosted arena) ───────────
-# Terminal 1:  make demo          (exchange x2, broker, desk stand-ins, NEWS, the real FinaleBot; ~9 min)
-# Terminal 2:  make demo-monitor  (the read-only dashboard on the demo's files)
+# Terminal 1:  make demo-wk          (exchange x2, broker, desk stand-ins, NEWS, the real FinaleBot; ~9 min)
+# Terminal 2:  make demo-wk-monitor  (the read-only dashboard on the demo's files)
 DEMO_MINUTES ?= 8
 DEMO_OUT ?= demo/out/latest
-demo:
+demo-wk:
 	rm -rf $(DEMO_OUT) && mkdir -p $(DEMO_OUT)
 	python scripts/finale_e2e.py --history $(WEEK9_HISTORY) --headlines $(HEADLINES) \
 		--minutes $(DEMO_MINUTES) --news-every 15 --port 8931 --team demo_finale --seed 7 \
 		--timeline --kill-flatten --out $(DEMO_OUT) 2>&1 | tee $(DEMO_OUT)/timeline.txt | \
 		grep -E "^[0-9:]{8} (DRIVER|BOT START|EVENT|NEWS|DESK|EXIT|FILL|REJECT|RISK BLOCK|STATUS)|^[ {}\"]"
 
-demo-monitor:
+demo-wk-monitor:
 	python scripts/finale_monitor.py --dir $(DEMO_OUT) --team demo_finale --every 2
 
-.PHONY: install register trader broker exchange sim season replay test finale finale-research finale-replay finale-rehearsal demo demo-monitor
+.PHONY: install register trader broker exchange sim season replay test finale-wk finale-wk-research finale-wk-replay finale-wk-rehearsal demo-wk demo-wk-monitor

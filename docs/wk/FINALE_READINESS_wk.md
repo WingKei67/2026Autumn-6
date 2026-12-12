@@ -1,5 +1,11 @@
 # Phase 5 Part A — finale readiness (Sunday Dec 6, 2026, 11:00 am – 2:00 pm CT)
 
+> **Renamed 2026-12-11.** This document was written before and during the Dec 6 finale, when the trader_1 finale bot
+> lived in `team/trader_finale.py` / `team/finale.py` and its targets were `make finale` / `make demo`. Names below
+> use the new `*_wk` files and targets; the code and the recorded results are unchanged (commits `61593a3`,
+> `3c1927e`, `76628a6`). `team/trader_finale.py` on develop is Yiran Shao's trader_3 bot, not this one.
+
+
 Candidate: **`3da5a9f`** on `phase5/finale` (worktree `six-rings-phase5`). Later commits (`09fbacf` monitor,
 `3ff2832` demo) change no bot code: `git diff 3da5a9f HEAD -- team engine` is empty. Nothing is pushed.
 Live connection is NOT started; it needs the operator's explicit go (section 6).
@@ -20,7 +26,7 @@ Live connection is NOT started; it needs the operator's explicit go (section 6).
   primary 8765 taker **400 bp**; 3-sigma 8773 6 bp; STT_11 8767 7 bp; Group 8 8770 8 bp; 2026Autumn 3 8769 9 bp) — the
   bot connects to the two cheapest (8773, 8767) plus the primary. The bot reads each venue's FEE_SCHEDULE live.
 
-## 2. What the bot does in the finale (team/trader_finale.py on team/trader_w10.py)
+## 2. What the bot does in the finale (team/trader_finale_wk.py on team/trader_w10.py)
 
 * Desk tells: every public print with `house_desk` on any connected venue is grouped per (venue, symbol, side, 0.15 s);
   a group of size ≤ 8 is a tell; size 3/6 → same direction, 4/5 → opposite, 1/2/7/8 → no order. One 1-share IOC on the
@@ -98,7 +104,7 @@ duplicates, dynamic fees, drills. Scored from the two venues' own recordings.
 ## 4b. Demo workflow (Part B) — verified from a clean checkout
 
 `git clone` of `phase5/finale` into an empty folder, fresh Python 3.11 venv: `make install` (exit 0), `make test`
-(564 passed, 1 skipped), `make sim` (exit 0), then `make demo` (exit 0) with `make demo-monitor` snapshots. Run 3
+(564 passed, 1 skipped), `make sim` (exit 0), then `make demo-wk` (exit 0) with `make demo-wk-monitor` snapshots. Run 3
 (`research/phase5/results/demo_verification/`): kill-with-flatten while trading → 3 flatten orders, our primary fills
 closed (sell 5 NVDA, sell 1 AMZN), 15 desk/news attempts refused by the kill switch, only flatten orders accepted while
 killed; kill file removed → reset; flash crash → LULD / reduce-only blocks; desk 13/15 and 6/7 (accepted orders),
@@ -205,8 +211,8 @@ stayed at a few thousand dollars gross and the drawdown at $75–119 per 8–12 
   `team/` `5cc1935c108518c678e696fac7e898879af5ecf6`, `engine/` `cea045a197f94d07d68dcda8c843d97eb74bd56d`.
 * `team/models/desk_tell_v1.json` 1b85217716bba1d66a3c332ded82517daa72d0ba81d759b4e160923d058c0cd1
 * `team/models/news_v1.json` 5cc4760e92e545194188b51e0bd350029e2d202174b9543e163616e5ae81579b
-* `team/trader_finale.py` f0a4af22d9085bdc166c01f200dbe8b1a1406e45609d00f47a6aca6788e4d7b0
-* `team/finale.py` 37be3a58ef902ba252c0bbb81e5a1d313b46b62b93fe660c7adc2f3554bad630
+* `team/trader_finale_wk.py` f0a4af22d9085bdc166c01f200dbe8b1a1406e45609d00f47a6aca6788e4d7b0
+* `team/finale_wk.py` 37be3a58ef902ba252c0bbb81e5a1d313b46b62b93fe660c7adc2f3554bad630
 * `team/risk.py` c5c5c4a7c4c2dc4a7df5f5ed1edec8cfe6ad6b7aefcd250ba0ff075c3167b08a
 * `scripts/finale_ctl.sh` cc4fa70f5e9f11a206a4dcff08dd6b9df2062fc9c4a412459e2e4bddc5a61bff
 * `scripts/finale_monitor.py` 4d1ab30218d9d5a8d26c6df029a29eaf0dc1711ecd84245f9f57b654c0171d61

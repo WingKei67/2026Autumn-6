@@ -11,7 +11,7 @@ Topology (127.0.0.1 only; the script asserts it):
   broker    the template broker quoting on both venues (EXCHANGE_URLS).
   desks     a "house_desk" client per venue replaying held-out week-9 sessions (primary 150.., venue2 160..),
             tells and large orders as marketable IOCs, 1 tick = 1 s, chained sessions for long runs.
-  bot       python -m team.trader_finale, TEAM_ID=e2e_finale, W8_VENUES=<port+1>, no token.
+  bot       python -m team.trader_finale_wk, TEAM_ID=e2e_finale, W8_VENUES=<port+1>, no token.
 Script: pre-open -> open; fees (set on the venue AND announced as FEE_SCHEDULE): primary 200 bp, switched to
 15 bp at 60 %; venue2 5 bp, killed at 30 % and restarted 5 s later at 200 bp; a flash_crash shock on the primary
 at 70 %; the primary drops the bot's socket at 45 %; NEWS every --news-every s (held-out headlines, every 15th one sent twice with its id, every
@@ -208,7 +208,7 @@ async def main_async(a) -> dict:
                                            stderr=subprocess.STDOUT,
                                            env=_env(a.port, {"TEAM_ID": "e2e_broker",
                                                              "EXCHANGE_URLS": f"ws://127.0.0.1:{a.port},ws://127.0.0.1:{p2}"}))
-        procs["bot"] = subprocess.Popen([PY, "-m", "team.trader_finale"], cwd=ROOT, stdout=logs["bot"],
+        procs["bot"] = subprocess.Popen([PY, "-m", "team.trader_finale_wk"], cwd=ROOT, stdout=logs["bot"],
                                         stderr=subprocess.STDOUT,
                                         env=_env(a.port, {"TEAM_ID": TEAM, "W8_VENUES": str(p2),
                                                           "RISK_DIR": str(out / "risk"), "STRUCTLOG_DIR": str(out),

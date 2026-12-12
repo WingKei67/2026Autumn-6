@@ -1,6 +1,6 @@
 """Finale (Phase 5 Part A): desk tells, the NEWS tape, the ARENA-10 flat policy, and the real bot's order path.
 
-Run:  PYTHONPATH=engine:. pytest tests/test_finale.py -v      (offline: no exchange, no network)
+Run:  PYTHONPATH=engine:. pytest tests/test_finale_wk.py -v      (offline: no exchange, no network)
 """
 from __future__ import annotations
 
@@ -11,9 +11,9 @@ from collections import deque
 import pytest
 from trader import config
 
-import team.trader_finale as tf
+import team.trader_finale_wk as tf
 from team.decision_log import DecisionLog
-from team.finale import (
+from team.finale_wk import (
     DESK_ID,
     DeskTellModel,
     DeskTellTracker,
