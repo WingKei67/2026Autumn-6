@@ -127,8 +127,10 @@ async def main_async(a) -> dict:
     out = pathlib.Path(a.out)
     for sub in ("primary", "venue2", "risk"):
         (out / sub).mkdir(parents=True, exist_ok=True)
+    # The stand-in desk trades as a HOUSE account, like the real house desk (exempt from liquidation, house quota).
     os.environ.update(SEASON_DIR=str(ROOT / "season"), SEASON_PERSIST="false", GAME_WEEK="10",
-                      EXCHANGE_PORT=str(a.port), MARKOUT="false", SESSIONS_DIR=str(out / "primary"))
+                      EXCHANGE_PORT=str(a.port), MARKOUT="false", SESSIONS_DIR=str(out / "primary"),
+                      HOUSE_TEAM_IDS=DESK)
     sys.path[:0] = [str(ROOT / "engine"), str(ROOT), str(ROOT / "research" / "phase5")]
     import pandas as pd
     import websockets
@@ -183,7 +185,8 @@ async def main_async(a) -> dict:
                                 stderr=subprocess.STDOUT,
                                 env=_env(p2, {"EXCHANGE_PORT": str(p2), "GAME_WEEK": "10", "SESSION_AUTOOPEN": "true",
                                               "MARKOUT": "false", "SESSIONS_DIR": str(out / "venue2"),
-                                              "TEAM_ID": "venue2", "TAKER_FEE_RATE": str(taker)}))
+                                              "TEAM_ID": "venue2", "TAKER_FEE_RATE": str(taker),
+                                              "HOUSE_TEAM_IDS": DESK}))
 
     async def _unused_teacher(port: int, *cmds):
         async with websockets.connect(f"ws://127.0.0.1:{port}") as ws:
@@ -463,10 +466,14 @@ async def main_async(a) -> dict:
         "news_duplicates_sent": sum(1 for e in news_sent if e["kind"] == "dup"),
         "futures": {"arena10_acks": sum(1 for r in acks if str(r.get("symbol", "")).startswith("ARENA")),
                     "arena10_fills": sum(1 for r in fills if str(r.get("symbol", "")).startswith("ARENA")),
-                    "margin_or_liquidation_events": [r.get("event") for r in recs
-                                                     if r.get("type") in ("session_event", "private_event")
-                                                     and any(w in str(r.get("event", "")).upper()
-                                                             for w in ("MARGIN", "LIQUIDAT"))]},
+                    "margin_or_liquidation_events_ours": [r.get("event") for r in recs
+                                                          if r.get("type") in ("session_event", "private_event")
+                                                          and any(w in str(r.get("event", "")).upper()
+                                                                  for w in ("MARGIN", "LIQUIDAT"))
+                                                          and (r.get("data") or {}).get("team_id", r.get("team_id")) == TEAM],
+                    "margin_or_liquidation_events_others": sorted({f'{r.get("event")}:{(r.get("data") or {}).get("team_id")}'
+                                                                   for r in recs if "LIQUIDAT" in str(r.get("event", "")).upper()
+                                                                   and (r.get("data") or {}).get("team_id") != TEAM})},
         "fees_paid": round(fee_paid, 2), "rebates": round(rebates, 2),
         "session_pnl_final": round(pnl[-1], 2) if pnl else None, "session_pnl_max_drawdown": round(mdd, 2),
         "primary_end": prim,
