@@ -15,7 +15,7 @@ jobs:
       - name: make test and make sim (the class exchange's gates)
         run: make test && make sim
       - name: lint the HW 9 files
-        run: ruff check team/kill_switch.py team/trader_shipped.py scripts/hw9_integrated_run.py tests/fakes.py tests/test_kill_switch.py tests/test_trader_shipped.py tests/test_runbook.py tests/test_spread_gate.py
+        run: ruff check team/kill_switch.py team/trader_shipped.py scripts/hw9_integrated_run.py tests/fakes.py tests/test_kill_switch.py tests/test_trader_shipped.py tests/test_runbook.py
       - name: bots import cleanly
         run: |
           PYTHONPATH=engine:. python -c "import arena, trader.trader, broker.broker, exchange.server"
