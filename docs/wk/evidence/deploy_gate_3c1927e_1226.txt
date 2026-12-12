@@ -1,0 +1,14 @@
+PASS restore line present, 199 fills — RISK RESTORED 199 fills from a stopped process: open {'feed-8767:MSFT': -15, 'fe
+PASS restored open books == old process
+PASS no ORDER lines while killed
+PASS kill = kill file
+PASS no Traceback / CRITICAL
+latest RISK STATUS: ('kill ON (human: kill file sessions/KILL_6_rings_trader_1) ', 'off', '-1,037')
+independent session P&L at the new process's latest mids: -1,037.47
+PASS bot session P&L within $25 of the independent recompute (marks move between snapshots) — bot -1,037 vs -1,037
+N/A  feed-8773: no PortfolioUpdate yet (venues send it only on a fill; none while killed)
+N/A  feed-8767: no PortfolioUpdate yet (venues send it only on a fill; none while killed)
+venue connect lines: ['VENUE feed-8773 CONNECT #1', 'VENUE feed-8767 CONNECT #1', 'Connected to wss://feed.algoarena-st.duckdns.org']
+PASS primary positions (leaderboard resync) == pre-stop — {'AAPL': 20, 'MSFT': 20, 'NVDA': 16, 'TSLA': 20, 'AMZN': 20, 'GOOGL': 20, 'META': 20, 'NFLX': 16, 'AMD': 20, 'INTC': 20, 'ORCA': 20, 'VLTA': 24, 'LUNA': 16}
+PASS all venues up in the bot's state — {'primary': True, 'feed-8773': True, 'feed-8767': True}
+GATE: ALL PASS

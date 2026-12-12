@@ -1,0 +1,66 @@
+# trader_1 in the live finale — Sunday Dec 6, 2026 (11:10:15 – 14:00:17 CT)
+
+Seat `6_rings_trader_1`, owner Yao Zhao. **Source of every number: our own tapes and decision logs of the seat**
+(the venue's frames as received, plus the bot's log), analysed read-only during and after the session. The course's
+Part A scorer is unpublished, so desk/news counts below are **estimates of it**, not official grades.
+The tapes are GB-sized and stay out of git (`sessions/` is ignored); a copy with a SHA-256 manifest is kept locally in
+`phase5_finale_evidence_20261206/` (see "Evidence" below).
+
+## What ran, when (actual live history)
+
+| time (CT) | code on the seat | event |
+|---|---|---|
+| 11:21:40, 11:23:43 | `61593a3` (tag `finale-2026-12-06`) | started (then restarted) by the operator |
+| 12:04 – 12:12 | `61593a3` | 13 `PRICE_BAND` rejects, all AMD sells @ 147.97 on feed-8773 |
+| 12:12:42 | `61593a3` | **automatic kill** (error rate: 6 rejects / 18 orders in 60 s); connected, no orders |
+| 12:25:37 | `3c1927e` (hotfix) | restarted killed, risk books restored from the tapes (199 fills, P&L −$1,260.04 = live), re-armed 12:26:48 |
+| 12:47:14 | `76628a6` (hotfix) | restarted killed, 352 fills restored, P&L −$492.04 = recompute, re-armed 12:47:41 |
+| 13:50:02 | `76628a6` | session **soft stop** (P&L ≤ −1 % of the $250k default baseline) → reduce-only to the close |
+| 14:00:17 | — | SESSION_CLOSED; no hard stop, no liquidation |
+
+**Root cause of the kill (from the tapes):** feed-8773's AMD bid side was 1-share levels; after the house desk's own
+3-share sell swept them, the best bid for ~0.5 s was a stale 1-share bid at 147.97 (resting since 11:29:16). Our desk
+order took it. The release's LULD collar on secondary venues was anchored to the **primary's** reference ($156.9, lower
+bound ~$145.1) instead of the venue's own mark ($163–165, exchange band ≥ $150), so the order left and was rejected.
+Fix `3c1927e`: secondary orders need that venue's own fresh `ref_price` (≤ 5 s) and a `PRICE_BAND` reject pauses the
+venue/symbol for 60 s. Fix `76628a6`: a one-sided secondary book is valued at the venue's own mark, not the primary's
+(the old fallback produced false position stops, e.g. META −15.8 % at 12:30:25, and phantom session losses down to
+−$1,147 in a replay of the tapes). Both fixes were tested (failing-before/passing-after) and rehearsed on a local
+exchange before going live. **What the fixes did not cover:** SSR — 5 `SSR_RESTRICTED` rejects (AAPL, feed-8767) after
+12:54; harmless (excluded from the kill by design) but each cost an order.
+
+## Part A estimates at the close (all three processes combined, each event counted once)
+
+| criterion | primary only | all venues | bar |
+|---|---|---|---|
+| connected (bot's own connection records) | 90.0 % | — | ≥ 80 % |
+| desk moments (desk working order ≥ 9 shares within 0.3–5 s after our order) | 119, 76 % right | 342, 75 % right | ≥ 50 at ≥ 65 % |
+| news reactions (unique directional headline, our order ACKed, net side vs 60-s move) | 16 — 14 right, 2 wrong | 41 — 34 right, 6 wrong, 1 flat | ≥ 20 at ≥ 65 % |
+| neutral headlines traded (news orders) | 0 / 9 | 0 / 36 (3 had a close-out order in the window) | < 40 % |
+| ARENA-10 futures | 0 orders, flat | | flat or within margin |
+| liquidation / margin | none; lowest margin ratio 4.62 | | none |
+
+Whether the grader counts secondary venues is not published; on the primary alone news is 16 (< 20). Positive
+headlines were refused by our own $100k net cap all session (the seat's granted inventory alone was ~$168k long).
+
+## Risk and P&L (actual)
+
+* Session P&L (our own fills since 11:23:43, how the risk layer measures it): **−$2,833.36** at 14:00:41.
+* Exchange-reported net worth just before the close: primary $335,915.38 · feed-8773 $156,798.21 · feed-8767 $135,260.65
+  (these include the granted inventory and are not strategy P&L).
+* Why the strategy lost: the net/gross caps blocked almost every buy, so desk and news orders were sells; on the
+  secondaries they built **strategy shorts of about −$78k against +$105k of account longs** (13:50). The secondaries
+  rallied and the session-P&L stops, which measure only our own fills, moved toward −$2,500 while the account as a
+  whole was hedged. The tells' economics were known in advance to be negative after the spread (+13.3 bp mean move vs
+  8.0 bp half-spread, research/phase5/results/desk_tells.json): the desk orders were for the Part A score, not profit.
+
+## Evidence (paths)
+
+* In git: `docs/wk/evidence/finale_live_summary_1400.txt` (the 14:00 report), `docs/wk/evidence/deploy_gate_*.txt`
+  (the two restart gates), `scripts/finale_wk_news_score.py` and `scripts/finale_wk_desk_score.py` (the scoring code,
+  rerunnable on the tapes: `FINALE_SESSIONS=<dir> python scripts/finale_wk_news_score.py`).
+* Local only (GB): `/Users/castorzhao/Desktop/FINM_33500/phase5_finale_evidence_20261206/` — every tape, decision log and
+  console log of the five starts on the seat, rehearsal outputs, the hotfix patches, `MANIFEST.sha256` (60 files).
+* Not available locally: the course's own Dec 6 recording (`session_week10_20261206_171016_market.jsonl.gz`, used by
+  Yiran for the trader_3 replay in `docs/ops/s9_replay_summary.txt`). With it, `scripts/replay_session.py` can replay the
+  session for `team.trader_finale_wk` the same way.

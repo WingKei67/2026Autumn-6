@@ -1,0 +1,50 @@
+# trader_1 live news reactions, Dec 6 (scripts/finale_wk_news_score.py on the seat's preserved tapes; an estimate of the unpublished scorer)
+REACTED headlines (ACKed news order), net = ALL our orders on that venue/symbol in [headline, +60 s]:
+  11:35:37 primary   GOOGL view sell net  -1 (1 orders) move  -245bp  right   GOOGL earnings fall by half on weak sales
+  11:35:58 feed-8773 AAPL  view sell net  -5 (1 orders) move   -74bp  right   Apple takes $2.5 billion impairment charge
+  11:38:43 primary   META  view sell net  -1 (1 orders) move   -92bp  right   META earnings fall by half on weak sales
+  11:40:38 primary   AAPL  view sell net  -1 (1 orders) move  +110bp  wrong   AAPL gross margin contracts 176 bps, below f
+  11:42:20 feed-8767 GOOGL view sell net  -5 (1 orders) move  -326bp  right   Halsted Securities lowers Alphabet estimates
+  11:56:20 primary   GOOGL view sell net  -1 (1 orders) move  +140bp  wrong   Alphabet recalls streaming tier over safety 
+  12:29:17 feed-8773 META  view sell net  -5 (1 orders) move  -220bp  right   META earnings fall by half on weak sales
+  12:32:27 feed-8773 AAPL  view sell net  -5 (1 orders) move   +22bp  wrong   Apple takes $57.6 billion impairment charge
+  12:37:21 feed-8767 GOOGL view sell net  -5 (1 orders) move  -189bp  right   Weak Canada demand data hits Alphabet sales 
+  12:38:12 feed-8773 GOOGL view sell net  -5 (1 orders) move  -220bp  right   Alphabet Q4 EPS of $1.62 misses consensus by
+  12:38:57 primary   META  view sell net  -1 (1 orders) move   -29bp  right   META margins shrink for a third straight qua
+  12:40:17 primary   AAPL  view sell net  -1 (1 orders) move  -245bp  right   Apple suffers data breach affecting 7 millio
+  12:40:33 feed-8767 MSFT  view sell net  -3 (2 orders) move    -7bp  right   Microsoft recalls AI accelerator over safety
+  12:45:41 feed-8773 GOOGL view sell net  -5 (1 orders) move   -99bp  right   Alphabet auditor flags doubts and concerns o
+  12:47:00 primary   AAPL  view sell net  -1 (1 orders) move  -100bp  right   Apple loses $9.4 billion contract to Netflix
+  12:50:03 feed-8773 NVDA  view sell net  -5 (1 orders) move  -158bp  right   NVDA short interest spikes to a record
+  12:54:01 feed-8767 AMZN  view sell net  -4 (2 orders) move  +117bp  wrong   Amazon production halted at Toronto plant af
+  12:55:21 primary   META  view sell net  -1 (1 orders) move  -161bp  right   Weak India demand data hits Meta sales outlo
+  12:56:46 feed-8773 META  view sell net  -5 (1 orders) move  -134bp  right   Meta recalls cloud platform over safety conc
+  13:00:43 feed-8773 NVDA  view sell net  -3 (3 orders) move  -193bp  right   Kinzie Research downgrades NVDA to sell, see
+  13:03:17 feed-8773 MSFT  view sell net  -5 (1 orders) move  -323bp  right   Ashland Equity Research cuts Microsoft price
+  13:05:10 feed-8767 NVDA  view buy  net  +4 (2 orders) move  -203bp  wrong   NVIDIA gains as Amazon picks it for 2027 ent
+  13:07:33 feed-8773 AAPL  view sell net -11 (2 orders) move  -260bp  right   Apple fined $2.6 billion for antitrust breac
+  13:08:30 feed-8767 TSLA  view buy  net  +1 (1 orders) move  +249bp  right   TSLA earnings surge 11.6% on strong streamin
+  13:09:00 primary   NFLX  view buy  net  +1 (1 orders) move  +470bp  right   Netflix announces $22.4 billion buyback, its
+  13:12:16 feed-8767 AMZN  view buy  net  +2 (1 orders) move  +283bp  right   Amazon wins appeal; court overturns fine
+  13:14:59 primary   AMZN  view sell net  -1 (1 orders) move  -233bp  right   Insiders sell Amazon shares; CEO cuts stake
+  13:15:17 feed-8773 AAPL  view sell net  -4 (2 orders) move   -91bp  right   AAPL order backlog shrinks for 2 straight qu
+  13:18:15 primary   MSFT  view sell net  -1 (1 orders) move  -158bp  right   Microsoft beats on revenue, misses on margin
+  13:19:24 feed-8767 MSFT  view buy  net  +2 (1 orders) move  +293bp  right   Microsoft sees 2027 sales growth well above 
+  13:21:59 primary   NFLX  view sell net  -1 (1 orders) move  -310bp  right   Netflix suspends share repurchases as cash b
+  13:27:51 primary   AMZN  view sell net  -1 (1 orders) move   -75bp  right   AMZN tumbles on profit warning
+  13:28:22 feed-8773 NVDA  view sell net  -5 (1 orders) move  +126bp  wrong   NVDA loses key government contract worth $45
+  13:28:30 primary   NVDA  view sell net  -1 (1 orders) move   -35bp  right   Meta cuts capex plan; NVIDIA seen losing ord
+  13:29:25 feed-8767 META  view sell net  -5 (1 orders) move  -140bp  right   Meta margins fall as new tariffs in Japan bi
+  13:30:33 feed-8773 AMD   view sell net  -3 (1 orders) move    +4bp  flat    AMD removed from Clybourn Brothers top-picks
+  13:33:08 primary   MSFT  view buy  net  +1 (1 orders) move  +111bp  right   Microsoft ends investigation overhang with c
+  13:34:24 feed-8773 AAPL  view buy  net  +1 (1 orders) move  +200bp  right   Apple posts record quarterly revenue of $26.
+  13:43:11 feed-8773 GOOGL view buy  net  +2 (2 orders) move  +190bp  right   Alphabet fails to miss estimates for the six
+  13:52:46 feed-8773 META  view sell net  -5 (1 orders) move  -146bp  right   META revenue declines 6.4%, below estimates
+  13:55:22 primary   NVDA  view sell net  -1 (1 orders) move  -126bp  right   Insiders sell NVIDIA shares; CEO cuts stake
+[primary] reactions 16 | right 14 wrong 2 flat(<5bp) 0 pending 0 | by venue {'primary': {'right': 14, 'wrong': 2}}
+   to reach >=20 at >=65%: 4 more reactions; correct needed in total 13 (have 14; i.e. 0 more right; flat/pending count as not-right here)
+[all] reactions 41 | right 34 wrong 6 flat(<5bp) 1 pending 0 | by venue {'feed-8767': {'right': 7, 'wrong': 2}, 'feed-8773': {'right': 13, 'wrong': 2, 'flat': 1}, 'primary': {'right': 14, 'wrong': 2}}
+   to reach >=20 at >=65%: 0 more reactions; correct needed in total 27 (have 34; i.e. 0 more right; flat/pending count as not-right here)
+[primary] neutral headlines 9, with ANY order of ours on that venue/symbol within 60 s: 0
+[all] neutral headlines 36, with ANY order of ours on that venue/symbol within 60 s: 3
+directional headlines: primary 32, all 98; not reacted: 57
