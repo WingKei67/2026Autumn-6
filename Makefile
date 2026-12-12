@@ -24,7 +24,8 @@ test-remote:
 # Run a bot seat: make trader BOT=<id>  — TEAM_ID=<id> works too.
 TEAM_ID ?= $(BOT)
 
-# The bot to run: the finale's is team.trader_finale (trader_3). Older weeks: make trader TRADER_MODULE=team.trader_w10
+# The bot to run. One file per seat: TRADER_MODULE=team.trader_<N> (seat 3: team.trader_3 = the shipped finale bot).
+# The default stays the finale bot as it ran. Older weeks: make trader TRADER_MODULE=team.trader_w10
 TRADER_MODULE ?= team.trader_finale
 
 trader:
