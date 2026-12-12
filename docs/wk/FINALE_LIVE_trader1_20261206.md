@@ -59,7 +59,16 @@ Source: `docs/wk/evidence/finale_live_session_evidence.txt`, made by `scripts/fi
   * 76 one-update price gaps put a symbol in reduce-only for 60 s.
   * There were 17 re-entry waits after a resume and 0 attempts into a halt.
 * IPO: none in this session (the IPO bid is off in the finale preset). ARENA-10: 0 orders, max position 0.
-* Season P&L dispersion across blocks is a team reconstruction (`POSTMORTEM.md` §2); this file covers the finale only.
+* **P&L variability, all seat level:**
+  * 1-minute changes of seat net worth: sd $307, worst −$1,530, best +$1,840 (n = 157);
+  * 1-minute changes of the bot's own-fill P&L: sd $131, worst −$694, best +$397;
+  * own-fill P&L per half hour: 11:00 −$17 · 11:30 −$928 · 12:00 +$277 · 12:30 −$316 · 13:00 −$468 · 13:30 −$1,266 · 14:00 −$152.
+* **Transaction costs** (our 1,264 fills): turnover $347,086; taker fees $231.47; maker rebates $0; **net 6.7 bp of turnover**.
+  * By venue: feed-8767 $164k / $114.98 · feed-8773 $183k / $109.60 · primary $172 / $6.89 (the 400 bp primary fee made us use touch orders there).
+* **Failure attribution:**
+  * own-fill P&L by symbol before fees: GOOGL −$877, MSFT −$773, AMD −$499, TSLA −$406, AAPL −$238, AMZN −$180, NVDA −$66, META +$388. These are all sells into the secondaries' afternoon rally.
+  * Of the 98 directional headlines: 42 got an order (41 ACKed). Of the others, the net cap refused 21, 14 formed no order (no two-sided quote, throttle or duplicate), the LULD collar refused 11 (the pre-12:26 defect), reduce-only refused 7, and the kill refused 3.
+* **Seat vs team:** every number in this file is seat 6_rings_trader_1 only. Team-level results (all desks, season blocks, the official leaderboard) are in `POSTMORTEM.md` §2 and `docs/ops/`, and are not attributed to this seat.
 
 * Session P&L (our own fills since 11:23:43, how the risk layer measures it): **−$2,833.36** at 14:00:41.
 * Exchange-reported net worth just before the close: primary $335,915.38 · feed-8773 $156,798.21 · feed-8767 $135,260.65

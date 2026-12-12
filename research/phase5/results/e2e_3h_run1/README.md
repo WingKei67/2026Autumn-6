@@ -7,3 +7,5 @@ Harness limitation found in this run: the stand-in house desk traded as an ordin
 force-liquidated it (primary at tick 586, venue2 ~10 min after its restart): from then on no desk tells reached that
 venue. The two LIQUIDATION events in e2e.json are house_desk's, not ours (venue recordings checked). Run 2 makes the
 stand-in a house account (HOUSE_TEAM_IDS) and counts only our team's margin/liquidation events.
+
+`bot.log` (the bot's console, ~1 MB) is also kept on disk, not in git: the evidence bundle's `rehearsal_logs/`. The results above are in `e2e.json`.

@@ -17,7 +17,7 @@ FINALE MONITOR (read-only) · as of 01:47:37 · [EXCHANGE] venue messages · [BO
 [EXCHANGE]  rejects                      {}
 [EXCHANGE]  fees_paid                    {"primary": 20.18, "127": 37.27}
 [EXCHANGE]  rebates                      {}
-[EXCHANGE]  exposure_by_venue            {"127": {"positions": {"TSLA": -3, "AMD": -1, "NFLX": -1}, "gross_usd": 1671.45, "net_usd": -1671.45, "cash": 101683.1673, "equity_at_mids": 100011.72, "margin": {"margin_ratio": 58.002}}, "primary": {"positions": {"AAPL": 20, "MSFT": 16, "NVDA": 15, "TSLA": 10, "AMZN": 20, "GOOGL": 19, "META": 20, 
+[EXCHANGE]  exposure_by_venue            {"127": {"positions": {"TSLA": -3, "AMD": -1, "NFLX": -1}, "gross_usd": 1671.45, "net_usd": -1671.45, "cash": 101683.1673, "equity_at_mids": 100011.72, "margin": {"margin_ratio": 58.002}}, "primary": {"positions": {"AAPL": 20, "MSFT": 16, "NVDA": 15, "TSLA": 10, "AMZN": 20, "GOOGL": 19, "META": 20,
 [EXCHANGE]  ARENA10_position             {"127": 0, "primary": 0}
 [EXCHANGE]  margin_or_liquidation_events []
 --------------------------------------------------------------------------------------------------------------

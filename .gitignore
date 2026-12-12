@@ -16,7 +16,8 @@ research/phase5/results/rehearsal/*.log
 research/phase5/results/rehearsal/live_*.jsonl
 research/phase5/results/rehearsal/risk/
 demo/out/
-# Phase 5 e2e runs: summaries and bot logs are committed; tapes, decision logs and venue recordings stay on disk
+# Phase 5 e2e runs: summaries (e2e.json, README) are committed; bot logs, tapes, decision logs and venue recordings stay on disk
+research/phase5/results/e2e*/bot.log
 research/phase5/results/e2e*/live_*.jsonl
 research/phase5/results/e2e*/decisions_*.jsonl
 research/phase5/results/e2e*/primary/

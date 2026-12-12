@@ -9,7 +9,7 @@ Seat **`6_rings_trader_1`**. Every claim below points to code, a test, a commit 
 
 | component | files (develop names) | provenance |
 |---|---|---|
-| trader_1 **finale bot** (ran live Dec 6) | `team/finale_wk.py` (tell/news/futures logic, pure Python), `team/trader_finale_wk.py` (execution, `FinaleRiskManager`), `team/models/*.json` | commits `82ec5e3` … `61593a3` (release, tag `finale-2026-12-06`) … `3c1927e`, `76628a6` (live hotfixes); renamed from `team/finale.py` / `team/trader_finale.py` in `de3d0c8` |
+| trader_1 **finale bot** (ran live Dec 6) | `team/finale_wk.py` (tell/news/futures logic, pure Python), `team/trader_finale_wk.py` (execution, `FinaleRiskManager`), `team/models/*.json` | commits `82ec5e3` … `61593a3` (release, tag `finale-2026-12-06`) … `3c1927e`, `76628a6` (live hotfixes); renamed from `team/finale.py` / `team/trader_finale.py` in this branch's rename commit (`git log --follow team/trader_finale_wk.py`) |
 | finale research | `research/phase5/desk_tells.py`, `news_sentiment.py`, `replay_finale.py`, `research/phase5/results/` | same history |
 | finale ops, rehearsal, demo | `scripts/finale_ctl.sh` (start/stop/kill/flatten/rearm/reset, one-bot guard), `scripts/finale_monitor.py`, `scripts/finale_e2e.py`, `scripts/finale_rehearsal.py`, `make demo-wk`, `docs/wk/` | same history |
 | live scoring evidence | `scripts/finale_wk_news_score.py`, `scripts/finale_wk_desk_score.py`, `docs/wk/FINALE_LIVE_trader1_20261206.md`, `docs/wk/evidence/` | written live Dec 6 |
@@ -82,12 +82,12 @@ Seat **`6_rings_trader_1`**. Every claim below points to code, a test, a commit 
 | correctness and robustness | PARTIAL | The release `61593a3` had a real defect: the LULD collar was anchored to the primary, which caused the live kill. Fixed and tested live (`3c1927e`, `76628a6`). One gap remains open: SSR shorts in the desk and news paths |
 | readable code, type hints, docstrings | PASS / PARTIAL | `finale_wk` is typed and documented; `trader_wk` is one 1,800-line module |
 | strategy / execution / risk separated | PASS / PARTIAL | finale: logic in `finale_wk`, orders in `trader_finale_wk`, risk in `team/risk.py`; Trader 1 mixes them |
-| reproducible | PASS (with a wheelhouse for offline) | online: `make install && make test && make sim`; offline: `make wheelhouse` once, then `make install-offline`. Both are verified with network access blocked (§5). `make finale-wk-replay` and `make demo-wk` need the course data |
+| reproducible | PASS online; offline only with a prebuilt wheelhouse | online: `make install && make test && make sim`. Offline, a **prebuilt, platform-compatible wheelhouse is required**: `make wheelhouse` on a matching online machine, then `make install-offline`; `make test` and `make sim` then pass with network blocked (§5). Plain `make install` on an unprepared offline machine fails (exit 2). `make finale-wk-replay` and `make demo-wk` need the course data |
 | meaningful tests and edge cases | PASS | all 174 original Trader 1 cases accounted for (`docs/wk/TRADER1_TESTS_wk.md`: 168 pass, 6 visible skips with a reason); 69 finale tests (stale/missing/NaN marks, hollow book AMD @ 147.97, one-sided book, restore, kill and flatten); 168 ported Trader 1 tests + 5 integration-boundary tests (`tests/wk/`) |
 | clean git history | PARTIAL | the finale history is kept by SHA; Trader 1's history and the tags are local only until pushed |
 | no secrets | PASS | `git log --all -- .env` is empty; the diff scan found no tokens |
 | strategy intuition | PASS | §2 |
-| risk-adjusted performance | PARTIAL | live numbers are reported honestly (negative); season attribution is limited (§3) |
+| risk-adjusted analysis | PASS | seat-level drawdown ($2,330 / 0.37 % seat; $2,939 own-fill), exposure (−$78k own shorts vs +$105k account), 1-minute P&L variability, costs (6.7 bp, $231 fees), per-symbol and per-headline failure attribution (`docs/wk/FINALE_LIVE_trader1_20261206.md`). The negative own-fill P&L is reported and explained, not hidden. Team-level season results are kept separate |
 | machine learning | PASS | `docs/wk/ML_NEWS_EVAL_wk.md`: features, label, split by session, leakage checks, OOS 84.5 % against the w9_starter baselines (49.6 % / 47.1 %), coverage, live 75 % |
 | news sentiment | PASS | same file: grouped (unseen-template) split, accuracy on traded vs coverage vs all-directional, 0 neutral traded, live 34/41 with p50 31 ms reaction |
 | replay evidence | PASS (scope noted) | `make finale-wk-replay` on 60 held-out sessions. The live tape replayed through `scripts/replay_session.py` (12:47–12:58, primary): 76/76 live desk decisions and 2/2 news decisions reproduced. Not a replay of the course's own recording, which isn't local |

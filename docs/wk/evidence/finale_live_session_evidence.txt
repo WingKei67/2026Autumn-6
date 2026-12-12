@@ -16,3 +16,9 @@
 [LIVE] session events in the block (all venues): NEWS=136, FLASH=23, CALENDAR=17, TRADING_HALT=14, TRADING_RESUMED=14, CALENDAR_EVENT=12, FEE_SCHEDULE=9, SESSION_OPEN=9, SSR_ON=5, DIVIDEND=3, SESSION_PRECLOSE=3, AUCTION_RESULT=2, SESSION_CLOSED=2
 [LIVE] trading halts by venue: {'primary': 4, 'feed-8767': 6, 'feed-8773': 4} · IPO events: none
 [LIVE] ARENA-10 futures: orders sent 0 · max |position| 0 (policy: flat)
+[DERIVED] seat net worth (incl. inventory): 1-minute changes n=157 · sd 307 · worst -1,530 · best 1,840
+[DERIVED] bot session P&L (own fills): 1-minute changes n=157 · sd 131 · worst -694 · best 397
+[DERIVED] bot session P&L change per half hour: 11:00 -17, 11:30 -928, 12:00 +277, 12:30 -316, 13:00 -468, 13:30 -1,266, 14:00 -152
+[LIVE] our fills: turnover $347,086 · taker fees $231.47 · maker rebates $0.00 · net cost 6.7 bp of turnover · 1264 fills · by venue feed-8767: $164,252 / fees $114.98, feed-8773: $182,661 / fees $109.60, primary: $172 / fees $6.89
+[DERIVED] own-fill P&L by symbol at the close, before fees (worst first): GOOGL -877, MSFT -773, AMD -499, TSLA -406, AAPL -238, AMZN -180, NVDA -66, META +388
+[LIVE] directional headlines (each once) by outcome: sent=42, max net #=21, no order formed (no two-sided quote# throttle or=14, LULD collar #=11, reduce-only=7, kill switch: error rate: # rejects / # orders in=3

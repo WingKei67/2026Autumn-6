@@ -9,7 +9,7 @@ MAJOR for a change in how the bot is run, MINOR for a feature, PATCH for a fix.
 - `team/trader_1.py`: seat 1's entry point (one file per seat). It runs the trader_1 finale bot as it ran live on Dec 6: `make trader TRADER_MODULE=team.trader_1 BOT=6_rings_trader_1`.
 - `team/trader_finale_wk.py` + `team/finale_wk.py`: the trader_1 finale bot (desk tells, NEWS, ARENA-10 flat), its research (`research/phase5/`), operator script (`scripts/finale_ctl.sh`), monitor, rehearsal and `make demo-wk` / `make finale-wk-replay`. Renamed from `team/trader_finale.py` / `team/finale.py` (the names it had live; commits 61593a3, 3c1927e, 76628a6) so it no longer collides with trader_3's `team/trader_finale.py`.
 - `team/trader_wk.py` (+ `team/{event2,inventory_risk,ledger,risk}_wk.py`): Trader 1, seat 1's season strategy, from ee28a88; tests in `tests/wk/`.
-- `make wheelhouse` / `make install-offline`: install the requirements without network from a wheelhouse downloaded once.
+- `make wheelhouse` / `make install-offline`: install without network from a prebuilt wheelhouse (built once, online, on the same OS/CPU/Python). Plain `make install` still needs PyPI.
 
 ### Added
 - `team/trader_3.py`: seat 3's entry point (one file per seat, `team/trader_<N>.py`). It runs the shipped finale bot: `make trader TRADER_MODULE=team.trader_3 BOT=6_rings_trader_3`.

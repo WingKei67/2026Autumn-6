@@ -90,9 +90,10 @@ demo-wk-monitor:
 	python scripts/finale_monitor.py --dir $(DEMO_OUT) --team demo_finale --every 2
 
 
-# ── Offline install (Phase 5: clean clone -> make install && make test && make sim without network) ──────
-# Once, on a machine with network and the SAME OS/CPU/Python as the offline one:  make wheelhouse
+# ── Offline install. Plain `make install` needs PyPI; offline it needs a PREBUILT, platform-compatible wheelhouse ──
+# Once, on a machine with network and the SAME OS / CPU / Python version as the offline one:  make wheelhouse
 # Then offline, from a clean clone:  make install-offline WHEELHOUSE=<that dir>  (pip never contacts an index)
+# A machine with neither network nor such a wheelhouse cannot install the requirements; make test / make sim then fail.
 WHEELHOUSE ?= wheelhouse
 wheelhouse:
 	pip wheel -r requirements.txt -w $(WHEELHOUSE)
