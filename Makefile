@@ -89,6 +89,20 @@ demo-wk:
 demo-wk-monitor:
 	python scripts/finale_monitor.py --dir $(DEMO_OUT) --team demo_finale --every 2
 
+# Seat 2 (trader_2) demo: the same local simulation, running team.trader_2 (no kill file: drill skipped)
+# Terminal 1:  make demo-t2        (venues, broker, desk stand-ins, NEWS, flash crash; DEMO_MINUTES long)
+# Terminal 2:  make demo-t2-log    (seat 2's own log: connect, tells, news, fills, halts, positions)
+DEMO_T2_OUT ?= demo/out/t2
+demo-t2:
+	rm -rf $(DEMO_T2_OUT) && mkdir -p $(DEMO_T2_OUT)
+	python scripts/finale_e2e.py --history $(WEEK9_HISTORY) --headlines $(HEADLINES) \
+		--minutes $(DEMO_MINUTES) --news-every 15 --port 8941 --team demo_t2 --seed 7 \
+		--bot team.trader_2 --bot-env TICK_INTERVAL=0.25 --no-kill-drill --out $(DEMO_T2_OUT) 2>&1 | \
+		tee $(DEMO_T2_OUT)/timeline.txt | grep -E "^[0-9:]{8} DRIVER"
+
+demo-t2-log:
+	python scripts/seat2_demo_log.py $(DEMO_T2_OUT)/bot.log
+
 
 # ── Offline install. Plain `make install` needs PyPI; offline it needs a PREBUILT, platform-compatible wheelhouse ──
 # Once, on a machine with network and the SAME OS / CPU / Python version as the offline one:  make wheelhouse
@@ -101,4 +115,4 @@ wheelhouse:
 install-offline:
 	pip install --no-index --find-links $(WHEELHOUSE) -r requirements.txt
 
-.PHONY: install install-offline wheelhouse register trader broker exchange sim season replay test finale-wk finale-wk-research finale-wk-replay finale-wk-rehearsal demo-wk demo-wk-monitor
+.PHONY: install install-offline wheelhouse register trader broker exchange sim season replay test finale-wk finale-wk-research finale-wk-replay finale-wk-rehearsal demo-wk demo-wk-monitor demo-t2 demo-t2-log

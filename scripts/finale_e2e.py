@@ -11,7 +11,7 @@ Topology (127.0.0.1 only; the script asserts it):
   broker    the template broker quoting on both venues (EXCHANGE_URLS).
   desks     a "house_desk" client per venue replaying held-out week-9 sessions (primary 150.., venue2 160..),
             tells and large orders as marketable IOCs, 1 tick = 1 s, chained sessions for long runs.
-  bot       python -m team.trader_finale_wk, TEAM_ID=e2e_finale, W8_VENUES=<port+1>, no token.
+  bot       python -m team.trader_finale_wk (or --bot <module>), TEAM_ID=e2e_finale, W8_VENUES=<port+1>, no token.
 Script: pre-open -> open; fees (set on the venue AND announced as FEE_SCHEDULE): primary 200 bp, switched to
 15 bp at 60 %; venue2 5 bp, killed at 30 % and restarted 5 s later at 200 bp; a flash_crash shock on the primary
 at 70 %; the primary drops the bot's socket at 45 %; NEWS every --news-every s (held-out headlines, every 15th one sent twice with its id, every
@@ -34,6 +34,7 @@ from urllib.parse import urlparse
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PY = sys.executable
 TEAM = "e2e_finale"
+DEFAULT_BOT = "team.trader_finale_wk"
 DESK = "house_desk"
 
 
@@ -208,9 +209,12 @@ async def main_async(a) -> dict:
                                            stderr=subprocess.STDOUT,
                                            env=_env(a.port, {"TEAM_ID": "e2e_broker",
                                                              "EXCHANGE_URLS": f"ws://127.0.0.1:{a.port},ws://127.0.0.1:{p2}"}))
-        procs["bot"] = subprocess.Popen([PY, "-m", "team.trader_finale_wk"], cwd=ROOT, stdout=logs["bot"],
+        # Another seat's bot (--bot team.trader_2) reads its venues from EXCHANGE_URLS, primary first
+        seat_urls = {} if a.bot == DEFAULT_BOT else {
+            "EXCHANGE_URLS": f"ws://127.0.0.1:{a.port},ws://127.0.0.1:{p2}"}
+        procs["bot"] = subprocess.Popen([PY, "-m", a.bot], cwd=ROOT, stdout=logs["bot"],
                                         stderr=subprocess.STDOUT,
-                                        env=_env(a.port, {"TEAM_ID": TEAM, "W8_VENUES": str(p2),
+                                        env=_env(a.port, {"TEAM_ID": TEAM, "W8_VENUES": str(p2), **seat_urls,
                                                           "RISK_DIR": str(out / "risk"), "STRUCTLOG_DIR": str(out),
                                                           "TAPE_DIR": str(out),
                                                           **dict(kv.split("=", 1) for kv in a.bot_env)}))
@@ -340,6 +344,8 @@ async def main_async(a) -> dict:
             await server.inject_shock("flash_crash")
             drills["flash_crash_at_s"] = round(time.time() - t_run, 1)
             say("DRIVER     flash_crash shock injected on the primary (circuit breakers / halts)")
+            if a.no_kill_drill:                               # a bot without the kill file
+                return
             await asyncio.sleep(max(0.0, total - 40 - (time.time() - t_run)))
             (out / "risk" / f"KILL_{TEAM}").write_text("flatten" if a.kill_flatten else "kill switch drill")
             drills["kill_at"] = time.time()
@@ -499,6 +505,8 @@ def main() -> None:
     ap.add_argument("--bot-env", action="append", default=[], metavar="KEY=VALUE", help="extra env for the bot")
     ap.add_argument("--timeline", action="store_true", help="print the live event timeline (demo)")
     ap.add_argument("--kill-flatten", action="store_true", help="the kill drill also flattens (demo)")
+    ap.add_argument("--bot", default=DEFAULT_BOT, help="bot module to run (e.g. team.trader_2 for seat 2)")
+    ap.add_argument("--no-kill-drill", action="store_true", help="skip the kill-file drill (bots without one)")
     a = ap.parse_args()
     print(json.dumps(asyncio.run(main_async(a)), indent=1, default=float))
 
