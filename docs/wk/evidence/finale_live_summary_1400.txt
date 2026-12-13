@@ -1,0 +1,24 @@
+=== FINAL-STRETCH REPORT 14:00:31 (read-only; estimates of the unpublished scorer) ===
+[primary] reactions 16 | right 14 wrong 2 flat(<5bp) 0 pending 0 | by venue {'primary': {'right': 14, 'wrong': 2}}
+   post-hotfix rate 12 in 94 min = 0.13/min -> expected at 14:00: 16
+[all] reactions 41 | right 34 wrong 6 flat(<5bp) 1 pending 0 | by venue {'feed-8767': {'right': 7, 'wrong': 2}, 'feed-8773': {'right': 13, 'wrong': 2, 'flat': 1}, 'primary': {'right': 14, 'wrong': 2}}
+   post-hotfix rate 35 in 94 min = 0.37/min -> expected at 14:00: 41
+[primary] neutral headlines 9, with ANY order of ours on that venue/symbol within 60 s: 0
+[all] neutral headlines 36, with ANY order of ours on that venue/symbol within 60 s: 3
+[desk primary] our desk orders 636 | UNIQUE desk working orders we preceded 119 | our side right 90 (76%)
+[desk all] our desk orders 1760 | UNIQUE desk working orders we preceded 342 | our side right 258 (75%)
+[uptime, bot evidence] primary connected 153.4 of 170.5 min since the 11:10:15 open = 90.0%; if connected to 14:00: 90.3% (bar 80%)
+[risk 14:00:41] session P&L -2,833.36 | to soft -333 | to hard 2,167 | killed False | reduce_only True | sym_reduce ['INTC'] | venues up ['primary', 'feed-8773', 'feed-8767']
+SEAT: strategy $-89,953 | account (all venues) $+128,174 | inherited $+218,128  (risk caps: net $100,000, gross $135,000)
++1%: strategy book -898 -> session P&L -3,674 (SOFT STOP (reduce-only)) | secondary accounts +626
++2%: strategy book -1,796 -> session P&L -4,572 (SOFT STOP (reduce-only)) | secondary accounts +1,252
++5%: strategy book -4,489 -> session P&L -7,265 (HARD STOP (kill+flatten)) | secondary accounts +3,130
+secondary rally that reaches the soft stop: -0.31%; the hard stop: +2.48%
+[exchange rejects since 12:47 (venue, code, symbol in message)] {('feed-8767', 'SSR_RESTRICTED', 'AAPL'): 5} | liquidated=true portfolio frames for us: 0 | lowest margin_ratio by venue {'feed-8767': 4.6206, 'feed-8773': 5.0338, 'primary': 5.2858}
+
+[primary] exchange leaderboard entry: {'team_id': '6_rings_trader_1', 'role': 'trader', 'cash': 281535.71, 'realized_pnl': -4354.38, 'unrealized_pnl': 478.8, 'total_fees_paid': 3727.69, 'total_rebates_earned': 0.44, 'total_carry_paid': 0.0, 'liquidated': False, 'net_worth': 335542.5, 'trade_count': 1, 'volume': 172.34, 'buy_count': 0, 'sell_count': 1, 'maker_count': 0}
+[primary] last PortfolioUpdate: positions {AAPL: 24, MSFT: 24, NVDA: 20, TSLA: 24, AMZN: 24, GOOGL: 23, META: 24, NFLX: 20, AMD: 24, INTC: 24, ORCA: 24, VLTA: 28, LUNA: 20} cash 281,535.71 liquidated False margin_ratio 5.2858
+[feed-8773] exchange leaderboard entry: {'team_id': '6_rings_trader_1', 'role': 'trader', 'cash': 136125.16, 'realized_pnl': -9939.4, 'unrealized_pnl': 494.65, 'total_fees_paid': 262.41, 'total_rebates_earned': 1.04, 'total_carry_paid': 0.33, 'liquidated': False, 'net_worth': 156863.06, 'trade_count': 667, 'volume': 183071.07, 'buy_count': 201, 'sell_count': 466, 'maker_count': 0}
+[feed-8773] last PortfolioUpdate: positions {AAPL: 15, MSFT: 4, NVDA: 19, TSLA: 4, AMZN: 13, GOOGL: 4, META: 4, NFLX: 20, AMD: 6, INTC: 24, VLTA: 24, LUNA: 28} cash 136,125.16 liquidated False margin_ratio 5.1881
+[feed-8767] exchange leaderboard entry: {'team_id': '6_rings_trader_1', 'role': 'trader', 'cash': 116811.42, 'realized_pnl': -638.74, 'unrealized_pnl': 822.13, 'total_fees_paid': 170.16, 'total_rebates_earned': 0.19, 'total_carry_paid': 0.52, 'liquidated': False, 'net_worth': 134128.48, 'trade_count': 597, 'volume': 164252.44, 'buy_count': 197, 'sell_count': 400, 'maker_count': 0}
+[feed-8767] last PortfolioUpdate: positions {AAPL: 7, MSFT: 4, NVDA: 11, TSLA: 4, AMZN: 14, GOOGL: 4, META: 4, NFLX: 20, AMD: 9, INTC: 20, VLTA: 24, LUNA: 20} cash 116,811.42 liquidated False margin_ratio 4.8153

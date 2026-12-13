@@ -1,0 +1,26 @@
+# S7 (Nov 13) — scripts/replay_session.py serving our live primary tape (x8, --wait-client), team.trader_w10 (after e044430) connected to it
+$ python scripts/monitor.py <decisions file> --summary
+1,068 lines · {'log': 163, 'start': 1, 'state': 499, 'event': 42, 'link': 133, 'fill': 21, 'signal': 143, 'order': 65, 'reject': 1}
+span 17:03:36.081 -> 17:11:54.901 (8.3 min) · primary feed live in 91% of state lines
+final: cash $256,993.00 · strategy P&L 602.32 · sent 65 · quota rejects 0 · rejects 0
+on_tick latency over the session: median of p50s 87.3us, worst p99 333.9us
+orders by venue: {'primary': 65} · fills by venue: {'primary': 21}
+orders by reason: {'quiet': 2, 'link NFLX->AMZN': 4, 'flash fade': 8, 'link MSFT->TSLA': 4, 'link AMD->GOOGL': 5, 'event plan fade/hold': 42}
+rejects: {('primary', 'SSR_RESTRICTED'): 1} · risk blocks: -
+lead-lag triggers: {'warmup/closed': 39, 'queued': 19, 'cooldown': 31, 'muted': 44}
+FLASH reactions (s, None = no order within 5 s): {'META': [0.01], 'NFLX': [0.01, 0.01, 0.01], 'GOOGL': [0.0, 0.0], 'AMZN': [0.0], 'ORCA': [0.0]}
+
+## each FLASH and the first order w10 sent on that symbol
+17:05:56.758 Flash: META +2.24%, reverting over 2 ticks  ->  17:05:56.768 ORDER sell 14 META @ 599.38 (flash fade), 0.010s later
+17:06:45.780 Flash: NFLX +2.05%, reverting over 2 ticks  ->  17:06:45.794 ORDER sell 11 NFLX @ 757.88 (flash fade), 0.014s later
+17:07:52.926 Flash: GOOGL +2.01%, reverting over 2 ticks  ->  17:07:52.931 ORDER sell 20 GOOGL @ 177.04 (flash fade), 0.005s later
+17:08:55.983 Flash: NFLX +1.68%, reverting over 2 ticks  ->  17:08:55.995 ORDER sell 12 NFLX @ 680.42 (flash fade), 0.012s later
+17:09:34.942 Flash: AMZN +1.80%, reverting over 2 ticks  ->  17:09:34.943 ORDER sell 20 AMZN @ 201.0 (flash fade), 0.001s later
+17:10:08.001 Flash: NFLX -2.50%, reverting over 2 ticks  ->  17:10:08.009 ORDER buy 13 NFLX @ 637.51 (flash fade), 0.008s later
+17:10:55.727 Flash: ORCA -1.65%, reverting over 2 ticks  ->  17:10:55.731 ORDER buy 20 ORCA @ 27.03 (flash fade), 0.004s later
+17:11:21.492 Flash: GOOGL -1.80%, reverting over 2 ticks  ->  17:11:21.496 ORDER buy 20 GOOGL @ 169.75 (flash fade), 0.004s later
+
+## how to read this
+- replay_session.py only plays the tape back: ORDER lines are what w10 decided on Nov 13's market; fills in the summary are the live w7 fills re-broadcast from the tape.
+- The live w7 bot faded 8 of the 8 flashes it received that day (median 0.03 s, docs/ops/s7_partA.txt); w10 on the same frames does the same.
+- An earlier run of this replay (before e044430) found the w9/w10 trading-loop bug: tick froze at 800 and no flash got an order.

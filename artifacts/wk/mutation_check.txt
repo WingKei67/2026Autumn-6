@@ -1,0 +1,16 @@
+$ PYTHONPATH=engine:. python scripts/hw9_mutation_check_wk.py tests/wk/test_hw9_wk.py tests/wk/test_runbook_wk.py   # commit 74a4f80
+CAUGHT    strategy before the guard                     first failing test: test_a_strategy_exception_is_one_none_tick_not_a_dead_bot  [1 failed, 34 passed, 1 warning in 0.20s]
+CAUGHT    daily loss on raw equity (grant counted)      first failing test: test_granted_inventory_is_not_strategy_pnl  [1 failed, 17 passed in 0.32s]
+CAUGHT    trip does not latch team/risk.py              first failing test: test_a_trip_latches_the_risk_layer_and_no_recovery_reset_clears_it  [1 failed, 39 passed, 1 warning in 0.37s]
+CAUGHT    no books_ready gate                           first failing test: test_the_guard_runs_before_the_strategy  [1 failed, 44 passed, 1 warning in 0.18s]
+CAUGHT    strategy exception propagates                 first failing test: test_failure_injection_book_vanishes_then_invalid_bot_returns_none[finale-preset]  [1 failed, 48 passed, 1 warning in 1.21s]
+CAUGHT    guard.allow skipped                           first failing test: test_broken_books_return_none_and_never_raise[empty]  [1 failed, 18 passed in 0.16s]
+CAUGHT    pending orders ignored by the position cap    first failing test: test_a_pending_sell_is_not_counted_twice_as_reducing_in_reduce_only  [1 failed, 43 passed, 1 warning in 0.19s]
+CAUGHT    in-flight ignored by _room                    first failing test: test_pending_orders_and_fills_count_against_the_position_cap  [1 failed, 42 passed, 1 warning in 0.20s]
+CAUGHT    session hard stop does not flatten            first failing test: test_risk_layer_session_hard_stop_kills_flattens_our_fills_not_the_grant_and_latches  [1 failed, 41 passed, 1 warning in 0.19s]
+CAUGHT    kill-file removal clears any kill             first failing test: test_a_trip_latches_the_risk_layer_and_no_recovery_reset_clears_it  [1 failed, 39 passed, 1 warning in 0.20s]
+CAUGHT    finale loop ignores the switch                first failing test: test_async_finale_loop_generates_no_orders_while_killed  [1 failed, 47 passed, 1 warning in 1.21s]
+CAUGHT    stale book check removed                      first failing test: test_runbook_B_stale_book_refuses_the_tell_then_a_fresh_snapshot_recovers  [1 failed, 65 passed, 1 warning in 3.49s]
+CAUGHT    one-sided book check removed                  first failing test: test_failure_injection_live_book_turns_one_sided_after_the_tell  [1 failed, 50 passed, 1 warning in 1.53s]
+CAUGHT    venue reference freshness removed             first failing test: test_runbook_B_secondary_venue_without_its_own_fresh_mark_fails_closed_then_recovers  [1 failed, 66 passed, 1 warning in 3.82s]
+exit=0

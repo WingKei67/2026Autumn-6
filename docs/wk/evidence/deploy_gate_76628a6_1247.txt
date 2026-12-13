@@ -1,0 +1,15 @@
+PASS no duplicate trade_id across the prior tapes — 352 fills, 0 duplicates
+PASS restored fill count == independent count — bot 352 vs tapes 352
+PASS restored open books == independent strategy books
+PASS deployed commit is 76628a6
+PASS kill = kill file
+PASS no ORDER lines while killed
+PASS no Traceback / CRITICAL / certificate errors
+PASS three venue connections — ['Connected to wss://feed.algoarena-st.duckdns.org', 'VENUE feed-8773 CONNECT #1', 'VENUE feed-8767 CONNECT #1']
+PASS state line present
+PASS all venues up in the bot's state — {'primary': True, 'feed-8773': True, 'feed-8767': True}
+PASS bot killed (no trading before rearm)
+PASS session P&L == independent v3 recompute (+-$25) — bot -492.04 vs -492.04 at 12:47:28.944
+position stops (sym_reduce) in the bot: ['AMD']
+PASS primary positions == pre-stop
+GATE: ALL PASS

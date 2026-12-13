@@ -1,0 +1,5 @@
+headlines 143 ({'primary': 45, 'feed-8767': 48, 'feed-8773': 50}), directional 106
+mid · primary    · 30s 27/36=75% (flat wrong 73%) | 60s 32/36=89% (flat wrong 86%) | 90s 32/36=89% (flat wrong 86%)
+mid · all venues · 30s 72/101=71% (flat wrong 68%) | 60s 83/101=82% (flat wrong 78%) | 90s 83/101=82% (flat wrong 78%)
+ref · primary    · 30s 29/37=78% (flat wrong 78%) | 60s 33/37=89% (flat wrong 89%) | 90s 33/37=89% (flat wrong 89%)
+ref · all venues · 30s 77/106=73% (flat wrong 73%) | 60s 89/106=84% (flat wrong 84%) | 90s 89/106=84% (flat wrong 84%)

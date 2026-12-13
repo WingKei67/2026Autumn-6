@@ -1,0 +1,125 @@
+{
+  "setup": {
+    "minutes": 180.0,
+    "venues": [
+      "primary (in-process)",
+      "venue2 :8922 (process)"
+    ],
+    "fees": "primary 200 bp -> 15 bp at 60 %; venue2 5 bp -> 200 bp after its restart at 30 %",
+    "news_every_s": 30.0
+  },
+  "effective_taker_bp_by_venue": {
+    "primary": [
+      15.0,
+      200.0
+    ],
+    "venue2": [
+      5.0,
+      200.0
+    ]
+  },
+  "drills": {
+    "connected_before_open": true,
+    "venue2_killed_at_s": 3240.1,
+    "venue2_restarted_at_s": 3248.1,
+    "primary_reconnect_s": 1.02,
+    "primary_fee_to_15bp_at_s": 6480.0,
+    "flash_crash_at_s": 7560.0,
+    "closed_at_s": 10803.1
+  },
+  "uptime_primary_pct": 100.0,
+  "orders_acked": {
+    "primary": 325,
+    "venue2": 454
+  },
+  "fills": {
+    "primary": 121,
+    "venue2": 413
+  },
+  "rejects_by_code": {
+    "SSR_RESTRICTED": 20
+  },
+  "acks_after_kill": 0,
+  "desk_by_acks": {
+    "primary": {
+      "tells_sent": 2864,
+      "scored_moments": 38,
+      "correct": 28,
+      "hit_rate": 0.7368,
+      "orders_on_nothing_tells": 41
+    },
+    "venue2": {
+      "tells_sent": 2826,
+      "scored_moments": 133,
+      "correct": 115,
+      "hit_rate": 0.8647,
+      "orders_on_nothing_tells": 205
+    }
+  },
+  "desk_by_fills": {
+    "primary": {
+      "tells_sent": 2864,
+      "scored_moments": 4,
+      "correct": 2,
+      "hit_rate": 0.5,
+      "orders_on_nothing_tells": 5
+    },
+    "venue2": {
+      "tells_sent": 2826,
+      "scored_moments": 112,
+      "correct": 98,
+      "hit_rate": 0.875,
+      "orders_on_nothing_tells": 186
+    }
+  },
+  "news_by_acks": {
+    "directional": 255,
+    "traded_directional": 231,
+    "correct": 229,
+    "accuracy": 0.9913,
+    "neutral": 65,
+    "neutral_traded_rate": 0.0308,
+    "reaction_s_p50": 0.227,
+    "reaction_s_p95": 0.252
+  },
+  "news_by_fills": {
+    "directional": 255,
+    "traded_directional": 76,
+    "correct": 74,
+    "accuracy": 0.9737,
+    "neutral": 65,
+    "neutral_traded_rate": 0.0308,
+    "reaction_s_p50": 0.23,
+    "reaction_s_p95": 0.254
+  },
+  "news_duplicates_sent": 21,
+  "futures": {
+    "arena10_acks": 0,
+    "arena10_fills": 0,
+    "margin_or_liquidation_events": [
+      "LIQUIDATION",
+      "LIQUIDATION"
+    ]
+  },
+  "fees_paid": 379.25,
+  "rebates": 0,
+  "session_pnl_final": 290.63,
+  "session_pnl_max_drawdown": 905.14,
+  "primary_end": {
+    "positions": {
+      "AAPL": 10,
+      "MSFT": 5,
+      "TSLA": 5,
+      "NFLX": 1,
+      "INTC": 20
+    },
+    "cash": 153294.94060613072,
+    "fees_paid": 266.801325
+  },
+  "bot_log": {
+    "tracebacks": 0,
+    "critical": 0,
+    "loop_died": 0,
+    "risk_kill": 1
+  }
+}

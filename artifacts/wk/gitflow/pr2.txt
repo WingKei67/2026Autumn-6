@@ -1,0 +1,35 @@
+# captured 2026-12-12 17:11 CST with gh (read-only)
+$ gh pr view 2
+PR #2 https://github.com/WingKei67/2026Autumn-6/pull/2
+Spread gate behind SHIP_SPREAD_GATE_BPS (OFF by default)
+author yirans7 · feature/spread-gate-v2 -> develop · MERGED 2026-12-12T02:18:31Z by WingKei67
+reviews:
+  WingKei67 APPROVED 2026-12-12T02:15:09Z
+  SevvvenLi APPROVED 2026-12-12T02:18:13Z
+
+body:
+## What
+A spread gate behind `SHIP_SPREAD_GATE_BPS` (env var, **OFF by default** = 0). When ON, `ShippedTrader.on_tick` drops a signal that would *add* risk on a symbol whose quoted spread is wider than the gate. An order that reduces a position always goes.
+
+## Why
+Crossing a wide spread is a guaranteed cost: the finale primary was thin, and live fills into wide books cost us more than the edge (POSTMORTEM: the 400 bp primary). This is a cheap execution filter we can switch on per session without a deploy.
+
+## How tested
+- `tests/test_spread_gate.py`: the flag is OFF by default; the OFF path is unchanged (a 600-tick seeded sim gives the same trades and the same equity path as the finale bot); ON blocks only risk added into a wide spread (parametrized: wide/tight, long/short, adding/reducing); the env var is read.
+- Tests were pushed first (da01f28, CI red), then the implementation (CI green), on this PR.
+- `make test`, `make sim`, coverage floor on `team/` in CI.
+
+## Note
+This re-submits #1, which was merged by mistake before the required review and then reverted on develop (62ed1e4). Please review and **approve** before merging.
+
+## Rollback
+Live: unset `SHIP_SPREAD_GATE_BPS` (or set it to 0) and restart the seat; the bot is then byte-for-byte the shipped bot. Code: `git revert` the merge commit on develop.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+
+$ gh run list --branch feature/spread-gate-v2 (CI runs on the PR head branch)
+2026-12-12T02:01:31Z de84cfe pull_request success https://github.com/WingKei67/2026Autumn-6/actions/runs/48916570705
+2026-12-12T02:01:28Z de84cfe push success https://github.com/WingKei67/2026Autumn-6/actions/runs/48916566440
+2026-12-12T01:59:56Z da01f28 pull_request failure https://github.com/WingKei67/2026Autumn-6/actions/runs/48916386906
+2026-12-12T01:59:48Z da01f28 push failure https://github.com/WingKei67/2026Autumn-6/actions/runs/48916373998

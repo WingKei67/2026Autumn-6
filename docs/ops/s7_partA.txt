@@ -1,0 +1,16 @@
+=== S7 · 6_rings_trader_3 · 2 tapes · market session_week07_20261113_214028_market.jsonl.gz
+block 2998s · connected 89.2% (pass >= 80%)
+orders sent: 32 {'primary': 32}
+quota rejects: 0 = 0.0% of messages (pass < 5%) · all rejects by code: {('primary', 'SSR_RESTRICTED'): 1}
+flashes: 8 seen · acted on 8 within 5s (100%, pass >= 25%) · median reaction 0.03s
+  FLASH META: 0.10s sell 14 @ 600.51
+  FLASH NFLX: 0.00s sell 11 @ 759.08
+  FLASH GOOGL: 0.01s sell 20 @ 176.07
+  FLASH NFLX: 0.07s sell 13 @ 678.34
+  FLASH AMZN: 0.01s sell 20 @ 201.0
+  FLASH NFLX: 0.09s buy 13 @ 637.83
+  FLASH ORCA: 0.02s buy 20 @ 27.03
+  FLASH GOOGL: 0.04s buy 20 @ 169.75
+cancel messages sent: 0 (every order is an IOC: nothing rests, so there is nothing to cancel and no cancellation fee)
+fees (last portfolio update, season to date): {'primary': (1187.001, 19.832)}
+purchase window 2 (UPGRADE_PURCHASED in the recording): ['STT_11', 'STT_11']

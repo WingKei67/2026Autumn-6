@@ -1,0 +1,1001 @@
+id,symbol,headline,source,tone
+h00001,AMD,AMD ends investigation overhang with clean audit,The Arena Tape,positive
+h00002,AMD,AMD opens new office in Austin,Midway Financial Times,neutral
+h00003,NFLX,Netflix sets record date for quarterly dividend,Prairie Markets Daily,neutral
+h00004,META,Meta to report results Thursday; analysts expect a beat and a miss in equal measure,Prairie Markets Daily,neutral
+h00005,MSFT,Microsoft dividend unchanged at $4.26; record date set,MarketDesk,neutral
+h00006,TSLA,Tesla chief executive resigns abruptly amid probe,Midway Financial Times,negative
+h00007,META,"Meta removed from Canal Street Advisors top-picks list, rating cut",Loop Street Journal,negative
+h00008,GOOGL,Alphabet record revenue not enough as guidance disappoints,Lakeshore Newswire,negative
+h00009,META,Insiders buy Meta shares; CEO boosts stake,MarketDesk,positive
+h00010,GOOGL,Alphabet streaming tier available in 6 more languages,Midway Financial Times,neutral
+h00011,META,Meta wins $4.6 billion multi-year cloud contract,Loop Street Journal,positive
+h00012,MSFT,"Microsoft announces $35.0 billion buyback, its largest ever",Wacker Drive Wire,positive
+h00013,AMZN,Amazon maintains 2028 hiring plan as previously stated,Wacker Drive Wire,neutral
+h00014,GOOGL,GOOGL earnings fall by half on weak sales,ArenaWire,negative
+h00015,AMD,AMD auditor flags doubts and concerns over revenue recognition,The Arena Tape,negative
+h00016,NFLX,Netflix reports no material impact from India disruption,Loop Street Journal,positive
+h00017,AMZN,Amazon to hold investor day in Munich next month,Wacker Drive Wire,neutral
+h00018,AAPL,"Apple avoids layoffs, reaffirms hiring plan",Lakeshore Newswire,positive
+h00019,TSLA,"Canal Street Advisors cuts Tesla price target to $149, flags margin concerns",Midway Financial Times,negative
+h00020,TSLA,Tesla wins $30.9 billion multi-year cloud contract,Lakeshore Newswire,positive
+h00021,GOOGL,"Wabash Partners downgrades GOOGL to sell, sees 5.8% downside",Prairie Markets Daily,negative
+h00022,AMD,AMD and Meta to attend the same trade show,MarketDesk,neutral
+h00023,AMZN,"Amazon operating income drops 6.3%, missing every estimate",Wacker Drive Wire,negative
+h00024,AMD,AMD downgraded to underweight at Wabash Partners on weak demand,Prairie Markets Daily,negative
+h00025,AMZN,Amazon confirms no change to guidance after investor meetings,MarketDesk,neutral
+h00026,NVDA,NVDA: 9 analysts to watch consumer app demo on Monday,The Arena Tape,neutral
+h00027,META,META shares jump as Meta unveils new consumer app,Lakeshore Newswire,positive
+h00028,NFLX,Netflix warns of lower 2026 sales on slowing demand,Loop Street Journal,negative
+h00029,MSFT,Microsoft awards annual employee stock grants,Loop Street Journal,neutral
+h00030,MSFT,Microsoft lifts long-term margin target at investor day,Midway Financial Times,positive
+h00031,NFLX,Netflix appoints 6 new independent directors,ArenaWire,neutral
+h00032,NFLX,Netflix declares special dividend of $2.56 per share,The Arena Tape,positive
+h00033,AMZN,AMZN no longer expects to hit 2028 growth target,Wacker Drive Wire,negative
+h00034,AMD,AMD says recovery will take longer than expected,Wacker Drive Wire,negative
+h00035,TSLA,Tesla updates privacy policy for Brazil users,Prairie Markets Daily,neutral
+h00036,MSFT,Microsoft wins $17.5 billion multi-year cloud contract,Wacker Drive Wire,positive
+h00037,NFLX,Regulators open investigation into Netflix data-center chip,Prairie Markets Daily,negative
+h00038,NVDA,NVIDIA misses Q1 estimates as revenue falls 5.3%,Lakeshore Newswire,negative
+h00039,MSFT,Microsoft chief executive resigns abruptly amid probe,MarketDesk,negative
+h00040,GOOGL,Alphabet fails to miss estimates for the third straight quarter,The Arena Tape,positive
+h00041,MSFT,MSFT rallies after Microsoft confirms consumer app ships early,Lakeshore Newswire,positive
+h00042,META,"Meta pulls guidance, citing uncertainty",Wacker Drive Wire,negative
+h00043,AAPL,Apple declares special dividend of $1.72 per share,The Arena Tape,positive
+h00044,AAPL,"Apple announces $45.9 billion buyback, its largest ever",ArenaWire,positive
+h00045,META,"META revenue declines 9.1%, below estimates",MarketDesk,negative
+h00046,GOOGL,Alphabet guidance falls short of Street view as orders slow,Midway Financial Times,negative
+h00047,AMZN,"Ashland Equity Research reiterates hold on Amazon, target unchanged at $242",Wacker Drive Wire,neutral
+h00048,GOOGL,Alphabet sees 2028 sales growth well above consensus,Loop Street Journal,positive
+h00049,MSFT,MSFT rallies after Microsoft confirms consumer app ships early,Prairie Markets Daily,positive
+h00050,AMD,AMD sets record date for quarterly dividend,Lakeshore Newswire,neutral
+h00051,AMZN,AMZN issues cautious forecast as subscription bundle demand weakens,Loop Street Journal,negative
+h00052,AMZN,"AMZN revenue growth accelerates to 5.3%, above estimates",Prairie Markets Daily,positive
+h00053,NVDA,Meta raises capex plan; NVIDIA seen as top supplier winner,Prairie Markets Daily,positive
+h00054,AMZN,"Lakeshore Capital upgrades AMZN to buy, sees 14.8% upside",Loop Street Journal,positive
+h00055,NFLX,NFLX credit outlook revised from negative to stable,ArenaWire,positive
+h00056,NFLX,Insiders sell Netflix shares; CEO cuts stake,Lakeshore Newswire,negative
+h00057,AMZN,AMZN options volume in line with average,The Arena Tape,neutral
+h00058,TSLA,TSLA credit rating cut to junk,MarketDesk,negative
+h00059,AMD,"AMD beats on revenue, misses on margin, cuts guidance",MarketDesk,negative
+h00060,NVDA,NVDA credit rating cut to junk,ArenaWire,negative
+h00061,MSFT,MSFT short interest spikes to a record,Midway Financial Times,negative
+h00062,GOOGL,Alphabet free cash flow drops to a 3-year low,Lakeshore Newswire,negative
+h00063,TSLA,Tesla to hold investor day in Tel Aviv next month,Prairie Markets Daily,neutral
+h00064,NVDA,NVDA credit outlook revised from negative to stable,Wacker Drive Wire,positive
+h00065,TSLA,Tesla maintains 2027 hiring plan as previously stated,Wacker Drive Wire,neutral
+h00066,NVDA,NVIDIA wins $59.6 billion multi-year cloud contract,ArenaWire,positive
+h00067,MSFT,Microsoft says outlook neither higher nor lower than last quarter,Prairie Markets Daily,neutral
+h00068,AAPL,Apple ends investigation overhang with clean audit,Loop Street Journal,positive
+h00069,AMZN,"Amazon posts record Q4, strongest in its history",Loop Street Journal,positive
+h00070,GOOGL,Alphabet guidance tops Street view as orders accelerate,Lakeshore Newswire,positive
+h00071,MSFT,Microsoft free cash flow climbs to a record $53.9 billion,Lakeshore Newswire,positive
+h00072,TSLA,TSLA jumps on surprise profit and upbeat forecast,Prairie Markets Daily,positive
+h00073,MSFT,Microsoft recalls data-center chip over safety concerns,Wacker Drive Wire,negative
+h00074,NFLX,Netflix Q4 EPS of $3.60 tops consensus by 1.7%,Midway Financial Times,positive
+h00075,AAPL,Apple to split annual meeting into two sessions,Loop Street Journal,neutral
+h00076,NVDA,NVIDIA fined $37.9 billion for antitrust breach in Canada,Prairie Markets Daily,negative
+h00077,MSFT,"Microsoft returns to growth, beating estimates",Wacker Drive Wire,positive
+h00078,NVDA,NVIDIA wins approval to expand cloud platform across Brazil,ArenaWire,positive
+h00079,TSLA,Tesla delays consumer app launch to 2028,Lakeshore Newswire,negative
+h00080,GOOGL,"Alphabet removed from Ashland Equity Research top-picks list, rating cut",ArenaWire,negative
+h00081,MSFT,Microsoft opens new office in Munich,ArenaWire,neutral
+h00082,TSLA,TSLA earnings surge 12.1% on strong enterprise suite sales,The Arena Tape,positive
+h00083,AMZN,Amazon auditor flags doubts and concerns over revenue recognition,ArenaWire,negative
+h00084,GOOGL,Alphabet recovers lost ground as subscription bundle sales rebound strongly,The Arena Tape,positive
+h00085,AMD,AMD margins shrink for a third straight quarter,Loop Street Journal,negative
+h00086,GOOGL,GOOGL raises full-year guidance after strong Q2,Prairie Markets Daily,positive
+h00087,AMD,AMD wins key government contract worth $5.3 billion,The Arena Tape,positive
+h00088,META,"Canal Street Advisors reiterates hold on Meta, target unchanged at $821",Lakeshore Newswire,neutral
+h00089,GOOGL,GOOGL cuts full-year guidance after weak Q3,The Arena Tape,negative
+h00090,AAPL,Apple sees 2026 sales well below consensus,Loop Street Journal,negative
+h00091,AMZN,AMZN margins shrink for a third straight quarter,Prairie Markets Daily,negative
+h00092,AAPL,Apple takes $51.9 billion impairment charge,Prairie Markets Daily,negative
+h00093,META,"Meta avoids layoffs, reaffirms hiring plan",Prairie Markets Daily,positive
+h00094,AAPL,Apple gains as Netflix picks it for 2027 AI accelerator rollout,The Arena Tape,positive
+h00095,AMZN,Amazon margins fall as new tariffs in Canada bite,The Arena Tape,negative
+h00096,GOOGL,Alphabet suspends share repurchases as cash burn widens,Midway Financial Times,negative
+h00097,GOOGL,Alphabet launches new careers site,Loop Street Journal,neutral
+h00098,GOOGL,Alphabet beats Q3 estimates as revenue jumps 12.9%,Loop Street Journal,positive
+h00099,NVDA,NVIDIA subscriber numbers decline for the first time,Loop Street Journal,negative
+h00100,NFLX,Insiders sell Netflix shares; CEO cuts stake,Wacker Drive Wire,negative
+h00101,AMZN,AMZN gross margin improves 116 bps to a record,Wacker Drive Wire,positive
+h00102,GOOGL,"Alphabet reports Q3 revenue of $44.7B, matching estimates exactly",MarketDesk,neutral
+h00103,MSFT,"Microsoft narrows loss sharply, ahead of forecasts",ArenaWire,positive
+h00104,AMZN,"Canal Street Advisors upgrades AMZN to buy, sees 5.5% upside",Loop Street Journal,positive
+h00105,TSLA,"Tesla delays earnings report, cites accounting review",Midway Financial Times,negative
+h00106,GOOGL,GOOGL slides as AMD drops it as supplier,The Arena Tape,negative
+h00107,META,"Meta operating income drops 7.1%, missing every estimate",Prairie Markets Daily,negative
+h00108,META,"Meta avoids layoffs, reaffirms hiring plan",Midway Financial Times,positive
+h00109,AMD,AMD warns of lower 2027 sales on slowing demand,Wacker Drive Wire,negative
+h00110,GOOGL,Alphabet subscriber gains exceed forecasts by a wide margin,Lakeshore Newswire,positive
+h00111,NVDA,NVIDIA sets Wednesday date for Q2 conference call,The Arena Tape,neutral
+h00112,AMZN,Amazon reorganizes reporting segments; totals unchanged,MarketDesk,neutral
+h00113,AMZN,"Kinzie Research reiterates hold on Amazon, target unchanged at $874",Prairie Markets Daily,neutral
+h00114,AAPL,Apple guidance falls short of Street view as orders slow,Midway Financial Times,negative
+h00115,TSLA,Tesla wins landmark supply deal with Microsoft,MarketDesk,positive
+h00116,AAPL,AAPL gross margin improves 257 bps to a record,Lakeshore Newswire,positive
+h00117,MSFT,Microsoft wins landmark supply deal with Alphabet,MarketDesk,positive
+h00118,AAPL,Apple wins $45.1 billion multi-year cloud contract,Wacker Drive Wire,positive
+h00119,GOOGL,GOOGL shares jump as Alphabet unveils new cloud platform,MarketDesk,positive
+h00120,NVDA,"NVIDIA announces $43.8 billion buyback, its largest ever",Midway Financial Times,positive
+h00121,MSFT,Clybourn Brothers initiates coverage of MSFT at neutral,Loop Street Journal,neutral
+h00122,AAPL,AAPL earnings surge 5.6% on strong AI accelerator sales,Lakeshore Newswire,positive
+h00123,NFLX,NFLX short interest falls to a 2-year low,Loop Street Journal,positive
+h00124,MSFT,Microsoft Q3 EPS of $0.94 misses consensus by 0.6%,Loop Street Journal,negative
+h00125,AAPL,Apple misses Q2 estimates as revenue falls 2.5%,The Arena Tape,negative
+h00126,META,Meta lawsuit hearing postponed to Tuesday,ArenaWire,neutral
+h00127,AMD,AMD recovers lost ground as streaming tier sales rebound strongly,Loop Street Journal,positive
+h00128,GOOGL,Insiders sell Alphabet shares; CEO cuts stake,Loop Street Journal,negative
+h00129,GOOGL,Alphabet gains as Meta picks it for 2027 AI accelerator rollout,The Arena Tape,positive
+h00130,NFLX,Netflix files routine quarterly report with regulators,The Arena Tape,neutral
+h00131,TSLA,Tesla wins patent dispute; court clears subscription bundle,MarketDesk,positive
+h00132,AMZN,Amazon growth stalls; no improvement seen before 2026,ArenaWire,negative
+h00133,NFLX,Netflix growth stalls; no improvement seen before 2026,Wacker Drive Wire,negative
+h00134,AAPL,Apple doubles data-center chip capacity on strong demand,MarketDesk,positive
+h00135,TSLA,"Tesla to benefit from new Canada trade deal, upgrades follow",MarketDesk,positive
+h00136,AMD,AMD free cash flow drops to a 7-year low,Lakeshore Newswire,negative
+h00137,AAPL,Regulators open investigation into Apple flagship device,Prairie Markets Daily,negative
+h00138,AMD,AMD releases minor update to data-center chip,The Arena Tape,neutral
+h00139,NVDA,NVIDIA Q2 EPS of $1.98 misses consensus by 2.6%,Midway Financial Times,negative
+h00140,META,Meta reports no material impact from the US disruption,ArenaWire,positive
+h00141,AMZN,Amazon sinks to lowest level in 3 years,Wacker Drive Wire,negative
+h00142,AMZN,"AMZN to be added to, and Apple kept in, the benchmark index",ArenaWire,neutral
+h00143,NFLX,Netflix raises dividend 13.9% and boosts buyback by $30.5 billion,Loop Street Journal,positive
+h00144,META,Meta auditor flags doubts and concerns over revenue recognition,MarketDesk,negative
+h00145,AAPL,"Apple slashes dividend 9.7%, warns on cash",Midway Financial Times,negative
+h00146,GOOGL,Strong India demand data lifts Alphabet sales outlook,Prairie Markets Daily,positive
+h00147,MSFT,MSFT credit outlook revised from negative to stable,MarketDesk,positive
+h00148,GOOGL,Alphabet says AI accelerator pricing remains the same,MarketDesk,neutral
+h00149,NVDA,NVIDIA misses Q3 estimates as revenue falls 6.1%,Prairie Markets Daily,negative
+h00150,AMD,AMD sees 2028 sales well below consensus,ArenaWire,negative
+h00151,GOOGL,"Alphabet operating income drops 12.5%, missing every estimate",Prairie Markets Daily,negative
+h00152,TSLA,"TSLA loses key government contract worth $3.9 billion, shares slide",The Arena Tape,negative
+h00153,META,"Meta announces $53.6 billion buyback, its largest ever",MarketDesk,positive
+h00154,NFLX,Netflix production halted at Seattle plant after fire,MarketDesk,negative
+h00155,NVDA,NVIDIA restores full production ahead of schedule,Prairie Markets Daily,positive
+h00156,MSFT,Microsoft chief executive resigns abruptly amid probe,Midway Financial Times,negative
+h00157,MSFT,Microsoft warns of lower 2027 sales on slowing demand,ArenaWire,negative
+h00158,AMZN,"Amazon to benefit from new India trade deal, upgrades follow",MarketDesk,positive
+h00159,AMD,"AMD delays earnings report, cites accounting review",MarketDesk,negative
+h00160,NVDA,NVIDIA chief operating officer to step down at year-end; search under way,Loop Street Journal,neutral
+h00161,GOOGL,Alphabet margins fall as new tariffs in Japan bite,MarketDesk,negative
+h00162,AMD,AMD free cash flow climbs to a record $4.9 billion,Midway Financial Times,positive
+h00163,META,Meta ad platform launch draws record preorders,Loop Street Journal,positive
+h00164,AMD,"Wabash Partners raises AMD price target to $428, reiterates outperform",ArenaWire,positive
+h00165,NVDA,"NVIDIA avoids layoffs, reaffirms hiring plan",ArenaWire,positive
+h00166,NFLX,"Monroe & Dearborn downgrades NFLX to sell, sees 8.0% downside",Midway Financial Times,negative
+h00167,AMZN,Amazon cash burn widens to $6.0 billion,Loop Street Journal,negative
+h00168,GOOGL,Alphabet fails to miss estimates for the third straight quarter,Midway Financial Times,positive
+h00169,NFLX,Netflix renews lease on Tel Aviv headquarters,ArenaWire,neutral
+h00170,AMZN,Amazon sets Tuesday date for Q3 conference call,Prairie Markets Daily,neutral
+h00171,AAPL,Apple subscriber numbers decline for the first time,Lakeshore Newswire,negative
+h00172,NFLX,Netflix fined $35.3 billion for antitrust breach in India,Lakeshore Newswire,negative
+h00173,NFLX,Netflix tops sales estimates but profit warning overshadows,The Arena Tape,negative
+h00174,AMD,AMD rallies after AMD confirms enterprise suite ships early,Lakeshore Newswire,positive
+h00175,NFLX,"Netflix pulls guidance, citing uncertainty",Lakeshore Newswire,negative
+h00176,AAPL,Apple to webcast keynote on Thursday,Prairie Markets Daily,neutral
+h00177,AMD,"AMD revenue growth accelerates to 12.0%, above estimates",Wacker Drive Wire,positive
+h00178,AAPL,Apple sees 2026 sales growth well above consensus,Prairie Markets Daily,positive
+h00179,NFLX,Netflix reports no material impact from Japan disruption,Wacker Drive Wire,positive
+h00180,AMD,AMD ends investigation overhang with clean audit,Lakeshore Newswire,positive
+h00181,META,Meta takes $6.6 billion impairment charge,Wacker Drive Wire,negative
+h00182,AMD,"Clybourn Brothers cuts AMD price target to $569, flags margin concerns",The Arena Tape,negative
+h00183,AMZN,Amazon wins $9.4 billion multi-year cloud contract,ArenaWire,positive
+h00184,MSFT,Microsoft free cash flow drops to a 8-year low,The Arena Tape,negative
+h00185,TSLA,Halsted Securities initiates coverage of TSLA at neutral,Prairie Markets Daily,neutral
+h00186,AMZN,Amazon guidance falls short of Street view as orders slow,Lakeshore Newswire,negative
+h00187,AAPL,AAPL no longer expects to hit 2027 growth target,Wacker Drive Wire,negative
+h00188,TSLA,TSLA order backlog hits record $50.4 billion,MarketDesk,positive
+h00189,AMD,"AMD gross margin contracts 320 bps, below forecasts",Lakeshore Newswire,negative
+h00190,NFLX,NFLX cuts full-year guidance after weak Q3,Loop Street Journal,negative
+h00191,AAPL,Apple fined $37.0 billion for antitrust breach in China,Midway Financial Times,negative
+h00192,MSFT,Microsoft suffers data breach affecting 7 million users,The Arena Tape,negative
+h00193,TSLA,TSLA order backlog hits record $51.6 billion,ArenaWire,positive
+h00194,AAPL,Kinzie Research lifts Apple estimates after strong channel checks,Loop Street Journal,positive
+h00195,NVDA,NVIDIA production halted at Dublin plant after fire,Midway Financial Times,negative
+h00196,GOOGL,Alphabet streaming tier sales collapse in Southeast Asia,Loop Street Journal,negative
+h00197,MSFT,Microsoft sets Thursday date for Q3 conference call,Midway Financial Times,neutral
+h00198,AMD,AMD profit doubles as costs fall and sales rise,Midway Financial Times,positive
+h00199,META,META tumbles on profit warning,The Arena Tape,negative
+h00200,AAPL,Apple ends investigation overhang with clean audit,Midway Financial Times,positive
+h00201,AMZN,Amazon files routine quarterly report with regulators,Loop Street Journal,neutral
+h00202,AMD,AMD profit doubles as costs fall and sales rise,Midway Financial Times,positive
+h00203,AAPL,Apple free cash flow climbs to a record $4.8 billion,Midway Financial Times,positive
+h00204,META,META slides as Tesla drops it as supplier,Lakeshore Newswire,negative
+h00205,AAPL,Apple lifts long-term margin target at investor day,MarketDesk,positive
+h00206,NVDA,NVDA earnings fall by half on weak sales,Loop Street Journal,negative
+h00207,AMD,AMD confirms date of annual shareholder letter,ArenaWire,neutral
+h00208,TSLA,"Tesla reiterates capital-return policy, no change",MarketDesk,neutral
+h00209,AMZN,Regulators close Amazon probe with no action,Prairie Markets Daily,positive
+h00210,GOOGL,"Alphabet Q2 beat: revenue $55.1B vs $52.9B expected, EPS $0.70 vs $0.62",The Arena Tape,positive
+h00211,AMZN,AMZN hit with class-action lawsuit over disclosures,Lakeshore Newswire,negative
+h00212,MSFT,"Microsoft pulls guidance, citing uncertainty",Lakeshore Newswire,negative
+h00213,GOOGL,Alphabet shares unchanged in pre-market trading,MarketDesk,neutral
+h00214,AAPL,Apple board to meet on Thursday as scheduled,Lakeshore Newswire,neutral
+h00215,AMZN,"Amazon slashes dividend 8.7%, warns on cash",Lakeshore Newswire,negative
+h00216,GOOGL,Alphabet wins $7.9 billion multi-year cloud contract,Midway Financial Times,positive
+h00217,AMZN,AMZN cuts full-year guidance after weak Q3,The Arena Tape,negative
+h00218,AMD,"AMD operating income drops 14.5%, missing every estimate",Midway Financial Times,negative
+h00219,TSLA,Tesla expands partnership with Amazon; analysts see revenue boost,ArenaWire,positive
+h00220,META,META gross margin improves 103 bps to a record,Wacker Drive Wire,positive
+h00221,AMD,"AMD loses key government contract worth $40.6 billion, shares slide",MarketDesk,negative
+h00222,GOOGL,Alphabet publishes annual sustainability report,ArenaWire,neutral
+h00223,MSFT,Microsoft sets record date for quarterly dividend,Wacker Drive Wire,neutral
+h00224,TSLA,Tesla to change ticker display on exchange website,Wacker Drive Wire,neutral
+h00225,AAPL,Apple to move Canada support center to Singapore,The Arena Tape,neutral
+h00226,TSLA,Tesla sinks to lowest level in 3 years,The Arena Tape,negative
+h00227,NVDA,NVIDIA reports profit above expectations; shares rise after hours,Loop Street Journal,positive
+h00228,AMZN,Apple raises capex plan; Amazon seen as top supplier winner,The Arena Tape,positive
+h00229,META,"Clybourn Brothers downgrades META to sell, sees 6.3% downside",The Arena Tape,negative
+h00230,AMZN,Amazon enterprise suite launch draws record preorders,Midway Financial Times,positive
+h00231,AMZN,Amazon takes $14.1 billion impairment charge,ArenaWire,negative
+h00232,META,Tesla cuts capex plan; Meta seen losing orders,MarketDesk,negative
+h00233,GOOGL,Alphabet sees 2026 sales well below consensus,Loop Street Journal,negative
+h00234,NFLX,NFLX no longer expects to hit 2026 growth target,ArenaWire,negative
+h00235,NFLX,NFLX shares jump as Netflix unveils new consumer app,Lakeshore Newswire,positive
+h00236,AMD,Regulators open investigation into AMD data-center chip,Wacker Drive Wire,negative
+h00237,NFLX,Ashland Equity Research lowers Netflix estimates after weak channel checks,Lakeshore Newswire,negative
+h00238,MSFT,Microsoft guidance tops Street view as orders accelerate,ArenaWire,positive
+h00239,META,Regulators open investigation into Meta enterprise suite,MarketDesk,negative
+h00240,AMD,AMD subscription bundle sales collapse in Southeast Asia,Prairie Markets Daily,negative
+h00241,NVDA,NVIDIA fails to miss estimates for the third straight quarter,Lakeshore Newswire,positive
+h00242,AMD,AMD margins fall as new tariffs in China bite,The Arena Tape,negative
+h00243,META,"Meta narrows loss sharply, ahead of forecasts",Prairie Markets Daily,positive
+h00244,NVDA,NVDA options volume in line with average,Midway Financial Times,neutral
+h00245,AMZN,AMZN shares jump as Amazon unveils new autonomy software,MarketDesk,positive
+h00246,AMD,AMD growth stalls; no improvement seen before 2026,The Arena Tape,negative
+h00247,AAPL,AAPL wins key government contract worth $2.4 billion,Lakeshore Newswire,positive
+h00248,TSLA,Tesla says data-center chip pricing remains the same,Wacker Drive Wire,neutral
+h00249,MSFT,Microsoft secures regulatory approval for cloud platform in India,MarketDesk,positive
+h00250,AAPL,Apple cash pile grows to $26.0 billion; raises payout,Wacker Drive Wire,positive
+h00251,META,Meta suffers data breach affecting 6 million users,ArenaWire,negative
+h00252,TSLA,Tesla consumer app tops sales charts in China,Lakeshore Newswire,positive
+h00253,AMZN,AMZN earnings fall by half on weak sales,Midway Financial Times,negative
+h00254,MSFT,MSFT issues cautious forecast as AI accelerator demand weakens,Wacker Drive Wire,negative
+h00255,AAPL,AAPL order backlog shrinks for 7 straight quarters,Midway Financial Times,negative
+h00256,MSFT,MSFT rallies after Microsoft confirms autonomy software ships early,ArenaWire,positive
+h00257,AMZN,Amazon cuts long-term margin target at investor day,ArenaWire,negative
+h00258,MSFT,Microsoft reorganizes reporting segments; totals unchanged,Prairie Markets Daily,neutral
+h00259,MSFT,Microsoft to change ticker display on exchange website,Prairie Markets Daily,neutral
+h00260,AMZN,Amazon beats Q2 estimates as revenue jumps 9.6%,Loop Street Journal,positive
+h00261,NFLX,"Netflix removed from Monroe & Dearborn top-picks list, rating cut",Prairie Markets Daily,negative
+h00262,META,Meta growth stalls; no improvement seen before 2026,Lakeshore Newswire,negative
+h00263,META,"Meta reiterates capital-return policy, no change",The Arena Tape,neutral
+h00264,GOOGL,Alphabet margins fall as new tariffs in Japan bite,ArenaWire,negative
+h00265,MSFT,MSFT tumbles on profit warning,Wacker Drive Wire,negative
+h00266,NVDA,"NVIDIA restates segment names, no impact on results",The Arena Tape,neutral
+h00267,NFLX,Netflix loses $8.8 billion contract to Tesla; shares fall,MarketDesk,negative
+h00268,NFLX,Netflix publishes annual sustainability report,Lakeshore Newswire,neutral
+h00269,MSFT,MSFT earnings fall by half on weak sales,ArenaWire,negative
+h00270,AAPL,Apple confirms date of annual shareholder letter,Loop Street Journal,neutral
+h00271,MSFT,Regulators open investigation into Microsoft autonomy software,Midway Financial Times,negative
+h00272,MSFT,MSFT order backlog shrinks for 8 straight quarters,Prairie Markets Daily,negative
+h00273,NVDA,"NVDA settles litigation for less than reserved, lifts profit view",Wacker Drive Wire,positive
+h00274,AAPL,AAPL order backlog hits record $50.2 billion,Midway Financial Times,positive
+h00275,AMZN,AMZN short interest spikes to a record,The Arena Tape,negative
+h00276,NFLX,NFLX short interest spikes to a record,ArenaWire,negative
+h00277,MSFT,Microsoft expands partnership with AMD; analysts see revenue boost,Loop Street Journal,positive
+h00278,GOOGL,Alphabet sinks to lowest level in 4 years,Midway Financial Times,negative
+h00279,TSLA,Tesla Q2 EPS of $1.00 tops consensus by 2.6%,Lakeshore Newswire,positive
+h00280,GOOGL,Monroe & Dearborn lifts Alphabet estimates after strong channel checks,ArenaWire,positive
+h00281,AMZN,AMZN earnings fall by half on weak sales,Loop Street Journal,negative
+h00282,NVDA,NVIDIA expands partnership with Apple; analysts see revenue boost,Midway Financial Times,positive
+h00283,TSLA,Tesla restores full production ahead of schedule,Wacker Drive Wire,positive
+h00284,GOOGL,"Alphabet lists notes on Japan exchange, no new debt",Prairie Markets Daily,neutral
+h00285,NVDA,NVDA raises full-year guidance after strong Q4,Prairie Markets Daily,positive
+h00286,AMZN,Amazon growth stalls; no improvement seen before 2026,Prairie Markets Daily,negative
+h00287,NVDA,"NVIDIA lists notes on Japan exchange, no new debt",MarketDesk,neutral
+h00288,GOOGL,"Alphabet Q4: revenue $32.4B vs $31.2B expected, EPS $5.52 misses",Wacker Drive Wire,negative
+h00289,NFLX,Weak the US demand data hits Netflix sales outlook,ArenaWire,negative
+h00290,AMD,"AMD board declares regular quarterly dividend, unchanged",ArenaWire,neutral
+h00291,META,"Halsted Securities moves META target to $801 from $794, keeps neutral",The Arena Tape,neutral
+h00292,NFLX,Fears of slowing Netflix demand prove unfounded as sales grow,Loop Street Journal,positive
+h00293,GOOGL,Alphabet reports no material impact from Canada disruption,Lakeshore Newswire,positive
+h00294,AMZN,Amazon guidance falls short of Street view as orders slow,The Arena Tape,negative
+h00295,MSFT,"MSFT loses key government contract worth $2.9 billion, shares slide",ArenaWire,negative
+h00296,META,Meta board to meet on Friday as scheduled,Prairie Markets Daily,neutral
+h00297,META,Meta awards annual employee stock grants,Prairie Markets Daily,neutral
+h00298,TSLA,Tesla cash burn widens to $55.1 billion,MarketDesk,negative
+h00299,TSLA,Tesla expands partnership with Microsoft; analysts see revenue boost,Wacker Drive Wire,positive
+h00300,AMD,AMD releases minor update to ad platform,MarketDesk,neutral
+h00301,NFLX,NFLX: 5 analysts to watch cloud platform demo on Thursday,ArenaWire,neutral
+h00302,MSFT,Microsoft cash pile grows to $37.5 billion; raises payout,Prairie Markets Daily,positive
+h00303,TSLA,Tesla sees 2026 sales well below consensus,Wacker Drive Wire,negative
+h00304,META,META profit doubles as costs fall and sales rise,The Arena Tape,positive
+h00305,GOOGL,GOOGL upgraded to overweight at Monroe & Dearborn on margin improvement,Midway Financial Times,positive
+h00306,META,Meta subscriber gains exceed forecasts by a wide margin,MarketDesk,positive
+h00307,AMZN,Regulators open investigation into Amazon subscription bundle,Lakeshore Newswire,negative
+h00308,NFLX,Netflix marks 8 years since founding,Prairie Markets Daily,neutral
+h00309,META,"Meta announces layoffs of 9,000 as sales fall",Wacker Drive Wire,negative
+h00310,GOOGL,Alphabet free cash flow climbs to a record $15.6 billion,Lakeshore Newswire,positive
+h00311,NFLX,Netflix posts weakest Q3 in a decade as sales drop,The Arena Tape,negative
+h00312,GOOGL,"Alphabet restates segment names, no impact on results",The Arena Tape,neutral
+h00313,NVDA,"NVIDIA returns to growth, beating estimates",Loop Street Journal,positive
+h00314,NVDA,"Clybourn Brothers cuts NVIDIA price target to $190, flags margin concerns",Loop Street Journal,negative
+h00315,NVDA,"NVIDIA faces export ban in Southeast Asia, warns sales at risk",Lakeshore Newswire,negative
+h00316,AMZN,Regulators open investigation into Amazon autonomy software,MarketDesk,negative
+h00317,AMD,AMD reports profit above expectations; shares rise after hours,MarketDesk,positive
+h00318,AMD,AMD posts surprise loss; shares fall after hours,Prairie Markets Daily,negative
+h00319,META,Meta sees 2028 sales growth well above consensus,Midway Financial Times,positive
+h00320,NVDA,Regulators close NVIDIA probe with no action,Lakeshore Newswire,positive
+h00321,NFLX,"Netflix to benefit from new the US trade deal, upgrades follow",ArenaWire,positive
+h00322,NVDA,NVIDIA to change ticker display on exchange website,Wacker Drive Wire,neutral
+h00323,GOOGL,GOOGL tumbles on profit warning,ArenaWire,negative
+h00324,NFLX,Netflix ends investigation overhang with clean audit,Loop Street Journal,positive
+h00325,NVDA,NVIDIA reports no material impact from the US disruption,Prairie Markets Daily,positive
+h00326,META,META jumps on surprise profit and upbeat forecast,The Arena Tape,positive
+h00327,GOOGL,GOOGL slides as NVIDIA drops it as supplier,MarketDesk,negative
+h00328,AMD,AMD warns of lower 2026 sales on slowing demand,MarketDesk,negative
+h00329,AMZN,AMZN downgraded to underweight at Lakeshore Capital on weak demand,Lakeshore Newswire,negative
+h00330,AMZN,Amazon delays data-center chip launch to 2026,Wacker Drive Wire,negative
+h00331,AAPL,Regulators open investigation into Apple data-center chip,Wacker Drive Wire,negative
+h00332,AMD,"AMD Q2: revenue $31.0B vs $30.0B expected, EPS $3.45 misses",Prairie Markets Daily,negative
+h00333,GOOGL,Alphabet launches new careers site,MarketDesk,neutral
+h00334,NVDA,Insiders buy NVIDIA shares; CEO boosts stake,Loop Street Journal,positive
+h00335,AMZN,"Amazon to benefit from new India trade deal, upgrades follow",Lakeshore Newswire,positive
+h00336,META,Meta raises prices again as unit sales slump,Prairie Markets Daily,negative
+h00337,MSFT,"MSFT revenue growth accelerates to 11.7%, above estimates",Midway Financial Times,positive
+h00338,NFLX,Netflix says it no longer expects delays for enterprise suite,Lakeshore Newswire,positive
+h00339,AMZN,"Amazon faces export ban in China, warns sales at risk",Prairie Markets Daily,negative
+h00340,AMD,AMD reports no material impact from India disruption,The Arena Tape,positive
+h00341,AMZN,AMZN order backlog shrinks for 3 straight quarters,Midway Financial Times,negative
+h00342,TSLA,Tesla secures regulatory approval for enterprise suite in Japan,ArenaWire,positive
+h00343,AMZN,Regulators open investigation into Amazon ad platform,Loop Street Journal,negative
+h00344,META,Meta guidance tops Street view as orders accelerate,MarketDesk,positive
+h00345,AMZN,Amazon warns of lower 2026 sales on slowing demand,Prairie Markets Daily,negative
+h00346,NFLX,Netflix ends investigation overhang with clean audit,Midway Financial Times,positive
+h00347,NVDA,"NVIDIA lowers outlook, citing weaker Brazil demand",ArenaWire,negative
+h00348,AMZN,AMZN earnings fall by half on weak sales,Midway Financial Times,negative
+h00349,NFLX,"Netflix faces export ban in India, warns sales at risk",ArenaWire,negative
+h00350,AMZN,Microsoft raises capex plan; Amazon seen as top supplier winner,Midway Financial Times,positive
+h00351,AMZN,Halsted Securities lowers Amazon estimates after weak channel checks,Loop Street Journal,negative
+h00352,NFLX,Netflix completes previously announced debt refinancing,Loop Street Journal,neutral
+h00353,AAPL,AAPL delivers upbeat forecast as cloud platform demand improves,The Arena Tape,positive
+h00354,NFLX,Netflix says it no longer expects delays for subscription bundle,Lakeshore Newswire,positive
+h00355,AMD,AMD cash burn widens to $2.6 billion,Midway Financial Times,negative
+h00356,NVDA,NVIDIA sets record date for quarterly dividend,Wacker Drive Wire,neutral
+h00357,TSLA,"Tesla beats on both revenue and earnings, raises guidance",ArenaWire,positive
+h00358,NFLX,Netflix to begin trading on additional venue,Loop Street Journal,neutral
+h00359,AMZN,Amazon releases minor update to subscription bundle,Prairie Markets Daily,neutral
+h00360,AMD,AMD to split annual meeting into two sessions,Loop Street Journal,neutral
+h00361,NVDA,NVIDIA to release Q4 figures before the bell on Friday,Loop Street Journal,neutral
+h00362,AAPL,Apple loses $48.2 billion contract to Alphabet; shares fall,Prairie Markets Daily,negative
+h00363,META,META tumbles on profit warning,Loop Street Journal,negative
+h00364,NFLX,"Netflix Q2: revenue $7.6B vs $6.9B expected, EPS $1.67 misses",ArenaWire,negative
+h00365,GOOGL,Alphabet doubles subscription bundle capacity on strong demand,Lakeshore Newswire,positive
+h00366,MSFT,Netflix cuts capex plan; Microsoft seen losing orders,Midway Financial Times,negative
+h00367,TSLA,Tesla cash pile grows to $53.9 billion; raises payout,Wacker Drive Wire,positive
+h00368,GOOGL,Alphabet tops sales estimates but profit warning overshadows,Wacker Drive Wire,negative
+h00369,MSFT,Microsoft to change ticker display on exchange website,Lakeshore Newswire,neutral
+h00370,AMD,AMD short interest falls to a 4-year low,Prairie Markets Daily,positive
+h00371,AAPL,"AAPL margins improve for a third straight quarter, beat forecasts",ArenaWire,positive
+h00372,NFLX,"Netflix board declares regular quarterly dividend, unchanged",ArenaWire,neutral
+h00373,TSLA,Tesla doubles enterprise suite capacity on strong demand,Wacker Drive Wire,positive
+h00374,NVDA,NVIDIA to release Q1 figures before the bell on Tuesday,MarketDesk,neutral
+h00375,MSFT,Microsoft reports wider loss as costs rise,Lakeshore Newswire,negative
+h00376,AMD,AMD to release Q1 figures before the bell on Wednesday,Midway Financial Times,neutral
+h00377,AMD,"AMD operating income drops 4.2%, missing every estimate",MarketDesk,negative
+h00378,AMZN,Amazon suffers data breach affecting 9 million users,Loop Street Journal,negative
+h00379,AMD,AMD and Amazon to attend the same trade show,MarketDesk,neutral
+h00380,TSLA,Fears of slowing Tesla demand prove unfounded as sales grow,Lakeshore Newswire,positive
+h00381,META,Meta ends investigation overhang with clean audit,Wacker Drive Wire,positive
+h00382,AAPL,"Apple lowers outlook, citing weaker Brazil demand",MarketDesk,negative
+h00383,AMD,AMD Q1 EPS of $4.47 tops consensus by 1.2%,Prairie Markets Daily,positive
+h00384,NFLX,Netflix secures regulatory approval for data-center chip in Canada,Loop Street Journal,positive
+h00385,NVDA,NVDA jumps on surprise profit and upbeat forecast,Midway Financial Times,positive
+h00386,AMD,AMD raises dividend 8.6% and boosts buyback by $47.3 billion,MarketDesk,positive
+h00387,AMZN,Amazon maintains 2027 hiring plan as previously stated,Loop Street Journal,neutral
+h00388,MSFT,Microsoft doubles data-center chip capacity on strong demand,Lakeshore Newswire,positive
+h00389,AMD,AMD ad platform tops sales charts in India,ArenaWire,positive
+h00390,NFLX,"NFLX gross margin contracts 260 bps, below forecasts",Loop Street Journal,negative
+h00391,MSFT,"Microsoft posts record Q4, strongest in its history",Loop Street Journal,positive
+h00392,GOOGL,"Alphabet added to Clybourn Brothers top-picks list for 2028, upgraded to outperform",MarketDesk,positive
+h00393,MSFT,Strong India demand data lifts Microsoft sales outlook,The Arena Tape,positive
+h00394,TSLA,"TSLA to be added to, and Alphabet kept in, the benchmark index",Loop Street Journal,neutral
+h00395,NFLX,"Clybourn Brothers downgrades NFLX to sell, sees 5.7% downside",Prairie Markets Daily,negative
+h00396,TSLA,Tesla Q3 EPS of $4.79 tops consensus by 1.0%,Wacker Drive Wire,positive
+h00397,NVDA,NVIDIA confirms date of annual shareholder letter,Lakeshore Newswire,neutral
+h00398,NVDA,NVIDIA reports no material impact from the US disruption,Loop Street Journal,positive
+h00399,MSFT,Microsoft lifts 2026 outlook on robust demand,MarketDesk,positive
+h00400,AMZN,Amazon sets record date for quarterly dividend,Loop Street Journal,neutral
+h00401,AAPL,"Apple beats on revenue, misses on margin, cuts guidance",Midway Financial Times,negative
+h00402,MSFT,Microsoft warns of lower 2028 sales on slowing demand,MarketDesk,negative
+h00403,AAPL,Apple cloud platform sales collapse in Europe,Prairie Markets Daily,negative
+h00404,NFLX,NFLX earnings fall by half on weak sales,Lakeshore Newswire,negative
+h00405,NFLX,Netflix updates privacy policy for Japan users,The Arena Tape,neutral
+h00406,AMD,Lakeshore Capital lowers AMD estimates after weak channel checks,Lakeshore Newswire,negative
+h00407,META,Meta misses Q2 estimates as revenue falls 4.6%,ArenaWire,negative
+h00408,TSLA,"TSLA revenue growth accelerates to 5.1%, above estimates",Midway Financial Times,positive
+h00409,TSLA,Tesla Q2 EPS of $1.49 misses consensus by 0.8%,MarketDesk,negative
+h00410,AMD,AMD cuts full-year guidance after weak Q2,Midway Financial Times,negative
+h00411,NFLX,NFLX trading volume near its 3-day average,The Arena Tape,neutral
+h00412,NFLX,Netflix confirms no change to guidance after investor meetings,ArenaWire,neutral
+h00413,NFLX,Netflix growth stalls; no improvement seen before 2026,Midway Financial Times,negative
+h00414,TSLA,Tesla Q2 EPS of $1.89 misses consensus by 1.7%,Wacker Drive Wire,negative
+h00415,META,"Meta operating income drops 6.2%, missing every estimate",Lakeshore Newswire,negative
+h00416,MSFT,Microsoft suffers data breach affecting 9 million users,Midway Financial Times,negative
+h00417,NVDA,NVDA order backlog hits record $56.1 billion,Loop Street Journal,positive
+h00418,MSFT,"Meta warns on demand, dragging Microsoft lower",Wacker Drive Wire,negative
+h00419,TSLA,Tesla says recovery will take longer than expected,Loop Street Journal,negative
+h00420,AMZN,Amazon awards annual employee stock grants,Wacker Drive Wire,neutral
+h00421,GOOGL,Alphabet restores full production ahead of schedule,Lakeshore Newswire,positive
+h00422,AMD,AMD takes $8.2 billion impairment charge,Midway Financial Times,negative
+h00423,AMD,"Tesla warns on demand, dragging AMD lower",Midway Financial Times,negative
+h00424,NFLX,Netflix reports no material impact from India disruption,The Arena Tape,positive
+h00425,NFLX,Netflix sees 2027 sales well below consensus,Midway Financial Times,negative
+h00426,META,"Meta delays earnings report, cites accounting review",MarketDesk,negative
+h00427,MSFT,"Microsoft board declares regular quarterly dividend, unchanged",Midway Financial Times,neutral
+h00428,AAPL,Apple chief marketing officer to speak at industry panel in Munich,The Arena Tape,neutral
+h00429,NVDA,NVIDIA posts record quarterly revenue of $5.7 billion,ArenaWire,positive
+h00430,AMD,Regulators open investigation into AMD enterprise suite,Lakeshore Newswire,negative
+h00431,NFLX,Netflix sees 2026 sales growth well above consensus,Loop Street Journal,positive
+h00432,GOOGL,Alphabet beats Q2 estimates as revenue jumps 7.9%,Loop Street Journal,positive
+h00433,AMZN,AMZN no longer expects to hit 2028 growth target,Wacker Drive Wire,negative
+h00434,AMD,"AMD settles litigation for less than reserved, lifts profit view",Wacker Drive Wire,positive
+h00435,META,"Meta operating income rises 7.6%, beating every estimate",The Arena Tape,positive
+h00436,TSLA,TSLA order backlog shrinks for 8 straight quarters,The Arena Tape,negative
+h00437,TSLA,Tesla cash burn widens to $18.8 billion,MarketDesk,negative
+h00438,AMZN,"Clybourn Brothers downgrades AMZN to sell, sees 6.4% downside",The Arena Tape,negative
+h00439,META,"META gross margin contracts 312 bps, below forecasts",Midway Financial Times,negative
+h00440,AMD,AMD free cash flow drops to a 2-year low,Wacker Drive Wire,negative
+h00441,AMZN,Amazon wins approval to expand streaming tier across the US,MarketDesk,positive
+h00442,AMD,AMD wins key government contract worth $48.1 billion,The Arena Tape,positive
+h00443,AMZN,AMZN order backlog hits record $19.2 billion,Wacker Drive Wire,positive
+h00444,MSFT,Microsoft production halted at Singapore plant after fire,MarketDesk,negative
+h00445,AAPL,"Ashland Equity Research moves AAPL target to $361 from $390, keeps neutral",Midway Financial Times,neutral
+h00446,NVDA,NVIDIA suffers data breach affecting 6 million users,Wacker Drive Wire,negative
+h00447,AMZN,Regulators close Amazon probe with no action,Loop Street Journal,positive
+h00448,TSLA,"Tesla Q4 beat: revenue $5.6B vs $5.2B expected, EPS $2.87 vs $2.46",ArenaWire,positive
+h00449,NFLX,Netflix production halted at Munich plant after fire,Wacker Drive Wire,negative
+h00450,NVDA,NVIDIA guidance tops Street view as orders accelerate,Wacker Drive Wire,positive
+h00451,GOOGL,"Alphabet reports Q2 revenue of $34.9B, matching estimates exactly",MarketDesk,neutral
+h00452,TSLA,Tesla subscriber gains exceed forecasts by a wide margin,Midway Financial Times,positive
+h00453,NVDA,Monroe & Dearborn lowers NVIDIA estimates after weak channel checks,Lakeshore Newswire,negative
+h00454,AMZN,Amazon confirms no change to guidance after investor meetings,Prairie Markets Daily,neutral
+h00455,AMZN,"Amazon Q2: revenue $4.9B vs $4.5B expected, EPS $1.17 misses",Midway Financial Times,negative
+h00456,AMZN,AMZN credit outlook revised from negative to stable,Midway Financial Times,positive
+h00457,NFLX,Netflix to change ticker display on exchange website,ArenaWire,neutral
+h00458,AMZN,Amazon sees 2028 sales well below consensus,Prairie Markets Daily,negative
+h00459,GOOGL,Alphabet loss smaller than feared as cost cuts take hold,Lakeshore Newswire,positive
+h00460,NFLX,Netflix flagship device available in 9 more languages,Midway Financial Times,neutral
+h00461,GOOGL,"Alphabet pulls guidance, citing uncertainty",Lakeshore Newswire,negative
+h00462,MSFT,Microsoft confirms Toronto office relocation,Loop Street Journal,neutral
+h00463,NVDA,NVDA gross margin improves 304 bps to a record,Wacker Drive Wire,positive
+h00464,NFLX,Netflix margins fall as new tariffs in Japan bite,Prairie Markets Daily,negative
+h00465,TSLA,"TSLA revenue growth accelerates to 4.1%, above estimates",Prairie Markets Daily,positive
+h00466,GOOGL,Alphabet board to meet on Monday as scheduled,Wacker Drive Wire,neutral
+h00467,META,Meta lifts 2026 outlook on robust demand,The Arena Tape,positive
+h00468,MSFT,"MSFT gross margin contracts 74 bps, below forecasts",Loop Street Journal,negative
+h00469,GOOGL,"Alphabet narrows loss sharply, ahead of forecasts",MarketDesk,positive
+h00470,TSLA,"Tesla faces export ban in Japan, warns sales at risk",Prairie Markets Daily,negative
+h00471,AMD,AMD plunges after court blocks ad platform,ArenaWire,negative
+h00472,NFLX,NFLX short interest spikes to a record,Midway Financial Times,negative
+h00473,NFLX,Netflix to hold investor day in Tel Aviv next month,Wacker Drive Wire,neutral
+h00474,AMZN,Amazon wins approval to expand subscription bundle across Japan,Midway Financial Times,positive
+h00475,GOOGL,Weak Brazil demand data hits Alphabet sales outlook,ArenaWire,negative
+h00476,TSLA,Tesla raises prices again as unit sales slump,Wacker Drive Wire,negative
+h00477,META,Insiders buy Meta shares; CEO boosts stake,Prairie Markets Daily,positive
+h00478,NVDA,"NVDA settles litigation for less than reserved, lifts profit view",Wacker Drive Wire,positive
+h00479,AAPL,"Apple returns to growth, beating estimates",MarketDesk,positive
+h00480,META,Meta cash burn widens to $54.3 billion,Prairie Markets Daily,negative
+h00481,AMD,AMD declares special dividend of $0.70 per share,ArenaWire,positive
+h00482,GOOGL,Alphabet says recovery will take longer than expected,MarketDesk,negative
+h00483,TSLA,TSLA downgraded to underweight at Ashland Equity Research on weak demand,Loop Street Journal,negative
+h00484,MSFT,Microsoft to move China support center to Dublin,Prairie Markets Daily,neutral
+h00485,AMD,AMD rallies after AMD confirms enterprise suite ships early,Prairie Markets Daily,positive
+h00486,MSFT,"Microsoft delays earnings report, cites accounting review",Loop Street Journal,negative
+h00487,TSLA,Tesla fails to miss estimates for the fifth straight quarter,The Arena Tape,positive
+h00488,TSLA,"Tesla posts record Q3, strongest in its history",Lakeshore Newswire,positive
+h00489,MSFT,"Lakeshore Capital downgrades MSFT to sell, sees 9.0% downside",Wacker Drive Wire,negative
+h00490,AMD,AMD auditor flags doubts and concerns over revenue recognition,Midway Financial Times,negative
+h00491,NFLX,Netflix updates privacy policy for Southeast Asia users,Lakeshore Newswire,neutral
+h00492,NVDA,NVIDIA suspends share repurchases as cash burn widens,Wacker Drive Wire,negative
+h00493,NFLX,"Netflix narrows loss sharply, ahead of forecasts",ArenaWire,positive
+h00494,NVDA,NVIDIA restores full production ahead of schedule,Prairie Markets Daily,positive
+h00495,NVDA,NVIDIA production halted at Austin plant after fire,Loop Street Journal,negative
+h00496,AMZN,Amazon annual meeting set for Wednesday,MarketDesk,neutral
+h00497,TSLA,TSLA order backlog shrinks for 8 straight quarters,Loop Street Journal,negative
+h00498,TSLA,Tesla to hold investor day in Munich next month,Midway Financial Times,neutral
+h00499,MSFT,"Microsoft lowers outlook, citing weaker Brazil demand",Midway Financial Times,negative
+h00500,MSFT,Microsoft Q1 EPS of $5.86 misses consensus by 1.4%,Prairie Markets Daily,negative
+h00501,MSFT,"Microsoft added to Wabash Partners top-picks list for 2027, upgraded to outperform",Midway Financial Times,positive
+h00502,NFLX,Netflix to release Q2 figures before the bell on Wednesday,MarketDesk,neutral
+h00503,MSFT,Microsoft to change ticker display on exchange website,MarketDesk,neutral
+h00504,MSFT,"Microsoft Q4 beat: revenue $2.3B vs $2.2B expected, EPS $3.01 vs $2.66",Midway Financial Times,positive
+h00505,NVDA,NVIDIA schedules Q3 earnings call for Tuesday after close,Prairie Markets Daily,neutral
+h00506,META,Meta lawsuit hearing postponed to Friday,MarketDesk,neutral
+h00507,MSFT,Microsoft free cash flow climbs to a record $31.9 billion,ArenaWire,positive
+h00508,AMD,"AMD Q4 beat: revenue $48.6B vs $45.1B expected, EPS $5.49 vs $4.91",Prairie Markets Daily,positive
+h00509,NVDA,NVIDIA confirms date of annual shareholder letter,Prairie Markets Daily,neutral
+h00510,AMD,Regulators open investigation into AMD subscription bundle,Lakeshore Newswire,negative
+h00511,TSLA,"Tesla operating income drops 11.0%, missing every estimate",ArenaWire,negative
+h00512,TSLA,Tesla names new head of Southeast Asia operations,Midway Financial Times,neutral
+h00513,NVDA,Kinzie Research lowers NVIDIA estimates after weak channel checks,Loop Street Journal,negative
+h00514,GOOGL,"Alphabet reports Q2 revenue of $11.7B, matching estimates exactly",Prairie Markets Daily,neutral
+h00515,AMD,AMD cuts long-term margin target at investor day,Prairie Markets Daily,negative
+h00516,GOOGL,"GOOGL gross margin contracts 215 bps, below forecasts",The Arena Tape,negative
+h00517,META,Meta takes $40.8 billion impairment charge,Prairie Markets Daily,negative
+h00518,META,Fears of slowing Meta demand prove unfounded as sales grow,Wacker Drive Wire,positive
+h00519,MSFT,Microsoft fails to win approval for consumer app in the US,The Arena Tape,negative
+h00520,GOOGL,Alphabet sees 2028 sales well below consensus,ArenaWire,negative
+h00521,AMZN,Amazon cash pile grows to $32.0 billion; raises payout,Loop Street Journal,positive
+h00522,AAPL,AAPL rallies after Apple confirms autonomy software ships early,MarketDesk,positive
+h00523,NVDA,"NVDA to be added to, and Amazon kept in, the benchmark index",Prairie Markets Daily,neutral
+h00524,TSLA,Tesla cash burn widens to $54.9 billion,MarketDesk,negative
+h00525,AMD,AMD recalls streaming tier over safety concerns,MarketDesk,negative
+h00526,MSFT,Microsoft says data-center chip pricing remains the same,MarketDesk,neutral
+h00527,MSFT,Microsoft autonomy software sales collapse in the US,Wacker Drive Wire,negative
+h00528,NVDA,"NVIDIA to benefit from new Japan trade deal, upgrades follow",Loop Street Journal,positive
+h00529,GOOGL,Alphabet autonomy software launch draws record preorders,Wacker Drive Wire,positive
+h00530,TSLA,Tesla fined $11.1 billion for antitrust breach in the US,MarketDesk,negative
+h00531,TSLA,Alphabet cuts capex plan; Tesla seen losing orders,MarketDesk,negative
+h00532,NFLX,Netflix says recovery will take longer than expected,Wacker Drive Wire,negative
+h00533,MSFT,Microsoft loss smaller than feared as cost cuts take hold,Prairie Markets Daily,positive
+h00534,AMD,AMD says it no longer expects delays for cloud platform,Loop Street Journal,positive
+h00535,NFLX,"Clybourn Brothers raises Netflix price target to $756, reiterates outperform",ArenaWire,positive
+h00536,AMZN,Amazon to report results Thursday; analysts expect a beat and a miss in equal measure,ArenaWire,neutral
+h00537,MSFT,Microsoft confirms date of annual shareholder letter,Prairie Markets Daily,neutral
+h00538,AMD,AMD upgraded to overweight at Lakeshore Capital on margin improvement,Loop Street Journal,positive
+h00539,MSFT,Microsoft sees 2028 sales well below consensus,MarketDesk,negative
+h00540,META,Ashland Equity Research lowers Meta estimates after weak channel checks,ArenaWire,negative
+h00541,AMZN,Amazon data-center chip tops sales charts in China,Wacker Drive Wire,positive
+h00542,AMZN,"AMZN revenue growth accelerates to 8.4%, above estimates",MarketDesk,positive
+h00543,META,Meta raises dividend 8.0% and boosts buyback by $48.0 billion,Wacker Drive Wire,positive
+h00544,NVDA,Strong Canada demand data lifts NVIDIA sales outlook,ArenaWire,positive
+h00545,TSLA,TSLA slides as Amazon drops it as supplier,Loop Street Journal,negative
+h00546,META,"Meta beats on revenue, misses on margin, cuts guidance",The Arena Tape,negative
+h00547,GOOGL,Alphabet takes $40.6 billion impairment charge,Loop Street Journal,negative
+h00548,AAPL,"Apple lists notes on Brazil exchange, no new debt",Loop Street Journal,neutral
+h00549,GOOGL,"GOOGL settles litigation for less than reserved, lifts profit view",Lakeshore Newswire,positive
+h00550,AMZN,Amazon streaming tier tops sales charts in China,Lakeshore Newswire,positive
+h00551,AMZN,Amazon restores full production ahead of schedule,Lakeshore Newswire,positive
+h00552,NFLX,Netflix marks 9 years since founding,Midway Financial Times,neutral
+h00553,GOOGL,GOOGL issues cautious forecast as streaming tier demand weakens,The Arena Tape,negative
+h00554,META,Meta subscriber gains exceed forecasts by a wide margin,The Arena Tape,positive
+h00555,META,Meta reports no material impact from the US disruption,ArenaWire,positive
+h00556,META,"Meta delays earnings report, cites accounting review",The Arena Tape,negative
+h00557,AMZN,Amazon warns of lower 2027 sales on slowing demand,Midway Financial Times,negative
+h00558,AMZN,AMZN delivers upbeat forecast as consumer app demand improves,MarketDesk,positive
+h00559,NFLX,Netflix suffers data breach affecting 9 million users,ArenaWire,negative
+h00560,GOOGL,Fears of slowing Alphabet demand prove unfounded as sales grow,ArenaWire,positive
+h00561,AAPL,"Apple to benefit from new Brazil trade deal, upgrades follow",Wacker Drive Wire,positive
+h00562,TSLA,Tesla auditor flags doubts and concerns over revenue recognition,MarketDesk,negative
+h00563,NVDA,NVIDIA reports no material impact from Canada disruption,Prairie Markets Daily,positive
+h00564,META,Meta statement: no comment on market speculation,Lakeshore Newswire,neutral
+h00565,AAPL,AAPL delivers upbeat forecast as data-center chip demand improves,Midway Financial Times,positive
+h00566,TSLA,Tesla cash pile grows to $54.1 billion; raises payout,Loop Street Journal,positive
+h00567,NVDA,NVIDIA auditor flags doubts and concerns over revenue recognition,Midway Financial Times,negative
+h00568,NVDA,NVIDIA guidance falls short of Street view as orders slow,The Arena Tape,negative
+h00569,AAPL,"Apple operating income rises 12.9%, beating every estimate",The Arena Tape,positive
+h00570,NVDA,NVDA margins shrink for a third straight quarter,Wacker Drive Wire,negative
+h00571,GOOGL,Alphabet record revenue not enough as guidance disappoints,The Arena Tape,negative
+h00572,NVDA,Microsoft cuts capex plan; NVIDIA seen losing orders,The Arena Tape,negative
+h00573,NFLX,NFLX delivers upbeat forecast as enterprise suite demand improves,MarketDesk,positive
+h00574,AMZN,Amazon suspends share repurchases as cash burn widens,The Arena Tape,negative
+h00575,META,Meta AI accelerator sales collapse in Canada,Midway Financial Times,negative
+h00576,META,"Meta faces export ban in China, warns sales at risk",ArenaWire,negative
+h00577,TSLA,"Tesla board declares regular quarterly dividend, unchanged",Lakeshore Newswire,neutral
+h00578,NVDA,"NVIDIA Q3: revenue $37.3B vs $36.1B expected, EPS $4.55 misses",Midway Financial Times,negative
+h00579,AMD,AMD takes $25.8 billion impairment charge,MarketDesk,negative
+h00580,TSLA,Tesla warns of lower 2026 sales on slowing demand,ArenaWire,negative
+h00581,NFLX,NFLX order backlog hits record $6.8 billion,Loop Street Journal,positive
+h00582,AAPL,Apple confirms no change to guidance after investor meetings,ArenaWire,neutral
+h00583,NVDA,NVIDIA wins $33.5 billion multi-year cloud contract,The Arena Tape,positive
+h00584,NVDA,NVDA upgraded to overweight at Lakeshore Capital on margin improvement,Prairie Markets Daily,positive
+h00585,AMZN,Fears of slowing Amazon demand prove unfounded as sales grow,Loop Street Journal,positive
+h00586,AMZN,"Amazon Q2: revenue $36.9B vs $34.0B expected, EPS $0.56 misses",Midway Financial Times,negative
+h00587,META,Meta warns of lower 2028 sales on slowing demand,MarketDesk,negative
+h00588,TSLA,TSLA wins key government contract worth $14.0 billion,ArenaWire,positive
+h00589,NVDA,NVIDIA warns of lower 2026 sales on slowing demand,Midway Financial Times,negative
+h00590,TSLA,"Tesla restates segment names, no impact on results",MarketDesk,neutral
+h00591,NVDA,NVIDIA lifts 2027 outlook on robust demand,The Arena Tape,positive
+h00592,AAPL,AAPL shares jump as Apple unveils new flagship device,Midway Financial Times,positive
+h00593,TSLA,Tesla files routine quarterly report with regulators,Prairie Markets Daily,neutral
+h00594,TSLA,Weak Southeast Asia demand data hits Tesla sales outlook,The Arena Tape,negative
+h00595,META,Regulators close Meta probe with no action,The Arena Tape,positive
+h00596,MSFT,Regulators open investigation into Microsoft flagship device,Midway Financial Times,negative
+h00597,NFLX,NFLX rallies after Netflix confirms consumer app ships early,Wacker Drive Wire,positive
+h00598,NFLX,Netflix Q3 EPS of $5.37 misses consensus by 1.4%,Loop Street Journal,negative
+h00599,AMZN,AMZN downgraded to underweight at Monroe & Dearborn on weak demand,ArenaWire,negative
+h00600,TSLA,Tesla auditor flags doubts and concerns over revenue recognition,ArenaWire,negative
+h00601,TSLA,Tesla says ad platform pricing remains the same,Lakeshore Newswire,neutral
+h00602,TSLA,"Tesla Q3: revenue $41.5B vs $38.4B expected, EPS $4.47 misses",Prairie Markets Daily,negative
+h00603,META,Meta production halted at Chicago plant after fire,MarketDesk,negative
+h00604,TSLA,TSLA tumbles on profit warning,ArenaWire,negative
+h00605,TSLA,Tesla publishes annual sustainability report,ArenaWire,neutral
+h00606,AMZN,Amazon to change ticker display on exchange website,Loop Street Journal,neutral
+h00607,AAPL,Apple loss smaller than feared as cost cuts take hold,ArenaWire,positive
+h00608,NVDA,NVIDIA record revenue not enough as guidance disappoints,MarketDesk,negative
+h00609,META,Meta secures regulatory approval for ad platform in the US,Prairie Markets Daily,positive
+h00610,MSFT,Microsoft to move the US support center to Singapore,MarketDesk,neutral
+h00611,NVDA,NVDA credit rating cut to junk,Loop Street Journal,negative
+h00612,GOOGL,Alphabet takes $15.0 billion impairment charge,ArenaWire,negative
+h00613,NVDA,NVIDIA appoints 6 new independent directors,Prairie Markets Daily,neutral
+h00614,NVDA,Fears of slowing NVIDIA demand prove unfounded as sales grow,Wacker Drive Wire,positive
+h00615,AMZN,Amazon suffers data breach affecting 3 million users,Midway Financial Times,negative
+h00616,MSFT,Microsoft wins landmark supply deal with Meta,The Arena Tape,positive
+h00617,TSLA,Tesla subscriber gains exceed forecasts by a wide margin,MarketDesk,positive
+h00618,NVDA,NVIDIA marks 3 years since founding,MarketDesk,neutral
+h00619,AAPL,"Apple operating income rises 12.5%, beating every estimate",ArenaWire,positive
+h00620,AMZN,Amazon auditor flags doubts and concerns over revenue recognition,Loop Street Journal,negative
+h00621,MSFT,Microsoft to move Europe support center to Seattle,Midway Financial Times,neutral
+h00622,MSFT,"Microsoft announces layoffs of 5,000 as sales fall",The Arena Tape,negative
+h00623,MSFT,"Microsoft reports Q4 revenue of $1.8B, matching estimates exactly",Wacker Drive Wire,neutral
+h00624,AAPL,Apple plunges after court blocks cloud platform,Midway Financial Times,negative
+h00625,META,Meta suspends share repurchases as cash burn widens,Prairie Markets Daily,negative
+h00626,MSFT,Microsoft declares special dividend of $1.36 per share,MarketDesk,positive
+h00627,TSLA,Tesla shares unchanged in pre-market trading,Midway Financial Times,neutral
+h00628,META,"META revenue declines 8.8%, below estimates",The Arena Tape,negative
+h00629,AAPL,Apple takes $21.6 billion impairment charge,Wacker Drive Wire,negative
+h00630,NVDA,NVDA order backlog hits record $35.9 billion,Loop Street Journal,positive
+h00631,NFLX,Netflix lifts 2027 outlook on robust demand,ArenaWire,positive
+h00632,AMD,AMD raises prices again as unit sales slump,Midway Financial Times,negative
+h00633,TSLA,"Tesla pulls guidance, citing uncertainty",MarketDesk,negative
+h00634,META,Meta secures regulatory approval for flagship device in India,ArenaWire,positive
+h00635,AMD,AMD record revenue not enough as guidance disappoints,Midway Financial Times,negative
+h00636,AMZN,Amazon beats Q4 estimates as revenue jumps 6.2%,MarketDesk,positive
+h00637,MSFT,"Microsoft announces $27.2 billion buyback, its largest ever",ArenaWire,positive
+h00638,AMZN,Amazon lawsuit hearing postponed to Wednesday,ArenaWire,neutral
+h00639,NVDA,NVDA raises full-year guidance after strong Q3,Lakeshore Newswire,positive
+h00640,NVDA,NVIDIA subscriber numbers decline for the first time,MarketDesk,negative
+h00641,AMZN,Amazon general counsel to speak at industry panel in Tel Aviv,Lakeshore Newswire,neutral
+h00642,META,Meta flagship device tops sales charts in Brazil,Wacker Drive Wire,positive
+h00643,MSFT,Microsoft beats Q3 estimates as revenue jumps 3.6%,The Arena Tape,positive
+h00644,AMD,AMD shares jump as AMD unveils new subscription bundle,ArenaWire,positive
+h00645,NVDA,"Netflix warns on demand, dragging NVIDIA lower",Wacker Drive Wire,negative
+h00646,AMZN,"Amazon operating income rises 9.0%, beating every estimate",Lakeshore Newswire,positive
+h00647,AMZN,"Amazon announces layoffs of 5,000 as sales fall",Prairie Markets Daily,negative
+h00648,META,"Meta faces export ban in China, warns sales at risk",The Arena Tape,negative
+h00649,TSLA,Tesla to hold annual meeting virtually,Midway Financial Times,neutral
+h00650,MSFT,Microsoft raises dividend 13.5% and boosts buyback by $55.4 billion,Loop Street Journal,positive
+h00651,GOOGL,Alphabet releases minor update to streaming tier,Wacker Drive Wire,neutral
+h00652,AMZN,Regulators open investigation into Amazon autonomy software,MarketDesk,negative
+h00653,AAPL,Apple to begin trading on additional venue,Wacker Drive Wire,neutral
+h00654,MSFT,MSFT trading volume near its 2-day average,Prairie Markets Daily,neutral
+h00655,NFLX,Netflix suffers data breach affecting 9 million users,The Arena Tape,negative
+h00656,AAPL,Apple plunges after court blocks consumer app,The Arena Tape,negative
+h00657,GOOGL,Alphabet recovers lost ground as ad platform sales rebound strongly,Lakeshore Newswire,positive
+h00658,NFLX,Kinzie Research lowers Netflix estimates after weak channel checks,Midway Financial Times,negative
+h00659,TSLA,Tesla subscriber numbers decline for the first time,Prairie Markets Daily,negative
+h00660,GOOGL,Alphabet to report results Thursday; analysts expect a beat and a miss in equal measure,The Arena Tape,neutral
+h00661,META,Meta lifts 2027 outlook on robust demand,Prairie Markets Daily,positive
+h00662,NFLX,"Netflix beats on revenue, misses on margin, cuts guidance",Prairie Markets Daily,negative
+h00663,NVDA,NVIDIA fails to miss estimates for the fourth straight quarter,The Arena Tape,positive
+h00664,AMD,"AMD Q1 beat: revenue $31.6B vs $30.1B expected, EPS $1.42 vs $1.27",MarketDesk,positive
+h00665,AMZN,Amazon subscriber numbers decline for the first time,The Arena Tape,negative
+h00666,GOOGL,Alphabet schedules shareholder vote on routine items,The Arena Tape,neutral
+h00667,AMZN,Amazon files proxy statement ahead of annual meeting,Wacker Drive Wire,neutral
+h00668,AMZN,Amazon reports Q4 results in line with estimates,Midway Financial Times,neutral
+h00669,META,"Canal Street Advisors downgrades META to sell, sees 13.9% downside",MarketDesk,negative
+h00670,MSFT,Microsoft autonomy software tops sales charts in Southeast Asia,Midway Financial Times,positive
+h00671,AMZN,AMZN short interest spikes to a record,Wacker Drive Wire,negative
+h00672,GOOGL,Alphabet AI accelerator sales collapse in India,ArenaWire,negative
+h00673,AAPL,AAPL raises full-year guidance after strong Q2,Loop Street Journal,positive
+h00674,NFLX,NFLX earnings fall by half on weak sales,Lakeshore Newswire,negative
+h00675,MSFT,MSFT to present at Clybourn Brothers technology conference,The Arena Tape,neutral
+h00676,MSFT,MSFT options volume in line with average,ArenaWire,neutral
+h00677,AMZN,"Amazon beats on both revenue and earnings, raises guidance",Lakeshore Newswire,positive
+h00678,AAPL,Apple restores full production ahead of schedule,The Arena Tape,positive
+h00679,AMZN,"Amazon avoids layoffs, reaffirms hiring plan",The Arena Tape,positive
+h00680,NFLX,Netflix secures regulatory approval for AI accelerator in Canada,The Arena Tape,positive
+h00681,GOOGL,GOOGL no longer expects to hit 2028 growth target,MarketDesk,negative
+h00682,NFLX,"Netflix slashes dividend 9.3%, warns on cash",MarketDesk,negative
+h00683,GOOGL,Alphabet gains market share in India for 7 straight quarters,Lakeshore Newswire,positive
+h00684,AMD,AMD to split annual meeting into two sessions,MarketDesk,neutral
+h00685,AMD,"AMD beats on revenue, misses on margin, cuts guidance",ArenaWire,negative
+h00686,MSFT,Microsoft tops sales estimates but profit warning overshadows,Wacker Drive Wire,negative
+h00687,AMD,AMD wins patent dispute; court clears consumer app,Wacker Drive Wire,positive
+h00688,META,"Meta slashes dividend 13.5%, warns on cash",Midway Financial Times,negative
+h00689,NVDA,NVIDIA tops sales estimates but profit warning overshadows,The Arena Tape,negative
+h00690,AMD,AMD gains as Amazon picks it for 2026 enterprise suite rollout,Midway Financial Times,positive
+h00691,MSFT,"Microsoft faces export ban in Japan, warns sales at risk",Loop Street Journal,negative
+h00692,TSLA,Tesla releases minor update to data-center chip,Midway Financial Times,neutral
+h00693,AAPL,Apple restores full production ahead of schedule,Lakeshore Newswire,positive
+h00694,NVDA,NVIDIA to split annual meeting into two sessions,Prairie Markets Daily,neutral
+h00695,TSLA,TSLA issues cautious forecast as subscription bundle demand weakens,MarketDesk,negative
+h00696,NVDA,NVIDIA recalls AI accelerator over safety concerns,Prairie Markets Daily,negative
+h00697,NVDA,NVIDIA completes previously announced debt refinancing,MarketDesk,neutral
+h00698,AMD,"AMD operating income rises 3.7%, beating every estimate",Midway Financial Times,positive
+h00699,AMZN,"Amazon reaffirms 2027 guidance, in line with prior view",Wacker Drive Wire,neutral
+h00700,NVDA,NVIDIA chief executive resigns abruptly amid probe,Wacker Drive Wire,negative
+h00701,MSFT,Microsoft and AMD to attend the same trade show,Lakeshore Newswire,neutral
+h00702,NVDA,Fears of slowing NVIDIA demand prove unfounded as sales grow,Lakeshore Newswire,positive
+h00703,META,"Meta board declares regular quarterly dividend, unchanged",Midway Financial Times,neutral
+h00704,MSFT,Microsoft reports wider loss as costs rise,MarketDesk,negative
+h00705,MSFT,Microsoft posts surprise loss; shares fall after hours,Loop Street Journal,negative
+h00706,META,Meta plunges after court blocks AI accelerator,MarketDesk,negative
+h00707,AMZN,AMZN jumps on surprise profit and upbeat forecast,ArenaWire,positive
+h00708,META,"META gross margin contracts 99 bps, below forecasts",MarketDesk,negative
+h00709,TSLA,Tesla updates privacy policy for Brazil users,Lakeshore Newswire,neutral
+h00710,AAPL,Apple cuts long-term margin target at investor day,Wacker Drive Wire,negative
+h00711,AMZN,Amazon data-center chip launch draws record preorders,Wacker Drive Wire,positive
+h00712,AAPL,AAPL delivers upbeat forecast as enterprise suite demand improves,ArenaWire,positive
+h00713,AAPL,Apple subscriber gains exceed forecasts by a wide margin,Midway Financial Times,positive
+h00714,TSLA,"Tesla lowers outlook, citing weaker China demand",Loop Street Journal,negative
+h00715,AMD,AMD Q3 EPS of $5.01 misses consensus by 0.6%,Wacker Drive Wire,negative
+h00716,AMD,AMD plunges after court blocks autonomy software,Midway Financial Times,negative
+h00717,TSLA,Tesla lawsuit hearing postponed to Friday,The Arena Tape,neutral
+h00718,NVDA,NVIDIA production halted at Singapore plant after fire,Prairie Markets Daily,negative
+h00719,NVDA,NVDA shares jump as NVIDIA unveils new cloud platform,The Arena Tape,positive
+h00720,AMZN,"Kinzie Research raises Amazon price target to $189, reiterates outperform",Lakeshore Newswire,positive
+h00721,AMD,"AMD removed from Lakeshore Capital top-picks list, rating cut",The Arena Tape,negative
+h00722,AAPL,Apple to release Q2 figures before the bell on Tuesday,The Arena Tape,neutral
+h00723,NFLX,"Netflix operating income rises 9.8%, beating every estimate",MarketDesk,positive
+h00724,NVDA,NVIDIA auditor flags doubts and concerns over revenue recognition,Lakeshore Newswire,negative
+h00725,AAPL,Apple recalls enterprise suite over safety concerns,Wacker Drive Wire,negative
+h00726,AAPL,Apple sees 2027 sales well below consensus,Loop Street Journal,negative
+h00727,NVDA,NVIDIA to hold investor day in Dublin next month,The Arena Tape,neutral
+h00728,TSLA,Tesla shares unchanged in pre-market trading,MarketDesk,neutral
+h00729,META,"Meta pulls guidance, citing uncertainty",Prairie Markets Daily,negative
+h00730,GOOGL,Alphabet files proxy statement ahead of annual meeting,ArenaWire,neutral
+h00731,GOOGL,"Alphabet faces export ban in Japan, warns sales at risk",Prairie Markets Daily,negative
+h00732,NVDA,NVDA issues cautious forecast as AI accelerator demand weakens,Loop Street Journal,negative
+h00733,GOOGL,"Alphabet returns to growth, beating estimates",Midway Financial Times,positive
+h00734,NVDA,NVIDIA gains market share in Southeast Asia for 3 straight quarters,ArenaWire,positive
+h00735,AAPL,"Apple reaffirms 2028 guidance, in line with prior view",MarketDesk,neutral
+h00736,TSLA,Tesla board to meet on Monday as scheduled,Lakeshore Newswire,neutral
+h00737,MSFT,Insiders sell Microsoft shares; CEO cuts stake,Loop Street Journal,negative
+h00738,AMD,"Canal Street Advisors moves AMD target to $494 from $486, keeps neutral",Lakeshore Newswire,neutral
+h00739,META,Meta statement: no comment on market speculation,ArenaWire,neutral
+h00740,MSFT,Microsoft to report results Thursday; analysts expect a beat and a miss in equal measure,ArenaWire,neutral
+h00741,AAPL,Apple flagship device sales collapse in the US,ArenaWire,negative
+h00742,AAPL,Apple posts surprise loss; shares fall after hours,ArenaWire,negative
+h00743,AMD,AMD sinks to lowest level in 3 years,Wacker Drive Wire,negative
+h00744,NFLX,Netflix wins appeal; court overturns fine,Midway Financial Times,positive
+h00745,META,Meta restores full production ahead of schedule,Loop Street Journal,positive
+h00746,GOOGL,GOOGL gross margin improves 238 bps to a record,Prairie Markets Daily,positive
+h00747,AMZN,Amazon suffers data breach affecting 6 million users,Midway Financial Times,negative
+h00748,AMD,AMD cash burn widens to $50.8 billion,Midway Financial Times,negative
+h00749,GOOGL,Alphabet posts record quarterly revenue of $47.8 billion,Wacker Drive Wire,positive
+h00750,NVDA,Regulators open investigation into NVIDIA streaming tier,Lakeshore Newswire,negative
+h00751,META,Meta growth stalls; no improvement seen before 2028,ArenaWire,negative
+h00752,NFLX,"Netflix beats on both revenue and earnings, raises guidance",Loop Street Journal,positive
+h00753,NFLX,"Netflix lowers outlook, citing weaker Canada demand",ArenaWire,negative
+h00754,NVDA,Lakeshore Capital initiates coverage of NVDA at neutral,Wacker Drive Wire,neutral
+h00755,NFLX,NFLX margins shrink for a third straight quarter,The Arena Tape,negative
+h00756,MSFT,Microsoft fined $20.3 billion for antitrust breach in the US,Prairie Markets Daily,negative
+h00757,META,"Meta reports Q1 revenue of $20.7B, matching estimates exactly",The Arena Tape,neutral
+h00758,TSLA,TSLA issues cautious forecast as enterprise suite demand weakens,Prairie Markets Daily,negative
+h00759,AAPL,"Apple Q1 beat: revenue $46.0B vs $41.5B expected, EPS $0.74 vs $0.68",Lakeshore Newswire,positive
+h00760,AMD,AMD growth stalls; no improvement seen before 2026,Midway Financial Times,negative
+h00761,NFLX,"Netflix removed from Lakeshore Capital top-picks list, rating cut",Loop Street Journal,negative
+h00762,TSLA,Tesla reports profit above expectations; shares rise after hours,Wacker Drive Wire,positive
+h00763,MSFT,MSFT jumps on surprise profit and upbeat forecast,Lakeshore Newswire,positive
+h00764,MSFT,Microsoft wins approval to expand ad platform across India,The Arena Tape,positive
+h00765,NFLX,Netflix schedules shareholder vote on routine items,MarketDesk,neutral
+h00766,NFLX,Netflix raises dividend 7.6% and boosts buyback by $8.7 billion,The Arena Tape,positive
+h00767,MSFT,NVIDIA cuts capex plan; Microsoft seen losing orders,Loop Street Journal,negative
+h00768,AAPL,Apple launches new careers site,Midway Financial Times,neutral
+h00769,NFLX,NFLX hit with class-action lawsuit over disclosures,Prairie Markets Daily,negative
+h00770,AMD,AMD downgraded to underweight at Kinzie Research on weak demand,Prairie Markets Daily,negative
+h00771,MSFT,Microsoft warns of lower 2028 sales on slowing demand,ArenaWire,negative
+h00772,NFLX,"Netflix removed from Kinzie Research top-picks list, rating cut",ArenaWire,negative
+h00773,AMZN,Amazon free cash flow climbs to a record $26.8 billion,Prairie Markets Daily,positive
+h00774,TSLA,Tesla guidance tops Street view as orders accelerate,Loop Street Journal,positive
+h00775,MSFT,"Microsoft slashes dividend 10.2%, warns on cash",ArenaWire,negative
+h00776,NVDA,NVDA short interest falls to a 5-year low,The Arena Tape,positive
+h00777,AAPL,"Apple Q4 beat: revenue $23.6B vs $22.0B expected, EPS $5.56 vs $4.74",Lakeshore Newswire,positive
+h00778,AMZN,Amazon awards annual employee stock grants,The Arena Tape,neutral
+h00779,AAPL,Apple reports no material impact from Europe disruption,Wacker Drive Wire,positive
+h00780,TSLA,Tesla enterprise suite tops sales charts in China,MarketDesk,positive
+h00781,TSLA,Tesla guidance falls short of Street view as orders slow,Midway Financial Times,negative
+h00782,NVDA,"NVIDIA delays earnings report, cites accounting review",Loop Street Journal,negative
+h00783,AMD,AMD ends investigation overhang with clean audit,The Arena Tape,positive
+h00784,TSLA,TSLA downgraded to underweight at Wabash Partners on weak demand,Wacker Drive Wire,negative
+h00785,NVDA,"NVDA revenue growth accelerates to 14.0%, above estimates",ArenaWire,positive
+h00786,AMD,AMD loses $12.2 billion contract to Tesla; shares fall,Wacker Drive Wire,negative
+h00787,TSLA,Tesla cash pile grows to $57.0 billion; raises payout,ArenaWire,positive
+h00788,MSFT,Fears of slowing Microsoft demand prove unfounded as sales grow,The Arena Tape,positive
+h00789,AMD,AMD confirms no change to guidance after investor meetings,Midway Financial Times,neutral
+h00790,META,AMD cuts capex plan; Meta seen losing orders,Loop Street Journal,negative
+h00791,MSFT,Microsoft cash pile grows to $53.8 billion; raises payout,Prairie Markets Daily,positive
+h00792,NVDA,NVDA hit with class-action lawsuit over disclosures,MarketDesk,negative
+h00793,AMD,AMD names new chief technology officer,Loop Street Journal,neutral
+h00794,AAPL,Apple subscriber numbers decline for the first time,Wacker Drive Wire,negative
+h00795,AMZN,Amazon renews lease on Tel Aviv headquarters,Midway Financial Times,neutral
+h00796,MSFT,Microsoft fined $34.7 billion for antitrust breach in India,Loop Street Journal,negative
+h00797,AMD,AMD auditor flags doubts and concerns over revenue recognition,Wacker Drive Wire,negative
+h00798,NVDA,NVIDIA free cash flow climbs to a record $3.4 billion,Midway Financial Times,positive
+h00799,GOOGL,GOOGL: 4 analysts to watch flagship device demo on Friday,Lakeshore Newswire,neutral
+h00800,TSLA,TSLA upgraded to overweight at Monroe & Dearborn on margin improvement,ArenaWire,positive
+h00801,NVDA,NVIDIA loss smaller than feared as cost cuts take hold,Midway Financial Times,positive
+h00802,NVDA,"NVIDIA returns to growth, beating estimates",ArenaWire,positive
+h00803,AMZN,Amazon declares special dividend of $4.11 per share,Lakeshore Newswire,positive
+h00804,GOOGL,Alphabet plunges after court blocks subscription bundle,ArenaWire,negative
+h00805,META,Clybourn Brothers lifts Meta estimates after strong channel checks,The Arena Tape,positive
+h00806,AMZN,Amazon releases minor update to enterprise suite,Prairie Markets Daily,neutral
+h00807,MSFT,Tesla cuts capex plan; Microsoft seen losing orders,ArenaWire,negative
+h00808,AAPL,AAPL delivers upbeat forecast as cloud platform demand improves,MarketDesk,positive
+h00809,TSLA,Tesla updates privacy policy for the US users,Prairie Markets Daily,neutral
+h00810,TSLA,Tesla lifts 2026 outlook on robust demand,MarketDesk,positive
+h00811,GOOGL,Alphabet wins patent dispute; court clears autonomy software,Midway Financial Times,positive
+h00812,AMD,AMD shares unchanged in pre-market trading,ArenaWire,neutral
+h00813,AMD,AMD auditor flags doubts and concerns over revenue recognition,The Arena Tape,negative
+h00814,NVDA,NVDA cuts full-year guidance after weak Q1,Midway Financial Times,negative
+h00815,NVDA,"NVIDIA pulls guidance, citing uncertainty",Midway Financial Times,negative
+h00816,TSLA,"Tesla removed from Clybourn Brothers top-picks list, rating cut",Midway Financial Times,negative
+h00817,NVDA,NVIDIA CFO to step down at year-end; search under way,Midway Financial Times,neutral
+h00818,AMD,Kinzie Research lowers AMD estimates after weak channel checks,Lakeshore Newswire,negative
+h00819,TSLA,Tesla plunges after court blocks flagship device,MarketDesk,negative
+h00820,AAPL,Apple guidance tops Street view as orders accelerate,Lakeshore Newswire,positive
+h00821,AMZN,"Amazon removed from Wabash Partners top-picks list, rating cut",ArenaWire,negative
+h00822,AMD,AMD subscription bundle sales collapse in Canada,The Arena Tape,negative
+h00823,AMD,AMD confirms no change to guidance after investor meetings,Prairie Markets Daily,neutral
+h00824,AMD,AMD wins patent dispute; court clears autonomy software,Lakeshore Newswire,positive
+h00825,NFLX,Netflix secures regulatory approval for ad platform in Europe,Midway Financial Times,positive
+h00826,TSLA,TSLA credit rating cut to junk,Loop Street Journal,negative
+h00827,AMD,AMD gains as Tesla picks it for 2028 autonomy software rollout,MarketDesk,positive
+h00828,TSLA,Tesla says recovery will take longer than expected,ArenaWire,negative
+h00829,GOOGL,Alphabet margins fall as new tariffs in Europe bite,Lakeshore Newswire,negative
+h00830,AMD,AMD fined $16.5 billion for antitrust breach in Southeast Asia,The Arena Tape,negative
+h00831,MSFT,Microsoft names new CFO,The Arena Tape,neutral
+h00832,NVDA,"NVIDIA delays earnings report, cites accounting review",ArenaWire,negative
+h00833,AMZN,Amazon schedules shareholder vote on routine items,Wacker Drive Wire,neutral
+h00834,META,"META revenue declines 11.5%, below estimates",Prairie Markets Daily,negative
+h00835,AAPL,"Apple faces export ban in Canada, warns sales at risk",Prairie Markets Daily,negative
+h00836,AMD,AMD lifts 2028 outlook on robust demand,Lakeshore Newswire,positive
+h00837,MSFT,Amazon cuts capex plan; Microsoft seen losing orders,Prairie Markets Daily,negative
+h00838,MSFT,Microsoft plunges after court blocks AI accelerator,Loop Street Journal,negative
+h00839,NVDA,NVIDIA posts weakest Q1 in a decade as sales drop,Lakeshore Newswire,negative
+h00840,NVDA,NVIDIA raises prices again as unit sales slump,Lakeshore Newswire,negative
+h00841,TSLA,Tesla to webcast keynote on Wednesday,Prairie Markets Daily,neutral
+h00842,TSLA,Tesla sinks to lowest level in 5 years,Midway Financial Times,negative
+h00843,MSFT,Microsoft completes previously announced debt refinancing,MarketDesk,neutral
+h00844,MSFT,Microsoft says consumer app pricing remains the same,MarketDesk,neutral
+h00845,AMD,AMD suffers data breach affecting 9 million users,Midway Financial Times,negative
+h00846,AMZN,Amazon delays consumer app launch to 2027,Prairie Markets Daily,negative
+h00847,AMD,AMD updates privacy policy for China users,Lakeshore Newswire,neutral
+h00848,TSLA,Insiders buy Tesla shares; CEO boosts stake,ArenaWire,positive
+h00849,NFLX,Netflix names new board chair,MarketDesk,neutral
+h00850,TSLA,Weak Brazil demand data hits Tesla sales outlook,Midway Financial Times,negative
+h00851,AMZN,Amazon margins fall as new tariffs in Brazil bite,MarketDesk,negative
+h00852,AMD,"AMD pulls guidance, citing uncertainty",Lakeshore Newswire,negative
+h00853,AMZN,Amazon cash burn widens to $9.3 billion,The Arena Tape,negative
+h00854,AMD,AMD fails to miss estimates for the sixth straight quarter,Lakeshore Newswire,positive
+h00855,TSLA,Tesla posts surprise loss; shares fall after hours,ArenaWire,negative
+h00856,TSLA,Tesla loses $2.8 billion contract to Alphabet; shares fall,Midway Financial Times,negative
+h00857,GOOGL,Alphabet to hold annual meeting virtually,Prairie Markets Daily,neutral
+h00858,TSLA,Tesla production halted at Dublin plant after fire,The Arena Tape,negative
+h00859,AMZN,Amazon growth stalls; no improvement seen before 2026,Loop Street Journal,negative
+h00860,GOOGL,Alphabet statement: no comment on market speculation,Lakeshore Newswire,neutral
+h00861,NFLX,NFLX short interest falls to a 2-year low,Loop Street Journal,positive
+h00862,GOOGL,Halsted Securities lowers Alphabet estimates after weak channel checks,MarketDesk,negative
+h00863,NVDA,NVDA earnings surge 4.9% on strong autonomy software sales,Loop Street Journal,positive
+h00864,NVDA,NVIDIA files proxy statement ahead of annual meeting,Prairie Markets Daily,neutral
+h00865,GOOGL,Alphabet appoints 5 new independent directors,MarketDesk,neutral
+h00866,MSFT,MSFT hit with class-action lawsuit over disclosures,MarketDesk,negative
+h00867,NFLX,Netflix Q2 EPS of $3.49 tops consensus by 2.5%,Lakeshore Newswire,positive
+h00868,AMZN,Amazon growth stalls; no improvement seen before 2027,Wacker Drive Wire,negative
+h00869,NFLX,Netflix wins appeal; court overturns fine,Lakeshore Newswire,positive
+h00870,GOOGL,Alphabet restores full production ahead of schedule,Prairie Markets Daily,positive
+h00871,NFLX,Netflix posts record quarterly revenue of $30.2 billion,MarketDesk,positive
+h00872,NVDA,NVIDIA says recovery will take longer than expected,Wacker Drive Wire,negative
+h00873,GOOGL,Alphabet subscriber gains exceed forecasts by a wide margin,ArenaWire,positive
+h00874,AMZN,"Amazon operating income rises 14.0%, beating every estimate",Lakeshore Newswire,positive
+h00875,NVDA,"NVIDIA reiterates capital-return policy, no change",Prairie Markets Daily,neutral
+h00876,META,Meta doubles AI accelerator capacity on strong demand,Loop Street Journal,positive
+h00877,TSLA,TSLA trading volume near its 6-day average,ArenaWire,neutral
+h00878,AMD,AMD to hold annual meeting virtually,MarketDesk,neutral
+h00879,META,"META margins improve for a third straight quarter, beat forecasts",Prairie Markets Daily,positive
+h00880,NFLX,"Netflix removed from Halsted Securities top-picks list, rating cut",Lakeshore Newswire,negative
+h00881,NVDA,NVDA shares jump as NVIDIA unveils new subscription bundle,The Arena Tape,positive
+h00882,TSLA,TSLA issues cautious forecast as ad platform demand weakens,Loop Street Journal,negative
+h00883,TSLA,"Tesla returns to growth, beating estimates",Prairie Markets Daily,positive
+h00884,TSLA,Tesla lifts long-term margin target at investor day,The Arena Tape,positive
+h00885,AMD,AMD fined $36.1 billion for antitrust breach in Europe,MarketDesk,negative
+h00886,GOOGL,Alphabet loss smaller than feared as cost cuts take hold,Loop Street Journal,positive
+h00887,MSFT,"Microsoft posts record Q4, strongest in its history",Loop Street Journal,positive
+h00888,AMD,AMD sinks to lowest level in 7 years,Midway Financial Times,negative
+h00889,AMD,AMD cloud platform sales collapse in Brazil,Prairie Markets Daily,negative
+h00890,GOOGL,Alphabet lifts long-term margin target at investor day,Prairie Markets Daily,positive
+h00891,GOOGL,Alphabet raises dividend 2.2% and boosts buyback by $23.7 billion,Loop Street Journal,positive
+h00892,GOOGL,"Alphabet beats on revenue, misses on margin, cuts guidance",Lakeshore Newswire,negative
+h00893,GOOGL,GOOGL earnings surge 2.2% on strong consumer app sales,The Arena Tape,positive
+h00894,MSFT,Microsoft lifts long-term margin target at investor day,The Arena Tape,positive
+h00895,NVDA,NVIDIA lifts long-term margin target at investor day,ArenaWire,positive
+h00896,GOOGL,Alphabet suspends share repurchases as cash burn widens,The Arena Tape,negative
+h00897,AMD,AMD sinks to lowest level in 9 years,Prairie Markets Daily,negative
+h00898,MSFT,MSFT delivers upbeat forecast as consumer app demand improves,Lakeshore Newswire,positive
+h00899,AMD,"AMD Q2: revenue $44.4B vs $43.2B expected, EPS $2.56 misses",MarketDesk,negative
+h00900,META,Meta plunges after court blocks flagship device,ArenaWire,negative
+h00901,MSFT,Microsoft loses $29.7 billion contract to Netflix; shares fall,Lakeshore Newswire,negative
+h00902,NFLX,"NFLX margins improve for a third straight quarter, beat forecasts",Prairie Markets Daily,positive
+h00903,NVDA,NVDA shares jump as NVIDIA unveils new ad platform,Loop Street Journal,positive
+h00904,NVDA,NVIDIA cash pile grows to $40.5 billion; raises payout,MarketDesk,positive
+h00905,AAPL,Apple to webcast keynote on Thursday,ArenaWire,neutral
+h00906,AMD,AMD reports Q4 results in line with estimates,ArenaWire,neutral
+h00907,AMZN,"Amazon slashes dividend 3.7%, warns on cash",The Arena Tape,negative
+h00908,MSFT,Microsoft general counsel retires as planned; successor named,The Arena Tape,neutral
+h00909,MSFT,Amazon raises capex plan; Microsoft seen as top supplier winner,Prairie Markets Daily,positive
+h00910,NVDA,"NVIDIA posts record Q4, strongest in its history",Wacker Drive Wire,positive
+h00911,AAPL,"Apple slashes dividend 2.3%, warns on cash",ArenaWire,negative
+h00912,NVDA,NVIDIA launches new careers site,Midway Financial Times,neutral
+h00913,AMD,AMD takes $39.7 billion impairment charge,The Arena Tape,negative
+h00914,AMD,AMD to begin trading on additional venue,ArenaWire,neutral
+h00915,NFLX,Netflix sinks to lowest level in 2 years,Lakeshore Newswire,negative
+h00916,TSLA,Tesla to hold investor day in Tel Aviv next month,Midway Financial Times,neutral
+h00917,AMD,AMD subscriber gains exceed forecasts by a wide margin,MarketDesk,positive
+h00918,AAPL,Apple free cash flow climbs to a record $35.4 billion,MarketDesk,positive
+h00919,AMZN,"Amazon pulls guidance, citing uncertainty",Loop Street Journal,negative
+h00920,AAPL,"Ashland Equity Research downgrades AAPL to sell, sees 5.3% downside",Midway Financial Times,negative
+h00921,MSFT,Microsoft lifts 2028 outlook on robust demand,MarketDesk,positive
+h00922,AAPL,Apple suspends share repurchases as cash burn widens,Wacker Drive Wire,negative
+h00923,AMZN,Amazon dividend unchanged at $4.70; record date set,Lakeshore Newswire,neutral
+h00924,AMZN,Amazon Q3 EPS of $3.56 misses consensus by 1.6%,Lakeshore Newswire,negative
+h00925,META,"Lakeshore Capital raises Meta price target to $531, reiterates outperform",Wacker Drive Wire,positive
+h00926,META,Meta dividend unchanged at $5.29; record date set,Midway Financial Times,neutral
+h00927,NFLX,"Netflix delays earnings report, cites accounting review",The Arena Tape,negative
+h00928,META,META earnings fall by half on weak sales,MarketDesk,negative
+h00929,AMD,AMD declares special dividend of $0.97 per share,Loop Street Journal,positive
+h00930,AMZN,"Halsted Securities cuts Amazon price target to $144, flags margin concerns",Prairie Markets Daily,negative
+h00931,NFLX,Netflix doubles consumer app capacity on strong demand,Midway Financial Times,positive
+h00932,NVDA,NVDA slides as AMD drops it as supplier,Wacker Drive Wire,negative
+h00933,MSFT,Microsoft posts weakest Q1 in a decade as sales drop,Wacker Drive Wire,negative
+h00934,META,Meta reorganizes reporting segments; totals unchanged,Wacker Drive Wire,neutral
+h00935,NFLX,"Lakeshore Capital moves NFLX target to $872 from $885, keeps neutral",ArenaWire,neutral
+h00936,AMZN,AMZN jumps on surprise profit and upbeat forecast,MarketDesk,positive
+h00937,GOOGL,"Alphabet avoids layoffs, reaffirms hiring plan",Lakeshore Newswire,positive
+h00938,AMZN,Amazon completes previously announced debt refinancing,Wacker Drive Wire,neutral
+h00939,META,"Meta reiterates capital-return policy, no change",Loop Street Journal,neutral
+h00940,META,Meta names new head of Japan operations,Midway Financial Times,neutral
+h00941,MSFT,Microsoft flagship device sales collapse in the US,Wacker Drive Wire,negative
+h00942,MSFT,Microsoft chief executive resigns abruptly amid probe,Prairie Markets Daily,negative
+h00943,AMD,AMD profit doubles as costs fall and sales rise,MarketDesk,positive
+h00944,TSLA,Tesla annual meeting set for Monday,Midway Financial Times,neutral
+h00945,GOOGL,Alphabet sees 2027 sales growth well above consensus,Prairie Markets Daily,positive
+h00946,AMD,AMD maintains 2026 hiring plan as previously stated,ArenaWire,neutral
+h00947,MSFT,Microsoft schedules Q2 earnings call for Friday after close,Midway Financial Times,neutral
+h00948,AMD,AMD autonomy software launch draws record preorders,Loop Street Journal,positive
+h00949,TSLA,TSLA cuts full-year guidance after weak Q1,Prairie Markets Daily,negative
+h00950,AMZN,Fears of slowing Amazon demand prove unfounded as sales grow,MarketDesk,positive
+h00951,GOOGL,GOOGL rallies after Alphabet confirms enterprise suite ships early,Loop Street Journal,positive
+h00952,AMD,AMD subscriber gains exceed forecasts by a wide margin,Prairie Markets Daily,positive
+h00953,NFLX,Netflix schedules Q4 earnings call for Wednesday after close,Loop Street Journal,neutral
+h00954,AMZN,Amazon reports Q3 results in line with estimates,Lakeshore Newswire,neutral
+h00955,NFLX,NFLX credit outlook revised from negative to stable,MarketDesk,positive
+h00956,AMD,AMD wins approval to expand data-center chip across Southeast Asia,The Arena Tape,positive
+h00957,NVDA,NVIDIA schedules shareholder vote on routine items,Loop Street Journal,neutral
+h00958,AMZN,Amazon wins approval to expand AI accelerator across Canada,MarketDesk,positive
+h00959,META,Meta dividend unchanged at $4.55; record date set,MarketDesk,neutral
+h00960,AMD,"Canal Street Advisors moves AMD target to $601 from $629, keeps neutral",MarketDesk,neutral
+h00961,GOOGL,Alphabet cuts long-term margin target at investor day,Midway Financial Times,negative
+h00962,AMZN,Amazon wins appeal; court overturns fine,Loop Street Journal,positive
+h00963,AMD,Lakeshore Capital lowers AMD estimates after weak channel checks,Wacker Drive Wire,negative
+h00964,AMD,AMD beats Q4 estimates as revenue jumps 7.8%,Wacker Drive Wire,positive
+h00965,META,Meta says it no longer expects delays for streaming tier,Wacker Drive Wire,positive
+h00966,NVDA,NVIDIA free cash flow climbs to a record $40.2 billion,Prairie Markets Daily,positive
+h00967,META,"META settles litigation for less than reserved, lifts profit view",The Arena Tape,positive
+h00968,TSLA,Tesla doubles autonomy software capacity on strong demand,Lakeshore Newswire,positive
+h00969,NVDA,NVIDIA opens new office in Munich,Wacker Drive Wire,neutral
+h00970,GOOGL,Alphabet Q4 EPS of $4.93 misses consensus by 2.4%,Midway Financial Times,negative
+h00971,NVDA,Insiders buy NVIDIA shares; CEO boosts stake,MarketDesk,positive
+h00972,META,Meta updates privacy policy for Canada users,MarketDesk,neutral
+h00973,MSFT,Microsoft lifts 2028 outlook on robust demand,Wacker Drive Wire,positive
+h00974,NFLX,Netflix Q2 EPS of $5.97 misses consensus by 0.7%,Lakeshore Newswire,negative
+h00975,MSFT,Microsoft doubles ad platform capacity on strong demand,MarketDesk,positive
+h00976,NVDA,NVIDIA guidance tops Street view as orders accelerate,Midway Financial Times,positive
+h00977,TSLA,"Tesla operating income drops 3.2%, missing every estimate",MarketDesk,negative
+h00978,AMZN,"Amazon narrows loss sharply, ahead of forecasts",Prairie Markets Daily,positive
+h00979,GOOGL,Alphabet free cash flow drops to a 9-year low,Lakeshore Newswire,negative
+h00980,NVDA,"NVIDIA faces export ban in China, warns sales at risk",The Arena Tape,negative
+h00981,MSFT,MSFT credit rating cut to junk,Prairie Markets Daily,negative
+h00982,NVDA,"NVIDIA announces $33.1 billion buyback, its largest ever",Loop Street Journal,positive
+h00983,MSFT,"Microsoft reaffirms 2026 guidance, in line with prior view",The Arena Tape,neutral
+h00984,MSFT,Microsoft gains market share in Europe for 3 straight quarters,ArenaWire,positive
+h00985,NVDA,NVDA earnings fall by half on weak sales,ArenaWire,negative
+h00986,AMZN,AMZN tumbles on profit warning,Lakeshore Newswire,negative
+h00987,AMD,AMD raises full-year guidance after strong Q4,Loop Street Journal,positive
+h00988,NVDA,"Halsted Securities cuts NVIDIA price target to $864, flags margin concerns",Prairie Markets Daily,negative
+h00989,GOOGL,Alphabet reports no material impact from the US disruption,Loop Street Journal,positive
+h00990,TSLA,Tesla sees 2026 sales well below consensus,Lakeshore Newswire,negative
+h00991,AMD,AMD sees 2026 sales well below consensus,Lakeshore Newswire,negative
+h00992,GOOGL,GOOGL jumps on surprise profit and upbeat forecast,Lakeshore Newswire,positive
+h00993,AAPL,"Apple narrows loss sharply, ahead of forecasts",MarketDesk,positive
+h00994,TSLA,Tesla record revenue not enough as guidance disappoints,Prairie Markets Daily,negative
+h00995,GOOGL,GOOGL hit with class-action lawsuit over disclosures,Loop Street Journal,negative
+h00996,NVDA,"NVIDIA operating income rises 11.1%, beating every estimate",MarketDesk,positive
+h00997,TSLA,Insiders sell Tesla shares; CEO cuts stake,MarketDesk,negative
+h00998,NVDA,"NVIDIA delays earnings report, cites accounting review",ArenaWire,negative
+h00999,TSLA,Tesla to webcast keynote on Thursday,MarketDesk,neutral
+h01000,MSFT,Microsoft opens new office in Tel Aviv,ArenaWire,neutral

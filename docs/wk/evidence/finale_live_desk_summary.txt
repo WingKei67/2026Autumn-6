@@ -1,0 +1,3 @@
+# trader_1 live desk moments, Dec 6 (scripts/finale_wk_desk_score.py; estimate)
+[desk primary] our desk orders 636 | UNIQUE desk working orders we preceded 119 | our side right 90 (76%)
+[desk all] our desk orders 1760 | UNIQUE desk working orders we preceded 342 | our side right 258 (75%)

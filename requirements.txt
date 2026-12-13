@@ -24,8 +24,12 @@ PyYAML>=6.0                     # ta_bot/config.yaml (teacher-only TA bot)
 # ── Strategy / analytics ──────────────────────────────────────────────────────
 numpy>=1.26,<3.0                # vectorised signal computation
 pandas>=2.0,<3.0                # OHLCV data wrangling in advanced strategies
+duckdb>=1.0                     # finale research: scripts/finale_tells_study.py over the week-9 parquet
+pyarrow>=15.0                   # parquet reader for the week-8/9 history
 
 # ── Testing ───────────────────────────────────────────────────────────────────
 pytest>=7.0,<11.0               # test runner
 pytest-asyncio>=0.23            # async test support (needed for WebSocket tests)
+pytest-cov>=4.0                 # coverage floor in CI (HW 9: --cov=team --cov-fail-under=70)
 ruff>=0.4                       # linter (HW 8 asks for a lint step in CI)
+scikit-learn>=1.3                # trader_1 finale research: research/phase5 (tell study, news model, replay); duckdb/pyarrow above

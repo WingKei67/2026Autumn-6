@@ -1,0 +1,60 @@
+release: finale-2026-12-06 61593a3
+== 1 start while another trader bot runs (expect REFUSED)
+trader-bot processes on this machine:
+2508	e2e_finale	/Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Pyt
+REFUSED: another trader bot is running (one bot per team in the finale). ALLOW_OTHER_BOTS=1 to override.
+exit 1
+== 2 start with ALLOW_OTHER_BOTS=1
+trader-bot processes on this machine:
+2508	e2e_finale	/Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Pyt
+STARTED seat=ctl_test pid=5207 commit=61593a3 log=sessions/finale_console_ctl_test_20261206_015615.log
+01:56:15  INFO      FINALE BOT trader_w7.py sha256 95beca1b3683 modified 2026-12-06 01:19:03 · git 61593a3 team=ctl_test desk=desk_tell_v1 news=news_v1 base=False links=False cfg=FinaleConfig(desk_on=True, desk_qty=1, desk_deadline_s=1.5, desk_mode='take', desk_take_max_bp=15.0, news_on=True, news_qty=5, news_deadline_s=10.0, news_take_max_bp=25.0, news_hold_s=75.0, news_max_per_min=12, news_quiet_s=60.0, group_s=0.15)
+exit 0
+== 3 duplicate start (expect REFUSED)
+REFUSED: seat ctl_test already runs as pid 5207
+exit 1
+== 4 status
+RUNNING seat=ctl_test pid=5207
+KILL file: none
+== 5 kill
+KILL written: sessions/KILL_ctl_test
+01:56:27  ERROR     RISK KILL SWITCH ON (human): human: kill file sessions/KILL_ctl_test
+== 6 rewrite the KILL file with 'flatten' (expect NO new kill line)
+KILL SWITCH ON lines: 1
+== 7 ctl flatten (expect OFF via reset file, then ON with flatten)
+FLATTEN written: sessions/KILL_ctl_test (+ RESET to apply it to a running kill)
+01:56:27  ERROR     RISK KILL SWITCH ON (human): human: kill file sessions/KILL_ctl_test
+01:56:33  WARNING   RISK KILL SWITCH OFF (human: reset file; was: human: kill file sessions/KILL_ctl_test)
+01:56:33  ERROR     RISK KILL SWITCH ON (human, flatten): human: kill file sessions/KILL_ctl_test
+RESET file consumed by the bot
+== 8 rearm (expect OFF: kill file removed)
+KILL file removed: a kill-file kill re-arms within ~1 s
+(an automatic kill - hard stop, reject rate - stays latched: use 'reset' after you have checked why)
+01:56:36  WARNING   RISK KILL SWITCH OFF (human: kill file removed; was: human: kill file sessions/KILL_ctl_test)
+== 9 exchange outage 40 s (expect automatic kill, clears when stable)
+/private/tmp/claude-501/s/636795749690/scratchpad/ops/ops_drill.sh: line 20:  5166 Terminated: 15          EXCHANGE_PORT=8941 SESSION_AUTOOPEN=true GAME_WEEK=10 SEASON_DIR=season SEASON_PERSIST=false MARKOUT=false SESSIONS_DIR=$T/exch python -m exchange.server >> $T/exch.log 2>&1
+01:57:09  ERROR     RISK KILL SWITCH ON (auto, clears when stable): primary disconnected for 30s
+-- rearm during an automatic kill (no KILL file: expect nothing to change)
+no KILL file
+(an automatic kill - hard stop, reject rate - stays latched: use 'reset' after you have checked why)
+01:57:09  ERROR     RISK KILL SWITCH ON (auto, clears when stable): primary disconnected for 30s
+01:57:53  WARNING   RISK KILL SWITCH OFF (auto: primary stable for 30s; was: primary disconnected for 30s)
+== 10 stop (graceful)
+STOPPED pid=5207 (positions stay in the account)
+verified: no process trades seat ctl_test
+exit 0
+Trader stopped. Existing positions remain in the account.
+n":0,"news_throttled":0,"news_bad":0,"sent":0,"sent_desk":0,"sent_news":0,"late":0,"no_quote":0,"stale":0,"not_ready":0,
+caffeinate for pid 5207 still running: none
+== 11 restart, then stop
+trader-bot processes on this machine:
+2508	e2e_finale	/Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Pyt
+STARTED seat=ctl_test pid=5445 commit=61593a3 log=sessions/finale_console_ctl_test_20261206_015804.log
+01:58:04  INFO      FINALE BOT trader_w7.py sha256 95beca1b3683 modified 2026-12-06 01:19:03 · git 61593a3 team=ctl_test desk=desk_tell_v1 news=news_v1 base=False links=False cfg=FinaleConfig(desk_on=True, desk_qty=1, desk_deadline_s=1.5, desk_mode='take', desk_take_max_bp=15.0, news_on=True, news_qty=5, news_deadline_s=10.0, news_take_max_bp=25.0, news_hold_s=75.0, news_max_per_min=12, news_quiet_s=60.0, group_s=0.15)
+STOPPED pid=5445 (positions stay in the account)
+verified: no process trades seat ctl_test
+exit 0
+== 12 leftovers
+no ctl_test process
+no caffeinate left
+done

@@ -1,0 +1,27 @@
+FINALE MONITOR (read-only) · as of 01:23:14 · [EXCHANGE] venue messages · [BOT] bot counters · [ESTIMATE] our reconstruction, NOT the official grade
+==============================================================================================================
+[BOT]       connection                   {"primary": {"up": true, "last_frame_s": 0.04, "connects": 1, "sent": null, "quota_rejects": null, "uptime_since_open_pct": 100.0}, "127": {"up": true, "last_frame_s": null, "connects": null, "sent": 19, "quota_rejects": 0, "uptime_since_open_pct": 97.2}}
+[BOT]       kill_switch                  {"killed": false, "reason": "", "reduce_only": false, "blocked": {}}
+[BOT]       equity                       {"cash_primary": 100000.0, "session_pnl": 13.45, "max_drawdown": 18.73}
+[BOT]       desk                         {"desk_prints": 815, "desk_groups": 587, "desk_tells": 134, "desk_views": 47, "desk_abstain": 68, "desk_quiet": 19, "sent_desk": 31, "late": 0, "no_quote": 20, "stale": 0, "not_ready": 1, "risk_or_quota": 0}
+[BOT]       desk_orders_by_venue         {"127": {"desk_sent": 14}, "primary": {"desk_sent": 17}}
+[BOT]       news                         {"headlines": 12, "dup": 0, "views": 11, "abstain": 1, "throttled": 0, "sent_news": 6, "decisions": {"sell": 7, "buy": 4, "none": 1}, "abstain_rate_pct": 8.3}
+[BOT]       latency_ms                   {"desk_p50": 174.0, "desk_p95": 1048.0, "news_p50": 41.0, "news_p95": 45.8}
+[BOT]       finale_loop_alive            true
+[BOT]       futures_symbols_seen         ["ARENA10"]
+[BOT]       reconciliation               {"primary": "OK"}
+--------------------------------------------------------------------------------------------------------------
+[EXCHANGE]  acks                         {"primary": 23, "127": 19}
+[EXCHANGE]  orders_sent_on_tape          {"primary": 23, "127": 19}
+[EXCHANGE]  fills                        {"127": 19}
+[EXCHANGE]  rejects                      {}
+[EXCHANGE]  fees_paid                    {"127": 2.94}
+[EXCHANGE]  rebates                      {}
+[EXCHANGE]  exposure_by_venue            {"127": {"positions": {"TSLA": 3, "NFLX": 1, "AMD": 1}, "gross_usd": 1715.07, "net_usd": 1715.07, "cash": 98288.7674, "equity_at_mids": 100003.83, "margin": {"margin_ratio": 58.3132}}, "primary": {"positions": {"AAPL": 20, "MSFT": 20, "NVDA": 20, "TSLA": 20, "AMZN": 20, "GOOGL": 20, "META": 20, "NFL
+[EXCHANGE]  ARENA10_position             {"127": 0, "primary": 0}
+[EXCHANGE]  margin_or_liquidation_events []
+--------------------------------------------------------------------------------------------------------------
+[ESTIMATE]  desk_moments_by_venue        {"primary": {"moments": 9, "right": 9, "hit_pct": 100.0}, "127": {"moments": 6, "right": 6, "hit_pct": 100.0}}
+[ESTIMATE]  news_vs_60s_move             {"evaluated": 0, "right": 0, "no_move": 0, "hit_pct": null}
+--------------------------------------------------------------------------------------------------------------
+ALARMS: none

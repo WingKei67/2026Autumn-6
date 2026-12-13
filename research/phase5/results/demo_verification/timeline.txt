@@ -1,0 +1,1577 @@
+01:39:17  INFO      server listening on 127.0.0.1:8931
+01:39:19 DRIVER     primary ws://127.0.0.1:8931 (in-process), venue2 ws://127.0.0.1:8932, broker, bot TEAM_ID=demo_finale started; evidence -> demo/out/latest
+01:39:19  INFO      connection open
+01:39:19  INFO      Joined: e2e_broker            role=broker    level=1
+01:39:19  INFO      connection open
+01:39:19  INFO      Joined: demo_finale           role=trader    level=1
+01:39:19  INFO      Starting shares distributed (per-team divided) to 2 participants
+01:39:19  INFO      ━━━  PRE-OPEN  ━━━  opening cross in 15 ticks
+01:39:19 BOT START  team=demo_finale code=trader_w7.py sha256 95beca1b3683 modified 2026-12-06 01:19:03 · git 16dd690
+01:39:19 DRIVER     session opened (pre-open -> opening auction -> continuous)
+01:39:19 EVENT      FEE_SCHEDULE: Venue fee schedule: taker 15.0 bps, maker rebate 10.0 bps
+01:39:20 STATUS     session P&L 0 · kill False · reduce-only False · tells 0 views 0 sent 0 · news 0 sent 0 · positions {'AAPL': 20, 'MSFT': 20, 'NVDA': 20, 'TSLA': 20, 'AMZN': 20, 'GOOGL': 20, 'META': 20, 'NFLX': 20, 'AMD': 20, 'INTC': 20}
+01:39:22  INFO      Fee schedule → taker 200.0 bps, rebate 10.0 bps
+01:39:22 DRIVER     primary fee 200 bp, venue2 5 bp (announced FEE_SCHEDULE)
+01:39:22 EVENT      FEE_SCHEDULE: Venue fee schedule: taker 200.0 bps, maker rebate 10.0 bps
+01:39:30  INFO      connection open
+01:39:30  INFO      Joined: house_desk            role=trader    level=1
+01:39:30 NEWS       META: 'Regulators open investigation into Meta enterprise suite' -> SELL (news template 1.00: Regulators open inve)
+01:39:34  INFO      Recording session → demo/out/latest/primary/session_week10_20261206_013934.jsonl
+01:39:34  INFO      ━━━  SESSION OPEN  ━━━  week 10 (Finale — full market structure, borrow at its scarcest)
+01:39:34  INFO      TRADE 06c04452  AAPL     10 @   221.8800  buyer=house_desk          seller=e2e_broker          fee=2.2188
+01:39:34  INFO      TRADE a13fa5be  AAPL      2 @   222.0300  buyer=house_desk          seller=e2e_broker          fee=0.4441
+01:39:35  INFO      TRADE e19d4844  AAPL      9 @   222.0300  buyer=house_desk          seller=e2e_broker          fee=1.9983
+01:39:35  INFO      TRADE 48dcbe1d  GOOGL    10 @   176.6700  buyer=house_desk          seller=e2e_broker          fee=1.7667
+01:39:34 EVENT      SESSION_OPEN: Trading session is now OPEN. Bots activate!
+01:39:34 EVENT      AUCTION_RESULT: Opening auction complete — continuous trading begins
+01:39:34 DESK       127 tell 4B -> SELL 1 TSLA @ 281.27 [take]
+01:39:35 FILL       127 sell 1 TSLA @ 281.27 fee 0.140635 pos -1 session P&L -0.3
+01:39:36  INFO      TRADE b3f68396  GOOGL     9 @   176.8200  buyer=house_desk          seller=e2e_broker          fee=1.5914
+01:39:36  INFO      TRADE 9d8ee8ee  NVDA      4 @   130.1000  buyer=e2e_broker          seller=house_desk          fee=0.5204
+01:39:36  INFO      TRADE a7465fd5  TSLA      5 @   281.2700  buyer=e2e_broker          seller=house_desk          fee=1.4063
+01:39:37  INFO      TRADE c9505f60  GOOGL    11 @   176.8200  buyer=house_desk          seller=e2e_broker          fee=1.9450
+01:39:36 DESK       primary tell 4S -> BUY 1 NVDA @ 130.1 [touch]
+01:39:36 DESK       primary tell 5S -> BUY 1 TSLA @ 281.27 [touch]
+01:39:38  INFO      TRADE cd0c7065  AAPL      9 @   222.0300  buyer=house_desk          seller=e2e_broker          fee=1.9983
+01:39:38  INFO      TRADE 89afaf4f  GOOGL     9 @   176.9700  buyer=house_desk          seller=e2e_broker          fee=1.5927
+01:39:41  INFO      TRADE 0ced5627  GOOGL    11 @   176.9700  buyer=house_desk          seller=e2e_broker          fee=1.9467
+01:39:41  INFO      TRADE a93df0d7  NVDA      6 @   130.4100  buyer=house_desk          seller=e2e_broker          fee=0.7825
+01:39:40 DESK       127 tell 6S -> SELL 1 NVDA @ 130.19 [take]
+01:39:41 FILL       127 sell 1 NVDA @ 130.19 fee 0.065095 pos -1 session P&L -1.19
+01:39:41 DESK       primary tell 6B -> BUY 1 NVDA @ 130.1 [touch]
+01:39:43  INFO      TRADE 2fde138b  NFLX      4 @   711.0400  buyer=e2e_broker          seller=house_desk          fee=2.8442
+01:39:42 DESK       127 tell 4B -> SELL 1 NFLX @ 711.04 [take]
+01:39:43 FILL       127 sell 1 NFLX @ 711.04 fee 0.35552 pos -1 session P&L -1.7
+01:39:44  INFO      TRADE 6b47a56d  NVDA      4 @   130.4100  buyer=house_desk          seller=e2e_broker          fee=0.5216
+01:39:44  INFO      TRADE 4f544278  NVDA      2 @   130.5600  buyer=house_desk          seller=e2e_broker          fee=0.2611
+01:39:43 DESK       primary tell 4S -> BUY 1 NFLX @ 711.04 [touch]
+01:39:43 DESK       127 tell 3B -> BUY 1 AAPL @ 222.56 [take]
+01:39:44 FILL       127 buy 1 AAPL @ 222.56 fee 0.11128 pos 1 session P&L -1.89
+01:39:45  INFO      TRADE fba9ccf0  AMZN      1 @   195.7800  buyer=e2e_broker          seller=house_desk          fee=0.1958
+01:39:44 DESK       primary tell 6B -> BUY 1 NVDA @ 130.1 [touch]
+01:39:45 NEWS       AAPL: 'Apple narrows loss sharply, ahead of forecasts' -> BUY (news template 1.00: Apple narrows loss s)
+01:39:45 NEWS       primary -> BUY 1 AAPL @ 222.34 [touch]
+01:39:47  INFO      TRADE b3f06ff3  NVDA     13 @   130.5600  buyer=house_desk          seller=e2e_broker          fee=1.6973
+01:39:48  INFO      TRADE 569c0d82  AMZN      9 @   195.7800  buyer=e2e_broker          seller=house_desk          fee=1.7620
+01:39:48  INFO      TRADE aa5d8c9d  AMZN      7 @   195.6300  buyer=e2e_broker          seller=house_desk          fee=1.3694
+01:39:48  INFO      TRADE ece99c1a  GOOGL     9 @   177.3100  buyer=house_desk          seller=e2e_broker          fee=1.5958
+01:39:48  INFO      TRADE ae4b7400  NVDA      5 @   130.5600  buyer=house_desk          seller=e2e_broker          fee=0.6528
+01:39:48  INFO      TRADE 4d6b78da  NVDA      8 @   130.7100  buyer=house_desk          seller=e2e_broker          fee=1.0457
+01:39:49  INFO      TRADE 6c4a5b89  AMZN     10 @   195.9900  buyer=e2e_broker          seller=house_desk          fee=1.9599
+01:39:49  INFO      TRADE 8adacff6  AMZN      6 @   195.8400  buyer=e2e_broker          seller=house_desk          fee=1.1750
+01:39:49  INFO      TRADE faa4d19b  NVDA     13 @   130.7100  buyer=house_desk          seller=e2e_broker          fee=1.6992
+01:39:50  INFO      TRADE 4f1543c5  AAPL     10 @   223.1900  buyer=house_desk          seller=e2e_broker          fee=2.2319
+01:39:50  INFO      TRADE 2ee847dc  AAPL      3 @   223.3400  buyer=house_desk          seller=e2e_broker          fee=0.6700
+01:39:50  INFO      TRADE dd05d888  AMZN     14 @   195.8400  buyer=e2e_broker          seller=house_desk          fee=2.7418
+01:39:50  INFO      TRADE 5d75d419  AMZN      2 @   195.6900  buyer=e2e_broker          seller=house_desk          fee=0.3914
+01:39:50  INFO      TRADE fc1b1f4b  NVDA      9 @   130.7100  buyer=house_desk          seller=e2e_broker          fee=1.1764
+01:39:50 STATUS     session P&L 1.92 · kill False · reduce-only False · tells 12 views 9 sent 9 · news 2 sent 1 · positions {'AAPL': 20, 'MSFT': 20, 'NVDA': 20, 'TSLA': 20, 'AMZN': 20, 'GOOGL': 20, 'META': 20, 'NFLX': 20, 'AMD': 20, 'INTC': 20}
+01:39:51  INFO      TRADE 38ffab4e  AAPL     10 @   223.3400  buyer=house_desk          seller=e2e_broker          fee=2.2334
+01:39:51  INFO      TRADE 3bf15717  AMZN     16 @   195.6900  buyer=e2e_broker          seller=house_desk          fee=3.1310
+01:39:52  INFO      TRADE b71cef14  AMZN     12 @   195.6900  buyer=e2e_broker          seller=house_desk          fee=2.3483
+01:39:52  INFO      TRADE 05a577af  GOOGL    10 @   177.9200  buyer=house_desk          seller=e2e_broker          fee=1.7792
+01:39:52  INFO      TRADE 33deeaf4  GOOGL     1 @   178.0700  buyer=house_desk          seller=e2e_broker          fee=0.1781
+01:39:53  INFO      TRADE 03a60d4a  AMZN     10 @   196.3000  buyer=house_desk          seller=e2e_broker          fee=1.9630
+01:39:53  INFO      TRADE bb92826e  AMZN      4 @   196.4500  buyer=house_desk          seller=e2e_broker          fee=0.7858
+01:39:57  INFO      TRADE 32abc158  META      7 @   580.6900  buyer=e2e_broker          seller=house_desk          fee=4.0648
+01:39:58  INFO      TRADE b73587c2  AMD       3 @   171.7700  buyer=house_desk          seller=e2e_broker          fee=0.5153
+01:39:58  INFO      TRADE e046c8cd  AMZN     10 @   196.0800  buyer=house_desk          seller=e2e_broker          fee=1.9608
+01:39:58  INFO      TRADE 58ffae24  AMZN      3 @   196.2300  buyer=house_desk          seller=e2e_broker          fee=0.5887
+01:39:58  INFO      TRADE e7809037  NFLX      3 @   704.0300  buyer=e2e_broker          seller=house_desk          fee=2.1121
+01:39:58 DESK       primary tell 3B -> BUY 1 AMD @ 171.46 [touch]
+01:39:58 DESK       primary tell 3S -> SELL 1 NFLX @ 704.34 [touch]
+01:40:00  INFO      TRADE 771e86b7  AMZN     14 @   196.2300  buyer=house_desk          seller=e2e_broker          fee=2.7472
+01:40:00  INFO      TRADE cbfe77a1  META      3 @   580.6900  buyer=e2e_broker          seller=house_desk          fee=1.7421
+01:40:00  INFO      TRADE af71fd03  META     14 @   580.5400  buyer=e2e_broker          seller=house_desk          fee=8.1276
+01:40:00  INFO      TRADE 89447c6c  MSFT      4 @   415.1900  buyer=e2e_broker          seller=house_desk          fee=1.6608
+01:39:59 DESK       127 tell 4S -> BUY 1 MSFT @ 415.51 [take]
+01:40:00 FILL       127 buy 1 MSFT @ 415.51 fee 0.207755 pos 1 session P&L 7.54
+01:40:01  INFO      TRADE f8704809  AMD      10 @   172.8900  buyer=house_desk          seller=e2e_broker          fee=1.7289
+01:40:01  INFO      TRADE bba9cd87  AMD       9 @   173.0400  buyer=house_desk          seller=e2e_broker          fee=1.5574
+01:40:01  INFO      TRADE d9001f98  META      6 @   580.5400  buyer=e2e_broker          seller=house_desk          fee=3.4832
+01:40:00 NEWS       META: 'Meta dividend unchanged at $5.29; record date set' -> NONE (abstain/dup/throttle)
+01:40:00 DESK       primary tell 4S -> BUY 1 MSFT @ 415.19 [touch]
+01:40:02  INFO      TRADE 9ff98268  AMD      11 @   173.0400  buyer=house_desk          seller=e2e_broker          fee=1.9034
+01:40:02  INFO      TRADE 43e8439d  AMZN      3 @   196.2300  buyer=house_desk          seller=e2e_broker          fee=0.5887
+01:40:02  INFO      TRADE 959f5dda  NVDA     10 @   130.2200  buyer=e2e_broker          seller=house_desk          fee=1.3022
+01:40:02  INFO      TRADE c30e712e  NVDA      1 @   130.0700  buyer=e2e_broker          seller=house_desk          fee=0.1301
+01:40:03  INFO      TRADE 739ef739  MSFT     10 @   415.5000  buyer=house_desk          seller=e2e_broker          fee=4.1550
+01:40:03  INFO      TRADE be818bcc  MSFT      6 @   415.6500  buyer=house_desk          seller=e2e_broker          fee=2.4939
+01:40:03  INFO      TRADE c45a2d6d  NVDA     11 @   130.0700  buyer=e2e_broker          seller=house_desk          fee=1.4308
+01:40:04  INFO      TRADE 0deed546  MSFT     14 @   415.6500  buyer=house_desk          seller=e2e_broker          fee=5.8191
+01:40:03 DESK       127 tell 3B -> BUY 1 NVDA @ 130.5 [take]
+01:40:04 FILL       127 buy 1 NVDA @ 130.5 fee 0.06525 pos 0 session P&L 7.79
+01:40:05  INFO      TRADE 95cbf697  AMD      10 @   172.5800  buyer=e2e_broker          seller=house_desk          fee=1.7258
+01:40:05  INFO      TRADE 78245824  META     10 @   581.0000  buyer=house_desk          seller=e2e_broker          fee=5.8100
+01:40:05  INFO      TRADE 8ee14d4c  META      2 @   581.1500  buyer=house_desk          seller=e2e_broker          fee=1.1623
+01:40:05  INFO      TRADE 06062cb8  NVDA      8 @   130.0700  buyer=e2e_broker          seller=house_desk          fee=1.0406
+01:40:06  INFO      TRADE 6380e03c  AMD      13 @   172.4300  buyer=e2e_broker          seller=house_desk          fee=2.2416
+01:40:07  INFO      TRADE c55a3605  AMD       7 @   172.4300  buyer=e2e_broker          seller=house_desk          fee=1.2070
+01:40:07  INFO      TRADE 141380f7  META     10 @   581.1500  buyer=house_desk          seller=e2e_broker          fee=5.8115
+01:40:08  INFO      TRADE bf96fa1b  AMD      10 @   171.9700  buyer=e2e_broker          seller=house_desk          fee=1.7197
+01:40:08  INFO      TRADE e40657ad  AMD       1 @   171.8200  buyer=e2e_broker          seller=house_desk          fee=0.1718
+01:40:08  INFO      TRADE b283fff1  GOOGL     7 @   178.6900  buyer=house_desk          seller=e2e_broker          fee=1.2508
+01:40:08  INFO      TRADE 745b2a18  META      8 @   581.1500  buyer=house_desk          seller=e2e_broker          fee=4.6492
+01:40:09  INFO      TRADE 772db175  MSFT      6 @   415.1900  buyer=e2e_broker          seller=house_desk          fee=2.4911
+01:40:09  INFO      TRADE 73783200  MSFT      8 @   415.0400  buyer=e2e_broker          seller=house_desk          fee=3.3203
+01:40:10  INFO      TRADE b3610598  MSFT     10 @   415.0400  buyer=e2e_broker          seller=house_desk          fee=4.1504
+01:40:11  INFO      TRADE 89399ae2  GOOGL    10 @   178.3800  buyer=e2e_broker          seller=house_desk          fee=1.7838
+01:40:11  INFO      TRADE ca81941d  GOOGL     4 @   178.2300  buyer=e2e_broker          seller=house_desk          fee=0.7129
+01:40:10 DESK       127 tell 6S -> SELL 1 AMZN @ 196.32 [take]
+01:40:11 FILL       127 sell 1 AMZN @ 196.32 fee 0.09816 pos -1 session P&L 10.06
+01:40:12  INFO      TRADE 02c9d5b9  GOOGL    14 @   178.2300  buyer=e2e_broker          seller=house_desk          fee=2.4952
+01:40:12  INFO      TRADE 06393a1f  MSFT     10 @   415.4400  buyer=e2e_broker          seller=house_desk          fee=4.1544
+01:40:12  INFO      TRADE ba09432c  MSFT      1 @   415.2900  buyer=e2e_broker          seller=house_desk          fee=0.4153
+01:40:13  INFO      TRADE db0ce508  AMD      11 @   171.8200  buyer=e2e_broker          seller=house_desk          fee=1.8900
+01:40:13  INFO      TRADE d7cc7eb4  GOOGL     2 @   178.2300  buyer=e2e_broker          seller=house_desk          fee=0.3565
+01:40:13  INFO      TRADE 576aeabb  GOOGL    12 @   178.0800  buyer=e2e_broker          seller=house_desk          fee=2.1370
+01:40:13  INFO      TRADE 4b9c7e4c  MSFT     14 @   415.2900  buyer=e2e_broker          seller=house_desk          fee=5.8141
+01:40:12 DESK       127 tell 4S -> BUY 1 TSLA @ 283.63 [take]
+01:40:13 FILL       127 buy 1 TSLA @ 283.63 fee 0.141815 pos 0 session P&L 9.47
+01:40:14  INFO      TRADE 4174eaa7  AMD       8 @   171.8200  buyer=e2e_broker          seller=house_desk          fee=1.3746
+01:40:14  INFO      TRADE 03e8c698  AMD       6 @   171.6700  buyer=e2e_broker          seller=house_desk          fee=1.0300
+01:40:14  INFO      TRADE 66a5740f  GOOGL    14 @   178.0800  buyer=e2e_broker          seller=house_desk          fee=2.4931
+01:40:15  INFO      TRADE 76336eab  GOOGL    10 @   178.7400  buyer=e2e_broker          seller=house_desk          fee=1.7874
+01:40:15  INFO      TRADE e120984d  GOOGL     4 @   178.5900  buyer=e2e_broker          seller=house_desk          fee=0.7144
+01:40:15  INFO      TRADE 19f79feb  MSFT      5 @   415.2900  buyer=e2e_broker          seller=house_desk          fee=2.0764
+01:40:15  INFO      TRADE 3a27d5ad  MSFT      7 @   415.1400  buyer=e2e_broker          seller=house_desk          fee=2.9060
+01:40:16  INFO      TRADE 6f12f1db  GOOGL     9 @   179.0500  buyer=house_desk          seller=e2e_broker          fee=1.6115
+01:40:16  INFO      TRADE 9e8e3cfb  META     10 @   581.3800  buyer=house_desk          seller=e2e_broker          fee=5.8138
+01:40:16  INFO      TRADE ca759a4d  META      1 @   581.5300  buyer=house_desk          seller=e2e_broker          fee=0.5815
+01:40:16  INFO      TRADE cc2c4e40  MSFT     14 @   415.1400  buyer=e2e_broker          seller=house_desk          fee=5.8120
+01:40:16  INFO      TRADE e9a4f2fb  NVDA     10 @   130.1500  buyer=e2e_broker          seller=house_desk          fee=1.3015
+01:40:15 NEWS       AMD: 'AMD fined $36.1 billion for antitrust breach in Europe' -> SELL (news template 1.00: AMD fined $36.1 bill)
+01:40:15 NEWS       primary -> SELL 1 AMD @ 172.28 [touch]
+01:40:15 DESK       127 tell 3B -> BUY 1 TSLA @ 283.63 [take]
+01:40:16 FILL       127 buy 1 TSLA @ 283.63 fee 0.141815 pos 1 session P&L 9.14
+01:40:17  INFO      TRADE b541ffce  GOOGL     1 @   179.0500  buyer=house_desk          seller=e2e_broker          fee=0.1790
+01:40:17  INFO      TRADE 76bf95fe  GOOGL     8 @   179.2000  buyer=house_desk          seller=e2e_broker          fee=1.4336
+01:40:17  INFO      TRADE bd996e3d  NVDA     12 @   130.0000  buyer=e2e_broker          seller=house_desk          fee=1.5600
+01:40:18  INFO      TRADE a2920300  AMD       9 @   172.9400  buyer=e2e_broker          seller=house_desk          fee=1.5565
+01:40:18  INFO      TRADE 9804a4e8  GOOGL    10 @   179.2000  buyer=house_desk          seller=e2e_broker          fee=1.7920
+01:40:19  INFO      TRADE 2bf83406  GOOGL     2 @   179.2000  buyer=house_desk          seller=e2e_broker          fee=0.3584
+01:40:20  INFO      TRADE 18d4bb93  AMD       1 @   172.9400  buyer=e2e_broker          seller=house_desk          fee=0.1729
+01:40:20  INFO      TRADE b87ccce1  AMD       8 @   172.7900  buyer=e2e_broker          seller=house_desk          fee=1.3823
+01:40:20  INFO      TRADE 4d0ffe45  MSFT      7 @   415.7500  buyer=house_desk          seller=e2e_broker          fee=2.9103
+01:40:19 DESK       127 tell 3B -> BUY 1 TSLA @ 283.99 [take]
+01:40:20 FILL       127 buy 1 TSLA @ 283.99 fee 0.141995 pos 2 session P&L 9.82
+01:40:20 STATUS     session P&L 9.82 · kill False · reduce-only False · tells 36 views 19 sent 18 · news 4 sent 2 · positions {'AAPL': 20, 'MSFT': 20, 'NVDA': 20, 'TSLA': 20, 'AMZN': 20, 'GOOGL': 20, 'META': 20, 'NFLX': 20, 'AMD': 20, 'INTC': 20}
+01:40:21  INFO      TRADE f1671690  AAPL      1 @   224.8700  buyer=house_desk          seller=e2e_broker          fee=0.2249
+01:40:23  INFO      TRADE 79e085f8  MSFT      3 @   415.7500  buyer=house_desk          seller=e2e_broker          fee=1.2472
+01:40:23  INFO      TRADE 50e22a47  MSFT     10 @   415.9000  buyer=house_desk          seller=e2e_broker          fee=4.1590
+01:40:24  INFO      TRADE 6352108d  AAPL      9 @   224.8700  buyer=house_desk          seller=e2e_broker          fee=2.0238
+01:40:24  INFO      TRADE dfffbe87  AAPL      3 @   225.0200  buyer=house_desk          seller=e2e_broker          fee=0.6751
+01:40:24  INFO      TRADE 08cbb802  MSFT     10 @   415.9000  buyer=house_desk          seller=e2e_broker          fee=4.1590
+01:40:24  INFO      TRADE 9a9e2e33  MSFT      3 @   416.0500  buyer=house_desk          seller=e2e_broker          fee=1.2482
+01:40:25  INFO      TRADE 7aa4f1c8  AAPL     12 @   225.0200  buyer=house_desk          seller=e2e_broker          fee=2.7002
+01:40:25  INFO      TRADE 63ff7a1c  MSFT     13 @   416.0500  buyer=house_desk          seller=e2e_broker          fee=5.4086
+01:40:26  INFO      TRADE 268badbf  AAPL      5 @   225.0200  buyer=house_desk          seller=e2e_broker          fee=1.1251
+01:40:26  INFO      TRADE 3a62df6c  MSFT     13 @   416.0500  buyer=house_desk          seller=e2e_broker          fee=5.4086
+01:40:27  INFO      TRADE e884bc13  AAPL     10 @   225.2500  buyer=house_desk          seller=e2e_broker          fee=2.2525
+01:40:27  INFO      TRADE f8e1291e  AAPL      2 @   225.4000  buyer=house_desk          seller=e2e_broker          fee=0.4508
+01:40:27  INFO      TRADE 3c762aef  MSFT      1 @   416.0500  buyer=house_desk          seller=e2e_broker          fee=0.4160
+01:40:27  INFO      TRADE e96699ee  NFLX      5 @   696.1400  buyer=house_desk          seller=e2e_broker          fee=3.4807
+01:40:28  INFO      TRADE bdb845f2  AAPL     12 @   225.4000  buyer=house_desk          seller=e2e_broker          fee=2.7048
+01:40:28  INFO      TRADE a0dbae48  AMZN      8 @   196.7900  buyer=house_desk          seller=e2e_broker          fee=1.5743
+01:40:27 DESK       primary tell 5B -> SELL 1 NFLX @ 696.14 [touch]
+01:40:29  INFO      TRADE ff0ef49d  AAPL     10 @   224.9400  buyer=e2e_broker          seller=house_desk          fee=2.2494
+01:40:29  INFO      TRADE b479c498  AAPL      2 @   224.7900  buyer=e2e_broker          seller=house_desk          fee=0.4496
+01:40:29  INFO      TRADE 1e18de5d  MSFT      9 @   415.1400  buyer=e2e_broker          seller=house_desk          fee=3.7363
+01:40:30  INFO      TRADE 29495f58  AAPL     11 @   224.7900  buyer=e2e_broker          seller=house_desk          fee=2.4727
+01:40:30  INFO      TRADE 1c291f98  META      7 @   581.7100  buyer=house_desk          seller=e2e_broker          fee=4.0720
+01:40:31  INFO      TRADE 6664dba4  AMZN     10 @   196.4800  buyer=e2e_broker          seller=house_desk          fee=1.9648
+01:40:31  INFO      TRADE 14f675ae  AMZN      9 @   196.3300  buyer=e2e_broker          seller=house_desk          fee=1.7670
+01:40:31  INFO      TRADE 8efbb3e6  NFLX     10 @   694.4300  buyer=e2e_broker          seller=house_desk          fee=6.9443
+01:40:31  INFO      TRADE 469ccf1c  NFLX      8 @   694.2800  buyer=e2e_broker          seller=house_desk          fee=5.5542
+01:40:30 NEWS       NFLX: 'Fears of slowing Netflix demand prove unfounded as sales grow' -> BUY (news template 1.00: Fears of slowing Net)
+01:40:30 NEWS       primary -> BUY 1 NFLX @ 694.43 [touch]
+01:40:32  INFO      TRADE 2617b830  AMZN     11 @   196.3300  buyer=e2e_broker          seller=house_desk          fee=2.1596
+01:40:32  INFO      TRADE a91fe81e  NFLX     12 @   694.2800  buyer=e2e_broker          seller=house_desk          fee=8.3314
+01:40:33  INFO      TRADE f72e620f  META      3 @   581.7100  buyer=house_desk          seller=e2e_broker          fee=1.7451
+01:40:33  INFO      TRADE 192a9468  META     12 @   581.8500  buyer=house_desk          seller=e2e_broker          fee=6.9822
+01:40:34  INFO      TRADE 14bdaa18  AAPL     10 @   225.1400  buyer=e2e_broker          seller=house_desk          fee=2.2514
+01:40:34  INFO      TRADE 30b8400a  AAPL      1 @   224.9800  buyer=e2e_broker          seller=house_desk          fee=0.2250
+01:40:34  INFO      TRADE d2e6acf9  GOOGL     2 @   177.7900  buyer=e2e_broker          seller=house_desk          fee=0.3556
+01:40:34  INFO      TRADE 80418958  META      8 @   581.8500  buyer=house_desk          seller=e2e_broker          fee=4.6548
+01:40:34  INFO      TRADE 6a240230  MSFT      3 @   415.7500  buyer=e2e_broker          seller=house_desk          fee=1.2472
+01:40:33 DESK       127 tell 4B -> SELL 1 NVDA @ 130.07 [take]
+01:40:34 FILL       127 sell 1 NVDA @ 130.07 fee 0.065035 pos -1 session P&L 6.39
+01:40:35  INFO      TRADE ad8da423  AAPL     14 @   224.9800  buyer=e2e_broker          seller=house_desk          fee=3.1497
+01:40:34 DESK       primary tell 3S -> SELL 1 MSFT @ 416.06 [touch]
+01:40:36  INFO      TRADE 1b66330d  META     10 @   582.0000  buyer=house_desk          seller=e2e_broker          fee=5.8200
+01:40:36  INFO      TRADE 0157fca1  META      5 @   582.1500  buyer=house_desk          seller=e2e_broker          fee=2.9108
+01:40:36  INFO      TRADE 2818cf20  NFLX     10 @   694.7400  buyer=house_desk          seller=e2e_broker          fee=6.9474
+01:40:36  INFO      TRADE d77c12b3  NFLX      2 @   694.8900  buyer=house_desk          seller=e2e_broker          fee=1.3898
+01:40:37  INFO      TRADE a52388c3  GOOGL    10 @   178.1200  buyer=e2e_broker          seller=house_desk          fee=1.7812
+01:40:37  INFO      TRADE 9373e4b7  GOOGL     5 @   177.9700  buyer=e2e_broker          seller=house_desk          fee=0.8899
+01:40:37  INFO      TRADE 5e9dae6a  META     15 @   582.1500  buyer=house_desk          seller=e2e_broker          fee=8.7323
+01:40:37  INFO      TRADE 0c357d87  MSFT      7 @   415.7500  buyer=e2e_broker          seller=house_desk          fee=2.9103
+01:40:37  INFO      TRADE 8226a3ca  MSFT     13 @   415.6000  buyer=e2e_broker          seller=house_desk          fee=5.4028
+01:40:38  INFO      TRADE 4a8b731a  AMZN      2 @   196.7900  buyer=house_desk          seller=e2e_broker          fee=0.3936
+01:40:38  INFO      TRADE 87b73707  AMZN     12 @   196.9400  buyer=house_desk          seller=e2e_broker          fee=2.3633
+01:40:38  INFO      TRADE e9a496bb  GOOGL    15 @   177.9700  buyer=e2e_broker          seller=house_desk          fee=2.6696
+01:40:38  INFO      TRADE 3988aab6  MSFT      7 @   415.6000  buyer=e2e_broker          seller=house_desk          fee=2.9092
+01:40:38  INFO      TRADE 2fb196b7  NFLX     10 @   697.5300  buyer=house_desk          seller=e2e_broker          fee=6.9753
+01:40:38  INFO      TRADE 0898e316  NFLX      2 @   697.6800  buyer=house_desk          seller=e2e_broker          fee=1.3954
+01:40:39  INFO      TRADE 7454aa59  AMZN      8 @   196.9400  buyer=house_desk          seller=e2e_broker          fee=1.5755
+01:40:40  INFO      TRADE 000b0bbb  AMZN     10 @   196.4400  buyer=house_desk          seller=e2e_broker          fee=1.9644
+01:40:40  INFO      TRADE 36b91432  AMZN      3 @   196.5900  buyer=house_desk          seller=e2e_broker          fee=0.5898
+01:40:41  INFO      TRADE 4e410391  AMZN     12 @   196.5900  buyer=house_desk          seller=e2e_broker          fee=2.3591
+01:40:41  INFO      TRADE cfcd8c0e  GOOGL    10 @   178.4300  buyer=house_desk          seller=e2e_broker          fee=1.7843
+01:40:41  INFO      TRADE ddae89f4  GOOGL     3 @   178.5800  buyer=house_desk          seller=e2e_broker          fee=0.5357
+01:40:41  INFO      TRADE 2da7f1aa  META     10 @   581.6900  buyer=e2e_broker          seller=house_desk          fee=5.8169
+01:40:41  INFO      TRADE 0753ea3a  META      4 @   581.5400  buyer=e2e_broker          seller=house_desk          fee=2.3262
+01:40:41  INFO      TRADE b6d2cc10  NFLX      9 @   696.0400  buyer=house_desk          seller=e2e_broker          fee=6.2644
+01:40:42  INFO      TRADE 52008098  GOOGL     9 @   178.5800  buyer=house_desk          seller=e2e_broker          fee=1.6072
+01:40:43  INFO      TRADE 494b2258  META      9 @   581.5400  buyer=e2e_broker          seller=house_desk          fee=5.2339
+01:40:43  INFO      TRADE 8988d320  NFLX      1 @   696.0400  buyer=house_desk          seller=e2e_broker          fee=0.6960
+01:40:43  INFO      TRADE c59ce8d9  NFLX      8 @   696.1900  buyer=house_desk          seller=e2e_broker          fee=5.5695
+01:40:44  INFO      TRADE 6b3743be  AMZN      5 @   196.5900  buyer=house_desk          seller=e2e_broker          fee=0.9829
+01:40:44  INFO      TRADE 98454d03  AMZN      9 @   196.7400  buyer=house_desk          seller=e2e_broker          fee=1.7707
+01:40:44  INFO      TRADE 3870bf5a  GOOGL     8 @   178.5800  buyer=house_desk          seller=e2e_broker          fee=1.4286
+01:40:44  INFO      TRADE 677781e2  META      7 @   581.5400  buyer=e2e_broker          seller=house_desk          fee=4.0708
+01:40:44  INFO      TRADE 6470e9c8  META      2 @   581.3900  buyer=e2e_broker          seller=house_desk          fee=1.1628
+01:40:44  INFO      TRADE 1f537e46  MSFT     10 @   416.0600  buyer=house_desk          seller=e2e_broker          fee=4.1606
+01:40:44  INFO      TRADE c91843b2  MSFT      1 @   416.2100  buyer=house_desk          seller=e2e_broker          fee=0.4162
+01:40:45  INFO      TRADE 5f722816  AMZN     10 @   196.7800  buyer=house_desk          seller=e2e_broker          fee=1.9678
+01:40:45  INFO      TRADE 7ddfcc64  AMZN      1 @   196.9300  buyer=house_desk          seller=e2e_broker          fee=0.1969
+01:40:45  INFO      TRADE 0af8b139  NFLX     12 @   696.1900  buyer=house_desk          seller=e2e_broker          fee=8.3543
+01:40:45  INFO      TRADE 5d05a5ce  TSLA      4 @   283.4900  buyer=e2e_broker          seller=house_desk          fee=1.1340
+01:40:46  INFO      TRADE 6eb43148  AMZN     13 @   196.9300  buyer=house_desk          seller=e2e_broker          fee=2.5601
+01:40:46  INFO      TRADE 1ec7e7b0  GOOGL     9 @   177.7600  buyer=house_desk          seller=e2e_broker          fee=1.5998
+01:40:45 NEWS       GOOGL: 'Alphabet cuts long-term margin target at investor day' -> SELL (news template 1.00: Alphabet cuts long-t)
+01:40:45 DESK       primary tell 4S -> BUY 1 TSLA @ 283.49 [touch]
+01:40:47  INFO      TRADE 7bac0b58  GOOGL     1 @   177.7600  buyer=house_desk          seller=e2e_broker          fee=0.1778
+01:40:47  INFO      TRADE fdd48142  GOOGL    13 @   177.9100  buyer=house_desk          seller=e2e_broker          fee=2.3128
+01:40:47  INFO      TRADE f24d1f4b  META     10 @   581.3900  buyer=e2e_broker          seller=house_desk          fee=5.8139
+01:40:47  INFO      TRADE 73675ca2  MSFT     14 @   416.2100  buyer=house_desk          seller=e2e_broker          fee=5.8269
+01:40:48  INFO      TRADE 33d7e558  GOOGL     7 @   177.9100  buyer=house_desk          seller=e2e_broker          fee=1.2454
+01:40:48  INFO      TRADE 09bb6d9e  GOOGL     4 @   178.0600  buyer=house_desk          seller=e2e_broker          fee=0.7122
+01:40:48  INFO      TRADE 0c7d0348  META     12 @   581.3900  buyer=e2e_broker          seller=house_desk          fee=6.9767
+01:40:48  INFO      TRADE bfe4a840  MSFT      5 @   416.2100  buyer=house_desk          seller=e2e_broker          fee=2.0810
+01:40:48  INFO      TRADE 0756e33d  TSLA     10 @   283.8000  buyer=house_desk          seller=e2e_broker          fee=2.8380
+01:40:48  INFO      TRADE 7104d9b4  TSLA      8 @   283.9500  buyer=house_desk          seller=e2e_broker          fee=2.2716
+01:40:49  INFO      TRADE c37cf2bd  TSLA     12 @   283.9500  buyer=house_desk          seller=e2e_broker          fee=3.4074
+01:40:49  INFO      TRADE 8539a3d4  TSLA      6 @   284.1100  buyer=house_desk          seller=e2e_broker          fee=1.7047
+01:40:50  INFO      TRADE 26e72247  META      6 @   581.3900  buyer=e2e_broker          seller=house_desk          fee=3.4883
+01:40:50  INFO      TRADE 0a0d9bb1  NVDA      1 @   130.1200  buyer=e2e_broker          seller=house_desk          fee=0.1301
+01:40:50  INFO      TRADE 97128735  TSLA     12 @   284.1100  buyer=house_desk          seller=e2e_broker          fee=3.4093
+01:40:50 STATUS     session P&L 12.47 · kill False · reduce-only False · tells 62 views 27 sent 22 · news 6 sent 3 · positions {'AAPL': 20, 'MSFT': 20, 'NVDA': 20, 'TSLA': 20, 'AMZN': 20, 'GOOGL': 20, 'META': 20, 'NFLX': 20, 'AMD': 20, 'INTC': 20}
+01:40:51  INFO      TRADE 80492cda  TSLA     12 @   284.1100  buyer=house_desk          seller=e2e_broker          fee=3.4093
+01:40:53  INFO      TRADE c59da1a2  NVDA      9 @   130.1200  buyer=e2e_broker          seller=house_desk          fee=1.1711
+01:40:53  INFO      TRADE 1f617b9c  NVDA      4 @   129.9700  buyer=e2e_broker          seller=house_desk          fee=0.5199
+01:40:53  INFO      TRADE 126f8f31  TSLA      6 @   283.4900  buyer=e2e_broker          seller=house_desk          fee=1.7009
+01:40:53  INFO      TRADE cf0210f2  TSLA      8 @   283.3400  buyer=e2e_broker          seller=house_desk          fee=2.2667
+01:40:54  INFO      TRADE 3eca5339  NVDA     13 @   129.9700  buyer=e2e_broker          seller=house_desk          fee=1.6896
+01:40:54  INFO      TRADE 5f3a041b  TSLA     10 @   282.9900  buyer=e2e_broker          seller=house_desk          fee=2.8299
+01:40:55  INFO      TRADE 4f0bbdda  NVDA      3 @   129.9700  buyer=e2e_broker          seller=house_desk          fee=0.3899
+01:40:55  INFO      TRADE 67dd21db  TSLA     10 @   282.8400  buyer=e2e_broker          seller=house_desk          fee=2.8284
+01:40:56  INFO      TRADE d44fbefb  TSLA     10 @   282.8400  buyer=e2e_broker          seller=house_desk          fee=2.8284
+01:40:58  INFO      TRADE e0c0fbdc  NFLX      8 @   697.8900  buyer=house_desk          seller=e2e_broker          fee=5.5831
+01:40:58 FILL       127 buy 1 NFLX @ 695.06 fee 0.34753 pos 0 session P&L 13.15
+01:41:00  INFO      TRADE bcd638be  NVDA      9 @   130.4300  buyer=house_desk          seller=e2e_broker          fee=1.1739
+01:40:59 FILL       127 sell 1 AAPL @ 223.8 fee 0.1119 pos 0 session P&L 12.81
+01:41:01  INFO      TRADE f73ea80b  NFLX      2 @   697.8900  buyer=house_desk          seller=e2e_broker          fee=1.3958
+01:41:01  INFO      TRADE b8d4097c  NFLX     12 @   698.0400  buyer=house_desk          seller=e2e_broker          fee=8.3765
+01:41:00 NEWS       MSFT: 'Microsoft suffers data breach affecting 9 million users' -> SELL (news template 1.00: Microsoft suffers da)
+01:41:02  INFO      TRADE eeac963d  NFLX      8 @   698.0400  buyer=house_desk          seller=e2e_broker          fee=5.5843
+01:41:02  INFO      TRADE 63c2b873  NVDA      9 @   130.2900  buyer=house_desk          seller=e2e_broker          fee=1.1726
+01:41:04  INFO      TRADE 34728c44  NVDA      1 @   130.2900  buyer=house_desk          seller=e2e_broker          fee=0.1303
+01:41:04  INFO      TRADE fec9d69e  NVDA     11 @   130.4400  buyer=house_desk          seller=e2e_broker          fee=1.4348
+01:41:05  INFO      TRADE 7eead3c1  NFLX     10 @   699.1500  buyer=e2e_broker          seller=house_desk          fee=6.9915
+01:41:05  INFO      TRADE 0f5d2dca  NFLX      3 @   699.0000  buyer=e2e_broker          seller=house_desk          fee=2.0970
+01:41:06  INFO      TRADE 6b54e80a  NFLX      1 @   699.4600  buyer=house_desk          seller=e2e_broker          fee=0.6995
+01:41:07  INFO      TRADE 21ebc5bc  NVDA      9 @   130.4400  buyer=house_desk          seller=e2e_broker          fee=1.1740
+01:41:07  INFO      TRADE 794661ad  NVDA      4 @   130.5900  buyer=house_desk          seller=e2e_broker          fee=0.5224
+01:41:06 DESK       127 tell 6B -> BUY 1 TSLA @ 283.84 [take]
+01:41:07 FILL       127 buy 1 TSLA @ 283.84 fee 0.14192 pos 3 session P&L 11.55
+01:41:08  INFO      TRADE 0329ee4e  NVDA      9 @   130.5900  buyer=house_desk          seller=e2e_broker          fee=1.1753
+01:41:09  INFO      TRADE a7c6b18b  NFLX      9 @   699.4600  buyer=house_desk          seller=e2e_broker          fee=6.2951
+01:41:09  INFO      TRADE 2c2fae15  NFLX     10 @   699.6100  buyer=house_desk          seller=e2e_broker          fee=6.9961
+01:41:10  INFO      TRADE b4d6d213  AMZN      1 @   197.3200  buyer=house_desk          seller=e2e_broker          fee=0.1973
+01:41:10  INFO      TRADE a73717fd  NVDA     10 @   130.4300  buyer=house_desk          seller=e2e_broker          fee=1.3043
+01:41:10  INFO      TRADE 2ef1ba23  NVDA      3 @   130.5900  buyer=house_desk          seller=e2e_broker          fee=0.3918
+01:41:13  INFO      TRADE 3a663665  AMD       1 @   176.8700  buyer=house_desk          seller=e2e_broker          fee=0.1769
+01:41:13  INFO      TRADE 8fa98dd7  AMZN     10 @   197.4500  buyer=house_desk          seller=e2e_broker          fee=1.9745
+01:41:13  INFO      TRADE e272905a  AMZN      2 @   197.6000  buyer=house_desk          seller=e2e_broker          fee=0.3952
+01:41:13  INFO      TRADE 5129cc6e  NFLX     10 @   699.0000  buyer=e2e_broker          seller=house_desk          fee=6.9900
+01:41:13  INFO      TRADE 48c6ea19  NFLX     10 @   699.6100  buyer=house_desk          seller=e2e_broker          fee=6.9961
+01:41:13  INFO      TRADE dc5218c7  NFLX      9 @   699.7600  buyer=house_desk          seller=e2e_broker          fee=6.2978
+01:41:14  INFO      TRADE 95b6bf35  NFLX     10 @   697.6200  buyer=e2e_broker          seller=house_desk          fee=6.9762
+01:41:14  INFO      TRADE c67eb371  TSLA      1 @   281.8800  buyer=e2e_broker          seller=house_desk          fee=0.2819
+01:41:15  INFO      TRADE 4013be6a  AMZN     12 @   197.6000  buyer=house_desk          seller=e2e_broker          fee=2.3712
+01:41:15  INFO      TRADE 2462cb65  NFLX     13 @   697.4700  buyer=e2e_broker          seller=house_desk          fee=9.0671
+01:41:16  INFO      TRADE e90e0c9b  AMD      10 @   177.0600  buyer=house_desk          seller=e2e_broker          fee=1.7706
+01:41:16  INFO      TRADE 57073778  AMD       3 @   177.2100  buyer=house_desk          seller=e2e_broker          fee=0.5316
+01:41:16  INFO      TRADE 39c5a443  AMZN      6 @   197.6000  buyer=house_desk          seller=e2e_broker          fee=1.1856
+01:41:16  INFO      TRADE b2c29240  NFLX      7 @   697.4700  buyer=e2e_broker          seller=house_desk          fee=4.8823
+01:41:15 FILL       127 sell 1 MSFT @ 415.89 fee 0.207945 pos 0 session P&L 12.24
+01:41:15 NEWS       TSLA: 'Tesla beats on both revenue and earnings, raises guidance' -> BUY (news template 1.00: Tesla beats on both )
+01:41:15 NEWS       primary -> BUY 1 TSLA @ 281.88 [touch]
+01:41:15 DESK       127 tell 5S -> BUY 1 AMD @ 177.2 [take]
+01:41:16 FILL       127 buy 1 AMD @ 177.2 fee 0.0886 pos 1 session P&L 11.99
+01:41:17  INFO      TRADE a6cd864e  AMD      13 @   177.2100  buyer=house_desk          seller=e2e_broker          fee=2.3037
+01:41:17  INFO      TRADE 193ef567  TSLA      9 @   281.8800  buyer=e2e_broker          seller=house_desk          fee=2.5369
+01:41:17  INFO      TRADE ce09baf0  TSLA      4 @   281.7300  buyer=e2e_broker          seller=house_desk          fee=1.1269
+01:41:18  INFO      TRADE 77eb403f  AMD       4 @   177.2100  buyer=house_desk          seller=e2e_broker          fee=0.7088
+01:41:18  INFO      TRADE 7760b207  AMD       9 @   177.3600  buyer=house_desk          seller=e2e_broker          fee=1.5962
+01:41:18  INFO      TRADE f1172941  AMZN     10 @   197.1400  buyer=e2e_broker          seller=house_desk          fee=1.9714
+01:41:18  INFO      TRADE f404757e  TSLA     13 @   281.7300  buyer=e2e_broker          seller=house_desk          fee=3.6625
+01:41:19  INFO      TRADE 91a29ea9  AMD      13 @   177.3600  buyer=house_desk          seller=e2e_broker          fee=2.3057
+01:41:19  INFO      TRADE 9f94cb47  TSLA      3 @   281.7300  buyer=e2e_broker          seller=house_desk          fee=0.8452
+01:41:20  INFO      TRADE dd1de328  AMD       8 @   177.3600  buyer=house_desk          seller=e2e_broker          fee=1.4189
+01:41:20 STATUS     session P&L 6.33 · kill False · reduce-only False · tells 95 views 33 sent 24 · news 8 sent 4 · positions {'AAPL': 20, 'MSFT': 20, 'NVDA': 20, 'TSLA': 20, 'AMZN': 20, 'GOOGL': 20, 'META': 20, 'NFLX': 20, 'AMD': 20, 'INTC': 20}
+01:41:21  INFO      TRADE 95f36111  AMZN     12 @   196.9800  buyer=e2e_broker          seller=house_desk          fee=2.3638
+01:41:21  INFO      TRADE 45ea8513  TSLA     10 @   282.1900  buyer=house_desk          seller=e2e_broker          fee=2.8219
+01:41:22  INFO      TRADE beeeb3e6  AMZN      8 @   196.9800  buyer=e2e_broker          seller=house_desk          fee=1.5758
+01:41:22  INFO      TRADE fe9deb3e  TSLA     10 @   282.3400  buyer=house_desk          seller=e2e_broker          fee=2.8234
+01:41:23  INFO      TRADE ef9d5af3  AMD      10 @   176.6800  buyer=e2e_broker          seller=house_desk          fee=1.7668
+01:41:24  INFO      TRADE 63a20887  AAPL      6 @   225.7400  buyer=house_desk          seller=e2e_broker          fee=1.3544
+01:41:24  INFO      TRADE 120d9a2a  NFLX     10 @   699.8100  buyer=e2e_broker          seller=house_desk          fee=6.9981
+01:41:24  INFO      TRADE 0b7da88f  NFLX      4 @   699.6600  buyer=e2e_broker          seller=house_desk          fee=2.7986
+01:41:25  INFO      TRADE 3ee62f05  AMD      13 @   176.5300  buyer=e2e_broker          seller=house_desk          fee=2.2949
+01:41:25  INFO      TRADE f42bc7ab  NFLX     13 @   699.6600  buyer=e2e_broker          seller=house_desk          fee=9.0956
+01:41:25  INFO      TRADE ac0f1a98  TSLA     10 @   282.3400  buyer=house_desk          seller=e2e_broker          fee=2.8234
+01:41:24 DESK       primary tell 6B -> BUY 1 AAPL @ 225.43 [touch]
+01:41:26  INFO      TRADE f1809a4b  NFLX      3 @   699.6600  buyer=e2e_broker          seller=house_desk          fee=2.0990
+01:41:26  INFO      TRADE 64cf5c03  NFLX      8 @   699.5100  buyer=e2e_broker          seller=house_desk          fee=5.5961
+01:41:27  INFO      TRADE 8622df1e  AAPL      4 @   225.7400  buyer=house_desk          seller=e2e_broker          fee=0.9030
+01:41:27  INFO      TRADE ce3c3cad  AAPL     15 @   225.8900  buyer=house_desk          seller=e2e_broker          fee=3.3883
+01:41:27  INFO      TRADE 01fa9e84  NFLX      9 @   699.5100  buyer=e2e_broker          seller=house_desk          fee=6.2956
+01:41:27  INFO      TRADE 5e9fff16  TSLA      9 @   281.1500  buyer=house_desk          seller=e2e_broker          fee=2.5303
+01:41:26 FILL       127 buy 1 AMZN @ 196.87 fee 0.098435 pos 0 session P&L 9.04
+01:41:28  INFO      TRADE bdbec6d5  AAPL      5 @   225.8900  buyer=house_desk          seller=e2e_broker          fee=1.1295
+01:41:28  INFO      TRADE d2c09e4a  AAPL     14 @   226.0500  buyer=house_desk          seller=e2e_broker          fee=3.1647
+01:41:28  INFO      TRADE d4cacf54  NFLX     11 @   699.5100  buyer=e2e_broker          seller=house_desk          fee=7.6946
+01:41:28  INFO      TRADE 21f0fa14  TSLA      1 @   281.1500  buyer=house_desk          seller=e2e_broker          fee=0.2812
+01:41:28  INFO      TRADE f25b6b1f  TSLA     11 @   281.3000  buyer=house_desk          seller=e2e_broker          fee=3.0943
+01:41:29  INFO      TRADE 9dbf6c05  AAPL     16 @   226.0500  buyer=house_desk          seller=e2e_broker          fee=3.6168
+01:41:29  INFO      TRADE 9ef6362a  AMD       7 @   176.5300  buyer=e2e_broker          seller=house_desk          fee=1.2357
+01:41:29  INFO      TRADE 17b37587  NFLX      2 @   699.5100  buyer=e2e_broker          seller=house_desk          fee=1.3990
+01:41:30  INFO      TRADE 968e52e9  AMZN      5 @   196.5700  buyer=e2e_broker          seller=house_desk          fee=0.9829
+01:41:30  INFO      TRADE c615a4c6  GOOGL     6 @   179.1400  buyer=e2e_broker          seller=house_desk          fee=1.0748
+01:41:30  INFO      TRADE d480882d  TSLA      9 @   281.3000  buyer=house_desk          seller=e2e_broker          fee=2.5317
+01:41:30  INFO      TRADE 8215115d  TSLA      4 @   281.4500  buyer=house_desk          seller=e2e_broker          fee=1.1258
+01:41:31  INFO      TRADE ef4d0c83  AAPL     10 @   225.7400  buyer=house_desk          seller=e2e_broker          fee=2.2574
+01:41:31  INFO      TRADE ce0b545b  AAPL      9 @   225.8900  buyer=house_desk          seller=e2e_broker          fee=2.0330
+01:41:31  INFO      TRADE ec1e7f83  NFLX     10 @   697.8300  buyer=e2e_broker          seller=house_desk          fee=6.9783
+01:41:31  INFO      TRADE ee3305eb  NFLX      1 @   697.6800  buyer=e2e_broker          seller=house_desk          fee=0.6977
+01:41:31  INFO      TRADE 9784b6dd  NVDA      3 @   130.1900  buyer=e2e_broker          seller=house_desk          fee=0.3906
+01:41:30 NEWS       AMD: 'AMD raises full-year guidance after strong Q4' -> BUY (news template 1.00: AMD raises full-year)
+01:41:30 DESK       primary tell 5S -> BUY 1 AMZN @ 196.57 [touch]
+01:41:32  INFO      TRADE ae68cf0d  AAPL     10 @   225.4300  buyer=e2e_broker          seller=house_desk          fee=2.2543
+01:41:32  INFO      TRADE 3f202802  AAPL      1 @   225.2800  buyer=e2e_broker          seller=house_desk          fee=0.2253
+01:41:32  INFO      TRADE 11618ff0  NFLX      9 @   697.6800  buyer=e2e_broker          seller=house_desk          fee=6.2791
+01:41:31 DESK       primary tell 3S -> SELL 1 NVDA @ 130.51 [touch]
+01:41:33  INFO      TRADE dfc4d5a9  AMZN     10 @   197.0100  buyer=house_desk          seller=e2e_broker          fee=1.9701
+01:41:33  INFO      TRADE 7d0da052  AMZN      9 @   197.1600  buyer=house_desk          seller=e2e_broker          fee=1.7744
+01:41:33  INFO      TRADE e5acf563  GOOGL     4 @   179.1400  buyer=e2e_broker          seller=house_desk          fee=0.7166
+01:41:33  INFO      TRADE 7f330b15  GOOGL    15 @   178.9800  buyer=e2e_broker          seller=house_desk          fee=2.6847
+01:41:34  INFO      TRADE 59ce877e  AAPL     12 @   225.2800  buyer=e2e_broker          seller=house_desk          fee=2.7034
+01:41:34  INFO      TRADE 4e7f0299  AMZN     11 @   197.1600  buyer=house_desk          seller=e2e_broker          fee=2.1688
+01:41:34  INFO      TRADE e0dc02b3  GOOGL     5 @   178.9800  buyer=e2e_broker          seller=house_desk          fee=0.8949
+01:41:34  INFO      TRADE 973fd439  GOOGL    14 @   178.8300  buyer=e2e_broker          seller=house_desk          fee=2.5036
+01:41:35  INFO      TRADE 3f77054b  AAPL      7 @   225.2800  buyer=e2e_broker          seller=house_desk          fee=1.5770
+01:41:35  INFO      TRADE 6118b684  GOOGL    16 @   178.8300  buyer=e2e_broker          seller=house_desk          fee=2.8613
+01:41:38  INFO      TRADE bad2a061  GOOGL    10 @   179.3100  buyer=house_desk          seller=e2e_broker          fee=1.7931
+01:41:38  INFO      TRADE 00b62eda  GOOGL     1 @   179.4600  buyer=house_desk          seller=e2e_broker          fee=0.1795
+01:41:39  INFO      TRADE 29bcdb7a  AMD      10 @   174.9900  buyer=e2e_broker          seller=house_desk          fee=1.7499
+01:41:39  INFO      TRADE d9041146  AMZN     10 @   196.7000  buyer=e2e_broker          seller=house_desk          fee=1.9670
+01:41:39  INFO      TRADE 5ba7f87c  GOOGL    11 @   179.4600  buyer=house_desk          seller=e2e_broker          fee=1.9741
+01:41:40  INFO      TRADE 49cbd8fa  AMZN     13 @   196.5500  buyer=e2e_broker          seller=house_desk          fee=2.5551
+01:41:40  INFO      TRADE 2077397c  GOOGL     8 @   179.4600  buyer=house_desk          seller=e2e_broker          fee=1.4357
+01:41:41  INFO      TRADE f0bd07b9  AAPL     10 @   224.7200  buyer=e2e_broker          seller=house_desk          fee=2.2472
+01:41:41  INFO      TRADE bae226ca  AAPL      1 @   224.5700  buyer=e2e_broker          seller=house_desk          fee=0.2246
+01:41:41  INFO      TRADE c52b3e68  AMZN      7 @   196.5500  buyer=e2e_broker          seller=house_desk          fee=1.3759
+01:41:42  INFO      TRADE 9cad3a4e  AAPL      9 @   224.5700  buyer=e2e_broker          seller=house_desk          fee=2.0211
+01:41:44  INFO      TRADE cc672468  AAPL     10 @   224.5700  buyer=e2e_broker          seller=house_desk          fee=2.2457
+01:41:44  INFO      TRADE 4367d728  AAPL      4 @   224.4200  buyer=e2e_broker          seller=house_desk          fee=0.8977
+01:41:45  INFO      TRADE 1c80c3ed  AAPL     10 @   224.4200  buyer=e2e_broker          seller=house_desk          fee=2.2442
+01:41:45 NEWS       TSLA: 'Tesla delays consumer app launch to 2028' -> SELL (news template 1.00: Tesla delays consume)
+01:41:45 NEWS       primary -> SELL 1 TSLA @ 282.21 [touch]
+01:41:47  INFO      TRADE fe7007c5  AMD       9 @   175.6500  buyer=e2e_broker          seller=house_desk          fee=1.5809
+01:41:47  INFO      TRADE 1c47c752  AMZN      9 @   196.6600  buyer=e2e_broker          seller=house_desk          fee=1.7699
+01:41:48  INFO      TRADE a4c6292e  GOOGL    10 @   178.5100  buyer=house_desk          seller=e2e_broker          fee=1.7851
+01:41:48  INFO      TRADE 36438ba7  GOOGL     4 @   178.6600  buyer=house_desk          seller=e2e_broker          fee=0.7146
+01:41:49  INFO      TRADE ece824c6  AMZN      1 @   196.6600  buyer=e2e_broker          seller=house_desk          fee=0.1967
+01:41:49  INFO      TRADE dfd82107  AMZN      9 @   196.5100  buyer=e2e_broker          seller=house_desk          fee=1.7686
+01:41:48 DESK       127 tell 5S -> BUY 1 NFLX @ 693.45 [take]
+01:41:49 FILL       127 buy 1 NFLX @ 693.45 fee 0.346725 pos 1 session P&L 5.77
+01:41:50  INFO      TRADE c6578a13  AAPL      4 @   224.8700  buyer=e2e_broker          seller=house_desk          fee=0.8995
+01:41:50  INFO      TRADE 92b8e729  AMZN     11 @   196.5100  buyer=e2e_broker          seller=house_desk          fee=2.1616
+01:41:50  INFO      TRADE 722d0096  GOOGL     1 @   178.2000  buyer=e2e_broker          seller=house_desk          fee=0.1782
+01:41:50  INFO      TRADE bedd296b  META      3 @   582.0600  buyer=house_desk          seller=e2e_broker          fee=1.7462
+01:41:50  INFO      TRADE c972b1b7  NVDA      5 @   130.5100  buyer=house_desk          seller=e2e_broker          fee=0.6525
+01:41:50  INFO      TRADE 24c58970  TSLA      5 @   281.8900  buyer=e2e_broker          seller=house_desk          fee=1.4095
+01:41:49 FILL       127 buy 1 NVDA @ 130.4 fee 0.0652 pos 0 session P&L 5.66
+01:41:50 STATUS     session P&L 5.58 · kill False · reduce-only False · tells 122 views 40 sent 28 · news 10 sent 5 · positions {'AAPL': 20, 'MSFT': 20, 'NVDA': 20, 'TSLA': 20, 'AMZN': 20, 'GOOGL': 20, 'META': 20, 'NFLX': 20, 'AMD': 20, 'INTC': 20}
+01:41:50 DESK       primary tell 4S -> BUY 1 AAPL @ 224.87 [touch]
+01:41:50 DESK       primary tell 3B -> BUY 1 META @ 581.75 [touch]
+01:41:50 DESK       primary tell 5B -> SELL 1 NVDA @ 130.51 [touch]
+01:41:53  INFO      TRADE 48a4b942  GOOGL    10 @   178.4700  buyer=e2e_broker          seller=house_desk          fee=1.7847
+01:41:53  INFO      TRADE 6b8580fe  GOOGL     6 @   178.3200  buyer=e2e_broker          seller=house_desk          fee=1.0699
+01:41:53  INFO      TRADE 69cb3c41  NVDA     10 @   130.1600  buyer=e2e_broker          seller=house_desk          fee=1.3016
+01:41:53  INFO      TRADE 80398c0c  NVDA      4 @   130.0100  buyer=e2e_broker          seller=house_desk          fee=0.5200
+01:41:54  INFO      TRADE 8ebb6504  GOOGL    14 @   178.3200  buyer=e2e_broker          seller=house_desk          fee=2.4965
+01:41:54  INFO      TRADE ed316064  NVDA     14 @   130.0100  buyer=e2e_broker          seller=house_desk          fee=1.8201
+01:41:54 DRIVER     venue2 process killed (secondary venue outage drill)
+01:41:55  INFO      TRADE 63299fb8  NVDA      2 @   130.0100  buyer=e2e_broker          seller=house_desk          fee=0.2600
+01:41:57  INFO      TRADE aa0ba5da  GOOGL    10 @   178.7800  buyer=house_desk          seller=e2e_broker          fee=1.7878
+01:41:57  INFO      TRADE d6d860d9  GOOGL     4 @   178.9300  buyer=house_desk          seller=e2e_broker          fee=0.7157
+01:41:57  INFO      TRADE deb92d73  NVDA      9 @   130.4800  buyer=house_desk          seller=e2e_broker          fee=1.1743
+01:41:58  INFO      TRADE f838237f  GOOGL    13 @   178.9300  buyer=house_desk          seller=e2e_broker          fee=2.3261
+01:41:59  INFO      TRADE 801e5b6e  META      7 @   582.0600  buyer=house_desk          seller=e2e_broker          fee=4.0744
+01:41:59  INFO      TRADE 106912df  META      1 @   582.2100  buyer=house_desk          seller=e2e_broker          fee=0.5822
+01:41:59  INFO      TRADE 40305d3e  NVDA     10 @   130.2500  buyer=house_desk          seller=e2e_broker          fee=1.3025
+01:42:00  INFO      TRADE 9b5379fd  GOOGL     3 @   178.9300  buyer=house_desk          seller=e2e_broker          fee=0.5368
+01:42:00  ERROR     Task exception was never retrieved
+future: <Task finished name='Task-1179' coro=<main_async.<locals>.desk_client.<locals>.reader() done, defined at /private/tmp/claude-501/s/636795749690/scratchpad/clean_clone/scripts/finale_e2e.py:243> exception=ConnectionClosedError(None, None, None)>
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/asyncio/selector_events.py", line 1057, in write
+    n = self._sock.send(data)
+        ^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/636795749690/scratchpad/clean_clone/scripts/finale_e2e.py", line 244, in reader
+    async for raw in ws:
+  File "/private/tmp/claude-501/s/636795749690/scratchpad/clean_clone/.venv/lib/python3.11/site-packages/websockets/asyncio/connection.py", line 242, in __aiter__
+    yield await self.recv()
+          ^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/636795749690/scratchpad/clean_clone/.venv/lib/python3.11/site-packages/websockets/asyncio/connection.py", line 322, in recv
+    raise self.protocol.close_exc from self.recv_exc
+websockets.exceptions.ConnectionClosedError: no close frame received or sent
+01:42:00 NEWS       GOOGL: 'Alphabet free cash flow drops to a 9-year low' -> SELL (news template 1.00: Alphabet free cash f)
+01:42:02  INFO      TRADE 96babbc4  META     10 @   582.2500  buyer=house_desk          seller=e2e_broker          fee=5.8225
+01:42:02  INFO      TRADE 6e54bfa9  META      7 @   582.4000  buyer=house_desk          seller=e2e_broker          fee=4.0768
+01:42:02 DRIVER     venue2 restarted at 200 bp (bot must reconnect and switch to touch orders there)
+01:42:03  INFO      TRADE 0dacafb1  META     13 @   582.4000  buyer=house_desk          seller=e2e_broker          fee=7.5712
+01:42:04  INFO      TRADE 1dd6e5b8  GOOGL     7 @   178.2900  buyer=house_desk          seller=e2e_broker          fee=1.2480
+01:42:06  INFO      TRADE 3a61fd2c  META     10 @   581.9400  buyer=e2e_broker          seller=house_desk          fee=5.8194
+01:42:06  INFO      TRADE 42770104  META      2 @   581.7900  buyer=e2e_broker          seller=house_desk          fee=1.1636
+01:42:06  INFO      TRADE b32d2a86  NVDA     13 @   130.4000  buyer=house_desk          seller=e2e_broker          fee=1.6952
+01:42:07  INFO      TRADE 2f22e858  GOOGL    10 @   178.7300  buyer=house_desk          seller=e2e_broker          fee=1.7873
+01:42:07  INFO      TRADE b9ff7154  GOOGL     6 @   178.8800  buyer=house_desk          seller=e2e_broker          fee=1.0733
+01:42:07  INFO      TRADE 0f0403e2  META     14 @   581.7900  buyer=e2e_broker          seller=house_desk          fee=8.1451
+01:42:08  INFO      TRADE bac0e6ac  GOOGL    14 @   178.8800  buyer=house_desk          seller=e2e_broker          fee=2.5043
+01:42:08  INFO      TRADE 6de5a4f6  NVDA      7 @   130.4000  buyer=house_desk          seller=e2e_broker          fee=0.9128
+01:42:08  INFO      TRADE 1096a23f  NVDA      2 @   130.5600  buyer=house_desk          seller=e2e_broker          fee=0.2611
+01:42:10  INFO      TRADE d2a7cba5  META      4 @   581.7900  buyer=e2e_broker          seller=house_desk          fee=2.3272
+01:42:11  INFO      TRADE a69201d2  GOOGL    10 @   178.4200  buyer=e2e_broker          seller=house_desk          fee=1.7842
+01:42:11  INFO      TRADE 4dcbd47c  GOOGL     3 @   178.2700  buyer=e2e_broker          seller=house_desk          fee=0.5348
+01:42:11  INFO      TRADE 8b349803  NVDA     12 @   130.5600  buyer=house_desk          seller=e2e_broker          fee=1.5667
+01:42:12  INFO      TRADE ca2d909a  GOOGL    12 @   178.2700  buyer=e2e_broker          seller=house_desk          fee=2.1392
+01:42:12  INFO      TRADE 2baa4260  MSFT      7 @   416.2300  buyer=e2e_broker          seller=house_desk          fee=2.9136
+01:42:12  INFO      TRADE cbd3dad1  NVDA     12 @   130.5600  buyer=house_desk          seller=e2e_broker          fee=1.5667
+01:42:14  INFO      TRADE fb0bb976  AMZN      1 @   197.1300  buyer=house_desk          seller=e2e_broker          fee=0.1971
+01:42:15  INFO      TRADE 3bd17e92  MSFT     10 @   416.5400  buyer=house_desk          seller=e2e_broker          fee=4.1654
+01:42:15  INFO      TRADE b9c4d7f4  MSFT     10 @   416.6900  buyer=house_desk          seller=e2e_broker          fee=4.1669
+01:42:15 NEWS       MSFT: 'Microsoft free cash flow drops to a 8-year low' -> SELL (news template 1.00: Microsoft free cash )
+01:42:15 NEWS       primary -> SELL 1 MSFT @ 416.69 [touch]
+01:42:16  INFO      TRADE 5bb8ecb3  MSFT     10 @   416.6900  buyer=house_desk          seller=e2e_broker          fee=4.1669
+01:42:17  INFO      TRADE 3a426cde  AMZN     10 @   197.0000  buyer=e2e_broker          seller=house_desk          fee=1.9700
+01:42:17  INFO      TRADE 083e2671  AMZN      2 @   196.8500  buyer=e2e_broker          seller=house_desk          fee=0.3937
+01:42:18  INFO      TRADE 850ddad0  AMZN     12 @   196.8500  buyer=e2e_broker          seller=house_desk          fee=2.3622
+01:42:18  INFO      TRADE dc45d5bf  GOOGL    10 @   178.0300  buyer=house_desk          seller=e2e_broker          fee=1.7803
+01:42:18  INFO      TRADE b79710a9  GOOGL     2 @   178.1800  buyer=house_desk          seller=e2e_broker          fee=0.3564
+01:42:19  INFO      TRADE e6d8ff15  AMZN      6 @   196.8500  buyer=e2e_broker          seller=house_desk          fee=1.1811
+01:42:19  INFO      TRADE 98270c76  GOOGL    12 @   178.1800  buyer=house_desk          seller=e2e_broker          fee=2.1382
+01:42:19  INFO      TRADE 589f405c  MSFT      3 @   416.2300  buyer=e2e_broker          seller=house_desk          fee=1.2487
+01:42:19  INFO      TRADE 0fc51c28  MSFT     10 @   416.0800  buyer=e2e_broker          seller=house_desk          fee=4.1608
+01:42:20 STATUS     session P&L 13.68 · kill False · reduce-only False · tells 137 views 45 sent 31 · news 12 sent 6 · positions {'AAPL': 20, 'MSFT': 20, 'NVDA': 20, 'TSLA': 20, 'AMZN': 20, 'GOOGL': 20, 'META': 20, 'NFLX': 20, 'AMD': 20, 'INTC': 20}
+01:42:20  INFO      TRADE 3b1f4cbe  GOOGL     6 @   178.1800  buyer=house_desk          seller=e2e_broker          fee=1.0691
+01:42:20  INFO      TRADE 9e2f48d6  GOOGL     6 @   178.3300  buyer=house_desk          seller=e2e_broker          fee=1.0700
+01:42:20  INFO      TRADE 45731554  MSFT      9 @   416.0800  buyer=e2e_broker          seller=house_desk          fee=3.7447
+01:42:21  INFO      TRADE f8e5c255  AAPL      6 @   225.4900  buyer=e2e_broker          seller=house_desk          fee=1.3529
+01:42:21  INFO      TRADE 130f585d  GOOGL    10 @   177.7200  buyer=e2e_broker          seller=house_desk          fee=1.7772
+01:42:21  INFO      TRADE a112ca08  GOOGL     3 @   177.5700  buyer=e2e_broker          seller=house_desk          fee=0.5327
+01:42:21  INFO      TRADE eb49d92e  GOOGL    12 @   178.3300  buyer=house_desk          seller=e2e_broker          fee=2.1400
+01:42:21 DESK       primary tell 6S -> SELL 1 AAPL @ 225.8 [touch]
+01:42:22  INFO      TRADE d8541946  AMZN     10 @   197.3100  buyer=house_desk          seller=e2e_broker          fee=1.9731
+01:42:22  INFO      TRADE 57a14a22  AMZN      4 @   197.4600  buyer=house_desk          seller=e2e_broker          fee=0.7898
+01:42:22  INFO      TRADE 47200509  MSFT      1 @   416.0800  buyer=e2e_broker          seller=house_desk          fee=0.4161
+01:42:22  INFO      TRADE a562256f  TSLA      8 @   282.5900  buyer=house_desk          seller=e2e_broker          fee=2.2607
+01:42:22 FILL       127 sell 3 TSLA @ 281.99 fee 16.9194 pos -3 session P&L -1.82
+01:42:23  INFO      TRADE fa7afaf3  AMZN     14 @   197.4600  buyer=house_desk          seller=e2e_broker          fee=2.7644
+01:42:23  INFO      TRADE 3f4c6f8e  GOOGL     9 @   178.2400  buyer=e2e_broker          seller=house_desk          fee=1.6042
+01:42:24  INFO      TRADE ce8d7cc5  AAPL     10 @   225.8000  buyer=house_desk          seller=e2e_broker          fee=2.2580
+01:42:24  INFO      TRADE 09058f15  AAPL      9 @   225.9500  buyer=house_desk          seller=e2e_broker          fee=2.0335
+01:42:24  INFO      TRADE e0ccb411  AMZN      2 @   197.4600  buyer=house_desk          seller=e2e_broker          fee=0.3949
+01:42:24  INFO      TRADE fe621ac6  GOOGL     4 @   178.5500  buyer=house_desk          seller=e2e_broker          fee=0.7142
+01:42:25  INFO      TRADE d898c47d  AAPL     11 @   225.9500  buyer=house_desk          seller=e2e_broker          fee=2.4855
+01:42:25  INFO      TRADE 75ed655e  MSFT      9 @   415.9000  buyer=e2e_broker          seller=house_desk          fee=3.7431
+01:42:25  INFO      TRADE 606794b2  TSLA     10 @   282.8900  buyer=house_desk          seller=e2e_broker          fee=2.8289
+01:42:25  INFO      TRADE 6d529d24  TSLA      5 @   283.0400  buyer=house_desk          seller=e2e_broker          fee=1.4152
+01:42:26  INFO      TRADE 0f893f06  MSFT      1 @   415.9000  buyer=e2e_broker          seller=house_desk          fee=0.4159
+01:42:26  INFO      TRADE 421ced98  MSFT      8 @   415.7500  buyer=e2e_broker          seller=house_desk          fee=3.3260
+01:42:26  INFO      TRADE 22bcff02  TSLA     15 @   283.0400  buyer=house_desk          seller=e2e_broker          fee=4.2456
+01:42:27  INFO      TRADE 24401820  GOOGL    10 @   178.7900  buyer=house_desk          seller=e2e_broker          fee=1.7879
+01:42:27  INFO      TRADE 2c2de463  GOOGL    10 @   178.9400  buyer=house_desk          seller=e2e_broker          fee=1.7894
+01:42:27  INFO      TRADE 9b0bbc8d  MSFT     11 @   415.7500  buyer=e2e_broker          seller=house_desk          fee=4.5732
+01:42:27  INFO      TRADE b44b7128  TSLA     15 @   283.1900  buyer=house_desk          seller=e2e_broker          fee=4.2478
+01:42:28  INFO      TRADE 06d10557  GOOGL    10 @   178.9400  buyer=house_desk          seller=e2e_broker          fee=1.7894
+01:42:28  INFO      TRADE e230efb6  GOOGL    10 @   179.0900  buyer=house_desk          seller=e2e_broker          fee=1.7909
+01:42:28  INFO      TRADE b4acfac1  MSFT      1 @   415.7500  buyer=e2e_broker          seller=house_desk          fee=0.4158
+01:42:28  INFO      TRADE e485472a  MSFT     12 @   415.6000  buyer=e2e_broker          seller=house_desk          fee=4.9872
+01:42:28  INFO      TRADE 16333ce3  TSLA     15 @   283.1900  buyer=house_desk          seller=e2e_broker          fee=4.2478
+01:42:29  INFO      TRADE 8d41b855  AMD       4 @   176.8000  buyer=house_desk          seller=e2e_broker          fee=0.7072
+01:42:29  INFO      TRADE 881f4273  GOOGL    20 @   179.0900  buyer=house_desk          seller=e2e_broker          fee=3.5818
+01:42:30  INFO      TRADE d7f7cc16  AAPL     10 @   225.1300  buyer=e2e_broker          seller=house_desk          fee=2.2513
+01:42:30  INFO      TRADE 6df8b164  AAPL      2 @   224.9800  buyer=e2e_broker          seller=house_desk          fee=0.4500
+01:42:30  INFO      TRADE 31cc7e3f  TSLA     10 @   282.5800  buyer=e2e_broker          seller=house_desk          fee=2.8258
+01:42:30  INFO      TRADE c08b362a  TSLA      2 @   282.4300  buyer=e2e_broker          seller=house_desk          fee=0.5649
+01:42:30 NEWS       TSLA: 'Tesla production halted at Dublin plant after fire' -> SELL (news template 1.00: Tesla production hal)
+01:42:31  INFO      TRADE f8013164  AAPL     12 @   224.9800  buyer=e2e_broker          seller=house_desk          fee=2.6998
+01:42:31  INFO      TRADE fc32be5b  MSFT      9 @   415.6000  buyer=e2e_broker          seller=house_desk          fee=3.7404
+01:42:31  INFO      TRADE 222c2080  TSLA     10 @   282.2600  buyer=e2e_broker          seller=house_desk          fee=2.8226
+01:42:31  INFO      TRADE 5aa87e03  TSLA      2 @   282.1100  buyer=e2e_broker          seller=house_desk          fee=0.5642
+01:42:32  INFO      TRADE 3860e5bd  AAPL      6 @   224.9800  buyer=e2e_broker          seller=house_desk          fee=1.3499
+01:42:32  INFO      TRADE 2e7a061b  AAPL      8 @   224.8300  buyer=e2e_broker          seller=house_desk          fee=1.7986
+01:42:32  INFO      TRADE e651c006  AMD      10 @   176.4900  buyer=e2e_broker          seller=house_desk          fee=1.7649
+01:42:32  INFO      TRADE 76e2eb76  AMD       2 @   176.3400  buyer=e2e_broker          seller=house_desk          fee=0.3527
+01:42:32  INFO      TRADE db1802ac  GOOGL     9 @   178.4800  buyer=e2e_broker          seller=house_desk          fee=1.6063
+01:42:32  INFO      TRADE e0539675  META     10 @   581.9100  buyer=house_desk          seller=e2e_broker          fee=5.8191
+01:42:32  INFO      TRADE 36b3b866  META      3 @   582.0600  buyer=house_desk          seller=e2e_broker          fee=1.7462
+01:42:33  INFO      TRADE 7cfa3de9  AAPL      9 @   224.8300  buyer=e2e_broker          seller=house_desk          fee=2.0235
+01:42:33  INFO      TRADE 30437654  AMD      12 @   176.3400  buyer=e2e_broker          seller=house_desk          fee=2.1161
+01:42:33  INFO      TRADE f20282a8  GOOGL    10 @   178.4000  buyer=e2e_broker          seller=house_desk          fee=1.7840
+01:42:33  INFO      TRADE eecc3f2a  GOOGL     4 @   178.2500  buyer=e2e_broker          seller=house_desk          fee=0.7130
+01:42:34 FILL       127 sell 1 AMD @ 170.01 fee 3.4002 pos -1 session P&L -11.23
+01:42:34  INFO      TRADE 594a7252  AAPL     13 @   224.8300  buyer=e2e_broker          seller=house_desk          fee=2.9228
+01:42:34  INFO      TRADE df0c60c7  AMD      10 @   176.6100  buyer=e2e_broker          seller=house_desk          fee=1.7661
+01:42:34  INFO      TRADE 3b437d7d  AMD       2 @   176.4600  buyer=e2e_broker          seller=house_desk          fee=0.3529
+01:42:34  INFO      TRADE ec217495  MSFT      8 @   415.6000  buyer=e2e_broker          seller=house_desk          fee=3.3248
+01:42:35  INFO      TRADE 3cc894d5  AMD      12 @   176.4600  buyer=e2e_broker          seller=house_desk          fee=2.1175
+01:42:36  INFO      TRADE 512dbb9e  AMD       6 @   176.4600  buyer=e2e_broker          seller=house_desk          fee=1.0588
+01:42:36  INFO      TRADE bb2e4f16  GOOGL     9 @   178.2500  buyer=e2e_broker          seller=house_desk          fee=1.6042
+01:42:36  INFO      TRADE b14df553  TSLA     10 @   282.3900  buyer=e2e_broker          seller=house_desk          fee=2.8239
+01:42:36  INFO      TRADE a843cedd  TSLA      4 @   282.2500  buyer=e2e_broker          seller=house_desk          fee=1.1290
+01:42:37  INFO      TRADE 2ee349a4  MSFT      1 @   415.6000  buyer=e2e_broker          seller=house_desk          fee=0.4156
+01:42:37  INFO      TRADE 07241762  TSLA     11 @   282.2500  buyer=e2e_broker          seller=house_desk          fee=3.1048
+01:42:38  INFO      TRADE 9741c06f  AMZN      4 @   197.4100  buyer=house_desk          seller=e2e_broker          fee=0.7896
+01:42:38  INFO      TRADE 2ee0ee5c  NFLX      2 @   690.6400  buyer=house_desk          seller=e2e_broker          fee=1.3813
+01:42:38 DESK       primary tell 4B -> SELL 1 AMZN @ 197.41 [touch]
+01:42:39  INFO      TRADE f9bde276  AMD      10 @   176.9200  buyer=house_desk          seller=e2e_broker          fee=1.7692
+01:42:39  INFO      TRADE 08d4eb3c  AMD       8 @   177.0700  buyer=house_desk          seller=e2e_broker          fee=1.4166
+01:42:39  INFO      TRADE a4147987  TSLA      5 @   282.2500  buyer=e2e_broker          seller=house_desk          fee=1.4112
+01:42:39  INFO      TRADE 20720823  TSLA      4 @   282.0900  buyer=e2e_broker          seller=house_desk          fee=1.1284
+01:42:40  INFO      TRADE f0b473c5  AMD      10 @   175.8200  buyer=house_desk          seller=e2e_broker          fee=1.7582
+01:42:40  INFO      TRADE 25b12b93  AMD       8 @   175.9700  buyer=house_desk          seller=e2e_broker          fee=1.4078
+01:42:40  INFO      TRADE d3cca596  GOOGL    10 @   178.6100  buyer=e2e_broker          seller=house_desk          fee=1.7861
+01:42:40  INFO      TRADE 6da1e0b0  GOOGL     2 @   178.4600  buyer=e2e_broker          seller=house_desk          fee=0.3569
+01:42:40  INFO      TRADE c184a322  TSLA     14 @   282.0900  buyer=e2e_broker          seller=house_desk          fee=3.9493
+01:42:41  INFO      TRADE bda99d86  AMD      12 @   175.9700  buyer=house_desk          seller=e2e_broker          fee=2.1116
+01:42:41  INFO      TRADE 119c58b2  AMD       6 @   176.1200  buyer=house_desk          seller=e2e_broker          fee=1.0567
+01:42:41  INFO      TRADE e1302236  AMZN     10 @   197.1000  buyer=e2e_broker          seller=house_desk          fee=1.9710
+01:42:41  INFO      TRADE f0d47eae  AMZN      5 @   196.9500  buyer=e2e_broker          seller=house_desk          fee=0.9848
+01:42:41  INFO      TRADE 40edaf3c  NFLX     10 @   689.9300  buyer=e2e_broker          seller=house_desk          fee=6.8993
+01:42:41  INFO      TRADE 6543fe08  NFLX      7 @   689.7800  buyer=e2e_broker          seller=house_desk          fee=4.8285
+01:42:42  INFO      TRADE d45cf4f4  AMD      18 @   176.1200  buyer=house_desk          seller=e2e_broker          fee=3.1702
+01:42:42  INFO      TRADE 67c0c97b  AMZN     15 @   196.9500  buyer=e2e_broker          seller=house_desk          fee=2.9543
+01:42:42  INFO      TRADE 966e77bf  MSFT     10 @   416.2100  buyer=house_desk          seller=e2e_broker          fee=4.1621
+01:42:42  INFO      TRADE bd2910ba  MSFT      3 @   416.3600  buyer=house_desk          seller=e2e_broker          fee=1.2491
+01:42:42  INFO      TRADE b16e9215  NFLX     13 @   689.7800  buyer=e2e_broker          seller=house_desk          fee=8.9671
+01:42:42  INFO      TRADE 12131cd8  NFLX      4 @   689.6300  buyer=e2e_broker          seller=house_desk          fee=2.7585
+01:42:43  INFO      TRADE 824b4cfb  AMD       6 @   176.1200  buyer=house_desk          seller=e2e_broker          fee=1.0567
+01:42:43  INFO      TRADE e8b3672f  AMZN     15 @   196.8000  buyer=e2e_broker          seller=house_desk          fee=2.9520
+01:42:43  INFO      TRADE 27df5b92  GOOGL    13 @   178.4600  buyer=e2e_broker          seller=house_desk          fee=2.3200
+01:42:43  INFO      TRADE c9e5bce4  MSFT     10 @   415.7000  buyer=house_desk          seller=e2e_broker          fee=4.1570
+01:42:43  INFO      TRADE 4e56d87a  NFLX     17 @   689.6300  buyer=e2e_broker          seller=house_desk          fee=11.7237
+01:42:44  INFO      TRADE 3b8e2e9d  AMZN     15 @   196.8000  buyer=e2e_broker          seller=house_desk          fee=2.9520
+01:42:44  INFO      TRADE 14aa9b59  GOOGL     5 @   178.4600  buyer=e2e_broker          seller=house_desk          fee=0.8923
+01:42:44  INFO      TRADE 677d49c5  GOOGL     5 @   178.3100  buyer=e2e_broker          seller=house_desk          fee=0.8915
+01:42:44  INFO      TRADE 4c2f26da  MSFT     11 @   415.8500  buyer=house_desk          seller=e2e_broker          fee=4.5743
+01:42:44  INFO      TRADE 49222aaf  NFLX      9 @   689.6300  buyer=e2e_broker          seller=house_desk          fee=6.2067
+01:42:44  INFO      TRADE 552d0305  NVDA      6 @   130.2600  buyer=house_desk          seller=e2e_broker          fee=0.7816
+01:42:45  INFO      TRADE 2361c527  AMD      10 @   175.5100  buyer=e2e_broker          seller=house_desk          fee=1.7551
+01:42:45  INFO      TRADE 27998dc7  AMD       4 @   175.3600  buyer=e2e_broker          seller=house_desk          fee=0.7014
+01:42:45  INFO      TRADE ad08e477  AMZN     10 @   197.2000  buyer=e2e_broker          seller=house_desk          fee=1.9720
+01:42:45  INFO      TRADE d7b10e1c  AMZN      5 @   197.0500  buyer=e2e_broker          seller=house_desk          fee=0.9852
+01:42:45  INFO      TRADE b4c84ba5  AMZN     10 @   197.5100  buyer=house_desk          seller=e2e_broker          fee=1.9751
+01:42:45  INFO      TRADE 9d051f0e  AMZN      3 @   197.6600  buyer=house_desk          seller=e2e_broker          fee=0.5930
+01:42:45  INFO      TRADE a4313ee7  GOOGL    11 @   178.3100  buyer=e2e_broker          seller=house_desk          fee=1.9614
+01:42:45  INFO      TRADE b4e2b3b0  MSFT      9 @   415.8500  buyer=house_desk          seller=e2e_broker          fee=3.7426
+01:42:44 DESK       primary tell 6B -> BUY 1 NVDA @ 129.94 [touch]
+01:42:46  INFO      TRADE ac5cf968  META      8 @   581.6000  buyer=e2e_broker          seller=house_desk          fee=4.6528
+01:42:46  INFO      TRADE 38b31d6e  NFLX      9 @   690.2400  buyer=house_desk          seller=e2e_broker          fee=6.2122
+01:42:45 NEWS       NVDA: 'NVIDIA confirms date of annual shareholder letter' -> NONE (abstain/dup/throttle)
+01:42:45 DESK       127 tell 3S -> SELL 1 AMZN @ 196.51 [touch]
+01:42:47  INFO      TRADE 37a4a0eb  AMD      12 @   175.3600  buyer=e2e_broker          seller=house_desk          fee=2.1043
+01:42:47  INFO      TRADE c1b49529  GOOGL     9 @   178.8700  buyer=e2e_broker          seller=house_desk          fee=1.6098
+01:42:47  INFO      TRADE 8a7acc98  NVDA      4 @   130.2600  buyer=house_desk          seller=e2e_broker          fee=0.5210
+01:42:47  INFO      TRADE 9bc47614  NVDA     10 @   130.4100  buyer=house_desk          seller=e2e_broker          fee=1.3041
+01:42:48  INFO      TRADE 47f8d48a  GOOGL     1 @   178.8700  buyer=e2e_broker          seller=house_desk          fee=0.1789
+01:42:48  INFO      TRADE 381e5a6e  GOOGL    12 @   178.7200  buyer=e2e_broker          seller=house_desk          fee=2.1446
+01:42:48  INFO      TRADE 9d373c27  NFLX     10 @   692.3200  buyer=house_desk          seller=e2e_broker          fee=6.9232
+01:42:48  INFO      TRADE a49aae67  NFLX      2 @   692.4700  buyer=house_desk          seller=e2e_broker          fee=1.3849
+01:42:48  INFO      TRADE a28cac37  NVDA     10 @   130.4100  buyer=house_desk          seller=e2e_broker          fee=1.3041
+01:42:48  INFO      TRADE dfc517ed  NVDA      4 @   130.5600  buyer=house_desk          seller=e2e_broker          fee=0.5222
+01:42:48  INFO      TRADE 6ac49c62  TSLA      2 @   282.7100  buyer=house_desk          seller=e2e_broker          fee=0.5654
+01:42:49  INFO      TRADE 60f6dc43  AMZN      9 @   197.6600  buyer=house_desk          seller=e2e_broker          fee=1.7789
+01:42:49  INFO      TRADE 5c0d69eb  META     15 @   582.0600  buyer=house_desk          seller=e2e_broker          fee=8.7309
+01:42:49  INFO      TRADE 56dcf90b  NFLX     13 @   692.4700  buyer=house_desk          seller=e2e_broker          fee=9.0021
+01:42:49  INFO      TRADE b3bec367  NVDA     14 @   130.5600  buyer=house_desk          seller=e2e_broker          fee=1.8278
+01:42:50  INFO      TRADE 0ed76c16  GOOGL    10 @   179.0100  buyer=e2e_broker          seller=house_desk          fee=1.7901
+01:42:50  INFO      TRADE f084443f  GOOGL     4 @   178.8600  buyer=e2e_broker          seller=house_desk          fee=0.7154
+01:42:50  INFO      TRADE 4ebaff98  META      2 @   582.0600  buyer=house_desk          seller=e2e_broker          fee=1.1641
+01:42:50  INFO      TRADE 9fec07ae  META     13 @   582.2100  buyer=house_desk          seller=e2e_broker          fee=7.5687
+01:42:50  INFO      TRADE 6b4e55f5  NFLX      5 @   692.4700  buyer=house_desk          seller=e2e_broker          fee=3.4623
+01:42:50  INFO      TRADE 4d6b878d  NVDA     12 @   130.5600  buyer=house_desk          seller=e2e_broker          fee=1.5667
+01:42:50 STATUS     session P&L -23.1 · kill False · reduce-only False · tells 163 views 52 sent 35 · news 14 sent 6 · positions {'AAPL': 20, 'MSFT': 20, 'NVDA': 20, 'TSLA': 20, 'AMZN': 20, 'GOOGL': 20, 'META': 20, 'NFLX': 20, 'AMD': 20, 'INTC': 20}
+01:42:51  INFO      TRADE fcd758ac  AMZN      8 @   197.6600  buyer=house_desk          seller=e2e_broker          fee=1.5813
+01:42:51  INFO      TRADE 7a2ff640  META     15 @   582.2100  buyer=house_desk          seller=e2e_broker          fee=8.7332
+01:42:51  INFO      TRADE 0c36a271  NFLX     10 @   691.8100  buyer=house_desk          seller=e2e_broker          fee=6.9181
+01:42:51  INFO      TRADE 44e1303b  NFLX      4 @   691.9600  buyer=house_desk          seller=e2e_broker          fee=2.7678
+01:42:51  INFO      TRADE e0283e39  TSLA     12 @   282.0900  buyer=e2e_broker          seller=house_desk          fee=3.3851
+01:42:52  INFO      TRADE 2392d5fb  GOOGL    14 @   178.8600  buyer=e2e_broker          seller=house_desk          fee=2.5040
+01:42:52  INFO      TRADE f14166cd  META      2 @   582.2100  buyer=house_desk          seller=e2e_broker          fee=1.1644
+01:42:52  INFO      TRADE da9e8d80  MSFT      2 @   415.3900  buyer=e2e_broker          seller=house_desk          fee=0.8308
+01:42:52  INFO      TRADE ae0673e4  NFLX     13 @   691.9600  buyer=house_desk          seller=e2e_broker          fee=8.9955
+01:42:53  INFO      TRADE ed0d5c4c  NVDA      9 @   129.9400  buyer=e2e_broker          seller=house_desk          fee=1.1695
+01:42:54  INFO      TRADE 73994259  GOOGL     2 @   178.8600  buyer=e2e_broker          seller=house_desk          fee=0.3577
+01:42:54  INFO      TRADE c2cdcc56  GOOGL    10 @   178.7000  buyer=e2e_broker          seller=house_desk          fee=1.7870
+01:42:54  INFO      TRADE 9621ad36  META      2 @   581.6000  buyer=e2e_broker          seller=house_desk          fee=1.1632
+01:42:54  INFO      TRADE df051cc0  META      6 @   581.4500  buyer=e2e_broker          seller=house_desk          fee=3.4887
+01:42:53 DESK       127 tell 6B -> BUY 1 NFLX @ 702.63 [touch]
+01:42:55  INFO      TRADE eadbbf21  GOOGL    11 @   178.7000  buyer=e2e_broker          seller=house_desk          fee=1.9657
+01:42:55  INFO      TRADE 382202e8  TSLA     10 @   281.9700  buyer=e2e_broker          seller=house_desk          fee=2.8197
+01:42:55  INFO      TRADE 3260ae64  TSLA      2 @   281.8200  buyer=e2e_broker          seller=house_desk          fee=0.5636
+01:42:55  INFO      TRADE db5d0511  TSLA     10 @   282.2800  buyer=house_desk          seller=e2e_broker          fee=2.8228
+01:42:55  INFO      TRADE c0c83bdb  TSLA      3 @   282.4300  buyer=house_desk          seller=e2e_broker          fee=0.8473
+01:42:56  INFO      TRADE c66eb132  AMZN     10 @   197.3200  buyer=house_desk          seller=e2e_broker          fee=1.9732
+01:42:56  INFO      TRADE 9280ab6f  AMZN      3 @   197.4700  buyer=house_desk          seller=e2e_broker          fee=0.5924
+01:42:56  INFO      TRADE 952081e3  GOOGL     9 @   178.7000  buyer=e2e_broker          seller=house_desk          fee=1.6083
+01:42:56  INFO      TRADE 046e4990  NVDA     10 @   129.9700  buyer=e2e_broker          seller=house_desk          fee=1.2997
+01:42:56  INFO      TRADE 0917a9d8  NVDA      1 @   129.8200  buyer=e2e_broker          seller=house_desk          fee=0.1298
+01:42:57  INFO      TRADE bad672da  META     14 @   581.4500  buyer=e2e_broker          seller=house_desk          fee=8.1403
+01:42:57  INFO      TRADE d2fb328f  META      1 @   581.3000  buyer=e2e_broker          seller=house_desk          fee=0.5813
+01:42:57  INFO      TRADE ad9ec896  NVDA     10 @   129.8200  buyer=e2e_broker          seller=house_desk          fee=1.2982
+01:42:58  INFO      TRADE 3f67db41  META     10 @   581.8500  buyer=e2e_broker          seller=house_desk          fee=5.8185
+01:42:58  INFO      TRADE 304858cc  META      5 @   581.7000  buyer=e2e_broker          seller=house_desk          fee=2.9085
+01:42:59  INFO      TRADE 4449000a  META     15 @   581.7000  buyer=e2e_broker          seller=house_desk          fee=8.7255
+01:42:59  INFO      TRADE f74fbc82  MSFT      8 @   415.3900  buyer=e2e_broker          seller=house_desk          fee=3.3231
+01:42:59  INFO      TRADE 27e81667  MSFT      3 @   415.2400  buyer=e2e_broker          seller=house_desk          fee=1.2457
+01:42:59  INFO      TRADE 9434d8f1  TSLA     10 @   282.4300  buyer=house_desk          seller=e2e_broker          fee=2.8243
+01:43:00  INFO      TRADE d2a6adc8  TSLA      7 @   282.4300  buyer=house_desk          seller=e2e_broker          fee=1.9770
+01:43:01  INFO      TRADE db6d0496  MSFT     10 @   415.1500  buyer=e2e_broker          seller=house_desk          fee=4.1515
+01:43:01  INFO      TRADE 10f3efcb  MSFT      1 @   415.0000  buyer=e2e_broker          seller=house_desk          fee=0.4150
+01:43:01  INFO      TRADE 7a01ad3f  NFLX      3 @   691.9600  buyer=house_desk          seller=e2e_broker          fee=2.0759
+01:43:01  INFO      TRADE 83c45a99  NFLX      5 @   692.1100  buyer=house_desk          seller=e2e_broker          fee=3.4606
+01:43:01  INFO      TRADE ec8a49a5  NVDA      9 @   129.8200  buyer=e2e_broker          seller=house_desk          fee=1.1684
+01:43:00 NEWS       AMZN: 'Amazon files routine quarterly report with regulators' -> NONE (abstain/dup/throttle)
+01:43:02  INFO      TRADE 9a45af35  META     10 @   582.1600  buyer=house_desk          seller=e2e_broker          fee=5.8216
+01:43:02  INFO      TRADE 87451dbb  META      1 @   582.3100  buyer=house_desk          seller=e2e_broker          fee=0.5823
+01:43:03  INFO      TRADE 9a385902  MSFT      9 @   415.0000  buyer=e2e_broker          seller=house_desk          fee=3.7350
+01:43:03  INFO      TRADE ea621ff5  NVDA     10 @   129.8500  buyer=e2e_broker          seller=house_desk          fee=1.2985
+01:43:02 NEWS       AMZN: 'Amazon files routine quarterly report with regulators' -> NONE (abstain/dup/throttle)
+01:43:02 DESK       127 tell 4S -> BUY 1 AMD @ 173.16 [touch]
+01:43:02 DESK       127 tell 3B -> BUY 1 NFLX @ 700.32 [touch]
+01:43:04  INFO      TRADE 04792d96  AAPL      4 @   224.7700  buyer=e2e_broker          seller=house_desk          fee=0.8991
+01:43:04  INFO      TRADE f0646c43  META     12 @   582.3100  buyer=house_desk          seller=e2e_broker          fee=6.9877
+01:43:04  INFO      TRADE a07fc999  NFLX     19 @   692.1100  buyer=house_desk          seller=e2e_broker          fee=13.1501
+01:43:03 DESK       127 tell 5S -> BUY 1 META @ 581.32 [touch]
+01:43:05  INFO      TRADE c57c682c  NFLX     10 @   691.4000  buyer=house_desk          seller=e2e_broker          fee=6.9140
+01:43:05  INFO      TRADE 52de2f4a  NFLX      9 @   691.5500  buyer=house_desk          seller=e2e_broker          fee=6.2240
+01:43:04 FILL       127 sell 1 NFLX @ 700.32 fee 14.0064 pos -1 session P&L -29.03
+01:43:04 DESK       primary tell 4S -> BUY 1 AAPL @ 224.77 [touch]
+01:43:04 DESK       127 tell 4B -> SELL 1 AAPL @ 224.32 [touch]
+01:43:06  INFO      Disconnected: demo_finale
+01:43:06  INFO      TRADE a3ac786e  NFLX     11 @   691.5500  buyer=house_desk          seller=e2e_broker          fee=7.6071
+01:43:07  INFO      connection open
+01:43:07 DRIVER     primary dropped the bot's socket; bot back in 0.71 s
+01:43:07  INFO      TRADE 0223e331  AAPL     10 @   225.0800  buyer=house_desk          seller=e2e_broker          fee=2.2508
+01:43:07  INFO      TRADE fdb46298  AAPL     10 @   225.2300  buyer=house_desk          seller=e2e_broker          fee=2.2523
+01:43:07  INFO      TRADE 74f0f85a  META      2 @   582.3100  buyer=house_desk          seller=e2e_broker          fee=1.1646
+01:43:07  INFO      TRADE 0b7b5727  MSFT      9 @   415.0000  buyer=e2e_broker          seller=house_desk          fee=3.7350
+01:43:07  INFO      TRADE ec0ac8b5  NVDA      9 @   129.6900  buyer=e2e_broker          seller=house_desk          fee=1.1672
+01:43:06 DESK       127 tell 6S -> SELL 1 AAPL @ 224.32 [touch]
+01:43:07 EVENT      FEE_SCHEDULE: Venue fee schedule: taker 200.0 bps, maker rebate 10.0 bps
+01:43:07 EVENT      SESSION_OPEN: Session already open — you joined mid-session.
+01:43:08  INFO      TRADE 505c944b  AAPL     10 @   225.2500  buyer=house_desk          seller=e2e_broker          fee=2.2525
+01:43:08  INFO      TRADE 268d085d  AAPL     10 @   225.4000  buyer=house_desk          seller=e2e_broker          fee=2.2540
+01:43:08  INFO      TRADE db95c5a7  NVDA      9 @   129.6900  buyer=e2e_broker          seller=house_desk          fee=1.1672
+01:43:09  INFO      TRADE 2d53b4b5  AAPL     10 @   225.4000  buyer=house_desk          seller=e2e_broker          fee=2.2540
+01:43:09  INFO      TRADE 5a600d28  MSFT      1 @   415.0000  buyer=e2e_broker          seller=house_desk          fee=0.4150
+01:43:09  INFO      TRADE b845fcb2  MSFT      9 @   414.8500  buyer=e2e_broker          seller=house_desk          fee=3.7336
+01:43:10  INFO      TRADE a3b4ed82  META      5 @   582.3100  buyer=house_desk          seller=e2e_broker          fee=2.9116
+01:43:10  INFO      TRADE 6b6d74a8  NFLX     10 @   691.0900  buyer=e2e_broker          seller=house_desk          fee=6.9109
+01:43:11  INFO      TRADE 3ddf1678  NFLX     14 @   690.9400  buyer=e2e_broker          seller=house_desk          fee=9.6732
+01:43:11  INFO      TRADE c33e21af  TSLA     10 @   280.5700  buyer=e2e_broker          seller=house_desk          fee=2.8057
+01:43:11  INFO      TRADE a0b42e36  TSLA     10 @   280.4200  buyer=e2e_broker          seller=house_desk          fee=2.8042
+01:43:12  INFO      TRADE 851db92e  AAPL      9 @   224.9400  buyer=e2e_broker          seller=house_desk          fee=2.0245
+01:43:12  INFO      TRADE 74a7edcd  TSLA     10 @   280.4200  buyer=e2e_broker          seller=house_desk          fee=2.8042
+01:43:12  INFO      TRADE fd52e9f7  TSLA     10 @   280.2700  buyer=e2e_broker          seller=house_desk          fee=2.8027
+01:43:13  INFO      TRADE a949ac04  AMD       2 @   176.1400  buyer=house_desk          seller=e2e_broker          fee=0.3523
+01:43:13  INFO      TRADE af5c058b  MSFT     13 @   414.8500  buyer=e2e_broker          seller=house_desk          fee=5.3930
+01:43:13  INFO      TRADE fdba8ff2  TSLA     20 @   280.2700  buyer=e2e_broker          seller=house_desk          fee=5.6054
+01:43:14  INFO      TRADE e51b4954  AAPL     10 @   224.3400  buyer=e2e_broker          seller=house_desk          fee=2.2434
+01:43:14  INFO      TRADE a9d4183b  AAPL      3 @   224.1900  buyer=e2e_broker          seller=house_desk          fee=0.6726
+01:43:15  INFO      TRADE 73a3f974  AAPL     13 @   224.1900  buyer=e2e_broker          seller=house_desk          fee=2.9145
+01:43:15  INFO      TRADE 4dd4f611  NFLX     10 @   696.3400  buyer=e2e_broker          seller=house_desk          fee=6.9634
+01:43:15  INFO      TRADE d9c858be  NFLX      2 @   696.1900  buyer=e2e_broker          seller=house_desk          fee=1.3924
+01:43:15  INFO      TRADE 4b2acd73  TSLA     10 @   280.8200  buyer=e2e_broker          seller=house_desk          fee=2.8082
+01:43:15  INFO      TRADE df21716b  TSLA     10 @   280.6700  buyer=e2e_broker          seller=house_desk          fee=2.8067
+01:43:16  INFO      TRADE 34923180  AMD       8 @   176.1400  buyer=house_desk          seller=e2e_broker          fee=1.4091
+01:43:16  INFO      TRADE 0fceff73  AMD       8 @   176.2900  buyer=house_desk          seller=e2e_broker          fee=1.4103
+01:43:16  INFO      TRADE a1e04e18  AMZN      2 @   197.2700  buyer=e2e_broker          seller=house_desk          fee=0.3945
+01:43:16  INFO      TRADE 7855c75f  TSLA     10 @   281.1300  buyer=house_desk          seller=e2e_broker          fee=2.8113
+01:43:16  INFO      TRADE f470e5a0  TSLA      4 @   281.2800  buyer=house_desk          seller=e2e_broker          fee=1.1251
+01:43:17  INFO      TRADE c25f946f  AMD      12 @   176.2900  buyer=house_desk          seller=e2e_broker          fee=2.1155
+01:43:17  INFO      TRADE f0adc243  NFLX     11 @   696.1900  buyer=e2e_broker          seller=house_desk          fee=7.6581
+01:43:18  INFO      TRADE db92eae4  META     10 @   581.4200  buyer=e2e_broker          seller=house_desk          fee=5.8142
+01:43:18  INFO      TRADE b4af62e2  META      2 @   581.2800  buyer=e2e_broker          seller=house_desk          fee=1.1626
+01:43:18  INFO      TRADE f0179971  NFLX      7 @   696.1900  buyer=e2e_broker          seller=house_desk          fee=4.8733
+01:43:18  INFO      TRADE 84691401  NFLX      5 @   696.0400  buyer=e2e_broker          seller=house_desk          fee=3.4802
+01:43:18  INFO      TRADE f843b43e  TSLA     10 @   281.2800  buyer=house_desk          seller=e2e_broker          fee=2.8128
+01:43:17 NEWS       AMD: 'AMD gains as Tesla picks it for 2028 autonomy software rollout' -> BUY (news template 1.00: AMD gains as Tesla p)
+01:43:19  INFO      TRADE e0089015  AMZN      8 @   197.2700  buyer=e2e_broker          seller=house_desk          fee=1.5782
+01:43:19  INFO      TRADE 29bd2999  AMZN     12 @   197.1200  buyer=e2e_broker          seller=house_desk          fee=2.3654
+01:43:19  INFO      TRADE 454ee154  META     10 @   581.2800  buyer=e2e_broker          seller=house_desk          fee=5.8128
+01:43:19  INFO      TRADE c26ce5f4  NFLX     10 @   694.7100  buyer=e2e_broker          seller=house_desk          fee=6.9471
+01:43:19  INFO      TRADE da8e5c6b  TSLA      6 @   281.2800  buyer=house_desk          seller=e2e_broker          fee=1.6877
+01:43:20  INFO      TRADE 584d3eb1  AMD      10 @   175.3900  buyer=e2e_broker          seller=house_desk          fee=1.7539
+01:43:20  INFO      TRADE b34b979a  AMD       1 @   175.2300  buyer=e2e_broker          seller=house_desk          fee=0.1752
+01:43:20  INFO      TRADE 3820df8f  AMD      10 @   175.7000  buyer=house_desk          seller=e2e_broker          fee=1.7570
+01:43:20  INFO      TRADE 6e521b04  AMD       6 @   175.8500  buyer=house_desk          seller=e2e_broker          fee=1.0551
+01:43:20  INFO      TRADE bddfe080  AMZN      8 @   197.1200  buyer=e2e_broker          seller=house_desk          fee=1.5770
+01:43:20  INFO      TRADE 8804b4d4  AMZN     12 @   196.9700  buyer=e2e_broker          seller=house_desk          fee=2.3636
+01:43:20  INFO      TRADE 626ade1e  NFLX     14 @   694.5600  buyer=e2e_broker          seller=house_desk          fee=9.7238
+01:43:20 STATUS     session P&L -29.03 · kill False · reduce-only False · tells 192 views 61 sent 42 · news 17 sent 6 · positions {'AAPL': 20, 'MSFT': 20, 'NVDA': 20, 'TSLA': 20, 'AMZN': 20, 'GOOGL': 20, 'META': 20, 'NFLX': 20, 'AMD': 20, 'INTC': 20}
+01:43:21  INFO      TRADE 259a5af5  AMD      12 @   175.2300  buyer=e2e_broker          seller=house_desk          fee=2.1028
+01:43:21  INFO      TRADE f197bd4b  AMZN     18 @   196.9700  buyer=e2e_broker          seller=house_desk          fee=3.5455
+01:43:21  INFO      TRADE f4b07b8e  MSFT      4 @   415.4600  buyer=house_desk          seller=e2e_broker          fee=1.6618
+01:43:22  INFO      TRADE 61fbffd1  AAPL     10 @   224.4600  buyer=e2e_broker          seller=house_desk          fee=2.2446
+01:43:22  INFO      TRADE 732286d5  AAPL      1 @   224.3100  buyer=e2e_broker          seller=house_desk          fee=0.2243
+01:43:21 DESK       primary tell 4B -> SELL 1 MSFT @ 415.46 [touch]
+01:43:21 DESK       127 tell 6S -> SELL 1 AAPL @ 224.88 [touch]
+01:43:23  INFO      TRADE 33ae15e5  AAPL     14 @   224.3100  buyer=e2e_broker          seller=house_desk          fee=3.1403
+01:43:23  INFO      TRADE fb1b2f88  AMZN     10 @   197.2900  buyer=e2e_broker          seller=house_desk          fee=1.9729
+01:43:23  INFO      TRADE 53f4e81a  AMZN     10 @   197.1400  buyer=e2e_broker          seller=house_desk          fee=1.9714
+01:43:23  INFO      TRADE 019a1132  AMZN     10 @   197.6000  buyer=house_desk          seller=e2e_broker          fee=1.9760
+01:43:23  INFO      TRADE 29a8af71  NFLX      6 @   694.5600  buyer=e2e_broker          seller=house_desk          fee=4.1674
+01:43:23  INFO      TRADE fa97361b  TSLA     10 @   281.4400  buyer=house_desk          seller=e2e_broker          fee=2.8144
+01:43:23  INFO      TRADE 5926bc40  TSLA      3 @   281.5900  buyer=house_desk          seller=e2e_broker          fee=0.8448
+01:43:24  INFO      TRADE b4065732  AAPL      5 @   224.3100  buyer=e2e_broker          seller=house_desk          fee=1.1216
+01:43:24  INFO      TRADE 906c0e38  MSFT      8 @   414.8500  buyer=e2e_broker          seller=house_desk          fee=3.3188
+01:43:24  INFO      TRADE 0766e5b5  TSLA     10 @   281.5900  buyer=house_desk          seller=e2e_broker          fee=2.8159
+01:43:25  INFO      TRADE 0beefa20  AMD       7 @   175.2300  buyer=e2e_broker          seller=house_desk          fee=1.2266
+01:43:25  INFO      TRADE ed6a266c  AMD       3 @   175.0800  buyer=e2e_broker          seller=house_desk          fee=0.5252
+01:43:25  INFO      TRADE dffb2692  META      8 @   581.2800  buyer=e2e_broker          seller=house_desk          fee=4.6502
+01:43:25  INFO      TRADE 7a6598a6  META      6 @   581.1300  buyer=e2e_broker          seller=house_desk          fee=3.4868
+01:43:26  INFO      TRADE b64cf707  AMZN     14 @   197.7500  buyer=house_desk          seller=e2e_broker          fee=2.7685
+01:43:26  INFO      TRADE 49c1d910  META     10 @   581.1300  buyer=e2e_broker          seller=house_desk          fee=5.8113
+01:43:27  INFO      TRADE fa30caea  AMD       9 @   175.5600  buyer=e2e_broker          seller=house_desk          fee=1.5800
+01:43:27  INFO      TRADE e4ff3afe  AMZN      6 @   197.7500  buyer=house_desk          seller=e2e_broker          fee=1.1865
+01:43:27  INFO      TRADE 9bee89e6  META     11 @   581.1300  buyer=e2e_broker          seller=house_desk          fee=6.3924
+01:43:28  INFO      TRADE 8097c5d9  TSLA     10 @   281.9200  buyer=house_desk          seller=e2e_broker          fee=2.8192
+01:43:29  INFO      TRADE 248d1e7d  AMD       1 @   175.5600  buyer=e2e_broker          seller=house_desk          fee=0.1756
+01:43:29  INFO      TRADE 36e65311  AMD       8 @   175.4100  buyer=e2e_broker          seller=house_desk          fee=1.4033
+01:43:29  INFO      TRADE b2ae65d3  AMZN     10 @   197.7500  buyer=house_desk          seller=e2e_broker          fee=1.9775
+01:43:29  INFO      TRADE b605d9c8  AMZN      4 @   197.9000  buyer=house_desk          seller=e2e_broker          fee=0.7916
+01:43:30  INFO      TRADE f2e72a4b  TSLA     13 @   282.0600  buyer=house_desk          seller=e2e_broker          fee=3.6668
+01:43:31  INFO      TRADE 9656bd35  AMD      10 @   175.6700  buyer=e2e_broker          seller=house_desk          fee=1.7567
+01:43:31  INFO      TRADE 83b5d0de  AMD       1 @   175.5200  buyer=e2e_broker          seller=house_desk          fee=0.1755
+01:43:31  INFO      TRADE aebb83e5  TSLA      8 @   281.6000  buyer=e2e_broker          seller=house_desk          fee=2.2528
+01:43:32  INFO      TRADE 37f7bb85  AAPL     10 @   223.7000  buyer=e2e_broker          seller=house_desk          fee=2.2370
+01:43:32  INFO      TRADE 5b8a84b4  AAPL      4 @   223.5500  buyer=e2e_broker          seller=house_desk          fee=0.8942
+01:43:32  INFO      TRADE db3cd9b4  AMZN      9 @   197.9000  buyer=house_desk          seller=e2e_broker          fee=1.7811
+01:43:33  INFO      TRADE 27b3e911  AMD       2 @   175.5200  buyer=e2e_broker          seller=house_desk          fee=0.3510
+01:43:32 NEWS       NVDA: 'NVIDIA production halted at Dublin plant after fire' -> SELL (news template 1.00: NVIDIA production ha)
+01:43:32 NEWS       primary -> SELL 1 NVDA @ 130.09 [touch]
+01:43:34  INFO      TRADE ae3d4ae4  TSLA     10 @   282.3700  buyer=house_desk          seller=e2e_broker          fee=2.8237
+01:43:34  INFO      TRADE 894fa525  TSLA      5 @   282.5200  buyer=house_desk          seller=e2e_broker          fee=1.4126
+01:43:33 DESK       127 tell 5B -> SELL 1 GOOGL @ 178.37 [touch]
+01:43:35  INFO      TRADE 03043329  AMZN      7 @   197.9000  buyer=house_desk          seller=e2e_broker          fee=1.3853
+01:43:35  INFO      TRADE a21093df  AMZN      6 @   198.0500  buyer=house_desk          seller=e2e_broker          fee=1.1883
+01:43:35  INFO      TRADE 6319351c  TSLA     15 @   282.5200  buyer=house_desk          seller=e2e_broker          fee=4.2378
+01:43:36  INFO      TRADE bd908bea  AAPL      2 @   224.1000  buyer=e2e_broker          seller=house_desk          fee=0.4482
+01:43:36  INFO      TRADE 4b60e639  AMD      10 @   175.8800  buyer=e2e_broker          seller=house_desk          fee=1.7588
+01:43:36  INFO      TRADE 9d59a451  AMD       5 @   175.7300  buyer=e2e_broker          seller=house_desk          fee=0.8787
+01:43:36  INFO      TRADE 75a506ed  TSLA     15 @   282.6700  buyer=house_desk          seller=e2e_broker          fee=4.2401
+01:43:35 DESK       127 tell 4B -> SELL 1 GOOGL @ 178.37 [touch]
+01:43:37  INFO      TRADE e831aa19  AMD      15 @   175.7300  buyer=e2e_broker          seller=house_desk          fee=2.6359
+01:43:37  INFO      TRADE 859641cf  TSLA     10 @   282.6100  buyer=house_desk          seller=e2e_broker          fee=2.8261
+01:43:37  INFO      TRADE 8eef1848  TSLA      5 @   282.7600  buyer=house_desk          seller=e2e_broker          fee=1.4138
+01:43:38  INFO      TRADE 0ff4dae5  TSLA     15 @   282.7600  buyer=house_desk          seller=e2e_broker          fee=4.2414
+01:43:39  INFO      TRADE 380cf501  AAPL     10 @   224.4100  buyer=house_desk          seller=e2e_broker          fee=2.2441
+01:43:39  INFO      TRADE e6fee526  AAPL      8 @   224.5600  buyer=house_desk          seller=e2e_broker          fee=1.7965
+01:43:39  INFO      TRADE b84eb290  AMD      10 @   176.0500  buyer=e2e_broker          seller=house_desk          fee=1.7605
+01:43:39  INFO      TRADE c7ee43c9  AMD       5 @   175.9000  buyer=e2e_broker          seller=house_desk          fee=0.8795
+01:43:39  INFO      TRADE d5c34622  TSLA     10 @   282.3000  buyer=e2e_broker          seller=house_desk          fee=2.8230
+01:43:39  INFO      TRADE 1ba6adb9  TSLA      4 @   282.1500  buyer=e2e_broker          seller=house_desk          fee=1.1286
+01:43:40  INFO      TRADE 3f1ad06b  AAPL     12 @   224.5600  buyer=house_desk          seller=e2e_broker          fee=2.6947
+01:43:40  INFO      TRADE cdb972aa  AMD      15 @   175.9000  buyer=e2e_broker          seller=house_desk          fee=2.6385
+01:43:40  INFO      TRADE e1a1b15b  TSLA     11 @   282.1500  buyer=e2e_broker          seller=house_desk          fee=3.1037
+01:43:41  INFO      TRADE 6dd8ea64  AAPL     10 @   224.8500  buyer=house_desk          seller=e2e_broker          fee=2.2485
+01:43:41  INFO      TRADE 99675d6e  AAPL      8 @   225.0000  buyer=house_desk          seller=e2e_broker          fee=1.8000
+01:43:41  INFO      TRADE 6ee8c05f  AMD      10 @   176.3600  buyer=house_desk          seller=e2e_broker          fee=1.7636
+01:43:41  INFO      TRADE b7a14ed8  TSLA      5 @   282.1500  buyer=e2e_broker          seller=house_desk          fee=1.4107
+01:43:42  INFO      TRADE 07e84518  AAPL     12 @   225.0000  buyer=house_desk          seller=e2e_broker          fee=2.7000
+01:43:42  INFO      TRADE 0da306a9  AAPL      6 @   225.1500  buyer=house_desk          seller=e2e_broker          fee=1.3509
+01:43:42  INFO      TRADE 79c7cab7  AMZN     13 @   198.0500  buyer=house_desk          seller=e2e_broker          fee=2.5747
+01:43:42  INFO      TRADE 25ba4d11  NVDA      2 @   130.0900  buyer=house_desk          seller=e2e_broker          fee=0.2602
+01:43:43  INFO      TRADE a3d363d0  AAPL     10 @   224.5400  buyer=e2e_broker          seller=house_desk          fee=2.2454
+01:43:43  INFO      TRADE 30cee7b1  AAPL      3 @   224.3900  buyer=e2e_broker          seller=house_desk          fee=0.6732
+01:43:43  INFO      TRADE e4917252  AAPL     18 @   225.1500  buyer=house_desk          seller=e2e_broker          fee=4.0527
+01:43:43  INFO      TRADE 999af669  AMD      11 @   176.5200  buyer=house_desk          seller=e2e_broker          fee=1.9417
+01:43:43  INFO      TRADE f9c5b5ba  AMZN     11 @   198.0500  buyer=house_desk          seller=e2e_broker          fee=2.1785
+01:43:42 DESK       127 tell 3B -> BUY 1 NFLX @ 693.15 [touch]
+01:43:44  INFO      CALENDAR earnings AAPL +9.36% over 15 ticks
+01:43:45  INFO      TRADE 623f069b  NVDA     10 @   129.8200  buyer=e2e_broker          seller=house_desk          fee=1.2982
+01:43:45  INFO      TRADE 3b35921a  NVDA     10 @   129.6600  buyer=e2e_broker          seller=house_desk          fee=1.2966
+01:43:46  INFO      TRADE 8d912328  AAPL     13 @   224.3900  buyer=e2e_broker          seller=house_desk          fee=2.9171
+01:43:46  INFO      TRADE 6af4a22b  NVDA     10 @   129.6600  buyer=e2e_broker          seller=house_desk          fee=1.2966
+01:43:46  INFO      TRADE 786808a2  NVDA     10 @   129.5100  buyer=e2e_broker          seller=house_desk          fee=1.2951
+01:43:47  INFO      TRADE 42e9a7fb  NVDA     20 @   129.5100  buyer=e2e_broker          seller=house_desk          fee=2.5902
+01:43:48  INFO      TRADE daad83f9  AAPL     10 @   230.5300  buyer=e2e_broker          seller=house_desk          fee=2.3053
+01:43:47 NEWS       TSLA: 'TSLA revenue growth accelerates to 5.1%, above estimates' -> BUY (news template 1.00: TSLA revenue growth )
+01:43:47 NEWS       primary -> BUY 1 TSLA @ 281.74 [touch]
+01:43:49  WARNING   HALT AAPL — AAPL velocity halt: 5.1% move in 60s (threshold 5.0%) (halt #1)
+01:43:49  INFO      TRADE cf1a458b  NVDA     10 @   129.8100  buyer=e2e_broker          seller=house_desk          fee=1.2981
+01:43:49  INFO      TRADE 637b6e70  NVDA     10 @   129.6600  buyer=e2e_broker          seller=house_desk          fee=1.2966
+01:43:49  INFO      TRADE f8033e3c  NVDA     10 @   130.1200  buyer=house_desk          seller=e2e_broker          fee=1.3012
+01:43:49  INFO      TRADE 87265f02  NVDA      4 @   130.2800  buyer=house_desk          seller=e2e_broker          fee=0.5211
+01:43:49  INFO      TRADE b83006bd  TSLA      5 @   282.0500  buyer=house_desk          seller=e2e_broker          fee=1.4103
+01:43:50  INFO      TRADE c18e12de  AMD      10 @   176.6700  buyer=house_desk          seller=e2e_broker          fee=1.7667
+01:43:50  INFO      TRADE 76e985fe  AMD       4 @   176.8200  buyer=house_desk          seller=e2e_broker          fee=0.7073
+01:43:49 EVENT      TRADING_HALT: Trading halted on AAPL: AAPL velocity halt: 5.1% move in 60s (threshold 5.0%)
+01:43:50 STATUS     session P&L -29.03 · kill False · reduce-only False · tells 218 views 73 sent 47 · news 19 sent 8 · positions {'AAPL': 20, 'MSFT': 20, 'NVDA': 20, 'TSLA': 20, 'AMZN': 20, 'GOOGL': 20, 'META': 20, 'NFLX': 20, 'AMD': 20, 'INTC': 20}
+01:43:51  INFO      TRADE 8c1cdd41  AMD      10 @   176.8200  buyer=house_desk          seller=e2e_broker          fee=1.7682
+01:43:51  INFO      TRADE 6a52a46e  NVDA     12 @   130.2800  buyer=house_desk          seller=e2e_broker          fee=1.5634
+01:43:52  INFO      TRADE 7b3026d0  NVDA      1 @   130.2800  buyer=house_desk          seller=e2e_broker          fee=0.1303
+01:43:52  INFO      TRADE 5e139273  TSLA     10 @   282.0500  buyer=e2e_broker          seller=house_desk          fee=2.8205
+01:43:52  INFO      TRADE 082b4acf  TSLA      2 @   281.9000  buyer=e2e_broker          seller=house_desk          fee=0.5638
+01:43:53  INFO      TRADE eb335af9  TSLA     12 @   281.9000  buyer=e2e_broker          seller=house_desk          fee=3.3828
+01:43:54  INFO      Fee schedule → taker 15.0 bps, rebate 10.0 bps
+01:43:54 DRIVER     primary fee cut to 15 bp (dynamic FEE_SCHEDULE: bot switches to taking there)
+01:43:54  INFO      TRADE 3e229bb0  TSLA      6 @   281.9000  buyer=e2e_broker          seller=house_desk          fee=1.6914
+01:43:55  INFO      TRADE 2f1fc011  NVDA     10 @   130.3200  buyer=house_desk          seller=e2e_broker          fee=1.3032
+01:43:55  INFO      TRADE 6912797f  NVDA      2 @   130.4700  buyer=house_desk          seller=e2e_broker          fee=0.2609
+01:43:54 EVENT      FEE_SCHEDULE: Venue fee schedule: taker 15.0 bps, maker rebate 10.0 bps
+01:43:56  INFO      TRADE bc8cb749  GOOGL     5 @   180.0300  buyer=house_desk          seller=e2e_broker          fee=0.9002
+01:43:56  INFO      TRADE d7fd5108  NVDA     12 @   130.4700  buyer=house_desk          seller=e2e_broker          fee=1.5656
+01:43:56  INFO      TRADE d57607a2  GOOGL     1 @   179.7200  buyer=e2e_broker          seller=demo_finale         fee=0.1797
+01:43:57  INFO      TRADE 3cdeda0e  NVDA      6 @   130.4700  buyer=house_desk          seller=e2e_broker          fee=0.7828
+01:43:57  INFO      TRADE 042f69fb  NVDA      6 @   130.6200  buyer=house_desk          seller=e2e_broker          fee=0.7837
+01:43:56 DESK       primary tell 5B -> SELL 1 GOOGL @ 179.72 [take]
+01:43:57 FILL       primary sell 1 GOOGL @ 179.72 fee 0.26958 pos 19 session P&L -29.45
+01:43:58  INFO      TRADE 4b2feaee  NVDA     12 @   130.6200  buyer=house_desk          seller=e2e_broker          fee=1.5674
+01:43:58  INFO      TRADE 5d1a2049  TSLA     10 @   282.3600  buyer=house_desk          seller=e2e_broker          fee=2.8236
+01:43:58  INFO      TRADE f2874338  TSLA      4 @   282.5100  buyer=house_desk          seller=e2e_broker          fee=1.1300
+01:43:59  INFO      TRADE 35b0aa03  NVDA     12 @   130.6200  buyer=house_desk          seller=e2e_broker          fee=1.5674
+01:43:59  INFO      TRADE fc0f698e  TSLA     14 @   282.5100  buyer=house_desk          seller=e2e_broker          fee=3.9551
+01:44:01  INFO      TRADE 5bd4f6f5  MSFT      8 @   415.5600  buyer=e2e_broker          seller=house_desk          fee=3.3245
+01:44:02  INFO      TRADE 3124cf7c  NVDA      5 @   130.4700  buyer=demo_finale         seller=e2e_broker          fee=0.6523
+01:44:03  INFO      TRADE 9697764d  TSLA     10 @   281.2100  buyer=house_desk          seller=e2e_broker          fee=2.8121
+01:44:03  INFO      TRADE 520f8ca8  TSLA      3 @   281.3600  buyer=house_desk          seller=e2e_broker          fee=0.8441
+01:44:02 NEWS       NVDA: 'NVDA raises full-year guidance after strong Q3' -> BUY (news template 1.00: NVDA raises full-yea)
+01:44:02 NEWS       primary -> BUY 5 NVDA @ 130.47 [take]
+01:44:03 FILL       primary buy 5 NVDA @ 130.47 fee 0.978525 pos 25 session P&L -31.21
+01:44:04  INFO      TRADE f44648c6  AMD       1 @   176.9900  buyer=house_desk          seller=e2e_broker          fee=0.1770
+01:44:04  INFO      TRADE ebef77bf  MSFT     10 @   415.8700  buyer=house_desk          seller=e2e_broker          fee=4.1587
+01:44:04  INFO      TRADE f4b3a528  MSFT      9 @   416.0200  buyer=house_desk          seller=e2e_broker          fee=3.7442
+01:44:04  INFO      TRADE d2b18746  TSLA     13 @   281.3600  buyer=house_desk          seller=e2e_broker          fee=3.6577
+01:44:03 DESK       127 tell 5S -> BUY 1 AMZN @ 196.64 [touch]
+01:44:05  INFO      TRADE be4a25c7  MSFT     11 @   416.0200  buyer=house_desk          seller=e2e_broker          fee=4.5762
+01:44:05  INFO      TRADE 2a9fb6dd  MSFT      8 @   416.1700  buyer=house_desk          seller=e2e_broker          fee=3.3294
+01:44:05  INFO      TRADE 9c9e9edd  TSLA      4 @   281.3600  buyer=house_desk          seller=e2e_broker          fee=1.1254
+01:44:05  INFO      TRADE 58eb735b  TSLA      9 @   281.5100  buyer=house_desk          seller=e2e_broker          fee=2.5336
+01:44:06  INFO      TRADE c588fc0a  MSFT     19 @   416.1700  buyer=house_desk          seller=e2e_broker          fee=7.9072
+01:44:06  INFO      TRADE cae7e116  TSLA     13 @   281.5100  buyer=house_desk          seller=e2e_broker          fee=3.6596
+01:44:07  INFO      TRADE 63b497fe  AMD      10 @   176.8100  buyer=e2e_broker          seller=house_desk          fee=1.7681
+01:44:07  INFO      TRADE 9373fe76  AMD       7 @   176.6600  buyer=e2e_broker          seller=house_desk          fee=1.2366
+01:44:07  INFO      TRADE 96e9d731  MSFT      3 @   416.1700  buyer=house_desk          seller=e2e_broker          fee=1.2485
+01:44:07  INFO      TRADE 377c16ec  TSLA      9 @   280.8900  buyer=e2e_broker          seller=house_desk          fee=2.5280
+01:44:07  INFO      TRADE dffc3ac2  TSLA      8 @   281.5100  buyer=house_desk          seller=e2e_broker          fee=2.2521
+01:44:08  INFO      TRADE bc59bd5d  AMD      13 @   176.6600  buyer=e2e_broker          seller=house_desk          fee=2.2966
+01:44:08  INFO      TRADE 13fd6a38  AMD       4 @   176.5100  buyer=e2e_broker          seller=house_desk          fee=0.7060
+01:44:08  INFO      TRADE 19d2d4c1  MSFT      2 @   415.5600  buyer=e2e_broker          seller=house_desk          fee=0.8311
+01:44:08  INFO      TRADE fbeb9b0e  MSFT     12 @   415.4100  buyer=e2e_broker          seller=house_desk          fee=4.9849
+01:44:08  INFO      TRADE 73f376ca  TSLA     10 @   281.5600  buyer=e2e_broker          seller=house_desk          fee=2.8156
+01:44:09  INFO      TRADE 7f11d2db  AMD      17 @   176.5100  buyer=e2e_broker          seller=house_desk          fee=3.0007
+01:44:09  INFO      TRADE 29c451d0  TSLA     13 @   281.4100  buyer=e2e_broker          seller=house_desk          fee=3.6583
+01:44:10  INFO      TRADE dd88ca43  AMD       9 @   176.5100  buyer=e2e_broker          seller=house_desk          fee=1.5886
+01:44:10  INFO      TRADE a70f8ff1  MSFT      8 @   415.4100  buyer=e2e_broker          seller=house_desk          fee=3.3233
+01:44:10  INFO      TRADE 206de0b1  MSFT      2 @   415.2600  buyer=e2e_broker          seller=house_desk          fee=0.8305
+01:44:12  INFO      TRADE c9e0728d  AMD      10 @   177.1200  buyer=house_desk          seller=e2e_broker          fee=1.7712
+01:44:12  INFO      TRADE b6dd5296  AMD       4 @   177.2700  buyer=house_desk          seller=e2e_broker          fee=0.7091
+01:44:12  INFO      TRADE a9bf13ae  MSFT      9 @   415.5300  buyer=e2e_broker          seller=house_desk          fee=3.7398
+01:44:13  INFO      TRADE 43eb4644  MSFT      1 @   415.5300  buyer=e2e_broker          seller=house_desk          fee=0.4155
+01:44:13  INFO      TRADE c80c8b06  MSFT     10 @   415.3800  buyer=e2e_broker          seller=house_desk          fee=4.1538
+01:44:14  INFO      TRADE 6701bef5  AMD      10 @   176.0300  buyer=house_desk          seller=e2e_broker          fee=1.7603
+01:44:14  INFO      TRADE 34060974  AMD       3 @   176.1800  buyer=house_desk          seller=e2e_broker          fee=0.5285
+01:44:15  INFO      TRADE 2d4b515e  AMD       5 @   176.1800  buyer=house_desk          seller=e2e_broker          fee=0.8809
+01:44:15  INFO      TRADE 2dc5eb66  AMZN      6 @   197.9100  buyer=house_desk          seller=e2e_broker          fee=1.1875
+01:44:14 DESK       127 tell 3S -> SELL 1 AMZN @ 196.9 [touch]
+01:44:15  INFO      TRADE fb36baeb  AMZN      1 @   197.9100  buyer=demo_finale         seller=e2e_broker          fee=0.1979
+01:44:16  INFO      TRADE 2ed8bcf8  MSFT     10 @   415.3800  buyer=e2e_broker          seller=house_desk          fee=4.1538
+01:44:16  INFO      TRADE 1eddae15  MSFT      1 @   415.2200  buyer=e2e_broker          seller=house_desk          fee=0.4152
+01:44:15 DESK       primary tell 6B -> BUY 1 AMZN @ 197.91 [take]
+01:44:16 FILL       primary buy 1 AMZN @ 197.91 fee 0.296865 pos 21 session P&L -31.43
+01:44:17  INFO      TRADE 3a228dcf  AMD       9 @   176.1800  buyer=house_desk          seller=e2e_broker          fee=1.5856
+01:44:17  INFO      TRADE 184cbbcf  TSLA      5 @   282.3700  buyer=e2e_broker          seller=demo_finale         fee=1.4119
+01:44:18  INFO      TRADE 4c56f0f8  GOOGL     8 @   180.1300  buyer=house_desk          seller=e2e_broker          fee=1.4410
+01:44:18  INFO      TRADE 58ad23b5  MSFT     11 @   415.2200  buyer=e2e_broker          seller=house_desk          fee=4.5674
+01:44:17 NEWS       TSLA: 'Tesla operating income drops 3.2%, missing every estimate' -> SELL (news template 1.00: Tesla operating inco)
+01:44:17 NEWS       primary -> SELL 5 TSLA @ 282.37 [take]
+01:44:18 FILL       primary sell 5 TSLA @ 282.37 fee 2.117775 pos 15 session P&L -34.33
+01:44:19  INFO      TRADE 14f96d46  MSFT     11 @   415.2200  buyer=e2e_broker          seller=house_desk          fee=4.5674
+01:44:20  INFO      TRADE 07979ea0  AMD      10 @   176.5100  buyer=house_desk          seller=e2e_broker          fee=1.7651
+01:44:20  INFO      TRADE 2c34e8a3  MSFT      7 @   415.2200  buyer=e2e_broker          seller=house_desk          fee=2.9065
+01:44:20 STATUS     session P&L -34.18 · kill False · reduce-only False · tells 243 views 79 sent 51 · news 21 sent 10 · positions {'AAPL': 20, 'MSFT': 20, 'NVDA': 25, 'TSLA': 15, 'AMZN': 21, 'GOOGL': 19, 'META': 20, 'NFLX': 20, 'AMD': 20, 'INTC': 20}
+01:44:21  INFO      TRADE 4f516c3f  GOOGL     2 @   180.1300  buyer=house_desk          seller=e2e_broker          fee=0.3603
+01:44:21  INFO      TRADE 3f2e8c43  GOOGL    16 @   180.2800  buyer=house_desk          seller=e2e_broker          fee=2.8845
+01:44:21  INFO      TRADE 9884a81e  NFLX      4 @   687.8800  buyer=house_desk          seller=e2e_broker          fee=2.7515
+01:44:21  INFO      TRADE babac22b  NFLX      1 @   687.5700  buyer=e2e_broker          seller=demo_finale         fee=0.6876
+01:44:22  INFO      TRADE 38b74693  AMZN      7 @   198.0600  buyer=house_desk          seller=e2e_broker          fee=1.3864
+01:44:22  INFO      TRADE da475336  GOOGL     4 @   180.2800  buyer=house_desk          seller=e2e_broker          fee=0.7211
+01:44:22  INFO      TRADE 72f554b5  GOOGL    14 @   180.4300  buyer=house_desk          seller=e2e_broker          fee=2.5260
+01:44:21 DESK       primary tell 4B -> SELL 1 NFLX @ 687.57 [take]
+01:44:22 FILL       primary sell 1 NFLX @ 687.57 fee 1.031355 pos 19 session P&L -35.44
+01:44:23  INFO      TRADE 0d2a596e  AMD      10 @   176.6600  buyer=house_desk          seller=e2e_broker          fee=1.7666
+01:44:23  INFO      TRADE 09ccc55a  GOOGL    16 @   180.4300  buyer=house_desk          seller=e2e_broker          fee=2.8869
+01:44:23  INFO      TRADE 2df29ab1  META      8 @   582.4000  buyer=house_desk          seller=e2e_broker          fee=4.6592
+01:44:24  INFO      TRADE a19c9c4d  GOOGL    10 @   180.2800  buyer=house_desk          seller=e2e_broker          fee=1.8028
+01:44:24  INFO      TRADE f461f4a6  GOOGL     8 @   180.4300  buyer=house_desk          seller=e2e_broker          fee=1.4434
+01:44:24  INFO      TRADE 1f85e844  NFLX      9 @   687.5700  buyer=e2e_broker          seller=house_desk          fee=6.1881
+01:44:24  INFO      TRADE b8785a97  NFLX      5 @   687.4200  buyer=e2e_broker          seller=house_desk          fee=3.4371
+01:44:25  INFO      TRADE 94821c88  AMZN     10 @   197.7500  buyer=e2e_broker          seller=house_desk          fee=1.9775
+01:44:25  INFO      TRADE 1be1cde7  AMZN      7 @   197.6000  buyer=e2e_broker          seller=house_desk          fee=1.3832
+01:44:25  INFO      TRADE c30f70c1  GOOGL    10 @   179.9700  buyer=e2e_broker          seller=house_desk          fee=1.7997
+01:44:25  INFO      TRADE d9eb527a  GOOGL     4 @   179.8200  buyer=e2e_broker          seller=house_desk          fee=0.7193
+01:44:25  INFO      TRADE 8b328005  GOOGL    12 @   180.4300  buyer=house_desk          seller=e2e_broker          fee=2.1652
+01:44:25  INFO      TRADE 38fc82b3  GOOGL     6 @   180.5800  buyer=house_desk          seller=e2e_broker          fee=1.0835
+01:44:25  INFO      TRADE 865baa56  NFLX     14 @   687.4200  buyer=e2e_broker          seller=house_desk          fee=9.6239
+01:44:26  INFO      TRADE 8e89301a  AMD       9 @   176.8000  buyer=house_desk          seller=e2e_broker          fee=1.5912
+01:44:26  INFO      TRADE 8ed77705  AMZN     13 @   197.6000  buyer=e2e_broker          seller=house_desk          fee=2.5688
+01:44:26  INFO      TRADE 7bb209c1  AMZN      4 @   197.4500  buyer=e2e_broker          seller=house_desk          fee=0.7898
+01:44:26  INFO      TRADE fd71066b  GOOGL    11 @   179.8200  buyer=e2e_broker          seller=house_desk          fee=1.9780
+01:44:26  INFO      TRADE 6b238908  META      2 @   582.4000  buyer=house_desk          seller=e2e_broker          fee=1.1648
+01:44:26  INFO      TRADE d24d23ca  META     11 @   582.5500  buyer=house_desk          seller=e2e_broker          fee=6.4081
+01:44:26  INFO      TRADE 80fb3135  NFLX      1 @   687.4200  buyer=e2e_broker          seller=house_desk          fee=0.6874
+01:44:26  INFO      TRADE 3a2ea6f0  NFLX     13 @   687.2700  buyer=e2e_broker          seller=house_desk          fee=8.9345
+01:44:27  INFO      TRADE 6c126cfc  AMZN     17 @   197.4500  buyer=e2e_broker          seller=house_desk          fee=3.3567
+01:44:27  INFO      TRADE c1d91b1d  GOOGL     5 @   179.8200  buyer=e2e_broker          seller=house_desk          fee=0.8991
+01:44:27  INFO      TRADE 856dd2df  GOOGL     5 @   179.6700  buyer=e2e_broker          seller=house_desk          fee=0.8983
+01:44:27  INFO      TRADE c7f97213  META      9 @   582.5500  buyer=house_desk          seller=e2e_broker          fee=5.2430
+01:44:27  INFO      TRADE 31e227b5  META      4 @   582.7000  buyer=house_desk          seller=e2e_broker          fee=2.3308
+01:44:27  INFO      TRADE c35a3f89  NFLX     14 @   687.2700  buyer=e2e_broker          seller=house_desk          fee=9.6218
+01:44:28 DRIVER     KILL FILE touched (with flatten): no new orders; the gate closes what our fills opened
+01:44:28  INFO      TRADE 02d339b0  AMD       1 @   176.8000  buyer=house_desk          seller=e2e_broker          fee=0.1768
+01:44:28  INFO      TRADE 3272ff21  AMD      12 @   176.9500  buyer=house_desk          seller=e2e_broker          fee=2.1234
+01:44:28  INFO      TRADE 670958d4  AMZN      9 @   197.4500  buyer=e2e_broker          seller=house_desk          fee=1.7771
+01:44:28  INFO      TRADE b60447e9  GOOGL    13 @   179.6700  buyer=e2e_broker          seller=house_desk          fee=2.3357
+01:44:28  INFO      TRADE 360bde5c  META     13 @   582.7000  buyer=house_desk          seller=e2e_broker          fee=7.5751
+01:44:28  INFO      TRADE 22848079  NFLX     10 @   687.2100  buyer=e2e_broker          seller=house_desk          fee=6.8721
+01:44:28  INFO      TRADE bbab8249  NFLX      4 @   687.0600  buyer=e2e_broker          seller=house_desk          fee=2.7482
+01:44:28  INFO      TRADE 18769b04  NFLX     10 @   687.5200  buyer=house_desk          seller=e2e_broker          fee=6.8752
+01:44:28  INFO      TRADE 2a4a65db  NFLX      4 @   687.6700  buyer=house_desk          seller=e2e_broker          fee=2.7507
+01:44:28  INFO      TRADE 8459503e  NVDA      5 @   130.2200  buyer=e2e_broker          seller=demo_finale         fee=0.6511
+01:44:29  INFO      TRADE 51f2b06a  GOOGL    10 @   179.6700  buyer=e2e_broker          seller=house_desk          fee=1.7967
+01:44:29  INFO      TRADE 3017f56e  META     13 @   582.7000  buyer=house_desk          seller=e2e_broker          fee=7.5751
+01:44:29  INFO      TRADE 8ece47ad  MSFT      8 @   415.3800  buyer=e2e_broker          seller=house_desk          fee=3.3230
+01:44:28 RISK BLOCK primary GOOGL buy 1: kill switch: human: kill file demo/out/latest/risk/KILL_demo_finale
+01:44:28 FILL       primary sell 5 NVDA @ 130.22 fee 0.97665 pos 20 session P&L -40.08
+01:44:30  INFO      TRADE 63ad9c68  META     10 @   582.0900  buyer=e2e_broker          seller=house_desk          fee=5.8209
+01:44:30  INFO      TRADE dfd005d5  META      2 @   581.9400  buyer=e2e_broker          seller=house_desk          fee=1.1639
+01:44:31  INFO      TRADE 8e17442c  GOOGL     2 @   179.6700  buyer=e2e_broker          seller=house_desk          fee=0.3593
+01:44:32  INFO      TRADE cfe8bd6c  MSFT     10 @   415.6900  buyer=house_desk          seller=e2e_broker          fee=4.1569
+01:44:32  INFO      TRADE fbc68c11  MSFT      2 @   415.8400  buyer=house_desk          seller=e2e_broker          fee=0.8317
+01:44:32  INFO      TRADE 7c1ce0f8  AMZN      1 @   197.4400  buyer=e2e_broker          seller=demo_finale         fee=0.1974
+01:44:33  INFO      TRADE dcc3865e  AMZN      9 @   197.7500  buyer=house_desk          seller=e2e_broker          fee=1.7797
+01:44:33  INFO      TRADE 858ef643  META     10 @   581.9400  buyer=e2e_broker          seller=house_desk          fee=5.8194
+01:44:33  INFO      TRADE aba92227  MSFT     12 @   415.8400  buyer=house_desk          seller=e2e_broker          fee=4.9901
+01:44:33  INFO      TRADE 60a44143  NVDA      4 @   130.2200  buyer=e2e_broker          seller=house_desk          fee=0.5209
+01:44:32 NEWS       AMD: 'AMD auditor flags doubts and concerns over revenue recognition' -> SELL (news template 1.00: AMD auditor flags do)
+01:44:32 FILL       primary sell 1 AMZN @ 197.44 fee 0.29616 pos 20 session P&L -42.19
+01:44:34  INFO      TRADE bc3c957d  GOOGL    10 @   179.4600  buyer=e2e_broker          seller=house_desk          fee=1.7946
+01:44:34  INFO      TRADE 2ee1eba5  GOOGL     1 @   179.3100  buyer=e2e_broker          seller=house_desk          fee=0.1793
+01:44:34  INFO      TRADE 37f61cd2  META     10 @   581.8500  buyer=e2e_broker          seller=house_desk          fee=5.8185
+01:44:34  INFO      TRADE e3dedcf0  META      4 @   581.7000  buyer=e2e_broker          seller=house_desk          fee=2.3268
+01:44:34  INFO      TRADE d2bd2a1a  MSFT      6 @   415.8400  buyer=house_desk          seller=e2e_broker          fee=2.4950
+01:44:34  INFO      TRADE 36bcd183  MSFT      6 @   415.9900  buyer=house_desk          seller=e2e_broker          fee=2.4959
+01:44:34  INFO      TRADE 878fe043  NFLX     11 @   687.6700  buyer=house_desk          seller=e2e_broker          fee=7.5644
+01:44:35  INFO      TRADE 1d35ef1b  AMZN      1 @   197.7500  buyer=house_desk          seller=e2e_broker          fee=0.1978
+01:44:35  INFO      TRADE 53c19ac7  AMZN     11 @   197.9000  buyer=house_desk          seller=e2e_broker          fee=2.1769
+01:44:35  INFO      TRADE c6bde1f5  GOOGL    10 @   179.3100  buyer=e2e_broker          seller=house_desk          fee=1.7931
+01:44:35  INFO      TRADE e3e4ecae  MSFT     12 @   415.9900  buyer=house_desk          seller=e2e_broker          fee=4.9919
+01:44:35  INFO      TRADE 220253c1  NFLX      5 @   687.6700  buyer=house_desk          seller=e2e_broker          fee=3.4383
+01:44:35  INFO      TRADE 3d04f950  NFLX      8 @   687.8200  buyer=house_desk          seller=e2e_broker          fee=5.5026
+01:44:36  INFO      TRADE dc3b2971  META     12 @   581.7000  buyer=e2e_broker          seller=house_desk          fee=6.9804
+01:44:36  INFO      TRADE cf2a312c  MSFT      2 @   415.3800  buyer=e2e_broker          seller=house_desk          fee=0.8308
+01:44:36  INFO      TRADE 3742f3f8  MSFT      7 @   415.2300  buyer=e2e_broker          seller=house_desk          fee=2.9066
+01:44:36  INFO      TRADE 38184d73  MSFT     12 @   415.9900  buyer=house_desk          seller=e2e_broker          fee=4.9919
+01:44:36  INFO      TRADE 6a52cf36  NFLX     11 @   687.8200  buyer=house_desk          seller=e2e_broker          fee=7.5660
+01:44:36  INFO      TRADE 252d5ca0  NVDA      9 @   130.4600  buyer=house_desk          seller=e2e_broker          fee=1.1741
+01:44:37  INFO      TRADE d5388477  GOOGL     9 @   179.3100  buyer=e2e_broker          seller=house_desk          fee=1.6138
+01:44:37  INFO      TRADE c607dcd2  GOOGL     5 @   179.1600  buyer=e2e_broker          seller=house_desk          fee=0.8958
+01:44:38  INFO      TRADE e209839a  AMZN     10 @   197.9000  buyer=house_desk          seller=e2e_broker          fee=1.9790
+01:44:38  INFO      TRADE f6675450  AMZN      4 @   198.0500  buyer=house_desk          seller=e2e_broker          fee=0.7922
+01:44:38  INFO      TRADE 0410a62e  MSFT     13 @   415.2300  buyer=e2e_broker          seller=house_desk          fee=5.3980
+01:44:39  INFO      TRADE 2fac88da  AMZN     11 @   198.0500  buyer=house_desk          seller=e2e_broker          fee=2.1785
+01:44:39  INFO      TRADE 619d7c52  META      4 @   581.7000  buyer=e2e_broker          seller=house_desk          fee=2.3268
+01:44:39  INFO      TRADE 97e4b981  META      7 @   581.5500  buyer=e2e_broker          seller=house_desk          fee=4.0709
+01:44:39  INFO      TRADE be1a0872  MSFT     14 @   415.0800  buyer=e2e_broker          seller=house_desk          fee=5.8111
+01:44:40  INFO      TRADE 0ac0aea2  META     11 @   581.5500  buyer=e2e_broker          seller=house_desk          fee=6.3971
+01:44:40  INFO      TRADE 1ad727e7  MSFT     10 @   415.4800  buyer=e2e_broker          seller=house_desk          fee=4.1548
+01:44:40  INFO      TRADE dcb977e0  MSFT      2 @   415.3300  buyer=e2e_broker          seller=house_desk          fee=0.8307
+01:44:40  INFO      TRADE 92b296f4  NFLX     11 @   687.8200  buyer=house_desk          seller=e2e_broker          fee=7.5660
+01:44:41  INFO      TRADE a692641f  AMZN      5 @   198.0500  buyer=house_desk          seller=e2e_broker          fee=0.9902
+01:44:41  INFO      TRADE 16f35299  AMZN      5 @   198.2000  buyer=house_desk          seller=e2e_broker          fee=0.9910
+01:44:43  INFO      TRADE e22694ff  AMZN      9 @   198.2000  buyer=house_desk          seller=e2e_broker          fee=1.7838
+01:44:43  INFO      TRADE 3b343ec6  NFLX      3 @   689.7300  buyer=e2e_broker          seller=house_desk          fee=2.0692
+01:44:46  INFO      TRADE e8cff786  NFLX      7 @   689.7300  buyer=e2e_broker          seller=house_desk          fee=4.8281
+01:44:46  INFO      TRADE 0e31d94d  NFLX      8 @   689.5800  buyer=e2e_broker          seller=house_desk          fee=5.5166
+01:44:47  INFO      TRADE 3155fc14  NFLX     10 @   689.0200  buyer=e2e_broker          seller=house_desk          fee=6.8902
+01:44:47  INFO      TRADE 1f40be0e  NFLX      5 @   688.8700  buyer=e2e_broker          seller=house_desk          fee=3.4444
+01:44:48  INFO      TRADE ae6ef705  NFLX     15 @   688.8700  buyer=e2e_broker          seller=house_desk          fee=10.3331
+01:44:47 NEWS       TSLA: 'Tesla reports profit above expectations; shares rise after hours' -> BUY (news template 1.00: Tesla reports profit)
+01:44:49  INFO      TRADE 26942229  NFLX     15 @   688.7200  buyer=e2e_broker          seller=house_desk          fee=10.3308
+01:44:50  INFO      TRADE 4dec9adf  GOOGL     5 @   179.7700  buyer=house_desk          seller=e2e_broker          fee=0.8989
+01:44:50  INFO      TRADE ca1d24fc  META      7 @   582.1600  buyer=house_desk          seller=e2e_broker          fee=4.0751
+01:44:50  INFO      TRADE a429adb8  NFLX     10 @   688.4000  buyer=e2e_broker          seller=house_desk          fee=6.8840
+01:44:50  INFO      TRADE 02fae1f6  NFLX      5 @   688.2500  buyer=e2e_broker          seller=house_desk          fee=3.4413
+01:44:50 STATUS     session P&L -47.4 · kill True · reduce-only False · tells 268 views 86 sent 52 · news 23 sent 10 · positions {'AAPL': 20, 'MSFT': 20, 'NVDA': 20, 'TSLA': 15, 'AMZN': 20, 'GOOGL': 19, 'META': 20, 'NFLX': 19, 'AMD': 20, 'INTC': 20}
+01:44:53  INFO      TRADE 365036a8  META     12 @   581.5500  buyer=e2e_broker          seller=house_desk          fee=6.9786
+01:44:55  INFO      TRADE e291944b  META     10 @   581.7200  buyer=e2e_broker          seller=house_desk          fee=5.8172
+01:44:55  INFO      TRADE a984636f  META      7 @   581.5700  buyer=e2e_broker          seller=house_desk          fee=4.0710
+01:44:55  INFO      TRADE 80070e25  NFLX      9 @   687.5400  buyer=house_desk          seller=e2e_broker          fee=6.1879
+01:44:56  INFO      TRADE 3aa3d62e  META     13 @   581.5700  buyer=e2e_broker          seller=house_desk          fee=7.5604
+01:44:56  INFO      TRADE 48455e7d  META      4 @   581.4200  buyer=e2e_broker          seller=house_desk          fee=2.3257
+01:44:56  INFO      TRADE f2b922ef  NVDA      2 @   130.6300  buyer=house_desk          seller=e2e_broker          fee=0.2613
+01:44:57  INFO      TRADE 8ea1b05b  META     17 @   581.4200  buyer=e2e_broker          seller=house_desk          fee=9.8841
+01:44:57  INFO      TRADE d8fd87ec  META     10 @   582.0300  buyer=house_desk          seller=e2e_broker          fee=5.8203
+01:44:57  INFO      TRADE 91807e4a  META      3 @   582.1800  buyer=house_desk          seller=e2e_broker          fee=1.7465
+01:44:57  INFO      TRADE 49f3df41  NFLX     10 @   687.0200  buyer=house_desk          seller=e2e_broker          fee=6.8702
+01:44:58  INFO      TRADE a70cef9f  AMZN      5 @   198.2000  buyer=house_desk          seller=e2e_broker          fee=0.9910
+01:44:58  INFO      TRADE 2e25fb2d  META     12 @   582.1800  buyer=house_desk          seller=e2e_broker          fee=6.9862
+01:44:58  INFO      TRADE 7a233800  NFLX     10 @   686.6400  buyer=house_desk          seller=e2e_broker          fee=6.8664
+01:44:59  INFO      TRADE da976990  NFLX      3 @   686.3300  buyer=e2e_broker          seller=house_desk          fee=2.0590
+01:44:59  INFO      TRADE 63f6432a  NVDA      8 @   130.6300  buyer=house_desk          seller=e2e_broker          fee=1.0450
+01:44:59  INFO      TRADE f8bb684a  NVDA      8 @   130.7800  buyer=house_desk          seller=e2e_broker          fee=1.0462
+01:45:00  INFO      TRADE 9d6bed8c  NFLX     10 @   686.2800  buyer=house_desk          seller=e2e_broker          fee=6.8628
+01:45:00  INFO      TRADE 1de8632e  NFLX      1 @   686.4300  buyer=house_desk          seller=e2e_broker          fee=0.6864
+01:45:00  INFO      TRADE 251b40da  NVDA     12 @   130.7800  buyer=house_desk          seller=e2e_broker          fee=1.5694
+01:45:00  INFO      TRADE a8cb92f0  NVDA      4 @   130.9300  buyer=house_desk          seller=e2e_broker          fee=0.5237
+01:45:01  INFO      TRADE c73fa1ed  META      2 @   582.1800  buyer=house_desk          seller=e2e_broker          fee=1.1644
+01:45:01  INFO      TRADE 0a214eb5  NFLX     10 @   686.4300  buyer=house_desk          seller=e2e_broker          fee=6.8643
+01:45:01  INFO      TRADE 76334e97  NVDA     10 @   130.7300  buyer=house_desk          seller=e2e_broker          fee=1.3073
+01:45:01  INFO      TRADE 0e191a49  NVDA      6 @   130.8800  buyer=house_desk          seller=e2e_broker          fee=0.7853
+01:45:02  INFO      TRADE 1220de83  NVDA     14 @   130.8800  buyer=house_desk          seller=e2e_broker          fee=1.8323
+01:45:02  INFO      TRADE f1ff8c75  NVDA      2 @   131.0300  buyer=house_desk          seller=e2e_broker          fee=0.2621
+01:45:03  INFO      TRADE 4e2fbc28  NFLX      1 @   686.4300  buyer=house_desk          seller=e2e_broker          fee=0.6864
+01:45:03  INFO      TRADE 7a5fe2d6  NVDA     16 @   131.0300  buyer=house_desk          seller=e2e_broker          fee=2.0965
+01:45:02 NEWS       GOOGL: 'Alphabet record revenue not enough as guidance disappoints' -> SELL (news template 1.00: Alphabet record reve)
+01:45:04  INFO      TRADE c66820fd  META      9 @   581.4200  buyer=e2e_broker          seller=house_desk          fee=5.2328
+01:45:05  INFO      TRADE 07c64aa5  NVDA     10 @   130.4100  buyer=e2e_broker          seller=house_desk          fee=1.3041
+01:45:06  INFO      TRADE 4cb9aa6b  GOOGL     8 @   179.9200  buyer=house_desk          seller=e2e_broker          fee=1.4394
+01:45:06  INFO      TRADE 6d23748c  NFLX     10 @   685.9700  buyer=e2e_broker          seller=house_desk          fee=6.8597
+01:45:06  INFO      TRADE 68473a27  NFLX      5 @   685.8200  buyer=e2e_broker          seller=house_desk          fee=3.4291
+01:45:07  INFO      TRADE e3ba6c0c  META     10 @   581.5800  buyer=e2e_broker          seller=house_desk          fee=5.8158
+01:45:07  INFO      TRADE 8578f4dd  META      5 @   581.4300  buyer=e2e_broker          seller=house_desk          fee=2.9072
+01:45:07  INFO      TRADE 3e46478d  NFLX     15 @   685.8200  buyer=e2e_broker          seller=house_desk          fee=10.2873
+01:45:07  INFO      TRADE debefc8e  NVDA     10 @   130.5500  buyer=e2e_broker          seller=house_desk          fee=1.3055
+01:45:07  INFO      TRADE 4574667b  NVDA      1 @   130.4000  buyer=e2e_broker          seller=house_desk          fee=0.1304
+01:45:08  INFO      TRADE 6d3ea0aa  AMZN      5 @   197.9700  buyer=house_desk          seller=e2e_broker          fee=0.9899
+01:45:08  INFO      TRADE a7ad7866  META     15 @   581.4300  buyer=e2e_broker          seller=house_desk          fee=8.7215
+01:45:08  INFO      TRADE 951259e5  META     10 @   581.8900  buyer=house_desk          seller=e2e_broker          fee=5.8189
+01:45:08  INFO      TRADE 17c0706c  META      4 @   582.0400  buyer=house_desk          seller=e2e_broker          fee=2.3282
+01:45:08  INFO      TRADE e8bcbf0c  NFLX     15 @   685.6700  buyer=e2e_broker          seller=house_desk          fee=10.2851
+01:45:08  INFO      TRADE 67b4a0aa  NVDA     11 @   130.4000  buyer=e2e_broker          seller=house_desk          fee=1.4344
+01:45:09  INFO      TRADE 48aa8f83  GOOGL    10 @   180.0800  buyer=house_desk          seller=e2e_broker          fee=1.8008
+01:45:09  INFO      TRADE c812cb1b  GOOGL     7 @   180.2300  buyer=house_desk          seller=e2e_broker          fee=1.2616
+01:45:09  INFO      TRADE cab0c0f9  NFLX     15 @   685.6700  buyer=e2e_broker          seller=house_desk          fee=10.2851
+01:45:09  INFO      TRADE 47d17820  NVDA      8 @   130.4000  buyer=e2e_broker          seller=house_desk          fee=1.0432
+01:45:09  INFO      TRADE f34efbae  NVDA      2 @   130.2500  buyer=e2e_broker          seller=house_desk          fee=0.2605
+01:45:10  INFO      TRADE 475f12b6  AMD       6 @   177.3800  buyer=house_desk          seller=e2e_broker          fee=1.0643
+01:45:10  INFO      TRADE 3a48cb24  GOOGL    13 @   180.2300  buyer=house_desk          seller=e2e_broker          fee=2.3430
+01:45:10  INFO      TRADE 753a0388  NFLX     10 @   685.6400  buyer=e2e_broker          seller=house_desk          fee=6.8564
+01:45:10  INFO      TRADE d25c2538  NFLX      5 @   685.4900  buyer=e2e_broker          seller=house_desk          fee=3.4274
+01:45:10  INFO      TRADE fc96e38f  NFLX     10 @   685.9500  buyer=house_desk          seller=e2e_broker          fee=6.8595
+01:45:10  INFO      TRADE 0315df68  NFLX      2 @   686.1000  buyer=house_desk          seller=e2e_broker          fee=1.3722
+01:45:11  INFO      TRADE b2ccd230  GOOGL    17 @   180.3900  buyer=house_desk          seller=e2e_broker          fee=3.0666
+01:45:11  INFO      TRADE f9345d09  META      7 @   582.0400  buyer=house_desk          seller=e2e_broker          fee=4.0743
+01:45:12  INFO      TRADE 3535685c  GOOGL    13 @   180.3900  buyer=house_desk          seller=e2e_broker          fee=2.3451
+01:45:12  INFO      TRADE 7a479b71  NVDA      9 @   130.2500  buyer=e2e_broker          seller=house_desk          fee=1.1723
+01:45:13  INFO      TRADE 4cac900d  AMD      10 @   177.5200  buyer=house_desk          seller=e2e_broker          fee=1.7752
+01:45:13  INFO      TRADE e963619c  AMD       3 @   177.6700  buyer=house_desk          seller=e2e_broker          fee=0.5330
+01:45:13  INFO      TRADE c6b3e247  GOOGL     9 @   179.6900  buyer=e2e_broker          seller=house_desk          fee=1.6172
+01:45:13  INFO      TRADE bf67d1cf  GOOGL    10 @   180.0000  buyer=house_desk          seller=e2e_broker          fee=1.8000
+01:45:13  INFO      TRADE 4cd03792  GOOGL     7 @   180.1500  buyer=house_desk          seller=e2e_broker          fee=1.2611
+01:45:13  INFO      TRADE 8d1ff9e2  NVDA     10 @   130.2500  buyer=e2e_broker          seller=house_desk          fee=1.3025
+01:45:14  INFO      TRADE 3d5d718e  AMD      13 @   177.6700  buyer=house_desk          seller=e2e_broker          fee=2.3097
+01:45:14  INFO      TRADE dc256b21  GOOGL     1 @   179.6900  buyer=e2e_broker          seller=house_desk          fee=0.1797
+01:45:14  INFO      TRADE caff56b1  GOOGL     9 @   179.5400  buyer=e2e_broker          seller=house_desk          fee=1.6159
+01:45:14  INFO      TRADE f2e67532  META      9 @   582.0400  buyer=house_desk          seller=e2e_broker          fee=5.2384
+01:45:14  INFO      TRADE ddd16da4  META      9 @   582.1900  buyer=house_desk          seller=e2e_broker          fee=5.2397
+01:45:14  INFO      TRADE 3fb293a4  NFLX     10 @   686.1000  buyer=house_desk          seller=e2e_broker          fee=6.8610
+01:45:14  INFO      TRADE 720c781d  NVDA      9 @   130.2500  buyer=e2e_broker          seller=house_desk          fee=1.1723
+01:45:15  INFO      TRADE 4887277f  AMD       4 @   177.6700  buyer=house_desk          seller=e2e_broker          fee=0.7107
+01:45:15  INFO      TRADE afdb7936  AMD       9 @   177.8300  buyer=house_desk          seller=e2e_broker          fee=1.6005
+01:45:15  INFO      TRADE 119ea0c7  META     18 @   582.1900  buyer=house_desk          seller=e2e_broker          fee=10.4794
+01:45:16  INFO      TRADE 9aaa70d4  AMD      10 @   177.6300  buyer=house_desk          seller=e2e_broker          fee=1.7763
+01:45:16  INFO      TRADE 9febfd0d  AMD       3 @   177.7800  buyer=house_desk          seller=e2e_broker          fee=0.5333
+01:45:16  INFO      TRADE cc7ed0c5  META      3 @   582.1900  buyer=house_desk          seller=e2e_broker          fee=1.7466
+01:45:16  INFO      TRADE 806bfd68  NVDA      9 @   130.4000  buyer=e2e_broker          seller=house_desk          fee=1.1736
+01:45:17  INFO      TRADE 10072380  AMD      10 @   177.3200  buyer=e2e_broker          seller=house_desk          fee=1.7732
+01:45:17  INFO      TRADE 183490f3  AMD      13 @   177.7800  buyer=house_desk          seller=e2e_broker          fee=2.3111
+01:45:17  INFO      TRADE 916a9f37  META     10 @   582.1500  buyer=house_desk          seller=e2e_broker          fee=5.8215
+01:45:17  INFO      TRADE 0d526c13  META      8 @   582.3000  buyer=house_desk          seller=e2e_broker          fee=4.6584
+01:45:17  INFO      TRADE cfd394c3  NFLX      8 @   686.1000  buyer=house_desk          seller=e2e_broker          fee=5.4888
+01:45:17  INFO      TRADE fd7aafa0  NFLX      3 @   686.2500  buyer=house_desk          seller=e2e_broker          fee=2.0587
+01:45:17  INFO      TRADE f350d7ab  NVDA      4 @   130.7100  buyer=house_desk          seller=e2e_broker          fee=0.5228
+01:45:18  INFO      TRADE c9074afc  AMD       9 @   177.1700  buyer=e2e_broker          seller=house_desk          fee=1.5945
+01:45:18  INFO      TRADE f74a6238  GOOGL    11 @   179.5400  buyer=e2e_broker          seller=house_desk          fee=1.9749
+01:45:18  INFO      TRADE b17716ed  GOOGL     2 @   179.3900  buyer=e2e_broker          seller=house_desk          fee=0.3588
+01:45:18  INFO      TRADE cd042bc4  META     12 @   582.3000  buyer=house_desk          seller=e2e_broker          fee=6.9876
+01:45:18  INFO      TRADE ccc595f1  META     17 @   582.4500  buyer=house_desk          seller=e2e_broker          fee=9.9017
+01:45:18  INFO      TRADE bc130ad5  MSFT      6 @   415.6600  buyer=e2e_broker          seller=house_desk          fee=2.4940
+01:45:18  INFO      TRADE a6fdc646  NFLX     10 @   686.2500  buyer=house_desk          seller=e2e_broker          fee=6.8625
+01:45:17 NEWS       AMZN: 'Amazon to report results Thursday; analysts expect a beat and a miss i' -> NONE (abstain/dup/throttle)
+01:45:19  INFO      TRADE d2a08646  NFLX     12 @   686.2500  buyer=house_desk          seller=e2e_broker          fee=8.2350
+01:45:20  INFO      TRADE 85e78e39  NVDA     10 @   130.3000  buyer=e2e_broker          seller=house_desk          fee=1.3030
+01:45:20  INFO      TRADE 0118bb7a  NVDA      6 @   130.1500  buyer=e2e_broker          seller=house_desk          fee=0.7809
+01:45:20 STATUS     session P&L -45.02 · kill True · reduce-only False · tells 294 views 100 sent 52 · news 25 sent 10 · positions {'AAPL': 20, 'MSFT': 20, 'NVDA': 20, 'TSLA': 15, 'AMZN': 20, 'GOOGL': 19, 'META': 20, 'NFLX': 19, 'AMD': 20, 'INTC': 20}
+01:45:21  INFO      TRADE 6902bf09  AMD      10 @   177.4800  buyer=e2e_broker          seller=house_desk          fee=1.7748
+01:45:21  INFO      TRADE 4f164027  AMD       3 @   177.3300  buyer=e2e_broker          seller=house_desk          fee=0.5320
+01:45:21  INFO      TRADE bce5f16d  GOOGL    12 @   179.3900  buyer=e2e_broker          seller=house_desk          fee=2.1527
+01:45:21  INFO      TRADE 8b94da82  MSFT     10 @   415.9700  buyer=house_desk          seller=e2e_broker          fee=4.1597
+01:45:21  INFO      TRADE 87dee40a  MSFT      9 @   416.1200  buyer=house_desk          seller=e2e_broker          fee=3.7451
+01:45:21  INFO      TRADE b03702d1  NFLX      5 @   686.2500  buyer=house_desk          seller=e2e_broker          fee=3.4312
+01:45:21  INFO      TRADE e696d4ad  NVDA     14 @   130.1500  buyer=e2e_broker          seller=house_desk          fee=1.8221
+01:45:21  INFO      TRADE afba564d  NVDA      2 @   130.0000  buyer=e2e_broker          seller=house_desk          fee=0.2600
+01:45:22  INFO      TRADE 287a1652  MSFT     11 @   416.1200  buyer=house_desk          seller=e2e_broker          fee=4.5773
+01:45:22  INFO      TRADE 2153b321  MSFT      8 @   416.2800  buyer=house_desk          seller=e2e_broker          fee=3.3302
+01:45:22  INFO      TRADE f37a82df  NVDA     16 @   130.0000  buyer=e2e_broker          seller=house_desk          fee=2.0800
+01:45:23  INFO      TRADE 6a677aa1  GOOGL    10 @   179.3900  buyer=e2e_broker          seller=house_desk          fee=1.7939
+01:45:23  INFO      TRADE 1a534768  MSFT     19 @   416.2800  buyer=house_desk          seller=e2e_broker          fee=7.9093
+01:45:23  INFO      TRADE 35af9de9  NFLX     10 @   686.8000  buyer=house_desk          seller=e2e_broker          fee=6.8680
+01:45:23  INFO      TRADE 0a9671a8  NFLX      1 @   686.9500  buyer=house_desk          seller=e2e_broker          fee=0.6869
+01:45:23  INFO      TRADE 428dec7a  NVDA     12 @   130.0000  buyer=e2e_broker          seller=house_desk          fee=1.5600
+01:45:24  INFO      TRADE 809f5a92  MSFT      3 @   416.2800  buyer=house_desk          seller=e2e_broker          fee=1.2488
+01:45:24  INFO      TRADE 3c5ade61  NVDA     10 @   130.2200  buyer=e2e_broker          seller=house_desk          fee=1.3022
+01:45:24  INFO      TRADE 3853de76  NVDA      6 @   130.0700  buyer=e2e_broker          seller=house_desk          fee=0.7804
+01:45:24  INFO      TRADE f3e57a22  NVDA     10 @   130.5300  buyer=house_desk          seller=e2e_broker          fee=1.3053
+01:45:24  INFO      TRADE e750f8d8  NVDA      3 @   130.6800  buyer=house_desk          seller=e2e_broker          fee=0.3920
+01:45:25  INFO      TRADE ad3cc012  NFLX     13 @   686.9500  buyer=house_desk          seller=e2e_broker          fee=8.9304
+01:45:26  INFO      TRADE 3eee2938  AMD      12 @   177.3300  buyer=e2e_broker          seller=house_desk          fee=2.1280
+01:45:26  INFO      TRADE d281d74c  MSFT      4 @   415.6600  buyer=e2e_broker          seller=house_desk          fee=1.6626
+01:45:26  INFO      TRADE c4bc57a3  MSFT      8 @   415.5100  buyer=e2e_broker          seller=house_desk          fee=3.3241
+01:45:26  INFO      TRADE ea2074d6  NFLX      6 @   686.9500  buyer=house_desk          seller=e2e_broker          fee=4.1217
+01:45:26  INFO      TRADE c25bc142  NFLX      5 @   687.1000  buyer=house_desk          seller=e2e_broker          fee=3.4355
+01:45:26  INFO      TRADE 868b739e  NVDA     14 @   130.6800  buyer=house_desk          seller=e2e_broker          fee=1.8295
+01:45:27  INFO      TRADE de347335  GOOGL    10 @   179.5500  buyer=e2e_broker          seller=house_desk          fee=1.7955
+01:45:27  INFO      TRADE af173620  GOOGL     4 @   179.4000  buyer=e2e_broker          seller=house_desk          fee=0.7176
+01:45:27  INFO      TRADE 24eda4f4  MSFT     10 @   415.8300  buyer=e2e_broker          seller=house_desk          fee=4.1583
+01:45:27  INFO      TRADE 1794614d  MSFT      2 @   415.6800  buyer=e2e_broker          seller=house_desk          fee=0.8314
+01:45:28  INFO      TRADE 5d28b708  MSFT     14 @   415.6800  buyer=e2e_broker          seller=house_desk          fee=5.8195
+01:45:28  INFO      TRADE 5cb4e576  TSLA      2 @   284.4400  buyer=house_desk          seller=e2e_broker          fee=0.5689
+01:45:29  INFO      TRADE a90ce15c  MSFT      4 @   415.6800  buyer=e2e_broker          seller=house_desk          fee=1.6627
+01:45:29  INFO      TRADE ae830a08  MSFT      8 @   415.5300  buyer=e2e_broker          seller=house_desk          fee=3.3242
+01:45:29  INFO      TRADE d261ad53  NVDA     10 @   130.7400  buyer=house_desk          seller=e2e_broker          fee=1.3074
+01:45:29  INFO      TRADE 9d684876  NVDA      1 @   130.9000  buyer=house_desk          seller=e2e_broker          fee=0.1309
+01:45:30 DRIVER     kill file removed: the risk layer resets, trading resumes
+01:45:30  INFO      TRADE 0af30142  AMD       5 @   177.3300  buyer=e2e_broker          seller=house_desk          fee=0.8867
+01:45:30  INFO      TRADE 910046c2  AMD       9 @   177.1700  buyer=e2e_broker          seller=house_desk          fee=1.5945
+01:45:30  INFO      TRADE 3852b164  NVDA      5 @   130.4300  buyer=e2e_broker          seller=demo_finale         fee=0.6522
+01:45:31  INFO      TRADE c628a67a  AMZN      1 @   197.9700  buyer=house_desk          seller=e2e_broker          fee=0.1980
+01:45:31  INFO      TRADE 10ff3220  GOOGL    14 @   179.4000  buyer=e2e_broker          seller=house_desk          fee=2.5116
+01:45:31  INFO      TRADE 4b6121d5  MSFT     11 @   415.5300  buyer=e2e_broker          seller=house_desk          fee=4.5708
+01:45:31  INFO      TRADE 97a8897a  TSLA      8 @   284.4400  buyer=house_desk          seller=e2e_broker          fee=2.2755
+01:45:31  INFO      TRADE f33bbd60  TSLA     12 @   284.5900  buyer=house_desk          seller=e2e_broker          fee=3.4151
+01:45:30 EXIT       primary -> SELL 5 NVDA @ 130.43 [take]
+01:45:30 FILL       primary sell 5 NVDA @ 130.43 fee 0.978225 pos 15 session P&L -47.09
+01:45:32  INFO      TRADE be55324c  GOOGL     1 @   179.4000  buyer=e2e_broker          seller=house_desk          fee=0.1794
+01:45:32  INFO      TRADE cea66640  MSFT      9 @   415.5300  buyer=e2e_broker          seller=house_desk          fee=3.7398
+01:45:32  INFO      TRADE 52fefd9b  TSLA      8 @   284.5900  buyer=house_desk          seller=e2e_broker          fee=2.2767
+01:45:32  INFO      TRADE 8539f67c  TSLA     12 @   284.7400  buyer=house_desk          seller=e2e_broker          fee=3.4169
+01:45:32  INFO      TRADE 3fd4d1d2  TSLA      5 @   284.1300  buyer=e2e_broker          seller=demo_finale         fee=1.4206
+01:45:33  INFO      TRADE bc5a7d36  MSFT      2 @   415.5300  buyer=e2e_broker          seller=house_desk          fee=0.8311
+01:45:33  INFO      TRADE 23f911df  NVDA     13 @   130.9000  buyer=house_desk          seller=e2e_broker          fee=1.7017
+01:45:33  INFO      TRADE cae386ef  TSLA     18 @   284.7400  buyer=house_desk          seller=e2e_broker          fee=5.1253
+01:45:32 NEWS       TSLA: 'TSLA order backlog shrinks for 8 straight quarters' -> SELL (news template 1.00: TSLA order backlog s)
+01:45:32 NEWS       primary -> SELL 5 TSLA @ 284.13 [take]
+01:45:33 FILL       primary sell 5 TSLA @ 284.13 fee 2.130975 pos 10 session P&L -51.14
+01:45:34  INFO      TRADE d063c3c8  AMZN      4 @   197.9700  buyer=house_desk          seller=e2e_broker          fee=0.7919
+01:45:34  INFO      TRADE 3801261f  AMZN      9 @   198.1200  buyer=house_desk          seller=e2e_broker          fee=1.7831
+01:45:35  INFO      TRADE 1f52b17b  AMZN     11 @   198.1200  buyer=house_desk          seller=e2e_broker          fee=2.1793
+01:45:35  INFO      TRADE 2f852f94  AMZN      2 @   198.2700  buyer=house_desk          seller=e2e_broker          fee=0.3965
+01:45:35  INFO      TRADE fd3ce7ad  GOOGL    10 @   179.6800  buyer=house_desk          seller=e2e_broker          fee=1.7968
+01:45:35  INFO      TRADE 74715ee4  GOOGL     3 @   179.8300  buyer=house_desk          seller=e2e_broker          fee=0.5395
+01:45:35  INFO      TRADE f573aeac  MSFT      9 @   415.5700  buyer=e2e_broker          seller=house_desk          fee=3.7401
+01:45:36  INFO      TRADE 46e3386c  AMZN     13 @   198.2700  buyer=house_desk          seller=e2e_broker          fee=2.5775
+01:45:36  INFO      TRADE 06b3d853  GOOGL    13 @   179.8300  buyer=house_desk          seller=e2e_broker          fee=2.3378
+01:45:36  INFO      TRADE 604cefe7  TSLA      5 @   284.1300  buyer=e2e_broker          seller=house_desk          fee=1.4206
+01:45:36  INFO      TRADE 27e80a2e  TSLA      7 @   283.9800  buyer=e2e_broker          seller=house_desk          fee=1.9879
+01:45:37  INFO      TRADE 6029210a  AMZN     13 @   198.2700  buyer=house_desk          seller=e2e_broker          fee=2.5775
+01:45:37  INFO      TRADE 490af801  GOOGL     4 @   179.8300  buyer=house_desk          seller=e2e_broker          fee=0.7193
+01:45:37  INFO      TRADE 42973765  GOOGL     9 @   179.9800  buyer=house_desk          seller=e2e_broker          fee=1.6198
+01:45:37  INFO      TRADE f753f062  NVDA     10 @   130.8200  buyer=house_desk          seller=e2e_broker          fee=1.3082
+01:45:38  INFO      TRADE f10ba3ed  AMZN     10 @   197.6600  buyer=e2e_broker          seller=house_desk          fee=1.9766
+01:45:38  INFO      TRADE 9add74fd  AMZN      2 @   198.2700  buyer=house_desk          seller=e2e_broker          fee=0.3965
+01:45:38  INFO      TRADE 680f59e4  GOOGL    10 @   179.7900  buyer=house_desk          seller=e2e_broker          fee=1.7979
+01:45:38  INFO      TRADE 7630e115  GOOGL     3 @   179.9400  buyer=house_desk          seller=e2e_broker          fee=0.5398
+01:45:38  INFO      TRADE a25536d4  NVDA      9 @   130.9700  buyer=house_desk          seller=e2e_broker          fee=1.1787
+01:45:37 DESK       127 tell 4S -> BUY 1 AMD @ 176.17 [touch]
+01:45:39  INFO      TRADE bff96ae6  AMZN     10 @   197.5100  buyer=e2e_broker          seller=house_desk          fee=1.9751
+01:45:39  INFO      TRADE eddda48d  GOOGL    13 @   179.9400  buyer=house_desk          seller=e2e_broker          fee=2.3392
+01:45:39  INFO      TRADE 6cc417eb  TSLA     10 @   283.1900  buyer=e2e_broker          seller=house_desk          fee=2.8319
+01:45:39  INFO      TRADE 64940a32  TSLA      4 @   283.0400  buyer=e2e_broker          seller=house_desk          fee=1.1322
+01:45:40  INFO      TRADE 10c038a8  AMZN     10 @   197.5700  buyer=e2e_broker          seller=house_desk          fee=1.9757
+01:45:40  INFO      TRADE 59c7a246  AMZN      2 @   197.4200  buyer=e2e_broker          seller=house_desk          fee=0.3948
+01:45:40  INFO      TRADE abcdb6bc  GOOGL     9 @   179.4800  buyer=e2e_broker          seller=house_desk          fee=1.6153
+01:45:40  INFO      TRADE e2c56ad7  TSLA     11 @   283.0400  buyer=e2e_broker          seller=house_desk          fee=3.1134
+01:45:39 DESK       127 tell 3S -> SELL 1 NVDA @ 130.24 [touch]
+01:45:41  INFO      TRADE 7f8f5db8  AMZN     13 @   197.4200  buyer=e2e_broker          seller=house_desk          fee=2.5665
+01:45:41  INFO      TRADE b1ee9966  GOOGL     1 @   179.4800  buyer=e2e_broker          seller=house_desk          fee=0.1795
+01:45:41  INFO      TRADE f614f063  GOOGL    12 @   179.3300  buyer=e2e_broker          seller=house_desk          fee=2.1520
+01:45:42  INFO      TRADE 4326a540  GOOGL     8 @   179.3300  buyer=e2e_broker          seller=house_desk          fee=1.4346
+01:45:42  INFO      TRADE bda69f5e  GOOGL     4 @   179.1700  buyer=e2e_broker          seller=house_desk          fee=0.7167
+01:45:42  INFO      TRADE 47dd6dc4  TSLA      5 @   283.0400  buyer=e2e_broker          seller=house_desk          fee=1.4152
+01:45:42  INFO      TRADE b1b64502  TSLA      8 @   282.8900  buyer=e2e_broker          seller=house_desk          fee=2.2631
+01:45:43  INFO      TRADE 210cdd86  GOOGL    11 @   179.1700  buyer=e2e_broker          seller=house_desk          fee=1.9709
+01:45:43  INFO      TRADE 93693e75  TSLA     11 @   282.8900  buyer=e2e_broker          seller=house_desk          fee=3.1118
+01:45:44  INFO      TRADE f26755cb  AMZN     10 @   197.3600  buyer=e2e_broker          seller=house_desk          fee=1.9736
+01:45:44  INFO      TRADE 12cebeb7  AMZN      1 @   197.2100  buyer=e2e_broker          seller=house_desk          fee=0.1972
+01:45:44  INFO      TRADE 1164c539  GOOGL    10 @   179.6200  buyer=e2e_broker          seller=house_desk          fee=1.7962
+01:45:44  INFO      TRADE 6e1b5328  GOOGL     4 @   179.4700  buyer=e2e_broker          seller=house_desk          fee=0.7179
+01:45:44  INFO      TRADE 5ef047ff  NFLX      3 @   685.8000  buyer=e2e_broker          seller=house_desk          fee=2.0574
+01:45:44  INFO      TRADE 41a080ed  TSLA     11 @   282.8900  buyer=e2e_broker          seller=house_desk          fee=3.1118
+01:45:44  INFO      TRADE 065bfa61  NFLX      1 @   685.8000  buyer=e2e_broker          seller=demo_finale         fee=0.6858
+01:45:45  INFO      TRADE fe63dfdb  GOOGL    13 @   179.4700  buyer=e2e_broker          seller=house_desk          fee=2.3331
+01:45:44 DESK       primary tell 3S -> SELL 1 NFLX @ 685.8 [take]
+01:45:45 FILL       primary sell 1 NFLX @ 685.8 fee 1.0287 pos 18 session P&L -40.37
+01:45:46  INFO      TRADE 4824ad65  AMZN      9 @   197.2100  buyer=e2e_broker          seller=house_desk          fee=1.7749
+01:45:47  INFO      TRADE 01499163  NFLX      6 @   685.8000  buyer=e2e_broker          seller=house_desk          fee=4.1148
+01:45:47  INFO      TRADE 22c78778  NFLX     10 @   685.6500  buyer=e2e_broker          seller=house_desk          fee=6.8565
+01:45:48  INFO      TRADE df7f8a11  NFLX     10 @   685.6500  buyer=e2e_broker          seller=house_desk          fee=6.8565
+01:45:48  INFO      TRADE ac048ea4  NFLX      6 @   685.5000  buyer=e2e_broker          seller=house_desk          fee=4.1130
+01:45:47 NEWS       TSLA: 'Tesla faces export ban in Japan, warns sales at risk' -> SELL (news template 1.00: Tesla faces export b)
+01:45:49  INFO      TRADE e9accad9  AMZN      8 @   197.2400  buyer=e2e_broker          seller=house_desk          fee=1.5779
+01:45:49  INFO      TRADE 88568a69  NFLX     16 @   685.5000  buyer=e2e_broker          seller=house_desk          fee=10.9680
+01:45:50  INFO      TRADE 93909cf9  NFLX      8 @   685.5000  buyer=e2e_broker          seller=house_desk          fee=5.4840
+01:45:50  INFO      TRADE 1dbf026f  TSLA     10 @   282.4900  buyer=e2e_broker          seller=house_desk          fee=2.8249
+01:45:50 STATUS     session P&L -33.76 · kill False · reduce-only False · tells 319 views 109 sent 55 · news 27 sent 11 · positions {'AAPL': 20, 'MSFT': 20, 'NVDA': 15, 'TSLA': 10, 'AMZN': 20, 'GOOGL': 19, 'META': 20, 'NFLX': 18, 'AMD': 20, 'INTC': 20}
+01:45:51  INFO      TRADE ca52673f  TSLA     10 @   282.3400  buyer=e2e_broker          seller=house_desk          fee=2.8234
+01:45:52  INFO      TRADE dcaa4d7a  AMD       4 @   178.3700  buyer=house_desk          seller=e2e_broker          fee=0.7135
+01:45:52  INFO      TRADE 5ad15f36  AMZN     10 @   197.5500  buyer=house_desk          seller=e2e_broker          fee=1.9755
+01:45:52  INFO      TRADE ea788178  AMZN      7 @   197.7000  buyer=house_desk          seller=e2e_broker          fee=1.3839
+01:45:52  INFO      TRADE af3712ec  AMD       1 @   178.0600  buyer=e2e_broker          seller=demo_finale         fee=0.1781
+01:45:53  INFO      TRADE dfd70516  AMZN     10 @   197.4500  buyer=house_desk          seller=e2e_broker          fee=1.9745
+01:45:53  INFO      TRADE cc99601f  AMZN      7 @   197.6000  buyer=house_desk          seller=e2e_broker          fee=1.3832
+01:45:52 DESK       primary tell 4B -> SELL 1 AMD @ 178.06 [take]
+01:45:53 FILL       primary sell 1 AMD @ 178.06 fee 0.26709 pos 19 session P&L -34.19
+01:45:54  INFO      SHOCK flash_crash → Flash crash: all assets -3.2%
+01:45:54 DRIVER     flash_crash shock injected on the primary (circuit breakers / halts)
+01:45:54  INFO      TRADE 3d2c9436  AMZN     13 @   197.6000  buyer=house_desk          seller=e2e_broker          fee=2.5688
+01:45:54 EVENT      SHOCK: Flash crash: all assets -3.2%
+01:45:56  INFO      TRADE 51233581  AMD      10 @   176.7100  buyer=e2e_broker          seller=house_desk          fee=1.7671
+01:45:56  INFO      TRADE c68b76de  AMD       2 @   176.5600  buyer=e2e_broker          seller=house_desk          fee=0.3531
+01:45:56  INFO      TRADE 8b65aabd  AMZN     10 @   197.1400  buyer=e2e_broker          seller=house_desk          fee=1.9714
+01:45:56  INFO      TRADE e3941bd9  AMZN      1 @   196.9800  buyer=e2e_broker          seller=house_desk          fee=0.1970
+01:45:57  INFO      TRADE 70fc521e  AMD      12 @   176.5600  buyer=e2e_broker          seller=house_desk          fee=2.1187
+01:45:57  INFO      TRADE 8b4c185b  AMZN     12 @   196.9800  buyer=e2e_broker          seller=house_desk          fee=2.3638
+01:45:57  INFO      TRADE 2b999f2f  NFLX      9 @   690.9600  buyer=house_desk          seller=e2e_broker          fee=6.2186
+01:45:58  INFO      TRADE 609b4d7b  AMD       6 @   176.5600  buyer=e2e_broker          seller=house_desk          fee=1.0594
+01:45:58  INFO      TRADE 5674b9c5  AMD       6 @   176.4100  buyer=e2e_broker          seller=house_desk          fee=1.0585
+01:45:58  INFO      TRADE e0ecb149  AMZN      7 @   196.9800  buyer=e2e_broker          seller=house_desk          fee=1.3789
+01:45:59  INFO      TRADE 64f09e08  AMD      12 @   176.4100  buyer=e2e_broker          seller=house_desk          fee=2.1169
+01:45:59  INFO      TRADE 8159c117  NFLX      1 @   690.9600  buyer=house_desk          seller=e2e_broker          fee=0.6910
+01:45:59  INFO      TRADE 57ac4a57  NFLX     12 @   691.1100  buyer=house_desk          seller=e2e_broker          fee=8.2933
+01:46:00  WARNING   HALT AMD — AMD velocity halt: 5.2% move in 60s (threshold 5.0%) (halt #1)
+01:46:00  WARNING   HALT INTC — INTC velocity halt: 5.7% move in 60s (threshold 5.0%) (halt #1)
+01:46:01  INFO      TRADE a2683736  TSLA      7 @   276.2600  buyer=house_desk          seller=e2e_broker          fee=1.9338
+01:46:00 EVENT      TRADING_HALT: Trading halted on AMD: AMD velocity halt: 5.2% move in 60s (threshold 5.0%)
+01:46:00 EVENT      TRADING_HALT: Trading halted on INTC: INTC velocity halt: 5.7% move in 60s (threshold 5.0%)
+01:46:02  INFO      TRADE fc613cb2  AMZN      9 @   191.8300  buyer=e2e_broker          seller=house_desk          fee=1.7265
+01:46:02  INFO      TRADE 5892741c  NFLX      5 @   690.6500  buyer=e2e_broker          seller=demo_finale         fee=3.4533
+01:46:03  INFO      TRADE 0ea7a3ea  AMZN      1 @   191.8300  buyer=e2e_broker          seller=house_desk          fee=0.1918
+01:46:03  INFO      TRADE 7d644268  AMZN     12 @   191.6800  buyer=e2e_broker          seller=house_desk          fee=2.3002
+01:46:03  INFO      TRADE 405cde85  NFLX      8 @   691.1100  buyer=house_desk          seller=e2e_broker          fee=5.5289
+01:46:03  INFO      TRADE c0b5d539  NVDA      2 @   128.8100  buyer=e2e_broker          seller=house_desk          fee=0.2576
+01:46:02 NEWS       NFLX: 'Netflix tops sales estimates but profit warning overshadows' -> SELL (news template 1.00: Netflix tops sales e)
+01:46:02 NEWS       primary -> SELL 5 NFLX @ 690.65 [take]
+01:46:03 FILL       primary sell 5 NFLX @ 690.65 fee 5.179875 pos 13 session P&L 31.28
+01:46:04  INFO      TRADE cb2f4999  NFLX      6 @   690.4500  buyer=house_desk          seller=e2e_broker          fee=4.1427
+01:46:04  INFO      TRADE 8c5347b4  TSLA     10 @   275.9500  buyer=e2e_broker          seller=house_desk          fee=2.7595
+01:46:04  INFO      TRADE 85a7dc28  TSLA      6 @   275.8000  buyer=e2e_broker          seller=house_desk          fee=1.6548
+01:46:04  WARNING   HALT GOOGL — GOOGL velocity halt: 5.5% move in 60s (threshold 5.0%) (halt #1)
+01:46:05  INFO      TRADE 898d9ec5  AMZN      8 @   191.6800  buyer=e2e_broker          seller=house_desk          fee=1.5334
+01:46:05  INFO      TRADE a7dcea0f  AMZN      3 @   191.5300  buyer=e2e_broker          seller=house_desk          fee=0.5746
+01:46:05  INFO      TRADE 5a777061  NFLX      4 @   690.4500  buyer=house_desk          seller=e2e_broker          fee=2.7618
+01:46:05  INFO      TRADE b1999a1f  NFLX      6 @   690.6000  buyer=house_desk          seller=e2e_broker          fee=4.1436
+01:46:05  INFO      TRADE 340e3028  TSLA     14 @   275.8000  buyer=e2e_broker          seller=house_desk          fee=3.8612
+01:46:05  INFO      TRADE 70aca3d0  TSLA      2 @   275.6400  buyer=e2e_broker          seller=house_desk          fee=0.5513
+01:46:05  WARNING   HALT TSLA — TSLA velocity halt: 5.3% move in 60s (threshold 5.0%) (halt #1)
+01:46:04 EVENT      TRADING_HALT: Trading halted on GOOGL: GOOGL velocity halt: 5.5% move in 60s (threshold 5.0%)
+01:46:06  INFO      TRADE 169dc193  NVDA      8 @   128.8100  buyer=e2e_broker          seller=house_desk          fee=1.0305
+01:46:06  INFO      TRADE ce04f703  NVDA     11 @   128.6600  buyer=e2e_broker          seller=house_desk          fee=1.4153
+01:46:06  WARNING   HALT AMZN — AMZN velocity halt: 5.3% move in 60s (threshold 5.0%) (halt #1)
+01:46:05 EVENT      TRADING_HALT: Trading halted on TSLA: TSLA velocity halt: 5.3% move in 60s (threshold 5.0%)
+01:46:07  INFO      TRADE fb659223  NFLX      9 @   690.6000  buyer=house_desk          seller=e2e_broker          fee=6.2154
+01:46:07  INFO      TRADE 8a9c6d6e  NVDA      9 @   128.6600  buyer=e2e_broker          seller=house_desk          fee=1.1579
+01:46:07  INFO      TRADE fbac7e78  NVDA     10 @   128.5100  buyer=e2e_broker          seller=house_desk          fee=1.2851
+01:46:06 EVENT      TRADING_HALT: Trading halted on AMZN: AMZN velocity halt: 5.3% move in 60s (threshold 5.0%)
+01:46:08  INFO      TRADE 683ad40e  NVDA     19 @   128.5100  buyer=e2e_broker          seller=house_desk          fee=2.4417
+01:46:09  INFO      TRADE 7a3e728e  NFLX      5 @   690.6000  buyer=house_desk          seller=e2e_broker          fee=3.4530
+01:46:09  INFO      TRADE 5de343a7  NFLX      7 @   690.7500  buyer=house_desk          seller=e2e_broker          fee=4.8353
+01:46:10  INFO      TRADE 2a73f4ec  NVDA     10 @   125.1300  buyer=e2e_broker          seller=house_desk          fee=1.2513
+01:46:10  INFO      TRADE 5878871f  NVDA      9 @   124.9700  buyer=e2e_broker          seller=house_desk          fee=1.1247
+01:46:11  INFO      TRADE 2a4138ec  NFLX      9 @   690.7500  buyer=house_desk          seller=e2e_broker          fee=6.2168
+01:46:11  INFO      TRADE 493beef0  NVDA     10 @   125.4400  buyer=house_desk          seller=e2e_broker          fee=1.2544
+01:46:11  INFO      TRADE 3cbc1500  NVDA      3 @   125.5900  buyer=house_desk          seller=e2e_broker          fee=0.3768
+01:46:13  INFO      TRADE b17aefca  MSFT      2 @   398.4000  buyer=e2e_broker          seller=house_desk          fee=0.7968
+01:46:13  INFO      TRADE f5b882ba  NVDA     13 @   125.5900  buyer=house_desk          seller=e2e_broker          fee=1.6327
+01:46:17  INFO      TRADE 09e54032  MSFT     10 @   401.7200  buyer=house_desk          seller=e2e_broker          fee=4.0172
+01:46:17  INFO      TRADE a9f4f81c  MSFT      2 @   401.8700  buyer=house_desk          seller=e2e_broker          fee=0.8037
+01:46:17  INFO      TRADE 104dd1ff  MSFT      5 @   401.4100  buyer=e2e_broker          seller=demo_finale         fee=2.0071
+01:46:16 RISK BLOCK 127 AMD buy 1: LULD collar 174.19 outside 159.34 ±7.5%
+01:46:17 NEWS       MSFT: 'MSFT order backlog shrinks for 8 straight quarters' -> SELL (news template 1.00: MSFT order backlog s)
+01:46:18  INFO      TRADE bec55c43  MSFT     12 @   401.8700  buyer=house_desk          seller=e2e_broker          fee=4.8224
+01:46:17 NEWS       primary -> SELL 5 MSFT @ 401.41 [take]
+01:46:18 FILL       primary sell 5 MSFT @ 401.41 fee 3.010575 pos 15 session P&L 50.14
+01:46:19  INFO      TRADE 7fa20fbc  MSFT      6 @   401.8700  buyer=house_desk          seller=e2e_broker          fee=2.4112
+01:46:19  INFO      TRADE 87bd6c1f  MSFT      6 @   402.0300  buyer=house_desk          seller=e2e_broker          fee=2.4122
+01:46:20  INFO      TRADE 3ee3dd5b  MSFT     12 @   402.0300  buyer=house_desk          seller=e2e_broker          fee=4.8244
+01:46:20 STATUS     session P&L 44.57 · kill False · reduce-only False · tells 337 views 111 sent 56 · news 29 sent 13 · positions {'AAPL': 20, 'MSFT': 15, 'NVDA': 15, 'TSLA': 10, 'AMZN': 20, 'GOOGL': 19, 'META': 20, 'NFLX': 13, 'AMD': 19, 'INTC': 20}
+01:46:21  INFO      TRADE b21ae849  MSFT      5 @   401.4100  buyer=e2e_broker          seller=house_desk          fee=2.0071
+01:46:21  INFO      TRADE ce50b3cf  MSFT      9 @   401.2600  buyer=e2e_broker          seller=house_desk          fee=3.6113
+01:46:22  INFO      TRADE 293a584b  MSFT     11 @   401.2600  buyer=e2e_broker          seller=house_desk          fee=4.4139
+01:46:23  INFO      TRADE e17ec7e3  MSFT      9 @   401.1100  buyer=e2e_broker          seller=house_desk          fee=3.6100
+01:46:27  INFO      TRADE 1f4b2a9c  MSFT     10 @   401.8400  buyer=e2e_broker          seller=house_desk          fee=4.0184
+01:46:27  INFO      TRADE 2099b1c7  MSFT      4 @   401.6900  buyer=e2e_broker          seller=house_desk          fee=1.6068
+01:46:28  INFO      TRADE 54a33a5f  MSFT      9 @   401.6900  buyer=e2e_broker          seller=house_desk          fee=3.6152
+01:46:31  INFO      TRADE 91ef61de  NVDA     10 @   126.5400  buyer=house_desk          seller=e2e_broker          fee=1.2654
+01:46:31  INFO      TRADE 5205205b  NVDA      2 @   126.7000  buyer=house_desk          seller=e2e_broker          fee=0.2534
+01:46:30 RISK BLOCK 127 AAPL sell 1: reduce-only (SHOCK flash_crash)
+01:46:32  INFO      TRADE 0e87c52e  NVDA     10 @   126.7000  buyer=house_desk          seller=e2e_broker          fee=1.2670
+01:46:32 NEWS       AAPL: 'Apple gains as Netflix picks it for 2027 AI accelerator rollout' -> BUY (news template 1.00: Apple gains as Netfl)
+01:46:33  INFO      TRADE aeaa2f82  NVDA      8 @   126.7000  buyer=house_desk          seller=e2e_broker          fee=1.0136
+01:46:33  INFO      TRADE 25bdc68b  NVDA      6 @   126.8400  buyer=house_desk          seller=e2e_broker          fee=0.7610
+01:46:36  INFO      TRADE 35b6cd9c  NVDA     10 @   126.6500  buyer=house_desk          seller=e2e_broker          fee=1.2665
+01:46:37  INFO      TRADE 86318e8c  NVDA      9 @   126.8100  buyer=house_desk          seller=e2e_broker          fee=1.1413
+01:46:38  INFO      TRADE 4f53aee6  NVDA      9 @   126.8100  buyer=house_desk          seller=e2e_broker          fee=1.1413
+01:46:45  INFO      TRADE 11f641ab  NVDA      2 @   126.6100  buyer=e2e_broker          seller=house_desk          fee=0.2532
+01:46:48  INFO      TRADE 37dcc09b  MSFT      8 @   402.1500  buyer=house_desk          seller=e2e_broker          fee=3.2172
+01:46:48  INFO      TRADE 846f249a  NVDA     10 @   126.9200  buyer=house_desk          seller=e2e_broker          fee=1.2692
+01:46:48  INFO      TRADE 93e2c226  NVDA      9 @   127.0700  buyer=house_desk          seller=e2e_broker          fee=1.1436
+01:46:49  INFO      TRADE eefa9b64  NVDA     11 @   127.0700  buyer=house_desk          seller=e2e_broker          fee=1.3978
+01:46:49  INFO      TRADE 2654365a  NVDA      8 @   127.2200  buyer=house_desk          seller=e2e_broker          fee=1.0178
+01:46:50  INFO      TRADE dbb3e395  NVDA     19 @   127.2200  buyer=house_desk          seller=e2e_broker          fee=2.4172
+01:46:50 STATUS     session P&L 136.61 · kill False · reduce-only False · tells 353 views 114 sent 56 · news 30 sent 13 · positions {'AAPL': 20, 'MSFT': 15, 'NVDA': 15, 'TSLA': 10, 'AMZN': 20, 'GOOGL': 19, 'META': 20, 'NFLX': 13, 'AMD': 19, 'INTC': 20}
+01:46:51  INFO      TRADE cab2606f  MSFT      7 @   401.6900  buyer=e2e_broker          seller=house_desk          fee=2.8118
+01:46:51  INFO      TRADE 712a8fce  MSFT     11 @   401.5400  buyer=e2e_broker          seller=house_desk          fee=4.4169
+01:46:51  INFO      TRADE 4c2767d3  NVDA      3 @   127.2200  buyer=house_desk          seller=e2e_broker          fee=0.3817
+01:46:52  INFO      TRADE 3fdac410  MSFT     18 @   401.5400  buyer=e2e_broker          seller=house_desk          fee=7.2277
+01:46:53  INFO      TRADE c014c09b  MSFT      1 @   401.5400  buyer=e2e_broker          seller=house_desk          fee=0.4015
+01:46:53  INFO      TRADE 0073a051  NVDA     10 @   126.8300  buyer=e2e_broker          seller=house_desk          fee=1.2683
+01:46:53  INFO      TRADE 8cc041d7  NVDA      2 @   126.6800  buyer=e2e_broker          seller=house_desk          fee=0.2534
+01:46:54  INFO      TRADE d9ff9c69  NVDA     10 @   126.6800  buyer=e2e_broker          seller=house_desk          fee=1.2668
+01:46:55  INFO      TRADE edbf78b5  MSFT      2 @   402.1500  buyer=house_desk          seller=e2e_broker          fee=0.8043
+01:46:55  INFO      TRADE 92c1e5af  MSFT     11 @   402.3000  buyer=house_desk          seller=e2e_broker          fee=4.4253
+01:46:55  INFO      TRADE 65e36100  NVDA      8 @   126.6800  buyer=e2e_broker          seller=house_desk          fee=1.0134
+01:46:55  INFO      TRADE 9f171e45  NVDA      4 @   126.5300  buyer=e2e_broker          seller=house_desk          fee=0.5061
+01:46:57  INFO      TRADE a628914b  NVDA     11 @   126.5300  buyer=e2e_broker          seller=house_desk          fee=1.3918
+01:46:58  INFO      TRADE e6912a44  NVDA     12 @   126.5300  buyer=e2e_broker          seller=house_desk          fee=1.5184
+01:46:59  INFO      TRADE 0f819c6a  NVDA      3 @   126.5300  buyer=e2e_broker          seller=house_desk          fee=0.3796
+01:47:00  INFO      TRADE 20d2808c  MSFT      9 @   402.3000  buyer=house_desk          seller=e2e_broker          fee=3.6207
+01:47:01  INFO      TRADE d1e878cc  MSFT     12 @   402.4500  buyer=house_desk          seller=e2e_broker          fee=4.8294
+01:47:02  INFO      TRADE 3ac18c30  MSFT     10 @   401.9600  buyer=house_desk          seller=e2e_broker          fee=4.0196
+01:47:02  INFO      TRADE 8e1a560a  MSFT      1 @   402.1100  buyer=house_desk          seller=e2e_broker          fee=0.4021
+01:47:04  INFO      TRADE a95de18d  NVDA     10 @   126.4900  buyer=e2e_broker          seller=house_desk          fee=1.2649
+01:47:04  INFO      TRADE 84b04038  NVDA      1 @   126.3300  buyer=e2e_broker          seller=house_desk          fee=0.1263
+01:47:03 DESK       127 tell 5S -> BUY 1 AMZN @ 196.83 [touch]
+01:47:06  INFO      TRADE b500cda6  MSFT     10 @   402.1100  buyer=house_desk          seller=e2e_broker          fee=4.0211
+01:47:06  INFO      TRADE c4d2b29d  NFLX      4 @   674.2900  buyer=e2e_broker          seller=house_desk          fee=2.6972
+01:47:06  INFO      TRADE 0dc68100  NVDA      9 @   126.3300  buyer=e2e_broker          seller=house_desk          fee=1.1370
+01:47:06  INFO      TRADE bdbd4aa4  NFLX      1 @   674.6000  buyer=demo_finale         seller=e2e_broker          fee=0.6746
+01:47:05 DESK       127 tell 4B -> SELL 1 GOOGL @ 179.83 [touch]
+01:47:06 DESK       primary tell 4S -> BUY 1 NFLX @ 674.6 [take]
+01:47:07 FILL       primary buy 1 NFLX @ 674.6 fee 1.0119 pos 14 session P&L 153.35
+01:47:08  INFO      TRADE a161a7f3  MSFT      9 @   402.1100  buyer=house_desk          seller=e2e_broker          fee=3.6190
+01:47:08  INFO      TRADE 8c9cdcfb  MSFT      1 @   402.2600  buyer=house_desk          seller=e2e_broker          fee=0.4023
+01:47:09  INFO      TRADE 386e9456  NFLX     10 @   672.5400  buyer=house_desk          seller=e2e_broker          fee=6.7254
+01:47:09  INFO      TRADE 08de0f9b  NFLX      2 @   672.6900  buyer=house_desk          seller=e2e_broker          fee=1.3454
+01:47:10  INFO      TRADE 287a3f1e  MSFT     10 @   402.2600  buyer=house_desk          seller=e2e_broker          fee=4.0226
+01:47:11  INFO      TRADE b0bf2b17  NFLX      1 @   672.6900  buyer=house_desk          seller=e2e_broker          fee=0.6727
+01:47:14  INFO      TRADE 1d156764  NFLX     10 @   670.4900  buyer=e2e_broker          seller=house_desk          fee=6.7049
+01:47:14  INFO      TRADE 12a35f65  NFLX      4 @   670.3400  buyer=e2e_broker          seller=house_desk          fee=2.6814
+01:47:15  INFO      TRADE a55efefa  NFLX     14 @   670.3400  buyer=e2e_broker          seller=house_desk          fee=9.3848
+01:47:16  INFO      TRADE d25f5ab8  NFLX      2 @   670.3400  buyer=e2e_broker          seller=house_desk          fee=1.3407
+01:47:16  INFO      TRADE ed18ee54  NFLX     12 @   670.1900  buyer=e2e_broker          seller=house_desk          fee=8.0423
+01:47:17  INFO      TRADE 2783e6c1  NFLX     14 @   670.1900  buyer=e2e_broker          seller=house_desk          fee=9.3827
+01:47:18  INFO      TRADE dd266b45  NFLX      4 @   670.1900  buyer=e2e_broker          seller=house_desk          fee=2.6808
+01:47:18  INFO      TRADE 44a0c2e1  NFLX     10 @   670.8000  buyer=house_desk          seller=e2e_broker          fee=6.7080
+01:47:18  INFO      TRADE b9e0450a  NFLX      3 @   670.9500  buyer=house_desk          seller=e2e_broker          fee=2.0128
+01:47:20  INFO      TRADE c087ace3  MSFT      6 @   402.2400  buyer=house_desk          seller=e2e_broker          fee=2.4134
+01:47:20  INFO      TRADE 50d7dd85  NFLX     10 @   669.9600  buyer=house_desk          seller=e2e_broker          fee=6.6996
+01:47:20  INFO      TRADE e6433125  NFLX      1 @   670.1100  buyer=house_desk          seller=e2e_broker          fee=0.6701
+01:47:20  INFO      TRADE 19634a75  MSFT      1 @   402.2400  buyer=demo_finale         seller=e2e_broker          fee=0.4022
+01:47:20 STATUS     session P&L 179.72 · kill False · reduce-only False · tells 368 views 120 sent 59 · news 30 sent 13 · positions {'AAPL': 20, 'MSFT': 15, 'NVDA': 15, 'TSLA': 10, 'AMZN': 20, 'GOOGL': 19, 'META': 20, 'NFLX': 14, 'AMD': 19, 'INTC': 20}
+01:47:20 DESK       primary tell 6B -> BUY 1 MSFT @ 402.24 [take]
+01:47:21 FILL       primary buy 1 MSFT @ 402.24 fee 0.60336 pos 16 session P&L 178.96
+01:47:22  INFO      TRADE 3e3bcf7c  NFLX     14 @   670.1100  buyer=house_desk          seller=e2e_broker          fee=9.3815
+01:47:23  INFO      TRADE 40e3f472  MSFT      3 @   402.2400  buyer=house_desk          seller=e2e_broker          fee=1.2067
+01:47:23  INFO      TRADE 0ab04172  MSFT     15 @   402.3900  buyer=house_desk          seller=e2e_broker          fee=6.0358
+01:47:23  INFO      TRADE 7a451208  NFLX      5 @   670.1100  buyer=house_desk          seller=e2e_broker          fee=3.3506
+01:47:23  INFO      TRADE e4e72652  NFLX      9 @   670.2600  buyer=house_desk          seller=e2e_broker          fee=6.0323
+01:47:24  INFO      TRADE 83c16066  MSFT     10 @   402.5300  buyer=house_desk          seller=e2e_broker          fee=4.0253
+01:47:24  INFO      TRADE 1ce6d0d4  MSFT      8 @   402.6800  buyer=house_desk          seller=e2e_broker          fee=3.2214
+01:47:24  INFO      TRADE 8b080f58  NFLX      9 @   670.2600  buyer=house_desk          seller=e2e_broker          fee=6.0323
+01:47:23 DESK       127 tell 5B -> SELL 1 NFLX @ 688.07 [touch]
+01:47:25  INFO      TRADE 2f6c2f87  MSFT     12 @   402.6800  buyer=house_desk          seller=e2e_broker          fee=4.8322
+01:47:25  INFO      TRADE 002404d8  MSFT      6 @   402.8300  buyer=house_desk          seller=e2e_broker          fee=2.4170
+01:47:26  INFO      TRADE ea97113d  MSFT     18 @   402.8300  buyer=house_desk          seller=e2e_broker          fee=7.2509
+01:47:25 DESK       127 tell 6S -> SELL 1 NFLX @ 688.07 [touch]
+01:47:27  INFO      TRADE 38eedfdb  MSFT     10 @   402.2200  buyer=e2e_broker          seller=house_desk          fee=4.0222
+01:47:27  INFO      TRADE 408c242b  MSFT      3 @   402.0700  buyer=e2e_broker          seller=house_desk          fee=1.2062
+01:47:27  INFO      TRADE 29e18a56  MSFT      6 @   402.8300  buyer=house_desk          seller=e2e_broker          fee=2.4170
+01:47:29  INFO      TRADE c0eeb0c1  MSFT     11 @   402.0700  buyer=e2e_broker          seller=house_desk          fee=4.4228
+01:47:29  INFO      Disconnected: house_desk
+01:47:33  INFO      ━━━  PRE-CLOSE  ━━━  closing cross in 12 ticks
+01:47:33 DRIVER     session closed
+01:47:38  INFO      server closing
+01:47:38  INFO      Disconnected: demo_finale
+01:47:38  INFO      Cancelled 24 resting order(s) of e2e_broker on disconnect
+01:47:38  INFO      Disconnected: e2e_broker
+01:47:38  INFO      server closed
+{
+ "setup": {
+  "minutes": 8.0,
+  "venues": [
+   "primary (in-process)",
+   "venue2 :8932 (process)"
+  ],
+  "fees": "primary 200 bp -> 15 bp at 60 %; venue2 5 bp -> 200 bp after its restart at 30 %",
+  "news_every_s": 15.0
+ },
+ "effective_taker_bp_by_venue": {
+  "primary": [
+   15.0
+  ],
+  "venue2": [
+   5.0,
+   200.0
+  ]
+ },
+ "drills": {
+  "connected_before_open": true,
+  "venue2_killed_at_s": 144.0,
+  "venue2_restarted_at_s": 152.0,
+  "primary_reconnect_s": 0.71,
+  "primary_fee_to_15bp_at_s": 264.0,
+  "flash_crash_at_s": 384.0,
+  "closed_at_s": 483.0
+ },
+ "uptime_primary_pct": 99.8,
+ "orders_acked": {
+  "primary": 46,
+  "venue2": 41
+ },
+ "fills": {
+  "primary": 15,
+  "venue2": 22
+ },
+ "rejects_by_code": {},
+ "acks_after_kill": 3,
+ "kill_window_fills": [
+  [
+   "primary",
+   "NVDA",
+   "sell",
+   5
+  ],
+  [
+   "primary",
+   "AMZN",
+   "sell",
+   1
+  ]
+ ],
+ "desk_by_acks": {
+  "primary": {
+   "tells_sent": 122,
+   "scored_moments": 15,
+   "correct": 13,
+   "hit_rate": 0.8667,
+   "orders_on_nothing_tells": 15
+  },
+  "venue2": {
+   "tells_sent": 150,
+   "scored_moments": 7,
+   "correct": 6,
+   "hit_rate": 0.8571,
+   "orders_on_nothing_tells": 25
+  }
+ },
+ "desk_by_fills": {
+  "primary": {
+   "tells_sent": 122,
+   "scored_moments": 4,
+   "correct": 4,
+   "hit_rate": 1.0,
+   "orders_on_nothing_tells": 3
+  },
+  "venue2": {
+   "tells_sent": 150,
+   "scored_moments": 2,
+   "correct": 2,
+   "hit_rate": 1.0,
+   "orders_on_nothing_tells": 13
+  }
+ },
+ "news_by_acks": {
+  "directional": 25,
+  "traded_directional": 12,
+  "correct": 12,
+  "accuracy": 1.0,
+  "neutral": 4,
+  "neutral_traded_rate": 0.0,
+  "reaction_s_p50": 0.23,
+  "reaction_s_p95": 0.247
+ },
+ "news_by_fills": {
+  "directional": 25,
+  "traded_directional": 4,
+  "correct": 4,
+  "accuracy": 1.0,
+  "neutral": 4,
+  "neutral_traded_rate": 0.0,
+  "reaction_s_p50": 0.241,
+  "reaction_s_p95": 0.241
+ },
+ "news_duplicates_sent": 1,
+ "futures": {
+  "arena10_acks": 0,
+  "arena10_fills": 0,
+  "margin_or_liquidation_events": []
+ },
+ "fees_paid": 57.45,
+ "rebates": 0,
+ "session_pnl_final": 195.04,
+ "session_pnl_max_drawdown": 74.54,
+ "primary_end": {
+  "positions": {
+   "AAPL": 20,
+   "MSFT": 16,
+   "NVDA": 15,
+   "TSLA": 10,
+   "AMZN": 20,
+   "GOOGL": 19,
+   "META": 20,
+   "NFLX": 14,
+   "AMD": 19,
+   "INTC": 20
+  },
+  "cash": 109676.71182984309,
+  "fees_paid": 20.177609999999998
+ },
+ "bot_log": {
+  "tracebacks": 0,
+  "critical": 0,
+  "loop_died": 0,
+  "risk_kill": 1
+ }
+}

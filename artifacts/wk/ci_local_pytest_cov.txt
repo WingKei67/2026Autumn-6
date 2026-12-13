@@ -1,0 +1,95 @@
+$ PYTHONPATH=engine:. python -m pytest tests/ -q --cov=team --cov-report=term --cov-fail-under=70 -rs   # commit 74a4f80, 2026-12-12 17:08 CST, Python 3.11.2, macOS; a local run of the CI step
+<venv>/lib/python3.11/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [  6%]
+...............................s........................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 30%]
+........................................................................ [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+................................................s
+Week-0 smoke test: 5 passed, 1 skipped — a skip is NOT a green check.
+    5/6 checks actually ran green. Deliverable 1 needs 6/6: read each SKIPPED line above, configure what it names, and run this again.
+........................................................................ [ 58%]
+........................................................................ [ 64%]
+........................................................................ [ 70%]
+........................................................................ [ 76%]
+........................................................................ [ 83%]
+........................................................................ [ 89%]
+..........................................................ssssss........ [ 95%]
+.........................................................                [100%]
+=============================== warnings summary ===============================
+tests/wk/test_hw9_wk.py::test_broken_books_return_none_and_never_raise[inf]
+  team/trader_w10.py:208: RuntimeWarning: invalid value encountered in subtract
+    np.subtract(self._m, self._ew, out=self._tmp)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.11.2-final-0 _______________
+
+Name                         Stmts   Miss  Cover
+------------------------------------------------
+team/__init__.py                 0      0   100%
+team/broker.py                   9      9     0%
+team/config.py                  12     12     0%
+team/decision_log.py            82     19    77%
+team/event2_wk.py              162     49    70%
+team/exchange.py                 7      7     0%
+team/finale_news.py             58      2    97%
+team/finale_tells.py            69      1    99%
+team/finale_wk.py              241      3    99%
+team/inventory_risk_wk.py      249      9    96%
+team/kill_switch.py            190      6    97%
+team/ledger.py                 110     27    75%
+team/ledger_wk.py              110      3    97%
+team/risk.py                   584     38    93%
+team/risk_wk.py                 26     13    50%
+team/seat2/__init__.py           0      0   100%
+team/seat2/broker.py           309    159    49%
+team/seat2/finale.py           290     27    91%
+team/seat2/finale_news.py       84      1    99%
+team/seat2/ledger.py           110     76    31%
+team/seat2/live.py             391    290    26%
+team/seat2/trader.py           792     92    88%
+team/seat4/__init__.py           0      0   100%
+team/seat4/alpha_base.py       239    102    57%
+team/seat4/desk_tells.py        41      0   100%
+team/seat4/ledger.py           110      5    95%
+team/seat4/news_lexicon.py      21      3    86%
+team/seat4/news_model.py        71      3    96%
+team/seat4/risk.py             454     36    92%
+team/seat4/trader.py          1245    451    64%
+team/trader.py                 486    202    58%
+team/trader_1.py                10      1    90%
+team/trader_2.py                10      1    90%
+team/trader_3.py                11      1    91%
+team/trader_4.py                10      1    90%
+team/trader_finale.py          366     81    78%
+team/trader_finale_wk.py       389     80    79%
+team/trader_shipped.py          65      7    89%
+team/trader_shipped_wk.py       60      7    88%
+team/trader_w4.py              671    231    66%
+team/trader_w5.py              820    213    74%
+team/trader_w6.py             1075    203    81%
+team/trader_w7.py             1259    166    87%
+team/trader_w8.py              631    145    77%
+team/trader_w9.py              185     39    79%
+team/trader_w10.py             386     63    84%
+team/trader_wk.py             1203    255    79%
+------------------------------------------------
+TOTAL                        13703   3139    77%
+Required test coverage of 70% reached. Total coverage: 77.09%
+=========================== short test summary info ============================
+SKIPPED [1] tests/seat4/test_seat4_finale.py:58: finale practice headlines are course data, not in git
+SKIPPED [1] tests/test_smoke.py:251: set EXCHANGE_URL (or EXCHANGE_HOST / EXCHANGE_PORT) to the class arena — `make register` writes it to .env — to run the live connect check
+SKIPPED [2] tests/wk/test_wk_trader1_exit_e2e.py:270: needs research/nflx_replay.py + research/harness.py from the Trader 1 research line (and through them a second broker, research/strategies.py, alpha_lab/), not ported to develop; passes unchanged at ee28a88: docs/wk/TRADER1_TESTS_wk.md
+SKIPPED [1] tests/wk/test_wk_trader1_exit_e2e.py:279: needs research/nflx_replay.py + research/harness.py from the Trader 1 research line (and through them a second broker, research/strategies.py, alpha_lab/), not ported to develop; passes unchanged at ee28a88: docs/wk/TRADER1_TESTS_wk.md
+SKIPPED [1] tests/wk/test_wk_trader1_exit_e2e.py:292: needs research/nflx_replay.py + research/harness.py from the Trader 1 research line (and through them a second broker, research/strategies.py, alpha_lab/), not ported to develop; passes unchanged at ee28a88: docs/wk/TRADER1_TESTS_wk.md
+SKIPPED [1] tests/wk/test_wk_trader1_exit_e2e.py:307: needs research/nflx_replay.py + research/harness.py from the Trader 1 research line (and through them a second broker, research/strategies.py, alpha_lab/), not ported to develop; passes unchanged at ee28a88: docs/wk/TRADER1_TESTS_wk.md
+SKIPPED [1] tests/wk/test_wk_trader1_exit_e2e.py:319: needs research/nflx_replay.py + research/harness.py from the Trader 1 research line (and through them a second broker, research/strategies.py, alpha_lab/), not ported to develop; passes unchanged at ee28a88: docs/wk/TRADER1_TESTS_wk.md
+1178 passed, 8 skipped, 1 warning in 18.47s
+exit=0
