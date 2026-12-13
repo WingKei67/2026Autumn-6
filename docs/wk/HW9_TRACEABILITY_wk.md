@@ -1,9 +1,6 @@
-# HW 9 requirements traceability: seat 6_rings_trader_1
+# HW 9 requirements traceability: Six Rings · primary seat 6_rings_trader_1
 
-- **Code:** `feature/wk-hw9` at `74a4f80`, on top of develop `785b235`.
-- **Verified:** 2026-12-12 on macOS with Python 3.11.2, offline.
-- **Where the evidence is:** all paths are repo-relative; the evidence files are under `artifacts/wk/`.
-- **Status:** PASS means verified here. MISSING means not done; it needs a push and teammates' approvals (see `HW9_SUBMISSION_README.md`).
+The required runner and strategy are unchanged since `74a4f80`. The reproducible event demonstration was added in `19109e5`. Paths below are relative to `code/`, with historical logs under `artifacts/wk/`. The package root identifies the exact revision in `PACKAGE_INFO.txt`, final offline results in `VERIFICATION.txt`, and verified PR, CI and tag status in `GIT_FLOW.md`. The feature logs document the earlier baseline.
 
 | # | Requirement | Pts | Implementation | Test / evidence | Verification | Status |
 |---|---|---|---|---|---|---|
@@ -18,7 +15,7 @@
 | 1.9 | Failure injection (book disappears / invalid prices) | | as 1.4 | `test_failure_injection_book_vanishes_then_invalid_bot_returns_none[2]` | 40 ticks: vanish, then NaN/0, then raising accessors | PASS |
 | 1.10 | Integration in `SimSession` | | `arena.as_signal_fn` | `test_integration_the_shipped_trader_1_bot_runs_in_the_simulator`, `test_integration_guard_stops_a_losing_strategy_inside_the_simulator` | 400 / 600 ticks | PASS |
 | 1.11 | Determinism | | n/a | `test_session_is_deterministic_under_a_seed`, `test_determinism_holds_for_a_bot_that_trades_and_the_path_seed_matters` | Equal trades and equity; non-vacuity shown via `FUNDAMENTAL_SEED` (the engine ignores `seed` for prices) | PASS |
-| 1.12 | No network | | `tests/conftest.py` isolation | Clean ZIP extract, external network blocked: 1,167 passed, 3 skipped, 0 failed | The template's `test_yfinance_live_price` calls Yahoo when the network is up and skips offline; every trader_1 test is offline | PASS |
+| 1.12 | Offline suite | | `tests/conftest.py`, isolated event demo | `VERIFICATION.txt` | External services unavailable. The optional Yahoo and live checks skip offline. | See extract |
 | 2.1 | Max position per symbol | 2 | `kill_switch.py:65`; `risk.py:77` (+ $30k) | `test_position_cap_cuts_a_buy_to_the_shares_left` | 100 → 50 at 150 held; `None` at 200 | PASS |
 | 2.2 | Max gross notional | | `kill_switch.py:66`; `risk.py:79` | `test_gross_notional_cap_cuts_a_buy` | 100 → 75 at $120k gross | PASS |
 | 2.3 | Daily-loss stop → kill | | `kill_switch.py:222`; `risk.py:511` | `test_daily_loss_trips_…`, `test_risk_layer_session_hard_stop_…` | Trips at the threshold | PASS |
@@ -29,23 +26,22 @@
 | 2.8 | Pending orders / fills cannot bypass the limits | | `risk.py:609`, `:674` | `test_pending_orders_and_fills_count_against_the_position_cap`, `test_a_pending_sell_is_not_counted_twice_…` | In-flight counted | PASS |
 | 2.9 | Operator drill vs. automatic kill | | `risk.py:483`; `scripts/finale_ctl.sh` | `test_operator_drill_kill_is_cleared_by_removing_the_kill_file` vs. 2.5 | The drill re-arms; the automatic kill does not | PASS |
 | 3.1 | CI on every push: install, pytest + `--cov=team --cov-fail-under=70`, `sim.session` | 2 | `.github/workflows/checks.yml` | `gitflow/ci_runs.txt` | All three steps present | PASS |
-| 3.2 | `make test` / `make sim` in CI | | `checks.yml` "make test and make sim" | `make_test.txt`, `make_sim.txt` | 1,178 passed; sim exit 0 | PASS |
-| 3.3 | Genuine green GitHub run + coverage ≥ 70 % | | | [run 48946441321](https://github.com/WingKei67/2026Autumn-6/actions/runs/48946441321) (develop `785b235`): 76.82 %; this branch locally: 77 % | Green on develop; **this branch's own GitHub run needs a push** | PASS (develop) / PENDING (branch) |
+| 3.2 | make test and make sim | | `checks.yml` | `VERIFICATION.txt` and CI step logs | Test and simulation exit codes | See extract |
+| 3.3 | Green CI and ≥70% coverage | | `.github/workflows/checks.yml` | [PR #8](https://github.com/WingKei67/2026Autumn-6/pull/8), [push run](https://github.com/WingKei67/2026Autumn-6/actions/runs/49044088962) | 77.09% at `78dd9da`. See `GIT_FLOW.md` for the packaged revision. | PASS (feature) |
 | 3.4 | Lint dependency installed and passing | | `requirements.txt` (`ruff`); lint step | `ci_local_ruff.txt` | All checks passed | PASS |
 | 3.5 | `main` / `develop` protected | | Ruleset 29338713 + `main` protection | `gitflow/branch_protection.txt` | 2 approvals, no force push / deletion | PASS |
 | 3.6 | Feature PR → develop with the template | | [PR #2](https://github.com/WingKei67/2026Autumn-6/pull/2) | `gitflow/pr2.txt` | What / Why / How tested / Rollback | PASS |
-| 3.7 | Red then green CI on the same PR | | PR #2 | runs 48916386906 (failure) → 48916570705 (success) | Red = 5 `test_spread_gate` failures (tests first) | PASS |
+| 3.7 | Red then green CI on the same PR | | PR #2 | runs 48916386906 (failure) → 48916570705 (success) | Red = 7 `test_spread_gate` failures (tests first) | PASS |
 | 3.8 | Approval by a non-author teammate | | PR #2 | SevvvenLi APPROVED 02:18:13Z (author yirans7) | | PASS |
 | 3.9 | Flag OFF by default + OFF-path test | | `team/trader_shipped.py` `SHIP_SPREAD_GATE_BPS` | `tests/test_spread_gate.py` | Passes in the suite | PASS |
-| 3.10 | MINOR release tag `v1.1.0` + CHANGELOG line | | — | `gitflow/git_tag_n1.txt`: only `phase1` | Not on the remote | **MISSING** |
-| 3.11 | Hotfix from `main`, PATCH tag, merged into `develop` | | — | graph: none | Not done | **MISSING** |
-| 3.12 | `git tag -n1` + `git log --graph --oneline --decorate --all` | | — | `gitflow/git_tag_n1.txt`, `gitflow/git_log_graph_all.txt` | Captured from a fresh clone | PASS (re-capture after 3.10 and 3.11) |
-| 4.1 | Unlock level in one sentence, with code | 2 | `finale_wk.py:155`, `:170`, `:67`; `trader_finale_wk.py:354` | `HW9_wk.md` | Level 6, OPTION E | PASS |
+| 3.10 | MINOR and changelog | | `CHANGELOG.md` 1.1.0, `19109e5` | `GIT_FLOW.md` and `evidence/git_tag_n1.txt` | Tag and target verified separately from changelog | See Git record |
+| 3.11 | Hotfix from main, PATCH, back-merge | | Main and develop history | `GIT_FLOW.md`, `evidence/git_log_graph_all.txt` | Check tag target and ancestry | See Git record |
+| 3.12 | Full Git outputs | | `git tag -n1` and `git log --graph --oneline --decorate --all` | `evidence/git_tag_n1.txt`, `evidence/git_log_graph_all.txt` | Isolated remote clone | See Git record |
+| 4.1 | Unlock level in one sentence, with code | 2 | `finale_wk.py:155`, `:170`, `:67`; `trader_finale_wk.py:354` |  `HW9_WRITEUP.md` | Level 6, OPTION E | PASS |
 | 4.2 | The homework's run with the real bot | | `scripts/hw9_integrated_run_wk.py` | `finale_summary.txt`, `finale_run.json` (commit `74a4f80`) | 2,000 ticks, seed 7, AAPL/NVDA/TSLA, `ShippedFinaleTraderWK` | PASS |
 | 4.3 | Committed artifacts: summary, CSV, P&L plot, equity | | `artifacts/wk/` | `finale_session.csv` (0 trades), `finale_equity.csv` (2,001 points), plot in `finale_summary.txt` | Present | PASS |
 | 4.4 | Table: return, vol, Sharpe-like, max drawdown, `score_equity`, turnover, taker fees, maker rebates | | `hw9_integrated_run_wk.py` `metrics()` | `finale_metrics.md` | Score −1.0000 from `score_equity` itself | PASS |
 | 4.5 | Definitions consistent; fees reconcile; grant not counted as profit | | `metrics()` docstring | `tests/wk/test_hw9_metrics_wk.py` (4 tests on a trading session) | Ledger reconciles to 1e-9 | PASS |
+| 4.6 | Supplementary desk and NEWS run | | `scripts/hw9_events_wk.py` | `tests/wk/test_hw9_events_wk.py`, `supplementary_events.json` | Four fills, −$1.645 net, grant preserved, session closed | PASS |
 | 5.1 | Run-book: disconnected | 1 | `docs/wk/RUNBOOK_wk.md` A; `trader_w7.py:1282` backoff | `tests/wk/test_runbook_wk.py` A (6 tests) | Pass | PASS |
 | 5.2 | Run-book: book gone / stale | | `RUNBOOK_wk.md` B; `trader_finale_wk.py:365`, `:368`, `:154` | `test_runbook_wk.py` B (4 tests) | Pass | PASS |
-
-**Score as it stands, with a strict reading:** 9 / 10 to 9.5 / 10. Every item passes except 3.10 and 3.11 (release and hotfix tags), which sit inside the 2-point "CI and git flow" part. With 3.10 and 3.11 done and re-captured, every row is PASS.

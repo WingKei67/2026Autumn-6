@@ -1,10 +1,12 @@
-# HW 9: shipping trader_1's finale bot (seat 6_rings_trader_1, team 6 Rings)
+# Six Rings · HW 9 team report
+
+**Required experiment** · Trader 1 · `6_rings_trader_1`
 
 Owner: Yao Zhao. The bot is `team/trader_finale_wk.py` (with `team/finale_wk.py`). This is the code that traded the Dec 6 finale on this seat: release `61593a3`, then hotfixes `3c1927e` and `76628a6`. It was renamed on Dec 11 with its logic unchanged.
 
 HW 9 ships it as `team/trader_shipped_wk.py`: the same strategy with a guard at the top of `on_tick`. No signal, model or risk limit was changed. Run it with `make trader TRADER_MODULE=team.trader_shipped_wk BOT=6_rings_trader_1`.
 
-Team context: the team's other HW 9 write-up, `docs/HW9.md` (trader_3, Yiran Shao), is unchanged. The Git-flow evidence in section 5 is team-wide.
+**Team attribution.** Yao Zhao's Trader 1 supplies the required experiment and run-book. Yiran Shao's Trader 3 contributes the shared guard, fixtures, failure tests, spread gate and CI. Its independent heartbeat run appears only in the comparison below. [Yiran's original report](https://github.com/WingKei67/2026Autumn-6/blob/04e30b5/docs/HW9.md) records that earlier snapshot. PRs [#4](https://github.com/WingKei67/2026Autumn-6/pull/4), [#5](https://github.com/WingKei67/2026Autumn-6/pull/5), [#6](https://github.com/WingKei67/2026Autumn-6/pull/6) and [#7](https://github.com/WingKei67/2026Autumn-6/pull/7) integrate seats 3, 1, 4 and 2 respectively.
 
 **Unlock level, in one sentence.** The bot claims Level 6, OPTION E (an ML signal trained offline and deployed as constants):
 - **News model.** A logistic regression trained on the course's 1,000 practice headlines, exported to `team/models/news_v1.json`. `NewsModel.load` is at `team/finale_wk.py:155`; `proba` / `direction` are at `:170` / `:179`.
@@ -15,14 +17,16 @@ The claim is about the technique, not about profit.
 
 ## 1. Test suite (3 pts)
 
-**Whole suite:** `PYTHONPATH=engine:. python -m pytest tests/ -q` gives **1,178 passed, 8 skipped, 0 failed** on the full repository (`artifacts/wk/ci_local_pytest_cov.txt`; that machine had a network connection, so see the offline run below).
+**Original feature suite at `78dd9da`** · `PYTHONPATH=engine:. python -m pytest tests/ -q` gives **1,178 passed, 8 skipped, 0 failed** on the full repository (`artifacts/wk/ci_local_pytest_cov.txt`; that machine had a network connection, so see the offline run below).
 - **Skips:** 6 are Trader 1 season end-to-end tests that need a research harness not ported to develop (`docs/wk/TRADER1_TESTS_wk.md`), 1 needs course data that is not in git, and 1 is the live-connect check, which needs `EXCHANGE_URL`, i.e. a network.
 
-**From a clean extract of the ZIP**, with external network blocked (macOS `sandbox-exec`; loopback allowed for the local websocket tests): **1,167 passed, 3 skipped, 0 failed**, coverage of `team/` 76.93 %.
+**Original Trader 1 extract at `78dd9da`**, with external network blocked (macOS `sandbox-exec`; loopback allowed for the local websocket tests): **1,167 passed, 3 skipped, 0 failed**, coverage of `team/` 76.93 %.
 - The package leaves out `tests/wk/test_wk_trader1_exit_e2e.py` (16 tests, Trader 1's season strategy), because it hard-codes a local log directory.
 - `tests/test_smoke.py::test_yfinance_live_price`, the course template's Week-0 check, calls Yahoo when the network is up; offline it skips. It is the only test that touches an external service.
 
-**trader_1's HW 9 tests:** 72 new tests in `tests/wk/test_hw9_wk.py` (58), `tests/wk/test_runbook_wk.py` (10) and `tests/wk/test_hw9_metrics_wk.py` (4). They sit on top of the 69 finale tests already in `tests/test_finale_wk.py`; all 141 pass (`artifacts/wk/hw9_trader1_tests.txt`).
+**Release test.** `tests/wk/test_hw9_events_wk.py` adds a subprocess test that runs the supplementary exchange twice and compares each result against the committed record. See the final package verification for the combined suite and coverage.
+
+**Trader 1's HW 9 tests** · 72 new tests in `tests/wk/test_hw9_wk.py` (58), `tests/wk/test_runbook_wk.py` (10) and `tests/wk/test_hw9_metrics_wk.py` (4). They sit on top of the 69 finale tests already in `tests/test_finale_wk.py`; all 141 pass (`artifacts/wk/hw9_trader1_tests.txt`).
 
 | Requirement | Tests (all in `tests/wk/test_hw9_wk.py` unless named) |
 |---|---|
@@ -112,14 +116,14 @@ Tests: `test_operator_drill_kill_is_cleared_by_removing_the_kill_file` against `
 
 This branch adds trader_1's new files to the lint and import steps.
 
-**Green CI on GitHub, latest on develop:** run [48946441321](https://github.com/WingKei67/2026Autumn-6/actions/runs/48946441321) on `785b235`. All steps passed, with `Required test coverage of 70% reached. Total coverage: 76.82%` and 1,106 passed (`artifacts/wk/gitflow/ci_runs.txt`; screenshot of an earlier green run: `docs/hw9_ci_green.png`).
+**Develop baseline** · run [48946441321](https://github.com/WingKei67/2026Autumn-6/actions/runs/48946441321) on `785b235`. All steps passed, with `Required test coverage of 70% reached. Total coverage: 76.82%` and 1,106 passed (`artifacts/wk/gitflow/ci_runs.txt`; screenshot of an earlier green run: `docs/hw9_ci_green.png`).
 
-**This branch (`feature/wk-hw9`, not pushed yet):** every CI step was run locally on the commit. Results:
+**Trader 1 feature evidence** · The original local logs record these results.
 - coverage of `team/` is **77 %** (13,703 statements, 3,139 missed);
 - `trader_shipped_wk.py` 88 %, `trader_finale_wk.py` 79 %, `finale_wk.py` 99 %, `risk.py` 93 %;
 - smoke run, `make test` (1,178 passed), `make sim` and `ruff` all pass (`artifacts/wk/ci_local_*.txt`, `make_test.txt`, `make_sim.txt`).
 
-A GitHub run on this branch exists only after a push.
+[PR #8](https://github.com/WingKei67/2026Autumn-6/pull/8) passed both [push CI](https://github.com/WingKei67/2026Autumn-6/actions/runs/49044088962) and [PR CI](https://github.com/WingKei67/2026Autumn-6/actions/runs/49044092299) at `78dd9da`. The push job reports 1,178 passed, 8 skipped and 77.09% coverage. The package's Git-flow record identifies the later release revision and its own checks.
 
 ## 4. Integrated offline run (2 pts)
 
@@ -157,6 +161,23 @@ Outputs, in `artifacts/wk/`: `finale_session.csv`, `finale_equity.csv`, `finale_
 - **Held out** (`research/phase5/results/`): the tells are 84.5 % right on 8,191 moments, but a round trip that crosses the spread both ways nets −2.6 bp even at zero fees. The news model is 89.9 % right when it trades.
 - **Grant vs. strategy.** The seat's +$7,757 net-worth gain is not strategy profit: our own fills lost $2,869, so the gain came from the granted inventory.
 
+### Supplementary exchange exercise · Trader 1
+
+`scripts/hw9_events_wk.py` uses the local finale driver's desk identity, low-fee venue, NEWS broadcast and operator drill. The course's `HeadlessArena` runs `ExchangeServer` in memory with scripted liquidity and events. The real `FinaleBot` receives exchange frames and routes its IOC orders through the matching engine. The standalone test needs neither the live server nor the held-out parquet files.
+
+| Trigger | Trader 1 execution | Taker fee |
+|---|---|---:|
+| House desk buys 3 AAPL | Buy 1 AAPL at $220.05 | $0.110025 |
+| AMD raises guidance | Buy 5 AMD at $165.05 | $0.412625 |
+| Operator requests flatten | Sell 1 AAPL at $219.95 | $0.109975 |
+| Operator requests flatten | Sell 5 AMD at $164.95 | $0.412375 |
+
+Four acknowledgements and four fills produced −$0.60 gross, $1.045 taker fees, $0 maker rebates and **−$1.645 net**. Cash ended at $99,998.355. The risk book, fill arithmetic and exchange ledger agree. The kill switch blocked new risk. All own positions closed, the opening grant remained intact and no resting orders remained. The exchange passed its cash, volume and position checks at shutdown. See `artifacts/wk/supplementary_events.json`. This operator drill is separate from the automatic loss tests in section 2.
+
+### Supplementary team evidence · Trader 3
+
+Yiran's `team/trader_shipped.py` sends a heartbeat order. Its separate seed-7 run filled one share, ended at $100,000.45 and scored about −0.999. Its CSV, summary and table live directly under `artifacts/`. Trader 1's required results live in `artifacts/wk/`. The two accounts are reported independently. See also `tests/test_trader_shipped.py`, `tests/test_kill_switch.py` and `tests/test_spread_gate.py`.
+
 ## 5. Run-book (1 pt) and Git flow (part of 2 pts)
 
 **Run-book:** `docs/wk/RUNBOOK_wk.md`. It covers A, "my bot disconnected", and B, "the book disappeared / the price went stale", each as symptom → diagnosis → action → recovery. Each failure has regression tests in `tests/wk/test_runbook_wk.py` (6 for A, 4 for B).
@@ -170,9 +191,7 @@ Outputs, in `artifacts/wk/`: `finale_session.csv`, `finale_equity.csv`, `finale_
 | Red then green CI on the same PR | [red 48916386906](https://github.com/WingKei67/2026Autumn-6/actions/runs/48916386906) (`da01f28`, tests first) → [green 48916570705](https://github.com/WingKei67/2026Autumn-6/actions/runs/48916570705) (`de84cfe`) | done |
 | Approval by a teammate who is not the author | Author yirans7; approved by SevvvenLi (and WingKei67) | done |
 | Flag OFF by default, with a test that the OFF path is unchanged | `SHIP_SPREAD_GATE_BPS`, `tests/test_spread_gate.py` | done |
-| `v1.1.0` tag + CHANGELOG line | not on the remote (`git tag -n1` shows only `phase1`) | **missing** |
-| Hotfix from `main`, PATCH tag, merged back into `develop` | none | **missing** |
+
+**Release evidence.** The 1.1.0 changelog cites the guarded finale and four seats. Commit `d657e07` resolves the two main/develop conflicts by preserving all four files from `fc80668` together in `legacy_fc80668/` in the repository. The current `team/` tree matches the Trader 1 feature tree. The package's `GIT_FLOW.md` and accompanying Git outputs identify the actual reviews, CI, published tags and back-merge status at capture time.
 
 trader_1's own PR, [#5](https://github.com/WingKei67/2026Autumn-6/pull/5), was approved by yirans7 and zhuoyan-ma; its CI was green with no red run. History is reported as it is: PR #1 was merged before review and reverted (`62ed1e4`), then resubmitted as #2.
-
-The two missing items need pushes, two approvals per PR on `main` and `develop`, and tag pushes. They are not done here. `HW9_SUBMISSION_README.md` lists the exact steps.

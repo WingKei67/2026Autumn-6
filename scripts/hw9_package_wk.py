@@ -40,7 +40,12 @@ EXCLUDE = [
      r"|wk/evidence/|HW9\.md$|RUNBOOK\.md$|hw9_ci_green\.png$)"),
     r"^research/phase5/results/(desk_tells\.json|pytest_final\.txt)$",   # carry local data / venv paths
                                                                           # (their numbers: HELDOUT_SUMMARY.json)
-    r"^artifacts/(?!wk/)",                       # artifacts/*.{csv,txt,md} on develop are trader_3's run
+    r"^artifacts/(?!wk/|finale_)",               # include seat 3's comparative run
+    r"^artifacts/wk/gitflow/git_(tag_n1|log_graph_all)\.txt$",  # replace with current captures
+    r"^docs/(HW9|RUNBOOK)\.md$",                 # cited separately in the team report
+    r"^(legacy_fc80668|data/reports)/",
+    r"^research/phase5/results/(demo_verification|ops_drill|e2e[^/]+)/",
+    r"^scripts/(finale_build_news|finale_tells_study|session_evidence|week02_event_backtest)\.py$",
     r"^tests/wk/test_wk_trader1_exit_e2e\.py$",  # hard-codes a local log directory (season strategy, not the finale bot)
     r"^scripts/week08_find_links\.py$",
     r"^(ALLOCATION|OPS|POSTMORTEM|README)\.md$",
@@ -105,13 +110,15 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--commit", default="HEAD")
+    ap.add_argument("--evidence", type=Path, help="directory with GIT_FLOW.md, VERIFICATION.txt and evidence/")
+    ap.add_argument("--runbook-pdf", type=Path, help="pre-rendered one-page PDF of RUNBOOK_wk.md")
     a = ap.parse_args()
     if git("status", "--porcelain", "--untracked-files=no").strip():
         sys.exit("uncommitted changes: commit first, the package must match a commit")
     commit = git("rev-parse", a.commit).strip()
     out = a.out.resolve() / NAME
     if out.exists():
-        shutil.rmtree(out)
+        sys.exit("choose a new output directory to preserve the existing package")
     code = out / "code"
     code.mkdir(parents=True)
 
@@ -131,12 +138,20 @@ def main() -> int:
 
     for src, dst in [("docs/wk/HW9_SUBMISSION_README.md", "README.md"), ("docs/wk/HW9_wk.md", "HW9_WRITEUP.md"),
                      ("docs/wk/HW9_TRACEABILITY_wk.md", "TRACEABILITY_MATRIX.md"), ("docs/wk/RUNBOOK_wk.md", "RUNBOOK.md")]:
-        shutil.copyfile(code / src, out / dst)
+        shutil.move(code / src, out / dst)
+    if a.evidence:
+        for name in ["GIT_FLOW.md", "VERIFICATION.txt"]:
+            shutil.copyfile(a.evidence / name, out / name)
+        shutil.copytree(a.evidence / "evidence", out / "evidence")
     (out / "HELDOUT_SUMMARY.json").write_text(json.dumps(heldout_summary(commit), indent=1) + "\n")
-    pdf_ok = print_pdf(out / "RUNBOOK.md", out / "RUNBOOK.pdf")
+    if a.runbook_pdf:
+        shutil.copyfile(a.runbook_pdf, out / "RUNBOOK.pdf")
+        pdf_ok = True
+    else:
+        pdf_ok = print_pdf(out / "RUNBOOK.md", out / "RUNBOOK.pdf")
     (out / "PACKAGE_INFO.txt").write_text(
-        f"commit {commit}\nbranch feature/wk-hw9 (repository https://github.com/WingKei67/2026Autumn-6)\n"
-        f"code/ = git archive of the commit minus {len(skipped)} files (rules in scripts/hw9_package_wk.py):\n"
+        f"commit {commit}\nhttps://github.com/WingKei67/2026Autumn-6/commit/{commit}\n"
+        f"Four docs/wk markdown files moved to the root as shown in the builder.\nGit archive excludes {len(skipped)} files (rules in scripts/hw9_package_wk.py):\n"
         + "".join(f"  {s}\n" for s in sorted(skipped)) + f"RUNBOOK.pdf: {'printed' if pdf_ok else 'not built'}\n")
 
     problems = []
@@ -155,7 +170,7 @@ def main() -> int:
     (out / "SHA256SUMS.txt").write_text("".join(f"{sha256(p)}  {p.relative_to(out).as_posix()}\n" for p in files))
     zpath = out.parent / f"{NAME}.zip"
     if zpath.exists():
-        zpath.unlink()
+        sys.exit("refusing to replace an existing ZIP")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(out.rglob("*")):
             if p.is_file():
