@@ -176,7 +176,7 @@ Four acknowledgements and four fills produced −$0.60 gross, $1.045 taker fees,
 
 ### Supplementary team evidence · Trader 3
 
-Yiran's `team/trader_shipped.py` sends a heartbeat order. Its separate seed-7 run filled one share, ended at $100,000.45 and scored about −0.999. Its CSV, summary and table live directly under `artifacts/`. Trader 1's required results live in `artifacts/wk/`. The two accounts are reported independently. See also `tests/test_trader_shipped.py`, `tests/test_kill_switch.py` and `tests/test_spread_gate.py`.
+Yiran's `team/trader_shipped.py` sends a heartbeat order. Its separate seed-7 run filled one share, ended at $100,000.45 and scored about −0.999. Its trade CSV, equity CSV and table live directly under `artifacts/`. Trader 1's required results live in `artifacts/wk/`. The two accounts are reported independently. See also `tests/test_trader_shipped.py`, `tests/test_kill_switch.py` and `tests/test_spread_gate.py`.
 
 ## 5. Run-book (1 pt) and Git flow (part of 2 pts)
 

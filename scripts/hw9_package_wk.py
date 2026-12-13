@@ -41,11 +41,12 @@ EXCLUDE = [
     r"^research/phase5/results/(desk_tells\.json|pytest_final\.txt)$",   # carry local data / venv paths
                                                                           # (their numbers: HELDOUT_SUMMARY.json)
     r"^artifacts/(?!wk/|finale_)",               # include seat 3's comparative run
+    r"^artifacts/finale_summary\.txt$",           # seat 3 console output embeds an absolute path
     r"^artifacts/wk/gitflow/git_(tag_n1|log_graph_all)\.txt$",  # replace with current captures
     r"^docs/(HW9|RUNBOOK)\.md$",                 # cited separately in the team report
     r"^(legacy_fc80668|data/reports)/",
     r"^research/phase5/results/(demo_verification|ops_drill|e2e[^/]+)/",
-    r"^scripts/(finale_build_news|finale_tells_study|session_evidence|week02_event_backtest)\.py$",
+    r"^scripts/(finale_build_news|finale_tells_study|week02_event_backtest)\.py$",
     r"^tests/wk/test_wk_trader1_exit_e2e\.py$",  # hard-codes a local log directory (season strategy, not the finale bot)
     r"^scripts/week08_find_links\.py$",
     r"^(ALLOCATION|OPS|POSTMORTEM|README)\.md$",
