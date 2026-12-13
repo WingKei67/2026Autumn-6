@@ -1,6 +1,6 @@
 # POSTMORTEM — Team 6 Rings
 
-**Team:** Yao Zhao, Jiacheng Li, Yiran Shao, Zhuoyan Ma · **Demo:** TODO link · **Repo (season tag):** TODO link
+**Team:** Yao Zhao, Jiacheng Li, Yiran Shao, Zhuoyan Ma · **Demo:** https://youtu.be/BUbqTf-pr70
 
 <!-- 2-3 pages. Each owner fills only their own TODO. (recon.) = rebuilt from our tapes, not the official score. -->
 
@@ -52,7 +52,6 @@ Most of this P&L is the granted inventory moving with the market. In the finale,
 - **Venue-local checks.** trader_1's collar used the primary's price: auto-kill 12:12.
 - **Scoring trades cost money.** In the finale, trader_2 paid $2.9k in fees on 228 one-share orders. That is more than its −$2.1k net-worth change. It also scored one negative headline as neutral (MSFT "fails to win approval", −0.04).
 - **Fill rate is part of the edge.** In week 6, trader_4 was right on INTC (−6 %) but filled 10 of 450 shares, and on MSFT the fees ($408) beat the gross ($276). Since then the fee hurdle assumes we capture only 60 % of a move.
-- TODO (other desks): one line each.
 
 ## 4. Finale (Sun Dec 6) — replay evidence
 
