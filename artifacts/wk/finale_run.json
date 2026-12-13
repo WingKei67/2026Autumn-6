@@ -1,0 +1,67 @@
+{
+ "config": {
+  "n_ticks": 2000,
+  "seed": 7,
+  "symbols": [
+   "AAPL",
+   "NVDA",
+   "TSLA"
+  ],
+  "strategy": "my_finale_bot: team.trader_shipped_wk.ShippedFinaleTraderWK()",
+  "commit": "74a4f8053cdbb2b9f6cb6c442a4b96a2ca59f6ba",
+  "python": "3.11.2",
+  "FUNDAMENTAL_SEED": "algoarena-fundamental-1",
+  "finale_preset": {
+   "FINALE_BASE": false,
+   "FINALE_LINKS": false,
+   "FINALE_EVENTS": false,
+   "FINALE_IPO": false
+  },
+  "guard": {
+   "max_pos_shares": 200,
+   "max_gross_usd": 135000.0,
+   "max_daily_loss_usd": 5000.0
+  },
+  "risk": {
+   "max_pos_shares": 200,
+   "max_gross_usd": 135000.0,
+   "session_hard_stop": 0.02
+  },
+  "env_overrides": []
+ },
+ "calls": {
+  "on_tick": 6000,
+  "signals": 0
+ },
+ "start": 100000.0,
+ "end": 100000.0,
+ "ticks": 2000,
+ "snapshots": 35,
+ "total_return": 0.0,
+ "vol_tick": 0.0,
+ "vol_snap": 0.0,
+ "mean_snap": 0.0,
+ "sharpe_like": null,
+ "max_dd_snap": 0.0,
+ "max_dd_tick": 0.0,
+ "season": {
+  "snapshots": 35,
+  "cumulative_return": 0.0,
+  "mean_return": 0.0,
+  "vol": 0.0,
+  "max_drawdown": 0.0,
+  "risk_adjusted": -1.0
+ },
+ "fills": 0,
+ "shares": 0,
+ "notional": 0,
+ "turnover": 0.0,
+ "taker_cost": 0,
+ "maker_cost": 0,
+ "maker_rebate": 0.0,
+ "fees_ledger": 0.0,
+ "fees_leaderboard": 0.0,
+ "fees_reconcile": true,
+ "positions_end": {},
+ "cash_end": 100000.0
+}

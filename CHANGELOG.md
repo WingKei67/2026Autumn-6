@@ -21,6 +21,7 @@ MAJOR for a change in how the bot is run, MINOR for a feature, PATCH for a fix.
 - `docs/RUNBOOK.md`: the run-book for two failures, "disconnected" and "book gone / stale price".
 - `SHIP_SPREAD_GATE_BPS` (feature flag, **OFF by default**): when it is set, the shipped trader drops a signal that would add risk into a spread wider than the gate. Reducing orders always go.
 - `scripts/hw9_integrated_run.py` and `artifacts/`: the integrated offline run (seed 7) with its risk-adjusted table.
+- `team/trader_shipped_wk.py`: trader_1's finale bot (`team/trader_finale_wk.py`, unchanged) behind `team/kill_switch.py`'s guard at the top of `on_tick`; the daily loss is measured on the seat's own fills, never the grant, and a trip latches `team/risk.py`'s kill switch. HW 9 for seat 1: tests in `tests/wk/test_hw9_wk.py`, `tests/wk/test_runbook_wk.py`, `tests/wk/test_hw9_metrics_wk.py`; `scripts/hw9_integrated_run_wk.py` and `artifacts/wk/`; `scripts/hw9_mutation_check_wk.py`; `docs/wk/HW9_wk.md`, `docs/wk/RUNBOOK_wk.md`.
 
 ## [1.0.0] - 2026-12-06
 
