@@ -6,6 +6,12 @@ MAJOR for a change in how the bot is run, MINOR for a feature, PATCH for a fix.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-12
+
+### Fixed
+
+- Git now ignores `.venv` and `venv` symlinks as well as directories. Worktrees sharing an external Python environment no longer expose its local path to accidental commits.
+
 ## [1.1.0] - 2026-12-12
 
 The team ships all four seat entry points and guarded finale bots for seats 1 and 3.
