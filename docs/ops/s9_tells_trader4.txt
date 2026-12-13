@@ -1,0 +1,21 @@
+=== S9 · 6_rings_trader_4 · scored with research/seat2/finale_tells_hit.py (SEAT set to 6_rings_trader_4; FILL regex accepts seat 4's log lines, which have no order id)
+    inputs: logs/6_rings_trader_4_20261206_110350.log + season/session_week10_20261206_171016_market.jsonl
+block 11:10:16-14:00:17 CT · orders (ACK lines) 396 · fills: log 368, recording 368 · ACKs given the server time of their fill: 361 · median server-minus-log-second 0.280 s (used for the rest)
+desk tells in the block: 3037 · worked (desk's own 9+ order within 6 ticks): 1129
+  our net side within 4s of a worked tell: 58 scored moments, 37 with the desk = 63.8% (z 2.1)  <- the window trader_3's evidence uses
+  our net side within 3s of a worked tell: 53 scored moments, 36 with the desk = 67.9% (z 2.6)
+  our net side within 5s of a worked tell: 68 scored moments, 42 with the desk = 61.8% (z 1.9)
+  bar: >= 50 moments at >= 65% (partial: >= 57% and significant, or 10-49 moments at >= 80%)
+    11:10:16-11:40:16: 11/13
+    11:40:16-12:10:16: 9/14
+    12:10:16-12:40:16: 6/13
+    12:40:16-13:10:16: 4/6
+    13:10:16-13:40:16: 5/8
+    13:40:16-14:00:17: 2/4
+    by tell size: q1:1/2  q2:0/2  q3:6/7  q4:12/18  q5:4/10  q6:13/16  q7:1/2  q8:0/1
+  the rule itself on every worked tell (no orders involved): 681/1033 = 65.9%
+news (from the same log, our orders by ACK line): 45 headlines on the primary · 36 directional, 9 no direction
+  directional: net side with the tone within 60s 36/36 · no-direction headlines with any order of ours on the symbol within 30s: 1/9
+connection: 1 WebSocket connect in the whole log, 0 reconnects · TICK coverage 84.6% with gaps > 5s counted as down, 100.0% at 15s
+seat P&L in the block (TICK lines): net worth 338,532 -> 336,431 (-2,101, -0.62%) · max drawdown 8,422 (2.47%) · fills 368 (one share each) · fees 2,650.78
+  strategy book (RISK lines): max 48 shares over at most 9 names · worst strategy P&L -996 · RECONCILE at close: OK
