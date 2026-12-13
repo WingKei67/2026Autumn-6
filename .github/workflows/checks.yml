@@ -45,6 +45,8 @@ jobs:
           tests/wk/test_hw9_wk.py
           tests/wk/test_runbook_wk.py
           tests/wk/test_hw9_metrics_wk.py
+          scripts/hw9_events_wk.py
+          tests/wk/test_hw9_events_wk.py
 
       - name: bots import cleanly
         run: |

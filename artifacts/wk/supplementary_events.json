@@ -1,0 +1,127 @@
+{
+  "experiment": "Supplementary local exchange, scripted events, no live data",
+  "seed": 7,
+  "events": [
+    {
+      "desk": "house_desk",
+      "buy": 3,
+      "symbol": "AAPL"
+    },
+    {
+      "news": "AMD raises full-year guidance after strong Q4",
+      "symbol": "AMD"
+    }
+  ],
+  "orders": [
+    {
+      "source": "desk",
+      "symbol": "AAPL",
+      "side": "buy",
+      "qty": 1,
+      "limit": 220.05,
+      "type": "ioc"
+    },
+    {
+      "source": "news",
+      "symbol": "AMD",
+      "side": "buy",
+      "qty": 5,
+      "limit": 165.05,
+      "type": "ioc"
+    },
+    {
+      "source": "operator flatten",
+      "symbol": "AAPL",
+      "side": "sell",
+      "qty": 1,
+      "limit": 219.29,
+      "type": "ioc"
+    },
+    {
+      "source": "operator flatten",
+      "symbol": "AMD",
+      "side": "sell",
+      "qty": 5,
+      "limit": 164.46,
+      "type": "ioc"
+    }
+  ],
+  "acknowledgements": 4,
+  "fills": [
+    {
+      "symbol": "AAPL",
+      "side": "buy",
+      "qty": 1,
+      "price": 220.05,
+      "taker": 0.110025,
+      "rebate": 0
+    },
+    {
+      "symbol": "AMD",
+      "side": "buy",
+      "qty": 5,
+      "price": 165.05,
+      "taker": 0.412625,
+      "rebate": 0
+    },
+    {
+      "symbol": "AAPL",
+      "side": "sell",
+      "qty": 1,
+      "price": 219.95,
+      "taker": 0.109975,
+      "rebate": 0
+    },
+    {
+      "symbol": "AMD",
+      "side": "sell",
+      "qty": 5,
+      "price": 164.95,
+      "taker": 0.412375,
+      "rebate": 0
+    }
+  ],
+  "grant": {
+    "AAPL": 20,
+    "MSFT": 20,
+    "NVDA": 20,
+    "TSLA": 20,
+    "AMZN": 20,
+    "GOOGL": 20,
+    "META": 20,
+    "NFLX": 20,
+    "AMD": 20,
+    "INTC": 20
+  },
+  "opened": {
+    "AAPL": 21,
+    "MSFT": 20,
+    "NVDA": 20,
+    "TSLA": 20,
+    "AMZN": 20,
+    "GOOGL": 20,
+    "META": 20,
+    "NFLX": 20,
+    "AMD": 25,
+    "INTC": 20
+  },
+  "taker_fees": 1.045,
+  "maker_rebates": 0,
+  "ledger_fees": 1.045,
+  "start_cash": 100000.0,
+  "end_cash": 99998.355,
+  "gross_pnl": -0.6,
+  "net_pnl": -1.645,
+  "risk_pnl": -1.645,
+  "reconciled": true,
+  "kill_source": "human",
+  "blocked": "kill switch",
+  "grant_preserved": true,
+  "own_positions_flat": true,
+  "session_closed": true,
+  "exchange_checks": {
+    "cash_conservation": true,
+    "volume_identity": true,
+    "position_conservation": true
+  }
+}
