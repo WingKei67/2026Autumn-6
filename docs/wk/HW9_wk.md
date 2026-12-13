@@ -192,6 +192,16 @@ Yiran's `team/trader_shipped.py` sends a heartbeat order. Its separate seed-7 ru
 | Approval by a teammate who is not the author | Author yirans7; approved by SevvvenLi (and WingKei67) | done |
 | Flag OFF by default, with a test that the OFF path is unchanged | `SHIP_SPREAD_GATE_BPS`, `tests/test_spread_gate.py` | done |
 
-**Release evidence.** The 1.1.0 changelog cites the guarded finale and four seats. Commit `d657e07` resolves the two main/develop conflicts by preserving all four files from `fc80668` together in `legacy_fc80668/` in the repository. The current `team/` tree matches the Trader 1 feature tree. The package's `GIT_FLOW.md` and accompanying Git outputs identify the actual reviews, CI, published tags and back-merge status at capture time.
+**Release and hotfix.** SevvvenLi and zhuoyan-ma approved each PR below. The [changelog](https://github.com/WingKei67/2026Autumn-6/blob/v1.1.1/CHANGELOG.md) covers both annotated tags.
+
+| Step | Reviewed PR | Result | Checks |
+|---|---|---|---|
+| MINOR | [#10](https://github.com/WingKei67/2026Autumn-6/pull/10) | [v1.1.0](https://github.com/WingKei67/2026Autumn-6/tree/v1.1.0) on main at `1e6ee74` | [main](https://github.com/WingKei67/2026Autumn-6/actions/runs/49055333692) |
+| PATCH | [#12](https://github.com/WingKei67/2026Autumn-6/pull/12) | [v1.1.1](https://github.com/WingKei67/2026Autumn-6/tree/v1.1.1) on main at `58346d9` | [PR](https://github.com/WingKei67/2026Autumn-6/actions/runs/49056284430), [main](https://github.com/WingKei67/2026Autumn-6/actions/runs/49056953666), [tag](https://github.com/WingKei67/2026Autumn-6/actions/runs/49056985934) |
+| Back-merge | [#13](https://github.com/WingKei67/2026Autumn-6/pull/13) | Squash into develop at `5edbb8d` | [PR](https://github.com/WingKei67/2026Autumn-6/actions/runs/49057023687), [develop](https://github.com/WingKei67/2026Autumn-6/actions/runs/49057266637) |
+
+The release kept the four October files from `fc80668` together in `legacy_fc80668/` at `d657e07`. The hotfix branched from `1e6ee74`. Directory-only rules exposed symlinks named `.venv` and `venv` as untracked. [The regression](https://github.com/WingKei67/2026Autumn-6/blob/v1.1.1/tests/test_venv_ignore.py) failed with the original rules and passed after `75ce8b1`. It also checks nested directories and a similarly named file that should stay visible. PATCH CI recorded 1,180 passes, 8 skips and 77.09% team coverage.
+
+The reviewed merge [`ed34691`](https://github.com/WingKei67/2026Autumn-6/commit/ed34691) joined develop at `a872542` and the tagged PATCH at `58346d9`. GitHub squashed #13. `git diff --exit-code ed34691 5edbb8d` verifies that the entire trees match. The only differences between the release and that develop snapshot are the team's newer postmortem and Trader 4's S9 evidence. Trading code, models and the mandatory experiment are unchanged.
 
 trader_1's own PR, [#5](https://github.com/WingKei67/2026Autumn-6/pull/5), was approved by yirans7 and zhuoyan-ma; its CI was green with no red run. History is reported as it is: PR #1 was merged before review and reverted (`62ed1e4`), then resubmitted as #2.
