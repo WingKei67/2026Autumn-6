@@ -5,8 +5,9 @@ __pycache__/
 .coverage
 .DS_Store
 .idea/
-venv/
-.venv/
+# Include symlinks to virtual environments shared between worktrees.
+venv
+.venv
 sessions/
 
 # Secrets — your team token. NEVER commit this.

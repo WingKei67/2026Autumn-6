@@ -6,7 +6,22 @@ MAJOR for a change in how the bot is run, MINOR for a feature, PATCH for a fix.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-12
+
+### Fixed
+
+- Git now ignores `.venv` and `venv` symlinks as well as directories. Worktrees sharing an external Python environment no longer expose its local path to accidental commits.
+
+## [1.1.0] - 2026-12-12
+
+The team ships all four seat entry points and guarded finale bots for seats 1 and 3.
+The archived October trader, matching README, research check and 22 tests from
+`fc80668` remain together in `legacy_fc80668/`. The current entry points use `team/`.
+
 ### Added
+
+- `team/trader_2.py` runs the seat 2 finale bot. See PR #7 for seat-specific tests and results.
+- `scripts/hw9_events_wk.py` exercises Trader 1 on the in-memory exchange with a desk order and a NEWS broadcast. Four fills, kill-file flattening and reconciliation are tested separately from the required 2,000 ticks.
 
 - `team/trader_1.py`: seat 1's entry point (one file per seat). It runs the trader_1 finale bot as it ran live on Dec 6: `make trader TRADER_MODULE=team.trader_1 BOT=6_rings_trader_1`.
 - `team/trader_finale_wk.py` + `team/finale_wk.py`: the trader_1 finale bot (desk tells, NEWS, ARENA-10 flat), its research (`research/phase5/`), operator script (`scripts/finale_ctl.sh`), monitor, rehearsal and `make demo-wk` / `make finale-wk-replay`. Renamed from `team/trader_finale.py` / `team/finale.py` (the names it had live; commits 61593a3, 3c1927e, 76628a6) so it no longer collides with trader_3's `team/trader_finale.py`.
