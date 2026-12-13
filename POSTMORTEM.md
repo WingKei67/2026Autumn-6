@@ -6,11 +6,11 @@
 
 ## 1. Strategy
 
-We split $1M into a broker desk (40 %) and four trader desks (15 % each), and bought no exchange license. Each desk ran its own strategy.
+We split $1M into a broker desk (40 %) and four trader desks (15 % each), and bought no exchange license. Each trader desk ran its own strategy. The broker desk was tried once and not continued.
 
 | Desk | Owner | Edge harvested |
 |---|---|---|
-| broker | TODO | TODO |
+| broker | Jiacheng Li (trial only) | Market making, tried once: about 45 minutes in B7 (Nov 13), then not continued. No bot ran on this seat in the other blocks, so treat the seat as inactive. |
 | trader_1 | Yao Zhao | Event plans; in the finale, tells and news (scored, not profitable). |
 | trader_2 | Jiacheng Li | Momentum, then event and lead-lag trades over several venues. In the finale: the desk's tells (size 3/6 follow, 4/5 fade) and news scored by TF-IDF + logistic regression. Scored, not profitable at 400 bp. |
 | trader_3 | Yiran Shao | Information the venue publishes before the price moves: event parameters, flashes, lead-lag links, and in the finale the desk's tells and the news tape. It trades only when the edge beats fees. |
@@ -18,7 +18,7 @@ We split $1M into a broker desk (40 %) and four trader desks (15 % each), and bo
 
 **Allocation.**
 - *Worked:* four independent strategies diversified the team. Skipping the license cost nothing, because we routed to other teams' venues at 7-15 bp.
-- *Didn't:* the most capital sat on the riskiest desk (broker DD 6.5 % in B6, recon.), and nobody owned team-level risk.
+- *Didn't:* the most capital (40 %) sat on the broker seat, which we tried once and then left idle. Its starting inventory still swung with the market (DD 6.5 % in B6, recon.). And nobody owned team-level risk.
 
 ## 2. Result, risk-adjusted
 
@@ -35,7 +35,7 @@ B6 (fast market) alone cost −0.079 of the season mean. The winner held it to �
 
 | Desk | P&L per block | Worst DD | Risk carried |
 |---|---|---|---|
-| broker | −$18.8k to +$18.0k | 6.5 % | TODO |
+| broker | −$18.8k to +$18.0k | 6.5 % | no bot except the B7 trial (472 fills, realized −$7.9k); the rest is the starting inventory moving with the market |
 | trader_1 | +$3.6k to +$15.7k | 1.8 % | finale: own shorts −$78k |
 | trader_2 | +$1.1k to +$15.4k | 2.4 % | finale: gross $185k-200k, long only, leverage ≤ 0.59 |
 | trader_3 | +$1.0k to +$17.4k (sd $5.2k) | 1.1 % | max gross $103k, leverage 0.28 |
@@ -87,14 +87,14 @@ The finale was re-run on Sunday. Live numbers: `docs/ops/s9_partA.txt`. We also 
 ## 7. Another month (ranked)
 
 1. **Hedge the inventory and share one team risk budget.** B5 and B6 cost about −0.12 of the season mean.
-2. **Broker inventory limits in shocks.** TODO (broker): the change.
+2. **Run the broker, or don't fund it.** 40 % of our capital sat on a seat we tried once and dropped. Either make it a real market maker with inventory limits for shocks, or move that capital to the desks that trade.
 3. **Auto-disable a model whose live hit rate decays.** The tells fell from 84 % to 66 %.
 4. **Size limits relative to the inventory.** The strategy could not trade.
 5. **Hot-reload the configuration.** We restarted 8 times.
 
 ## Who did what
 
-Jiacheng Li: trader_2 and its bots. Phase 1: own books, reconnect, typed wire, the ORCA IPO. Phase 2: momentum signal and backtests. Then event and lead-lag trading, and the finale bot (`team/seat2/`). Also its tell rule and news model (`research/seat2/`) and its finale log evidence (`docs/ops/s9_partA_trader2.txt`).
+Jiacheng Li: trader_2 and its bots, and a one-off broker trial in B7. Phase 1: own books, reconnect, typed wire, the ORCA IPO. Phase 2: momentum signal and backtests. Then event and lead-lag trading, and the finale bot (`team/seat2/`). Also its tell rule and news model (`research/seat2/`) and its finale log evidence (`docs/ops/s9_partA_trader2.txt`).
 
 Yao Zhao: trader_1, its finale bot, models, hotfixes (`docs/wk/CONTRIBUTION_wk.md`).
 
